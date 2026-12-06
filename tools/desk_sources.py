@@ -21,6 +21,7 @@ import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import requests
 
@@ -45,6 +46,11 @@ FRED = {
     "ICSA": ("Erstanträge Arbeitslosenhilfe (wöchentlich)", "Anzahl", "Konjunktur"),
     "UNRATE": ("Arbeitslosenquote", "%", "Konjunktur"),
     "CPIAUCSL": ("Verbraucherpreise (CPI, Index)", "Index", "Inflation"),
+    # ergänzt 06.12.2026 (Evaluations-Ausbau): Finanzierungsbedingungen, Investment-Grade-Aufschlag, Geldmarkt, Stimmung
+    "NFCI": ("Finanzierungsbedingungen (Chicago Fed NFCI, wöchentlich)", "Index", "Risiko"),
+    "BAMLC0A0CM": ("Investment-Grade-Risikoaufschlag (ICE BofA)", "%", "Risiko"),
+    "DTB3": ("US-Schatzwechsel 3 Monate", "%", "Zinsen"),
+    "UMCSENT": ("Verbraucherstimmung (Uni Michigan)", "Index", "Konjunktur"),
 }
 FRED_START = "2015-01-01"
 
@@ -341,6 +347,41 @@ def _quarterly(facts: dict, names: list[str], unit_pref=("USD", "USD/shares")) -
     return best
 
 
+def sue(eps: pd.Series, min_hist: int = 4, max_hist: int = 8) -> float | None:
+    """Standardisierte Gewinnüberraschung ohne Analystenschätzung (Foster/Olsen/Shevlin 1984, saisonaler Random Walk):
+    SUE = (EPS_q − EPS_{q−4}) / Streuung der früheren Vorjahresdifferenzen (nur Vergangenheit, höchstens 8)."""
+    eps = eps.dropna().sort_index()
+    diffs = []
+    for d, v in eps.items():
+        prev = eps[(eps.index > d - pd.Timedelta(days=380)) & (eps.index < d - pd.Timedelta(days=350))]
+        if len(prev):
+            diffs.append((d, v - prev.iloc[-1]))
+    if len(diffs) < min_hist + 1 or diffs[-1][0] != eps.index[-1]:
+        return None
+    hist = np.array([x for _, x in diffs[-1 - max_hist:-1]], float)
+    sd = hist.std(ddof=1)
+    return float(diffs[-1][1] / sd) if sd > 0 else None
+
+
+def shares_change(facts: dict) -> tuple[float | None, float | None, str | None]:
+    """Aktienzahl (dei:EntityCommonStockSharesOutstanding, Deckblatt der Berichte) jetzt und Änderung über ≈ 1 Jahr.
+    Negativ = Rückkäufe überwiegen, positiv = Verwässerung (Ausgabe/Optionen)."""
+    f = facts.get("dei", {}).get("EntityCommonStockSharesOutstanding")
+    if not f or "shares" not in f.get("units", {}):
+        return None, None, None
+    d = pd.DataFrame(f["units"]["shares"])
+    d["end"] = pd.to_datetime(d["end"])
+    d = d.groupby("end")["val"].sum().sort_index()       # mehrere Aktiengattungen am selben Stichtag addieren
+    if not len(d):
+        return None, None, None
+    last = d.index[-1]
+    prev = d[(d.index > last - pd.Timedelta(days=430)) & (d.index < last - pd.Timedelta(days=300))]
+    chg = float(d.iloc[-1] / prev.iloc[-1] - 1) if len(prev) and prev.iloc[-1] else None
+    if chg is not None and not (-0.33 < chg < 0.5):
+        chg = None          # Aktiensplit/Zusammenlegung wahrscheinlich (z. B. NFLX 10:1) → keine Rückkauf-Aussage möglich
+    return float(d.iloc[-1]), chg, last.strftime("%Y-%m-%d")
+
+
 def summarize_facts(facts: dict) -> dict:
     out = {}
     series = {k: _quarterly(facts.get("facts", {}), v) for k, v in CONCEPTS.items()}
@@ -363,6 +404,12 @@ def summarize_facts(facts: dict) -> dict:
         out["op_marge"] = out["op_ergebnis_q"] / out["umsatz_q"]
     if out.get("nettogewinn_q") is not None and out.get("umsatz_q"):
         out["netto_marge"] = out["nettogewinn_q"] / out["umsatz_q"]
+    eps = series["eps_verwaessert"]
+    if len(eps) and len(rev) and eps.index.max() == rev.index.max():
+        out["sue"] = sue(eps)
+    n, chg, d = shares_change(facts.get("facts", {}))
+    if n is not None and d and pd.Timestamp(d) > pd.Timestamp.now() - pd.Timedelta(days=200):
+        out.update({"aktien": n, "aktien_yoy": chg, "aktien_stichtag": d})
     return out
 
 

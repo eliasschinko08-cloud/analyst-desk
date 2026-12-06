@@ -17,6 +17,8 @@ import pandas as pd
 from tools import desk_eval as E
 from tools import desk_data as DD
 from tools import desk_quant as Q
+from tools import desk_dq as DQ
+from tools import desk_stats as ST
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "app" / "desk" / "data.json"
@@ -143,6 +145,11 @@ def quant(pdir: Path) -> dict:
         "reaktionen": lambda: _records(Q.earnings_reactions(prices=pdir).head(80)),
         "termine_geschaetzt": lambda: Q.next_earnings_estimate(),
         "kalibrierung": lambda: _records(Q.calibration(Q.forecast_lab(prices=pdir))),
+        "dq": lambda: _records(DQ.run()),
+        "statistik": lambda: _statistik(),
+        "regime_log": lambda: _records(pd.read_csv(ST.REGIME_LOG).tail(250)) if ST.REGIME_LOG.exists() else [],
+        "merkmale": lambda: _records(ST.feature_ic()),
+        "schnappschuesse": lambda: len(list((ROOT / "data" / "desk" / "snapshots").glob("*.csv"))),
         "kaeufer": lambda: _records(pd.read_csv(ROOT / "data" / "desk" / "insider" / "kaeufer.csv"))
         if (ROOT / "data" / "desk" / "insider" / "kaeufer.csv").exists() else [],
     }
@@ -152,6 +159,27 @@ def quant(pdir: Path) -> dict:
         except Exception as e:  # ein fehlender Teil blockiert die App nicht
             out[k] = None
             out.setdefault("fehler", {})[k] = str(e)[:200]
+    return out
+
+
+def _statistik() -> list[dict]:
+    """Vertiefte Auswertung je Buch (tools/desk_stats.py), auf das für die App Nötige gekürzt."""
+    out = []
+    for name, p in ST.BOOKS.items():
+        b = ST.book_stats(name, p)
+        if not b["eintraege"]:
+            out.append({"buch": name, "eintraege": 0})
+            continue
+        v, z, a = b["verlauf"], b["zerlegung"], b["nach_ampel"]
+        out.append({"buch": name, "eintraege": b["eintraege"], "abgeschlossen": b["abgeschlossen"],
+                    "bootstrap": b["bootstrap"], "sd": b["sd"], "sd_annahme": b["sd_annahme"], "noetig_n": b["noetig_n"],
+                    "stop_verbraucht": float(v["stop_verbraucht"].mean()) if len(v) else None,
+                    "ziel_anteil": float(v["ziel_erreicht_anteil"].mean()) if len(v) else None,
+                    "mae": float(v["mae"].mean()) if len(v) else None, "mfe": float(v["mfe"].mean()) if len(v) else None,
+                    "alpha": float(z["alpha"].mean()) if len(z) else None,
+                    "markt_anteil": float(z["markt_anteil"].mean()) if len(z) else None,
+                    "beta": float(z["beta"].mean()) if len(z) else None,
+                    "nach_ampel": _records(a) if len(a) else []})
     return out
 
 

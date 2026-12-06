@@ -9,7 +9,9 @@ Kennzahl mit Quelle. Kein Handel, keine Konten, keine Zugangsdaten – der Desk 
 2. **Watchlist** `desk/watchlist.md` prüfen (Bedingungen je Wert, Stand aktualisieren, Bitcoin-Zeile täglich ins Journal).
    Interessante Funde der Sitzung, die keine Idee werden, **automatisch** neu eintragen (Regeln oben in der Watchlist).
    **Tageslauf (einfachster Weg):** `python -m tools.desk_daily` (Quellen, Radar-Protokoll, Auswertung, Quant-Bericht, App-Daten,
-   Abrufplan); nach dem Einspielen neuer Kurse `python -m tools.desk_daily --offline --no-radar`.
+   Abrufplan, seit 06.12. spät auch Marktlage-Protokoll, Daten-Schnappschuss, Datenqualität `docs/desk/datenqualitaet.md` und
+  vertiefte Auswertung `docs/desk/statistik.md`); nach dem Einspielen neuer Kurse `python -m tools.desk_daily --offline --no-radar`.
+  Warnungen der Datenqualität vor Verwendung der betroffenen Zahl prüfen; „Fehler“ = Zahl nicht verwenden.
    **Daten (seit 06.12.2026 abends):** `python -m tools.desk_sources all` (frei: FRED-Makro, SEC-Insider, SEC-Quartalszahlen),
    `python -m tools.desk_data plan` → Kurse in dieser Reihenfolge abrufen und mit `python -m tools.desk_data ingest TICKER datei`
    einspielen (Protokoll für das AV-Budget). `python -m tools.desk_quant` zeigt Quant-Ampel, Radar, Insider-Käufe, Basisraten.

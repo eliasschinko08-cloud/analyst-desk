@@ -161,8 +161,13 @@ def main(argv=None) -> int:
             err.append(f"radar_log.csv Spalten falsch: {list(rl.columns)}")
         elif rl["id"].duplicated().any():
             err.append("radar_log.csv: doppelte IDs")
+    gpath = p.parent / "regime_log.csv"     # Marktlage-Protokoll (06.12.2026): ein Eintrag je Tag, nur anhängen
+    if gpath.exists():
+        gl = pd.read_csv(gpath)
+        if gl["datum"].duplicated().any():
+            err.append("regime_log.csv: Tag doppelt")
     if not a.no_git:
-        for f in (p, fpath, spath, rpath):
+        for f in (p, fpath, spath, rpath, gpath):
             if f.exists():
                 err += check_append_only(f)
     if err:

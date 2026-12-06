@@ -7,6 +7,8 @@ Schritte (jeder für sich; ein Fehler stoppt die anderen nicht):
 1. Freie Quellen (tools/desk_sources): FRED-Makro täglich, SEC Form 4 täglich (inkrementell), SEC-Quartalszahlen,
    wenn älter als 7 Tage.
 2. Radar-Protokoll (tools/desk_quant.radar_snapshot): höchstens ein Eintrag je Tag, nur anhängen.
+   Quant-Ampel → desk/regime_log.csv (einmal je Tag), Daten-Schnappschuss → data/desk/snapshots/, Datenqualität →
+   docs/desk/datenqualitaet.md, vertiefte Auswertung → docs/desk/statistik.md (seit 06.12.2026).
 3. Auswertung → docs/desk/auswertung.md, Quant-Bericht → docs/desk/quant.md, App-Daten → app/desk/data.json.
 4. Abrufplan für Alpha-Vantage-Kurse ausgeben (die Sitzung ruft sie über das AV-Werkzeug ab und spielt sie mit
    `python -m tools.desk_data ingest` ein; danach diesen Lauf mit --offline wiederholen).
@@ -20,7 +22,7 @@ import io
 import time
 from pathlib import Path
 
-from tools import desk_app, desk_data, desk_eval, desk_quant, desk_sources
+from tools import desk_app, desk_data, desk_dq, desk_eval, desk_quant, desk_snapshot, desk_sources, desk_stats
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -49,12 +51,22 @@ def main(argv=None):
             step("SEC-Quartalszahlen", lambda: len(desk_sources.fetch_fundamentals()))
     if not a.no_radar:
         step("Radar-Protokoll", lambda: desk_quant.radar_snapshot() or "kein neuer Eintrag")
+    def regime():
+        spy = desk_eval.load_prices(ROOT / "data" / "desk" / "prices" / "SPY.csv")
+        r = desk_quant.macro_regime(spy=spy)
+        return f"{r['ampel']} ({'eingetragen' if desk_stats.log_regime(r) else 'heute schon eingetragen'})"
+    step("Quant-Ampel ins Marktlage-Protokoll", regime)
+    step("Daten-Schnappschuss", desk_snapshot.write)
+    step("Datenqualität", lambda: (ROOT / "docs" / "desk" / "datenqualitaet.md").write_text(desk_dq.report() + "\n",
+                                                                                         encoding="utf-8") and None)
     def quiet(f):
         with contextlib.redirect_stdout(io.StringIO()):
             return f()
     step("Auswertung", lambda: quiet(lambda: desk_eval.main(["--out", str(ROOT / "docs" / "desk" / "auswertung.md")])))
     step("Quant-Bericht", lambda: (ROOT / "docs" / "desk" / "quant.md").write_text(desk_quant.report() + "\n",
                                                                                   encoding="utf-8") and None)
+    step("Vertiefte Auswertung", lambda: (ROOT / "docs" / "desk" / "statistik.md").write_text(desk_stats.report() + "\n",
+                                                                                           encoding="utf-8") and None)
     step("App-Daten", desk_app.main)
     print(f"\nAlpha Vantage heute: {desk_data.calls_today()} Abrufe protokolliert. Nächste Kursabrufe:")
     for t, why in desk_data.plan(8):

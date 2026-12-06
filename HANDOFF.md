@@ -1,4 +1,12 @@
 # HANDOFF
+> **06.12.2026 ≈ 21:00 – Evaluations-Ausbau (Nutzer: „weitere Evaluationsprozesse und Daten, Liste abarbeiten“), Liste 1–9 in
+> FIRMA §5 erledigt:** `tools/desk_dq.py` (Datenqualität, 0 Fehler/4 Warnungen/4 Hinweise), `tools/desk_stats.py` (MAE/MFE,
+> Beta/Alpha, Bootstrap, nötige Ideenzahl ≈ 891 bei 6 % Streuung, Ergebnis nach Ampel, Merkmals-Labor), `desk/regime_log.csv`
+> (Marktlage je Tag, nur anhängen, desk_check prüft), `tools/desk_snapshot.py` (`data/desk/snapshots/`, täglich, nie überschreiben),
+> SUE + Aktienzahl-Änderung aus SEC XBRL (`fundamentals.csv`), FRED +NFCI/IG-Aufschlag/DTB3/UMCSENT. Alles im Tageslauf und in der App
+> (Empfehlungen → „Vertiefte Auswertung“, Daten → „Datenqualität“, SUE/Aktien J/J in Radar und Fundamentaldaten). 40 Tests grün.
+> Keine Regeländerung; SUE/Rückkäufe nur Anzeige, bis das Merkmals-Labor (ab Jan. 2027) Vorhersagekraft zeigt.
+> **Nächster Schritt (genau einer):** Tagesanalyse Mo 07.12. mit `python -m tools.desk_daily`, dann Plan-Kurse laden.
 > **06.12.2026 ≈ 20:00 – Bausteinliste abgearbeitet (Nutzer: „arbeite deine Liste selbständig ab“):** (2) Insider-Einstufung
 > Routine/opportunistisch (`data/desk/insider/kaeufer.csv`, 12 Käufer, alle opportunistisch); (3) Kalibrierung nach Prognose-Bändern;
 > (4) Earnings-Reaktion aus SEC 8-K 2.02 (`data/desk/earnings_8k.csv`, 2.115 Meldungen; S +20,0 %, ULTA +5,9 % am 04.12. stimmen

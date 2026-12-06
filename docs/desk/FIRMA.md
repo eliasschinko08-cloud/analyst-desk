@@ -132,6 +132,27 @@ datiert und vorwärts, nichts was Geld kostet, keine Trades/Konten. Jede Umsetzu
       6. Kongress-Trades und 13F-Bestände (SEC 13F frei) als weitere Flow-Säule.
       7. *(App-Monatsbilanz erledigt 06.12.: Ideen/Schattenbuch/Radar je Ausstiegsmonat; Bitcoin-Fortschritt steht in der Watchlist-Karte)* Monatsbericht-Vorlage + App-Ansicht „Monatsbilanz“; Bitcoin-Bedingungen als Ampel-Checkliste.
       8. *(offen: BaFin-Datenbank aus der Cloud nicht freigegeben – Host müsste in der Umgebung ergänzt werden)* Europa: Directors' Dealings (BaFin/Art. 19 MAR) als Insider-Quelle für DAX-Werte, sofern frei abrufbar.
+- [x] **Evaluations-Ausbau (06.12. spät, Nutzer: „weitere Evaluationsprozesse und Daten, Liste abarbeiten“)** – alles Information,
+      keine Regeländerung, Annahme-Regel unverändert:
+      1. *(erledigt)* Datenqualitäts-Prüfung `tools/desk_dq.py` → `docs/desk/datenqualitaet.md` + App „Daten“ (Fehler/Warnung/Hinweis
+         je Datei: doppelte Tage, OHLC-Widersprüche, Lücken gegen SPY-Kalender, Sprünge > 25 %, veraltete Reihen, Quartalszahlen,
+         Form-4-Datumsfehler). Erster Lauf: 0 Fehler, 4 Warnungen (CRWD/NVO/SPOT/TJX ohne Umsatzreihe), 4 Hinweise.
+      2. *(erledigt)* Verlauf je Idee: MAE/MFE, verbrauchter Stop-Anteil, erreichter Ziel-Anteil (`tools/desk_stats.py`).
+      3. *(erledigt)* Zerlegung Markt/Auswahl: Beta aus 120 Handelstagen vor Einstieg, Alpha = netto − Beta × SPY.
+      4. *(erledigt)* Statistische Sicherheit: Bootstrap-90-%-Band des Ø, P(Ø > 0), nötige Anzahl Ideen für +0,5 % (einseitig 95 %,
+         80 % Trennschärfe). Befund: bei angenommenen 6 % Streuung je Idee (Stop ≈ −5 %, Ziel ≈ +8 % → Ergebnisse meist zwischen
+         −5 % und +8 %) ≈ 891 Ideen – die 40 der Annahme-Regel sind eine Mindestschwelle, kein statistischer Beweis.
+      5. *(erledigt)* Marktlage-Protokoll `desk/regime_log.csv` (Quant-Ampel + VIX/HY/Kurve/10J/Dollar/SPY, einmal je Tag, nur
+         anhängen, desk_check prüft) → Ergebnisse nach Ampel am Einstiegstag.
+      6. *(erledigt)* Tägliche Schnappschüsse `data/desk/snapshots/JJJJ-MM-TT.csv` (150 Ticker: Quartalszahlen, SUE, Aktienzahl,
+         Insider 90 T., Radar-Merkmale) – nie überschrieben; Merkmals-Labor (Spearman-IC gegen 20-Tage-Überrendite) misst ab
+         Januar 2027, welches Merkmal tatsächlich vorhersagt.
+      7. *(erledigt)* SUE ohne Analystenschätzung (Foster/Olsen/Shevlin 1984; saisonaler Random Walk, nur frühere Differenzen)
+         aus SEC XBRL – 56/68 Werte. Nur Anzeige (Radar, Daten); geht erst in die Radar-Punkte, wenn das Merkmals-Labor es belegt.
+      8. *(erledigt)* Aktienzahl-Änderung ≈ 1 Jahr (dei:EntityCommonStockSharesOutstanding) als Rückkauf-/Verwässerungsmaß, Splits
+         (< −33 % oder > +50 %) werden verworfen – 57/68 Werte. Auffällig: CRM −15 %, PYPL −11 %; TSLA +19 %, PANW +18 % (prüfen).
+      9. *(erledigt)* FRED +4: NFCI, Investment-Grade-Aufschlag (BAMLC0A0CM), 3-Monats-Schatzwechsel (DTB3), Uni-Michigan-Stimmung.
+      Alles im Tageslauf `python -m tools.desk_daily`; Berichte `docs/desk/statistik.md`, `docs/desk/datenqualitaet.md`.
 - [ ] Monatsbericht-Vorlage (06.12.: erste Monatsbilanz als Abschnitt im Wochenbericht `docs/desk/wochenberichte/2026-12-06.md`; eigene Vorlage offen)
 
 ## 6. Universum als Trichter (seit 05.12.2026)

@@ -18,6 +18,7 @@ from tools import desk_eval as E
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "app" / "desk" / "data.json"
+UNI = ROOT / "desk" / "universe.csv"
 
 
 def _md(p: Path) -> str:
@@ -57,7 +58,7 @@ def build() -> dict:
     # Auswertung (Status, Ergebnis) je Idee
     status = {}
     try:
-        r, summ = E.run(ROOT / "desk" / "signals.csv", ROOT / "data" / "desk" / "prices")
+        r, summ = E.run(ROOT / "desk" / "signals.csv", ROOT / "data" / "desk" / "prices", universe=UNI)
         for _, x in r.iterrows():
             status[x["id"]] = {k: (None if pd.isna(x[k]) else (str(x[k]) if k in ("entry", "exit") else x[k]))
                                for k in ("status", "entry", "exit", "reason", "net", "spy", "excess")}
@@ -77,6 +78,13 @@ def build() -> dict:
         s["eval"] = status.get(s["id"], {})
         s["last"] = last.get(s["ticker"])
         s["position_eur"] = round(E.position_eur(float(s["stop_pct"])), 0)
+    try:  # Mark-to-Market offener Ideen (Abstand zu Stop/Ziel, Resttage)
+        m = E.mark_to_market(ROOT / "desk" / "signals.csv", pdir, UNI)
+        mtm = {x["id"]: x for x in json.loads(m.to_json(orient="records", date_format="iso"))} if len(m) else {}
+    except Exception:
+        mtm = {}
+    for s in sig:
+        s["mtm"] = mtm.get(s["id"])
     # Kursreihen (letzte 90 Tage) für Ideen-Ticker und SPY – für die Mini-Charts der App
     series = {}
     for t in sorted({s["ticker"] for s in sig} | {"SPY"}):
@@ -89,7 +97,7 @@ def build() -> dict:
     shadow = _csv(ROOT / "desk" / "shadow.csv")
     try:
         if shadow:
-            rs, _ = E.run(ROOT / "desk" / "shadow.csv", pdir)
+            rs, _ = E.run(ROOT / "desk" / "shadow.csv", pdir, universe=UNI)
             st = {x["id"]: x for x in json.loads(rs.to_json(orient="records", date_format="iso"))}
             for x in shadow:
                 x["eval"] = st.get(x["id"], {})

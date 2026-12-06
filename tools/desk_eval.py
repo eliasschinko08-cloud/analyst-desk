@@ -233,6 +233,72 @@ def brier(res: pd.DataFrame, forecasts: Path) -> dict:
             "zielquote": float(hit.mean()), "brier_naiv": float(((hit.mean() - hit) ** 2).mean())}
 
 
+def mark_to_market(signals: Path, prices: Path, universe: Path | None = None) -> pd.DataFrame:
+    """Offene und wartende Ideen zum letzten verfügbaren Schlusskurs (nur Anzeige – die Auswertung bleibt bei run()).
+    Spalten: id, ticker, status (offen | wartet | ohne_kurse), entry, entry_px, last_date, last_close, unreal_net
+    (nach Kosten), stop_px, ziel_px, zum_stop/zum_ziel (Abstand vom letzten Schluss in %), tage (Handelstage seit
+    Einstieg inkl. Einstiegstag), rest (verbleibende Handelstage bis Zeitausstieg)."""
+    sig = pd.read_csv(signals)
+    sig = sig[sig["direction"].str.lower() == "long"]
+    mk = market_map(universe)
+    rows = []
+    for _, s in sig.iterrows():
+        markt = mk.get(s["ticker"], "US")
+        markt = markt if markt in MARKETS else "US"
+        px = load_prices(prices / f"{s['ticker']}.csv")
+        base = {"id": s["id"], "ticker": s["ticker"]}
+        if px is None:
+            rows.append({**base, "status": "ohne_kurse"})
+            continue
+        d0 = entry_day(s["published_utc"], markt)
+        idx = int(np.searchsorted(px["date"].to_numpy(), d0))
+        if idx >= len(px):
+            # frühester Einstieg = nächster Werktag (Feiertage nicht berücksichtigt)
+            rows.append({**base, "status": "wartet", "entry": str(pd.offsets.BDay().rollforward(pd.Timestamp(d0)).date())})
+            continue
+        if simulate(px, idx, float(s["stop_pct"]), float(s["target_pct"]), int(s["max_days"])) is not None:
+            continue  # abgeschlossen → steht in der Auswertung
+        e, c = float(px["open"][idx]), float(px["close"].iloc[-1])
+        stop, tgt = e * (1 - float(s["stop_pct"])), e * (1 + float(s["target_pct"]))
+        n = len(px) - idx
+        rows.append({**base, "status": "offen", "entry": str(px["date"][idx]), "entry_px": e,
+                     "last_date": str(px["date"].iloc[-1]), "last_close": c,
+                     "unreal_net": c / e - 1 - MARKETS[markt].cost, "stop_px": stop, "ziel_px": tgt,
+                     "zum_stop": c / stop - 1, "zum_ziel": tgt / c - 1, "tage": n, "rest": int(s["max_days"]) - n})
+    return pd.DataFrame(rows)
+
+
+PM_DIR = ROOT / "desk" / "postmortem"
+
+
+def postmortem_drafts(res: pd.DataFrame, sig: pd.DataFrame, out_dir: Path = PM_DIR) -> list[Path]:
+    """Legt für jede abgeschlossene Idee ohne Post-Mortem eine Vorlage mit den Fakten an (überschreibt nie)."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    made = []
+    cl = res[res["status"] == "closed"].merge(sig, on=["id", "ticker"], how="left", suffixes=("", "_sig"))
+    for _, r in cl.iterrows():
+        p = out_dir / f"{r['id']}.md"
+        if p.exists():
+            continue
+        f = lambda v: "–" if pd.isna(v) else f"{v:+.2%}"
+        p.write_text("\n".join([
+            f"# Post-Mortem {r['id']} – {r['ticker']}", "",
+            "*Vorlage automatisch angelegt (tools/desk_eval.py --postmortem); Fakten aus der Auswertung, Bewertung von Hand.*", "",
+            "## Fakten", "",
+            f"- Veröffentlicht: {r.get('published_utc', '–')} · Kategorie: {r.get('category', '–')} · Überzeugung: {r.get('conviction', '–')}",
+            f"- Regeln: Stop {float(r['stop_pct']):.0%}, Ziel {float(r['target_pct']):.0%}, max. {int(r['max_days'])} Tage",
+            f"- Einstieg {r['entry']} · Ausstieg {r['exit']} ({r['reason']})",
+            f"- Ergebnis netto {f(r['net'])} · Vergleichsmaßstab {f(r['spy'])} · Überrendite {f(r['excess'])}",
+            f"- These (aus signals.csv): {r.get('thesis', '–')}", "",
+            "## Was ist passiert? (Kursverlauf, Nachrichten, Markt – mit Quellen)", "", "- ", "",
+            "## Lag die These richtig? (richtig / falsch / Glück / Pech – begründet)", "", "- ", "",
+            "## Hätte Red Team / Risiko das sehen können?", "", "- ", "",
+            "## Lernpunkt (höchstens einer; Regeländerung nur als datierter KONZEPT-Nachtrag)", "", "- ", ""]),
+            encoding="utf-8")
+        made.append(p)
+    return made
+
+
 def section(title: str, res: pd.DataFrame, s: dict) -> list[str]:
     lines = [f"## {title}", ""]
     lines += [f"- {k}: {v:.4f}" if isinstance(v, float) else f"- {k}: {v}" for k, v in s.items()]
@@ -248,6 +314,7 @@ def main(argv=None):
     ap.add_argument("--shadow", default=str(ROOT / "desk" / "shadow.csv"))
     ap.add_argument("--forecasts", default=str(ROOT / "desk" / "forecasts.csv"))
     ap.add_argument("--out")
+    ap.add_argument("--postmortem", action="store_true", help="Vorlagen für abgeschlossene Ideen ohne Post-Mortem anlegen")
     a = ap.parse_args(argv)
     ap_uni = ROOT / "desk" / "universe.csv"
     res, s = run(Path(a.signals), Path(a.prices), universe=ap_uni)
@@ -261,6 +328,12 @@ def main(argv=None):
             if len(cl):
                 g = cl.groupby(col)["net"].agg(["count", "mean"])
                 lines += ["", f"Nach {col}:", "", g.to_markdown()]
+    mtm = mark_to_market(Path(a.signals), Path(a.prices), ap_uni)
+    if len(mtm):
+        lines += ["", "## Offene Ideen zum letzten Schluss (Anzeige, nicht Teil der Annahme-Regel)", "", mtm.to_markdown(index=False, floatfmt=".4f")]
+    if a.postmortem:
+        for p in postmortem_drafts(res, pd.read_csv(a.signals)):
+            print(f"Post-Mortem-Vorlage angelegt: {p.relative_to(ROOT)}")
     pf_ = portfolio(res, pd.read_csv(a.signals))
     if pf_:
         lines += ["", "## Depot-Simulation 10.000 € (0,75 % Risiko je Idee, max. 15 % je Position)", ""]

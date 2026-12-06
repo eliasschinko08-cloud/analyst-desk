@@ -1,4 +1,11 @@
 # HANDOFF
+> **06.12.2026 18:25 – Mark-to-Market + Post-Mortem-Vorlagen fertig:** `tools/desk_eval.py` hat jetzt `mark_to_market()` (offene/wartende
+> Ideen: Einstiegskurs, letzter Schluss, unrealisiert netto, Abstand zu Stop/Ziel, Tage/Resttage; wartend → frühester Werktag) und
+> `postmortem_drafts()` (`--postmortem` legt `desk/postmortem/<ID>.md` mit Fakten an, überschreibt nie). Auswertung zeigt Abschnitt
+> „Offene Ideen zum letzten Schluss“; `data.json` hat je Idee `mtm`. **Fehler behoben:** `desk_app` wertete ohne `universe.csv` aus
+> (XETRA/EU wären mit US-Regeln/SPY gerechnet worden). 22 Tests grün (neu `tests/test_desk_mtm.py`).
+> **Nächster Schritt (genau einer):** Web-App: `mtm` in den Ideen-Leitern anzeigen (Punkt „jetzt“ auf der Stop–Ziel-Spur), danach
+> Bitcoin-Bedingungen als Checkliste und Monatsbilanz-Ansicht (FIRMA §5).
 > **06.12.2026 abends – Umzug:** Desk aus `smc-gamma-bot` in dieses eigene Repo übernommen (Nutzer 17:48/17:49). Sitzungen
 > (Aufbau 10:47, Tagesanalyse 13:39, Abendanalyse 22:41, Wochenbericht So 17:34) arbeiten ab jetzt hier. Web-App: Depot, Performance,
 > Watchlist-Karten, Kalender-Zeitleiste fertig.

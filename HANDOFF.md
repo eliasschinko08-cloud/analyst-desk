@@ -1,4 +1,8 @@
 # HANDOFF
+> **06.12.2026 ≈ 21:30 – Oberfläche (Nutzer: „mach weiter, denke auch an das Interface“):** Wertpapier-Ansicht `#wert/TICKER`
+> für alle 150 Werte (Chart, Kennzahlen, Quartalszahlen vs. Branchen-Median, Insider, Zahlen, Ideen, Akte), Suche (Taste „/“),
+> Ticker überall verlinkt, Datenstand je Quelle im Kopf, Navigation zweistufig. `desk_app` liefert dafür `quant.werte` und
+> `quant.quellen_stand` (data.json ≈ 500 KB). Keine Regeländerung. **Nächster Schritt:** Tagesanalyse Mo 07.12. (`desk_daily`).
 > **06.12.2026 ≈ 21:00 – Evaluations-Ausbau (Nutzer: „weitere Evaluationsprozesse und Daten, Liste abarbeiten“), Liste 1–9 in
 > FIRMA §5 erledigt:** `tools/desk_dq.py` (Datenqualität, 0 Fehler/4 Warnungen/4 Hinweise), `tools/desk_stats.py` (MAE/MFE,
 > Beta/Alpha, Bootstrap, nötige Ideenzahl ≈ 891 bei 6 % Streuung, Ergebnis nach Ampel, Merkmals-Labor), `desk/regime_log.csv`

@@ -153,6 +153,11 @@ datiert und vorwärts, nichts was Geld kostet, keine Trades/Konten. Jede Umsetzu
          (< −33 % oder > +50 %) werden verworfen – 57/68 Werte. Auffällig: CRM −15 %, PYPL −11 %; TSLA +19 %, PANW +18 % (prüfen).
       9. *(erledigt)* FRED +4: NFCI, Investment-Grade-Aufschlag (BAMLC0A0CM), 3-Monats-Schatzwechsel (DTB3), Uni-Michigan-Stimmung.
       Alles im Tageslauf `python -m tools.desk_daily`; Berichte `docs/desk/statistik.md`, `docs/desk/datenqualitaet.md`.
+- [x] **Oberfläche (06.12. spät, Nutzer: „denke auch an das Interface“):** Wertpapier-Ansicht `#wert/TICKER` (Kurschart mit
+      50/200-Tage-Linie und Stop/Ziel der offenen Idee, Kennzahlen, Quartalszahlen gegen Branchen-Median, SUE, Aktienzahl,
+      Insider 12 Monate je Meldung, Zahlen-Reaktionen + 8-K-Links, Ideen/Radar-Einträge, Datenqualität, Akte); Suche im Kopf
+      (Ticker/Name, Taste „/“, Pfeile + Enter); jeder Ticker in Tabellen führt zur Wertpapier-Ansicht; Datenstand je Quelle +
+      Datenqualität in der Kopfzeile; Navigation zweistufig (Hauptansichten + Archiv), nichts mehr abgeschnitten.
 - [ ] Monatsbericht-Vorlage (06.12.: erste Monatsbilanz als Abschnitt im Wochenbericht `docs/desk/wochenberichte/2026-12-06.md`; eigene Vorlage offen)
 
 ## 6. Universum als Trichter (seit 05.12.2026)

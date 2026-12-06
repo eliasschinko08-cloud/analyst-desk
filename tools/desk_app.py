@@ -150,6 +150,8 @@ def quant(pdir: Path) -> dict:
         "regime_log": lambda: _records(pd.read_csv(ST.REGIME_LOG).tail(250)) if ST.REGIME_LOG.exists() else [],
         "merkmale": lambda: _records(ST.feature_ic()),
         "schnappschuesse": lambda: len(list((ROOT / "data" / "desk" / "snapshots").glob("*.csv"))),
+        "werte": lambda: _werte(pdir),
+        "quellen_stand": lambda: _quellen_stand(pdir),
         "kaeufer": lambda: _records(pd.read_csv(ROOT / "data" / "desk" / "insider" / "kaeufer.csv"))
         if (ROOT / "data" / "desk" / "insider" / "kaeufer.csv").exists() else [],
     }
@@ -192,6 +194,58 @@ def _radar_log(pdir: Path) -> dict:
     ev = {x["id"]: x for x in _records(res)}
     rows = [{**r, "eval": ev.get(r["id"], {})} for r in _records(log)]
     return {"eintraege": rows[-40:], "summary": {k: (None if isinstance(v, float) and pd.isna(v) else v) for k, v in summ.items()}}
+
+
+def _werte(pdir: Path) -> dict:
+    """Je Ticker für die Wertpapier-Ansicht: Schlusskurse (bis 260 Tage) mit 50/200-Tage-Linie, Insider-Geschäfte
+    (Kauf/Verkauf, 365 Tage, höchstens 20) und die letzten Ergebnismeldungen (SEC 8-K 2.02)."""
+    out: dict = {}
+    for f in sorted(pdir.glob("*.csv")):
+        d = E.load_prices(f)
+        if d is None or not len(d):
+            continue
+        c = d["close"].astype(float)
+        s50, s200 = c.rolling(50).mean(), c.rolling(200).mean()
+        k = d.tail(260).index
+        r = lambda v: None if pd.isna(v) else round(float(v), 4)
+        out.setdefault(f.stem, {})["kurse"] = [[str(d.at[i, "date"]), r(c[i]), r(s50[i]), r(s200[i])] for i in k]
+    p = ROOT / "data" / "desk" / "insider" / "form4.csv"
+    if p.exists():
+        x = pd.read_csv(p)
+        x = x[x["code"].isin(["P", "S"]) & (pd.to_datetime(x["trade_date"], errors="coerce") >= pd.Timestamp.now() - pd.Timedelta(days=365))]
+        # Teilgeschäfte einer Meldung zusammenfassen (eine Zeile je Meldung, Insider und Richtung)
+        x = (x.groupby(["ticker", "url", "code", "insider"], as_index=False)
+             .agg(trade_date=("trade_date", "max"), role=("role", "first"), shares=("shares", "sum"),
+                  value_usd=("value_usd", "sum"), plan=("plan_10b5_1", "max")))
+        x["price"] = (x["value_usd"] / x["shares"]).where(x["shares"] > 0).round(2)
+        for t, g in x.sort_values("trade_date", ascending=False).groupby("ticker"):
+            out.setdefault(t, {})["insider"] = _records(g[["trade_date", "code", "insider", "role", "shares", "price",
+                                                           "value_usd", "plan", "url"]].head(12))
+    p = ROOT / "data" / "desk" / "earnings_8k.csv"
+    if p.exists():
+        x = pd.read_csv(p).sort_values("accepted_utc", ascending=False)
+        for t, g in x.groupby("ticker"):
+            out.setdefault(t, {})["meldungen"] = _records(g[["accepted_utc", "url"]].head(4))
+    return out
+
+
+def _quellen_stand(pdir: Path) -> list[dict]:
+    """Datenstand je Quelle (für die Kopfzeile): jüngstes Datum und Herkunft."""
+    rows = []
+    spy = E.load_prices(pdir / "SPY.csv")
+    if spy is not None:
+        rows.append({"quelle": "Kurse", "stand": str(spy["date"].iloc[-1]), "herkunft": "Alpha Vantage"})
+    m = ROOT / "data" / "desk" / "macro" / "VIXCLS.csv"
+    if m.exists():
+        v = pd.read_csv(m).dropna()
+        rows.append({"quelle": "Makro", "stand": str(v.iloc[-1, 0])[:10], "herkunft": "FRED"})
+    p = ROOT / "data" / "desk" / "insider" / "form4.csv"
+    if p.exists():
+        rows.append({"quelle": "Insider", "stand": str(pd.read_csv(p, usecols=["filed"])["filed"].max()), "herkunft": "SEC Form 4"})
+    p = ROOT / "data" / "desk" / "fundamentals.csv"
+    if p.exists():
+        rows.append({"quelle": "Quartalszahlen", "stand": str(pd.read_csv(p, usecols=["abruf"])["abruf"].max()), "herkunft": "SEC XBRL"})
+    return rows
 
 
 def _buys(days: int = 90) -> pd.DataFrame:

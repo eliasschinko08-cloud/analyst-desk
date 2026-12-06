@@ -42,13 +42,33 @@ nav{display:flex;gap:4px;overflow-x:auto;padding-bottom:10px;scrollbar-width:non
 nav a{flex:none;text-decoration:none;padding:8px 12px;border-radius:4px;font-weight:500;min-height:40px;display:flex;align-items:center}
 nav a:hover{background:var(--pan)}
 nav a[aria-current=page]{background:var(--ink);color:var(--bg)}
+nav a.n2{font-size:14px;color:var(--mut);padding-inline:8px}
+@media(min-width:1000px){nav a{padding-inline:10px}}
+nav a.n2[aria-current=page]{color:var(--bg)}
+.nsep{flex:none;width:1px;background:var(--line);margin:8px 6px}
+.brand{color:inherit}
+.srch{position:relative;flex:1 1 220px;max-width:340px}
+.srch input{width:100%;font:15px inherit;font-family:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:4px;background:var(--pan);color:var(--ink);min-height:40px}
+.qres{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:20;max-height:60vh;overflow:auto;padding:4px;box-shadow:0 8px 24px rgb(0 0 0/.15)}
+.qres a{display:flex;gap:10px;align-items:baseline;padding:8px 10px;border-radius:4px;text-decoration:none}
+.qres a[aria-selected=true],.qres a:hover{background:var(--bg)}
+.qres .s{margin-inline-start:auto;font-size:12px;color:var(--mut)}
+a.stand{text-decoration:none;flex:1 1 300px;text-align:right;font-size:12px;line-height:1.5}
+a.stand:hover{color:var(--ink)}
+.stand .src{white-space:nowrap}
+.stand .src b{font-weight:500;color:var(--ink)}
+@media(max-width:700px){.srch{order:3;flex-basis:100%;max-width:none}.stand .src{display:none}}
+a.tk{text-decoration:none;border-bottom:1px dotted var(--mut)}
+a.tk:hover{border-bottom-color:var(--ink)}
 </style>
 <header class="top"><div class="wrap">
-  <div class="bar"><div class="brand"><i id="dot"></i>Analyst-Desk</div><div class="stand" id="stand">Lade Daten …</div><button class="btn ghost" id="inst" hidden>Als App installieren</button></div>
-  <nav id="nav">
-    <a href="#heute">Heute</a><a href="#empfehlungen">Empfehlungen</a><a href="#ideen">Ideen</a><a href="#depot">Mein Depot</a><a href="#watchlist">Watchlist</a><a href="#analysen">Analysen</a>
-    <a href="#akten">Akten</a><a href="#research">Research</a><a href="#makro">Markt &amp; Makro</a><a href="#kalender">Kalender</a><a href="#daten">Daten</a><a href="#team">Team &amp; Regeln</a>
-  </nav>
+  <div class="bar"><a class="brand" href="#heute" style="text-decoration:none"><i id="dot"></i>Analyst-Desk</a>
+    <div class="srch"><input id="q" type="search" placeholder="Wert suchen … ( / )" aria-label="Wertpapier suchen (Ticker oder Name)" autocomplete="off"><div id="qres" class="qres pan" role="listbox" hidden></div></div>
+    <a class="stand" id="stand" href="#daten" title="Datenstand je Quelle – Details unter Daten">Lade Daten …</a><button class="btn ghost" id="inst" hidden>Als App installieren</button></div>
+  <div class="navrow"><nav id="nav">
+    <a href="#heute">Heute</a><a href="#empfehlungen">Empfehlungen</a><a href="#ideen">Ideen</a><a href="#depot">Mein Depot</a><a href="#watchlist">Watchlist</a><a href="#makro">Markt &amp; Makro</a><a href="#kalender">Kalender</a>
+    <span class="nsep" aria-hidden="true"></span><a href="#analysen" class="n2">Analysen</a><a href="#akten" class="n2">Akten</a><a href="#research" class="n2">Research</a><a href="#daten" class="n2">Daten</a><a href="#team" class="n2">Regeln</a>
+  </nav></div>
 </div></header>
 
 <style>
@@ -296,6 +316,24 @@ table.t td.r,table.t th.r{text-align:right}
   <div class="pan sec md" style="padding:16px 18px"><h2 style="margin-top:0">Quellen</h2>
     <ul><li><b>Kurse:</b> Alpha Vantage (Gratis-Kontingent, Abrufe protokolliert)</li><li><b>Makro:</b> FRED – Renditen, Zinskurve, Schatzwechsel 3 M, VIX, High-Yield- und Investment-Grade-Aufschlag, Finanzierungsbedingungen (NFCI), Dollar, Öl, Inflation, Arbeitsmarkt, Verbraucherstimmung</li><li><b>Insider:</b> SEC EDGAR Form 4 (jede Meldung verlinkt)</li><li><b>Fundamentaldaten:</b> SEC EDGAR XBRL (inkl. SUE und Aktienzahl)</li><li><b>Archiv:</b> tägliche Schnappschüsse in data/desk/snapshots, Marktlage-Protokoll desk/regime_log.csv</li><li><b>Zahlen, Nachrichten, Paper:</b> Pressemitteilungen, IR-Seiten, SEC 8-K, Fachpresse – mit Link in Journal und Akten</li></ul></div>
 </section>
+<style>
+.whead{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;margin-bottom:14px}
+.whead h2{font-size:clamp(30px,5vw,44px)}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--pan)}
+.tag.g{border-color:var(--moss);color:var(--moss)}.tag.y{border-color:var(--ochre);color:var(--ochre)}.tag.r{border-color:var(--brick);color:var(--brick)}
+.chart{position:relative}
+.chart svg{width:100%;height:280px;display:block}
+.chart .hov{position:absolute;top:6px;left:10px;font-size:13px;pointer-events:none}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin:6px 0 10px}
+.leg i{display:inline-block;width:16px;height:0;border-top:2px solid;vertical-align:middle;margin-inline-end:5px}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:12px;margin-bottom:6px}
+.cmp .pan{padding:12px 14px}
+.cmp .v{font-size:24px;font-weight:800}
+.cmp .l{font-size:13px;color:var(--mut)}
+.cmp .m{font-size:12px;color:var(--mut)}
+</style>
+<section class="view" id="v-wert"><div id="wert"></div></section>
 <section class="view" id="v-team"><div class="pan reader md" id="team"></div></section>
 </main>
 
@@ -321,7 +359,7 @@ function signal(){
   $('#sig-date').textContent='Markt-Ampel · Journal '+(D.ampel_datum||'');
   const j=(D.journals.find(x=>x.name===D.ampel_datum)||{}).text||'';
   const sec=j.split(/\n## /)[1]||'';
-  const bullets=sec.split('\n').filter(l=>/^- /.test(l)).slice(0,3).map(l=>l.replace(/^- /,'').replace(/\*\*/g,'').slice(0,170)+(l.length>172?' …':''));
+  const bullets=sec.split('\n').filter(l=>/^- /.test(l)).slice(0,3).map(l=>{l=l.replace(/^- /,'').replace(/\*\*/g,'');return l.length<=240?l:l.slice(0,240).replace(/\s+\S*$/,'')+' …'});
   $('#sig-notes').innerHTML=bullets.map(b=>'<li>'+esc(b)+'</li>').join('');
 }
 
@@ -406,8 +444,12 @@ function team(){
 
 const views=['heute','empfehlungen','ideen','depot','watchlist','analysen','akten','research','makro','kalender','daten','team'];
 function route(){
-  const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'heute';
-  views.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
+  const h=decodeURIComponent(location.hash.slice(1));
+  const isW=h.startsWith('wert/')&&D;
+  const v=isW?'wert':views.includes(h)?h:'heute';
+  views.concat('wert').forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
+  if(!isW)document.title='Analyst-Desk';
+  if(isW){try{wert(h.slice(5).toUpperCase())}catch(e){$('#wert').innerHTML='<p class="mut">Ansicht nicht verfügbar: '+esc(e.message)+'</p>'}}
   document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v)&&a.setAttribute('aria-current','page'));
   window.scrollTo(0,0);
 }
@@ -420,6 +462,7 @@ function render(){
   reader('#jl','#jr',D.journals,'name',j=>j.name.replace('_',' · '));
   reader('#rl','#rr',D.research,'name',r=>r.name==='README'?'Überblick & Checkliste':r.name);
   covers();team();ahist();sparks();perf();wcards();timeline();initDepot();recs();makro();daten();monat();
+  standbar();linkify(document.querySelector('main'));search();route();
 }
 
 
@@ -592,7 +635,7 @@ function recs(){
     return '<tr><td><b>'+esc(r.ticker)+'</b> <span class="mut">'+esc(r.name)+'</span><div class="mut" style="font-size:12px">'+esc(r.sektor)+' · '+esc(r.tage)+' Tage Kurse</div>'+(r.sperre?'<div class="lock">gesperrt: '+esc(r.sperre)+'</div>':'')+'</td>'+
       '<td data-l="Punkte"><div class="bar1"><b style="width:'+(r.score*100).toFixed(0)+'%"></b></div><span class="num" style="font-size:13px">'+(r.score*100).toFixed(0)+'</span></td>'+
       '<td data-l="Warum" style="font-size:14px">'+esc(r.begruendung)+'</td><td class="r num" data-l="3 Monate">'+sgn(r.r_3m)+'</td><td class="r num" data-l="RSI 14">'+(r.rsi14!=null?r.rsi14.toFixed(0):'–')+'</td>'+
-      '<td data-l="Fundament" style="font-size:13px">'+(f.umsatz_yoy!=null?'Umsatz '+sgn(f.umsatz_yoy)+' J/J':'–')+(f.op_marge!=null?'<br>op. Marge '+pct(f.op_marge):'')+(f.sue!=null?'<br>SUE '+fmt(f.sue,1):'')+(f.aktien_yoy!=null?'<br>Aktien '+sgn(f.aktien_yoy):'')+'</td>'+
+      '<td data-l="Fundament" class="num" style="font-size:13px;line-height:1.45">'+(f.umsatz_yoy!=null?'Umsatz '+sgn(f.umsatz_yoy)+' J/J':'–')+(f.op_marge!=null?'<br>op. Marge '+pct(f.op_marge):'')+(f.sue!=null?'<br>SUE '+fmt(f.sue,1):'')+(f.aktien_yoy!=null?'<br>Aktien '+sgn(f.aktien_yoy):'')+'</td>'+
       '<td data-l="Vorschlag" class="num" style="font-size:13px">Stop −'+pct(r.vorschlag_stop_pct)+'<br>Ziel +'+pct(r.vorschlag_target_pct)+'</td><td data-l="Basisrate">'+pbar(r.vorschlag_p_basis,r.vorschlag_breakeven_p)+'</td></tr>'}).join(''):'<tr><td class="mut" colspan="8">Noch keine Kursdaten.</td></tr>')+'</tbody>';
   const RL=q.radar_log||{},RE=RL.eintraege||[],RS=RL.summary||{};
   const stt={closed:'abgeschlossen',open:'läuft',no_data:'wartet'};
@@ -619,6 +662,95 @@ function statv(){
     '<p class="dnote">MAE/MFE = größter Zwischenverlust/-gewinn ab Einstieg: zeigt, ob Stops zu eng und Ziele zu fern sind. Alpha = Netto-Rendite − Beta × S&amp;P-500-Rendite (Beta aus 120 Handelstagen <b>vor</b> dem Einstieg). <b>Nötige Ideen*</b> = wie viele abgeschlossene Ideen es braucht, um +0,5 % Ø-Überrendite mit 95 % Sicherheit (80 % Trennschärfe) von Zufall zu unterscheiden – bei 6 % Streuung je Idee sind das rund 890; die Annahme-Regel (40 Trades) ist eine Mindestschwelle, kein Beweis.</p>'+
     '<div class="grid2" style="margin:8px 0 12px"><div><b style="font-size:14px">Marktlage-Protokoll</b><div class="mut" style="font-size:13px">'+(RG.length?RG.length+(RG.length===1?' Tag':' Tage')+' seit '+esc(RG[0].datum)+' · zuletzt '+esc(RG[RG.length-1].ampel)+' (VIX '+fmt(RG[RG.length-1].vix,1)+', HY '+fmt(RG[RG.length-1].hy)+' %)':'noch leer')+'</div><div class="mut" style="font-size:13px">'+(amp||'Ergebnisse nach Ampel am Einstiegstag erscheinen mit den ersten abgeschlossenen Einträgen.')+'</div></div>'+
     '<div><b style="font-size:14px">Merkmals-Labor</b><div class="mut" style="font-size:13px">'+(M.length?M.map(m=>esc(m.merkmal)+' IC '+fmt(m.ic_mittel,3)+' ('+m.tage+' Tage)').join(' · '):(q.schnappschuesse||0)+' Tages-Schnappschüsse gespeichert (Kurse, Quartalszahlen, SUE, Insider je Ticker). Ab 20 Handelstagen Zukunft wird gemessen, welches Merkmal spätere Überrendite tatsächlich vorhersagt – frühestens Anfang Januar 2027.')+'</div></div></div>';
+}
+/* Kopfzeile: Datenstand je Quelle + Datenqualität */
+function standbar(){
+  const q=Q(),S=q.quellen_stand||[],DQ=q.dq||[],f=DQ.filter(x=>x.stufe==='Fehler').length,w=DQ.filter(x=>x.stufe==='Warnung').length;
+  const d=x=>{const p=String(x).slice(0,10).split('-');return p.length===3?p[2]+'.'+p[1]+'.':x};
+  $('#stand').innerHTML='Stand '+esc(D.stand)+S.map(x=>' <span class="src">· '+esc(x.quelle)+' <b>'+esc(d(x.stand))+'</b></span>').join('')+
+    (DQ.length?' <span class="src">· Datenqualität <b style="color:'+(f?'var(--brick)':w?'var(--ochre)':'var(--moss)')+'">'+(f?f+' Fehler':w?w+' Warnungen':'ok')+'</b></span>':'');
+}
+/* Ticker überall anklickbar → Wertpapier-Ansicht */
+let TK=null;
+function linkify(root){
+  TK=TK||new Set((D.universe||[]).map(u=>u.ticker));
+  root.querySelectorAll('td b, .lad .t b, .lad b, .tw td strong').forEach(b=>{const t=b.textContent.trim();
+    if(TK.has(t)&&!b.closest('a')){const a=document.createElement('a');a.className='tk';a.href='#wert/'+encodeURIComponent(t);a.title=t+' – alle Daten zum Wert';b.replaceWith(a);a.appendChild(b)}});
+}
+/* Suche: Ticker oder Name, Pfeiltasten + Enter, „/“ fokussiert */
+function search(){
+  const inp=$('#q'),box=$('#qres');let hits=[],sel=0;
+  const U=(D.universe||[]).filter(u=>u.status!=='inaktiv');
+  const show=()=>{box.hidden=!hits.length;box.innerHTML=hits.map((u,i)=>'<a role="option" href="#wert/'+encodeURIComponent(u.ticker)+'" aria-selected="'+(i===sel)+'"><b>'+esc(u.ticker)+'</b><span>'+esc(u.name)+'</span><span class="s">'+esc(u.sector||'')+' · '+esc(u.markt||'')+'</span></a>').join('')};
+  inp.oninput=()=>{const v=inp.value.trim().toLowerCase();sel=0;
+    hits=!v?[]:U.map(u=>[u,u.ticker.toLowerCase()===v?0:u.ticker.toLowerCase().startsWith(v)?1:String(u.name).toLowerCase().startsWith(v)?2:(u.ticker+' '+u.name).toLowerCase().includes(v)?3:9]).filter(x=>x[1]<9).sort((a,b)=>a[1]-b[1]).slice(0,8).map(x=>x[0]);show()};
+  inp.onkeydown=e=>{if(e.key==='ArrowDown'){sel=Math.min(sel+1,hits.length-1);show();e.preventDefault()}else if(e.key==='ArrowUp'){sel=Math.max(sel-1,0);show();e.preventDefault()}
+    else if(e.key==='Enter'&&hits[sel]){location.hash='wert/'+hits[sel].ticker;inp.value='';hits=[];show();inp.blur()}else if(e.key==='Escape'){inp.value='';hits=[];show();inp.blur()}};
+  box.onclick=()=>{inp.value='';hits=[];show()};
+  inp.onblur=()=>setTimeout(()=>{box.hidden=true},150);
+  document.addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();inp.focus()}});
+}
+/* Kurschart: Schluss, 50/200-Tage-Linie, bei offener Idee Einstieg/Stop/Ziel */
+function chart(K,lv){
+  const W=1000,H=280,P=6;const ys=K.flatMap(k=>[k[1],k[2],k[3]]).concat(lv.map(l=>l.y)).filter(v=>v!=null);
+  const lo=Math.min(...ys),hi=Math.max(...ys),X=i=>P+i*(W-2*P)/(K.length-1),Y=v=>P+(hi-v)/(hi-lo||1)*(H-2*P);
+  const line=(j,col,w,da)=>{const pts=K.map((k,i)=>k[j]==null?null:X(i).toFixed(1)+','+Y(k[j]).toFixed(1)).filter(Boolean);return pts.length>1?'<polyline fill="none" stroke="'+col+'" stroke-width="'+w+'"'+(da?' stroke-dasharray="'+da+'"':'')+' vector-effect="non-scaling-stroke" points="'+pts.join(' ')+'"/>':''};
+  const hl=lv.map(l=>'<line x1="0" x2="'+W+'" y1="'+Y(l.y).toFixed(1)+'" y2="'+Y(l.y).toFixed(1)+'" stroke="'+l.c+'" stroke-width="1.2" stroke-dasharray="6 4" vector-effect="non-scaling-stroke"/>').join('');
+  return '<div class="chart"><div class="hov num mut" id="hov"></div><svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="Kursverlauf">'+hl+line(3,'var(--ochre)',1.4,'')+line(2,'var(--moss)',1.4,'')+line(1,'var(--ink)',2,'')+'<line id="xh" y1="0" y2="'+H+'" stroke="var(--mut)" stroke-width="1" vector-effect="non-scaling-stroke" visibility="hidden"/></svg></div>';
+}
+function wert(t){
+  const q=Q(),u=(D.universe||[]).find(x=>x.ticker===t);
+  if(!u){$('#wert').innerHTML='<p class="mut">'+esc(t)+' ist nicht im Universum (desk/universe.csv).</p>';return}
+  const W=(q.werte||{})[t]||{},K=W.kurse||[],F=(q.fundamentals||[]).find(x=>x.ticker===t)||{},R=(q.radar||[]).find(x=>x.ticker===t);
+  const sig=D.signals.filter(x=>x.ticker===t),open=sig.filter(x=>(x.eval||{}).status!=='closed'),RL=((q.radar_log||{}).eintraege||[]).filter(x=>x.ticker===t);
+  const wl=String(D.watchlist||'').includes(t),cov=(D.coverage||[]).find(c=>c.ticker===t),ins=(q.insider||[]).find(x=>x.ticker===t)||{};
+  const est=(q.termine_geschaetzt||{})[t],kal=String(D.kalender||'').split('\n').filter(l=>/^\s*[|*-]/.test(l)&&new RegExp('(^|[^A-Za-z.])'+t+'([^A-Za-z]|$)').test(l)).slice(0,3);
+  const tags=[open.length?['Desk-Idee offen','g']:null,sig.length&&!open.length?[sig.length+' Idee(n) abgeschlossen','']:null,wl?['Watchlist','y']:null,R?['Radar '+Math.round(R.score*100)+' Punkte',R.sperre?'r':'']:null,
+    R&&R.sperre?['gesperrt: '+R.sperre,'r']:null,ins.cluster?['Insider-Cluster','g']:null,ins.ceo_cfo_kauf?['CEO/CFO-Kauf','g']:null,cov?['Akte vorhanden','']:null].filter(Boolean);
+  let h='<div class="whead"><h2>'+esc(t)+'</h2><span style="font-size:20px">'+esc(u.name)+'</span><span class="mut">'+esc(u.sector)+' · '+esc(u.industry||'')+' · '+esc(u.markt)+'</span><a class="mut" href="javascript:history.back()" style="margin-inline-start:auto">← zurück</a></div>'+
+    '<div class="tags" style="margin-bottom:16px">'+tags.map(([x,c])=>'<span class="tag '+c+'">'+esc(x)+'</span>').join('')+'</div>';
+  // Chart
+  if(K.length>1){
+    const last=K[K.length-1],lv=[];const m=(open[0]||{}).mtm||{};
+    if(m.entry_px){lv.push({y:m.entry_px,c:'var(--mut)'},{y:m.entry_px*(1-open[0].stop_pct),c:'var(--brick)'},{y:m.entry_px*(1+(+open[0].target_pct)),c:'var(--moss)'})}
+    const ch=(a,b)=>b?sgn(a/b-1):'–',at=n=>K.length>n?K[K.length-1-n][1]:null;
+    h+='<div class="pan" style="padding:16px 18px;margin-bottom:18px"><div class="sech"><h2 class="num">'+fmt(last[1])+' $</h2><span class="mut" style="font-variant-numeric:tabular-nums">Schluss '+esc(last[0])+' · 1 M '+ch(last[1],at(21))+' · 3 M '+ch(last[1],at(63))+(K.length>250?' · 12 M '+ch(last[1],at(250)):'')+'</span></div>'+
+      chart(K,lv)+'<div class="leg"><span><i style="border-color:var(--ink)"></i>Schluss</span><span><i style="border-color:var(--moss)"></i>50 Tage</span>'+(K.some(k=>k[3]!=null)?'<span><i style="border-color:var(--ochre)"></i>200 Tage</span>':'<span>200-Tage-Linie ab 200 Handelstagen</span>')+(lv.length?'<span><i style="border-color:var(--brick);border-top-style:dashed"></i>Stop / Ziel der offenen Idee</span>':'')+'<span>Quelle: Alpha Vantage, '+K.length+' Handelstage</span></div>'+
+      (R?'<div class="figs">'+[[R.rsi14!=null?fmt(R.rsi14,0):'–','RSI 14'],[sgn(R.abst_hoch),'Abstand zum Hoch'],[pct(R.atr_pct),'ATR (Tagesschwankung)'],[sgn(R.rs_3m),'3 M gegen S&P 500'],[R.vorschlag_p_basis!=null?pct(R.vorschlag_p_basis):'–','Basisrate (BE '+pct(R.vorschlag_breakeven_p)+')']].map(([n,l])=>'<div class="pan fig1"><div class="n num" style="font-size:24px">'+n+'</div><div class="l">'+esc(l)+'</div></div>').join('')+'</div>':'')+'</div>';
+  } else h+='<div class="pan" style="padding:16px 18px;margin-bottom:18px"><p class="mut" style="margin:0">Noch keine Tageskurse für '+esc(t)+'. Der Abrufplan (Daten → Nächste Kursabrufe) lädt sie nach Priorität; Alpha Vantage erlaubt 25 Abrufe je Tag.</p></div>';
+  // Fundament vs. Branche
+  const peers=(q.fundamentals||[]).filter(f=>{const v=(D.universe||[]).find(x=>x.ticker===f.ticker);return v&&v.sector===u.sector});
+  const med=k=>{const v=peers.map(p=>p[k]).filter(x=>x!=null&&!isNaN(x)).sort((a,b)=>a-b);return v.length?(v.length%2?v[(v.length-1)/2]:(v[v.length/2-1]+v[v.length/2])/2):null};
+  const cm=[['umsatz_yoy','Umsatz J/J',sgn],['op_marge','op. Marge',pct],['netto_marge','Netto-Marge',pct],['sue','SUE (Überraschung)',x=>fmt(x,1)],['aktien_yoy','Aktienzahl J/J',sgn]];
+  h+='<div class="pan" style="padding:16px 18px;margin-bottom:18px"><div class="sech"><h2>Quartalszahlen</h2><span class="mut" style="font-size:13px">'+(F.quartal_ende?'Quartal bis '+esc(F.quartal_ende)+' · SEC XBRL · Vergleich: Median '+esc(u.sector)+' ('+peers.length+' Werte)':'keine SEC-Zahlen')+'</span></div>'+
+    (F.quartal_ende?'<div class="cmp">'+cm.map(([k,l,f])=>{const v=F[k],m=med(k);const c=v==null||m==null?'':(k==='aktien_yoy'?v<m:v>m)?'var(--moss)':'var(--brick)';
+      return '<div class="pan"><div class="l">'+esc(l)+'</div><div class="v num" style="color:'+c+'">'+(v!=null?f(v):'–')+'</div><div class="m num">Branche '+(m!=null?f(m):'–')+'</div></div>'}).join('')+'</div>'+
+      '<p class="dnote">Umsatz '+usd(F.umsatz_q)+' im Quartal'+(F.umsatz_ttm?' · '+usd(F.umsatz_ttm)+' in 12 Monaten':'')+(F.eps_verwaessert_q!=null?' · EPS verwässert '+fmt(F.eps_verwaessert_q):'')+(F.op_cashflow_q!=null&&F.capex_q!=null?' · Free Cashflow '+usd(F.op_cashflow_q-F.capex_q):'')+'. Grün = besser als der Branchen-Median (bei der Aktienzahl: stärker gesunken).</p>':'<p class="mut">Für diesen Wert liefert SEC XBRL keine Quartalsreihe (z. B. ausländischer Emittent mit IFRS-Bericht).</p>')+'</div>';
+  // Insider + Zahlen
+  const I=W.insider||[];
+  h+='<div class="grid2" style="margin-bottom:18px"><div class="pan" style="padding:6px 14px"><div class="sech" style="padding-top:12px"><h2>Insider</h2><span class="mut" style="font-size:13px">SEC Form 4, 12 Monate, Kauf P / Verkauf S</span></div>'+
+    (I.length?'<div class="scroll"><table class="t stack"><thead><tr><th>Datum</th><th>Insider</th><th class="r">Betrag</th></tr></thead><tbody>'+I.map(x=>'<tr><td class="num"><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.trade_date)+'</a></td><td data-l="Insider" style="font-size:14px">'+esc(x.insider)+'<div class="mut" style="font-size:12px">'+esc(x.role||'')+(x.plan?' · 10b5-1-Plan':'')+'</div></td><td class="r num" data-l="Betrag"><b style="color:'+(x.code==='P'?'var(--moss)':'var(--brick)')+'">'+(x.code==='P'?'Kauf ':'Verkauf ')+usd(x.value_usd)+'</b><div class="mut" style="font-size:12px">'+fmt(x.shares,0)+(x.price?' × '+fmt(x.price)+' $':'')+'</div></td></tr>').join('')+'</tbody></table></div>':'<p class="mut">Keine Käufe oder Verkäufe in 12 Monaten gemeldet.</p>')+
+    '<p class="dnote" style="padding-bottom:12px">Verkäufe sind meist Steuern/Diversifikation und kein Signal; 10b5-1 = vorab festgelegter Plan.</p></div>';
+  const RE=(q.reaktionen||[]).filter(x=>x.ticker===t),M=W.meldungen||[];
+  h+='<div class="pan" style="padding:6px 14px"><div class="sech" style="padding-top:12px"><h2>Zahlen</h2><span class="mut" style="font-size:13px">'+(kal.length?'Kalender: '+esc(kal[0].replace(/^[-*|\s]+/,'').replace(/\s*\|\s*/g,' · ').replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').slice(0,90)):est?'nächster Termin ≈ '+esc(est)+' (geschätzt aus SEC 8-K)':'kein Termin bekannt')+'</span></div>'+
+    (RE.length?'<table class="t stack"><thead><tr><th>Reaktionstag</th><th class="r">Lücke</th><th class="r">Tag 0</th><th class="r">5 Tage vs. SPY</th></tr></thead><tbody>'+RE.map(r=>'<tr><td class="num"><a href="'+esc(r.url)+'" target="_blank" rel="noopener">'+esc(r.reaktionstag)+'</a></td><td class="r num" data-l="Lücke">'+sgn(r.luecke)+'</td><td class="r num" data-l="Tag 0">'+sgn(r.tag0)+'</td><td class="r num" data-l="5 Tage vs. SPY">'+sgn(r.ueber_5)+'</td></tr>').join('')+'</tbody></table>':'<p class="mut" style="font-size:14px">Kursreaktionen erscheinen, sobald Kurse um den Meldetag vorliegen.</p>')+
+    (M.length?'<p class="dnote">Letzte Ergebnismeldungen (8-K 2.02): '+M.map(m=>'<a href="'+esc(m.url)+'" target="_blank" rel="noopener">'+esc(String(m.accepted_utc).slice(0,10))+'</a>').join(' · ')+'</p>':'')+'<div style="height:12px"></div></div></div>';
+  // Ideen + Radar-Protokoll
+  const st={closed:'abgeschlossen',open:'läuft',no_data:'wartet'};
+  const rows=sig.map(x=>['Desk-Idee',x]).concat(RL.map(x=>['Radar-Protokoll',x]));
+  if(rows.length)h+='<div class="pan" style="padding:6px 14px;margin-bottom:18px"><div class="sech" style="padding-top:12px"><h2>Ideen und Radar-Einträge</h2></div><table class="t stack"><thead><tr><th>Eintrag</th><th>Status</th><th class="r">Stop / Ziel</th><th class="r">Ergebnis</th></tr></thead><tbody>'+rows.map(([k,x])=>{const e=x.eval||{};return '<tr><td>'+esc(k)+' <span class="mut">'+esc(x.id)+'</span><div class="mut" style="font-size:12px">'+esc(String(x.published_utc).slice(0,10))+'</div></td><td data-l="Status">'+esc(st[e.status]||'–')+(e.reason?' · '+esc(e.reason):'')+'</td><td class="r num" data-l="Stop / Ziel">−'+pct(+x.stop_pct)+' / +'+pct(+x.target_pct)+'</td><td class="r num" data-l="Ergebnis">'+(e.net!=null?sgn(e.net):(x.mtm||{}).unreal_net!=null?sgn(x.mtm.unreal_net)+' offen':'–')+'</td></tr>'}).join('')+'</tbody></table><div style="height:12px"></div></div>';
+  // Akte + Datenqualität
+  const dq=(q.dq||[]).filter(x=>new RegExp('(^|[^A-Z])'+t+'([^A-Z]|$)').test(x.text+' '+x.datei));
+  if(dq.length)h+='<div class="pan" style="padding:12px 16px;margin-bottom:18px"><b>Datenqualität:</b> '+dq.map(x=>esc(x.stufe+': '+x.text)).join(' · ')+'</div>';
+  if(cov)h+='<div class="pan reader md" style="padding:16px 20px">'+md(cov.text)+'</div>';
+  h+='<p class="mut" style="font-size:14px;margin-top:18px">Alle Zahlen aus den genannten Quellen; Vorwärtstest, kein Handelsrat.</p>';
+  $('#wert').innerHTML=h;document.title=t+' · Analyst-Desk';
+  // Hover-Anzeige
+  const svg=$('#wert svg');if(svg&&K.length>1){const xh=svg.querySelector('#xh'),hov=$('#hov');
+    svg.onmousemove=e=>{const b=svg.getBoundingClientRect(),i=Math.max(0,Math.min(K.length-1,Math.round((e.clientX-b.left)/b.width*(K.length-1)))),k=K[i],x=6+i*988/(K.length-1);
+      xh.setAttribute('x1',x);xh.setAttribute('x2',x);xh.setAttribute('visibility','visible');hov.textContent=k[0]+' · '+fmt(k[1])+' $'+(k[2]?' · 50T '+fmt(k[2]):'')+(k[3]?' · 200T '+fmt(k[3]):'')};
+    svg.onmouseleave=()=>{xh.setAttribute('visibility','hidden');hov.textContent=''}}
+  window.scrollTo(0,0);
 }
 function spark(pts,W,H){if(!pts||pts.length<2)return '';const v=pts.map(p=>p[1]),lo=Math.min(...v),hi=Math.max(...v);
   return '<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none"><polyline fill="none" stroke="var(--ink)" stroke-width="1.6" vector-effect="non-scaling-stroke" points="'+pts.map((p,i)=>(i*W/(pts.length-1)).toFixed(1)+','+(2+(hi-p[1])/(hi-lo||1)*(H-4)).toFixed(1)).join(' ')+'"/></svg>'}

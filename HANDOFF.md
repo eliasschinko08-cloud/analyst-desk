@@ -1,4 +1,11 @@
 # HANDOFF
+> **06.12.2026 ≈ 20:00 – Bausteinliste abgearbeitet (Nutzer: „arbeite deine Liste selbständig ab“):** (2) Insider-Einstufung
+> Routine/opportunistisch (`data/desk/insider/kaeufer.csv`, 12 Käufer, alle opportunistisch); (3) Kalibrierung nach Prognose-Bändern;
+> (4) Earnings-Reaktion aus SEC 8-K 2.02 (`data/desk/earnings_8k.csv`, 2.115 Meldungen; S +20,0 %, ULTA +5,9 % am 04.12. stimmen
+> mit dem Journal) + geschätzte nächste Termine (Vorjahresquartal + 52 Wochen) als Radar-Sperre; (5) Makro-Termine (FOMC/CPI/
+> Arbeitsmarkt) in `desk/kalender.md`; (7) Monatsbilanz in der App. Kurse +LULU, +ADBE (AV, protokolliert 4 heute in dieser Sitzung).
+> Fehler behoben: CIK→Ticker-Umkehrung war mehrdeutig (BA/ORCL fehlten). Offen: (1) Kursabdeckung (8/68), (6) Kongress per AV nur
+> je Ticker → nur für Kandidaten; 13F später, (8) BaFin nicht erreichbar. 34 Tests grün.
 > **06.12.2026 ≈ 19:00 – Radar-Protokoll + Tageslauf:** `desk/radar_log.csv` (nur anhängen, desk_check prüft; erste Einträge
 > R-20261206-1 S, -2 ULTA, Einstieg Mo 07.12.), Branchenstärke im Radar, `python -m tools.desk_daily`. Geplante Bausteine 1–8 in
 > FIRMA §5. 31 Tests grün. **Nächster Schritt (genau einer):** Tagesanalyse Mo 07.12. mit `python -m tools.desk_daily`, dann

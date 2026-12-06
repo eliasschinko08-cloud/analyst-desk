@@ -164,6 +164,7 @@ table.t td.r,table.t th.r{text-align:right}
   <div class="sech"><h2 style="font-size:34px">Ideen und Auswertung</h2><span class="mut" id="verdict"></span></div>
   <div class="figs" id="figs2" style="margin-bottom:18px"></div>
   <div class="pan" style="padding:16px 18px;margin-bottom:18px"><div class="sech"><h2>Performance</h2><span class="mut" style="font-size:13px">kumuliert, netto nach Kosten, je abgeschlossener Idee gleich gewichtet</span></div><div class="fig" id="perf" style="min-height:260px"></div><div class="dnote" id="perfnote"></div></div>
+  <div class="pan" style="padding:6px 14px;margin-bottom:18px"><div class="sech" style="padding-top:12px"><h2>Monatsbilanz</h2><span class="mut" style="font-size:13px">abgeschlossen nach Ausstiegsmonat, netto nach Kosten</span></div><div class="scroll"><table class="t" id="month"></table></div></div>
   <div class="pan" style="padding:6px 14px"><div class="scroll"><table class="t stack" id="ideas"></table></div></div>
   <div class="sec"><div class="sech"><h2>Schattenbuch</h2><span class="mut">verworfene Kandidaten, gleich bewertet – prüft, ob die Auswahl Wert hat</span></div>
   <div class="pan" style="padding:6px 14px"><div class="scroll"><table class="t stack" id="shadow"></table></div></div></div>
@@ -238,6 +239,8 @@ table.t td.r,table.t th.r{text-align:right}
 <section class="view" id="v-kalender">
   <div class="sech"><h2 style="font-size:34px">Kalender</h2><span class="mut">Quartalszahlen im Universum – Werte mit Termin in der Haltedauer sind für Ideen gesperrt</span></div>
   <div class="pan" style="padding:6px 18px"><div class="tl" id="tl"></div></div>
+  <div class="pan sec" style="padding:6px 14px"><div class="sech" style="padding-top:12px"><h2>Reaktion auf Quartalszahlen</h2><span class="mut" style="font-size:13px">gemessen ab SEC-Meldung (8-K Item 2.02) – Lücke, Tag 0, Volumen, Drift danach</span></div><div class="scroll"><table class="t stack" id="k-reak"></table></div><p class="dnote" style="padding-bottom:12px">Drift = ab Schluss des Reaktionstags. Laut Research ist die Drift nach Zahlen bei Großwerten seit 2006 kaum noch nachweisbar – diese Tabelle prüft das mit eigenen Daten.</p></div>
+  <div class="pan sec" style="padding:6px 14px"><div class="sech" style="padding-top:12px"><h2>Geschätzte nächste Termine</h2><span class="mut" style="font-size:13px">letzte SEC-Ergebnismeldung + üblicher Abstand · nur Hinweis, vor einer Idee bestätigen</span></div><div id="k-est" style="padding-bottom:12px"></div></div>
   <details class="pan sec" style="padding:14px 18px"><summary>Volltext mit Quellen</summary><div class="md" id="kal"></div></details>
 </section>
 
@@ -414,7 +417,7 @@ function render(){
   $('#wl').innerHTML=md(D.watchlist);$('#kal').innerHTML=md(D.kalender);
   reader('#jl','#jr',D.journals,'name',j=>j.name.replace('_',' · '));
   reader('#rl','#rr',D.research,'name',r=>r.name==='README'?'Überblick & Checkliste':r.name);
-  covers();team();ahist();sparks();perf();wcards();timeline();initDepot();recs();makro();daten();
+  covers();team();ahist();sparks();perf();wcards();timeline();initDepot();recs();makro();daten();monat();
 }
 
 
@@ -486,7 +489,11 @@ function wcards(){
 /* Kalender als Zeitleiste */
 function timeline(){
   const rows=(D.kalender||'').split('\n').filter(l=>/^\|\s*(Mo|Di|Mi|Do|Fr|Sa|So|≈)/.test(l)).map(l=>l.split('|').slice(1,-1).map(c=>c.trim()));
-  $('#tl').innerHTML=rows.length?rows.map(([d,z,t,e,st])=>{const dm=d.match(/^(≈\s*)?(\S+)\s+(.*)$/);return '<div class="row"><div class="d">'+esc(dm?dm[3]:d)+'<span>'+esc(dm?(dm[1]||'')+dm[2]:'')+'</span></div><div class="ev"><b>'+esc(t)+'</b> · '+esc(e)+'<div class="mut" style="font-size:14px">'+esc(z)+' · '+mdi(st)+'</div></div></div>'}).join(''):'<p class="mut">Keine Termine.</p>';
+  const key=d=>{const m=d.match(/(\d{2})\.(\d{2})\.(\d{4})/);return m?m[3]+m[2]+m[1]:d};
+  rows.sort((a,b)=>key(a[0]).localeCompare(key(b[0])));
+  $('#tl').innerHTML=rows.length?rows.map(([d,z,t,e,st])=>{const dm=d.match(/^(≈\s*)?(\S+)\s+(.*)$/),mak=/\s/.test(t)||/^(FOMC|CPI)/.test(t);
+    return '<div class="row"><div class="d">'+esc(dm?dm[3]:d)+'<span>'+esc(dm?(dm[1]||'')+dm[2]:'')+'</span></div><div class="ev">'+(mak?'<span class="tag">Makro</span> <b>'+esc(t)+'</b>':'<b>'+esc(t)+'</b> · '+esc(e))+'<div class="mut" style="font-size:14px">'+esc(z)+' · '+mdi(mak?e:st)+'</div></div></div>'}).join(''):'<p class="mut">Keine Termine.</p>';
+  earn();
 }
 
 /* Mein Depot: privater Bereich in der App-Datenbank */
@@ -588,11 +595,12 @@ function recs(){
   const stt={closed:'abgeschlossen',open:'läuft',no_data:'wartet'};
   $('#e-rlfigs').innerHTML=[[RE.length,'Einträge'],[(RS.abgeschlossen||0)+' / 40','abgeschlossen'],[RS.avg_net!=null?sgn(RS.avg_net):'–','Ø netto je Eintrag'],[RS.avg_excess!=null?sgn(RS.avg_excess):'–','Ø gegen S&P 500']].map(([n,l])=>'<div class="pan fig1"><div class="n num">'+esc(n)+'</div><div class="l">'+esc(l)+'</div></div>').join('');
   $('#e-rlog').innerHTML='<thead><tr><th>Eintrag</th><th>Status</th><th class="r">Stop / Ziel</th><th class="r">Ergebnis</th></tr></thead><tbody>'+(RE.length?RE.slice().reverse().map(r=>{const e=r.eval||{};return '<tr><td><b>'+esc(r.ticker)+'</b> <span class="mut">'+esc(r.id)+'</span><div class="mut" style="font-size:12px">'+esc(String(r.published_utc).slice(0,10))+'</div></td><td data-l="Status">'+esc(stt[e.status]||'–')+(e.reason?' · '+esc(e.reason):'')+'</td><td class="r num" data-l="Stop / Ziel">−'+pct(+r.stop_pct)+' / +'+pct(+r.target_pct)+'</td><td class="r num" data-l="Ergebnis">'+(e.net!=null?sgn(e.net):'–')+'</td></tr>'}).join(''):'<tr><td class="mut" colspan="4">Erster Eintrag beim nächsten Tageslauf.</td></tr>')+'</tbody>';
-  const B=q.insider_kaeufe||[];
-  $('#e-ins').innerHTML='<thead><tr><th>Wert</th><th>Insider</th><th class="r">Betrag</th><th>Meldung</th></tr></thead><tbody>'+(B.length?B.slice(0,25).map(b=>'<tr><td><b>'+esc(b.ticker)+'</b></td><td data-l="Insider" style="font-size:14px">'+esc(b.insider)+'<div class="mut" style="font-size:12px">'+esc(b.role||'')+'</div></td><td class="r num" data-l="Betrag">'+usd(b.value_usd)+'<div class="mut" style="font-size:12px">'+fmt(b.shares,0)+' × '+fmt(b.price)+' $</div></td><td data-l="Meldung" class="num" style="font-size:13px"><a href="'+esc(b.url)+'" target="_blank" rel="noopener">'+esc(b.filed)+'</a></td></tr>').join(''):'<tr><td class="mut" colspan="4">Keine Open-Market-Käufe im Universum in den letzten 90 Tagen (Verkäufe sind kein Signal).</td></tr>')+'</tbody>';
+  const B=q.insider_kaeufe||[], KF=Object.fromEntries((q.kaeufer||[]).map(k=>[k.ticker+'|'+k.insider,k.einstufung]));
+  $('#e-ins').innerHTML='<thead><tr><th>Wert</th><th>Insider</th><th class="r">Betrag</th><th>Meldung</th></tr></thead><tbody>'+(B.length?B.slice(0,25).map(b=>'<tr><td><b>'+esc(b.ticker)+'</b></td><td data-l="Insider" style="font-size:14px">'+esc(b.insider)+'<div class="mut" style="font-size:12px">'+esc(b.role||'')+(KF[b.ticker+'|'+b.insider]?' · '+esc(KF[b.ticker+'|'+b.insider]):'')+'</div></td><td class="r num" data-l="Betrag">'+usd(b.value_usd)+'<div class="mut" style="font-size:12px">'+fmt(b.shares,0)+' × '+fmt(b.price)+' $</div></td><td data-l="Meldung" class="num" style="font-size:13px"><a href="'+esc(b.url)+'" target="_blank" rel="noopener">'+esc(b.filed)+'</a></td></tr>').join(''):'<tr><td class="mut" colspan="4">Keine Open-Market-Käufe im Universum in den letzten 90 Tagen (Verkäufe sind kein Signal).</td></tr>')+'</tbody>';
   const L=q.lab||[], cl=L.filter(x=>x.ziel!=null);
   const avg=k=>{const v=cl.map(x=>x[k]).filter(x=>x!=null&&!isNaN(x));return v.length?v.reduce((a,b)=>a+b,0)/v.length:null};
   $('#e-lab').innerHTML='<div class="figs" style="margin:6px 0 12px"><div class="pan fig1"><div class="n num">'+cl.length+'</div><div class="l">abgeschlossene Prognosen</div></div><div class="pan fig1"><div class="n num">'+(avg('brier_analyst')!=null?avg('brier_analyst').toFixed(3).replace('.',','):'–')+'</div><div class="l">Brier Analysten</div></div><div class="pan fig1"><div class="n num">'+(avg('brier_basis')!=null?avg('brier_basis').toFixed(3).replace('.',','):'–')+'</div><div class="l">Brier Basisrate</div></div></div>'+
+    ((q.kalibrierung||[]).length?'<table class="t" style="margin-bottom:8px"><thead><tr><th>Quelle</th><th>Band</th><th class="r">Fälle</th><th class="r">Ø Prognose</th><th class="r">Trefferquote</th></tr></thead><tbody>'+q.kalibrierung.map(k=>'<tr><td>'+esc(k.quelle)+'</td><td class="num">'+esc(k.band)+'</td><td class="r num">'+k.n+'</td><td class="r num">'+pct(k.prognose)+'</td><td class="r num">'+pct(k.trefferquote)+'</td></tr>').join('')+'</tbody></table>':'<p class="dnote">Kalibrierung nach Prognose-Bändern erscheint mit den ersten abgeschlossenen Prognosen.</p>')+
     '<p class="dnote" style="padding-bottom:12px">Die Basisrate rechnet nur mit Kursen <b>vor</b> dem Einstieg: Wie oft hätte diese Aktie mit genau diesem Stop/Ziel/Zeitlimit das Ziel zuerst erreicht? Schlagen die Analysten sie über viele Ideen nicht, steckt in ihren Prognosen keine zusätzliche Information.</p>';
 }
 function spark(pts,W,H){if(!pts||pts.length<2)return '';const v=pts.map(p=>p[1]),lo=Math.min(...v),hi=Math.max(...v);
@@ -617,6 +625,21 @@ function daten(){
   $('#d-inv').innerHTML='<thead><tr><th>Wert</th><th class="r">Tage</th><th>von</th><th>bis</th></tr></thead><tbody>'+I.map(x=>'<tr><td><b>'+esc(x.ticker)+'</b></td><td class="r num">'+esc(x.tage)+'</td><td class="num">'+esc(x.von)+'</td><td class="num">'+esc(x.bis)+'</td></tr>').join('')+'</tbody>';
   $('#d-plan').innerHTML='<thead><tr><th>Wert</th><th>Grund</th></tr></thead><tbody>'+(P.map(x=>'<tr><td><b>'+esc(x.ticker)+'</b></td><td>'+esc(x.grund)+'</td></tr>').join('')||'<tr><td class="mut">Alles aktuell.</td></tr>')+'</tbody>';
   $('#d-log').textContent=A.length?'Letzte Abrufe: '+A.slice(-6).reverse().map(a=>a.zeit_berlin+' '+a.ticker).join(' · '):'';
+}
+
+
+function earn(){
+  const q=Q(),R=q.reaktionen||[],E=q.termine_geschaetzt||{},kal=D.kalender||'';
+  $('#k-reak').innerHTML='<thead><tr><th>Wert</th><th>Reaktionstag</th><th class="r">Lücke</th><th class="r">Tag 0</th><th class="r">Volumen</th><th class="r">Drift 5 T</th><th class="r">vs. S&amp;P 5 T</th><th class="r">Drift 20 T</th></tr></thead><tbody>'+(R.length?R.map(r=>'<tr><td><b>'+esc(r.ticker)+'</b> <a class="mut" style="font-size:12px" href="'+esc(r.url)+'" target="_blank" rel="noopener">8-K</a></td><td class="num" data-l="Reaktionstag">'+esc(r.reaktionstag)+'</td><td class="r num" data-l="Lücke">'+sgn(r.luecke)+'</td><td class="r num" data-l="Tag 0">'+sgn(r.tag0)+'</td><td class="r num" data-l="Volumen">'+(r.vol_faktor!=null?fmt(r.vol_faktor,1)+'×':'–')+'</td><td class="r num" data-l="Drift 5 T">'+sgn(r.drift_5)+'</td><td class="r num" data-l="vs. S&P 5 T">'+sgn(r.ueber_5)+'</td><td class="r num" data-l="Drift 20 T">'+sgn(r.drift_20)+'</td></tr>').join(''):'<tr><td class="mut" colspan="8">Noch keine Meldung im Kurszeitraum.</td></tr>')+'</tbody>';
+  const today=new Date(),lim=new Date(today.getTime()+45*864e5),iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  const soon=Object.entries(E).filter(([t,d])=>d>=iso(today)&&d<=iso(lim)&&!new RegExp('\\|\\s*'+t.replace('.','\\.')+'\\s*\\|').test(kal)).sort((a,b)=>a[1].localeCompare(b[1]));
+  $('#k-est').innerHTML=soon.length?'<div class="chips">'+soon.map(([t,d])=>'<span class="tag">'+esc(t)+' ≈ '+esc(d.slice(8,10)+'.'+d.slice(5,7)+'.')+'</span>').join('')+'</div>':'<p class="mut">Keine geschätzten Termine in den nächsten 45 Tagen außerhalb des bestätigten Kalenders.</p>';
+}
+function monat(){
+  const grp=(arr,lab)=>{const m={};arr.filter(s=>(s.eval||{}).status==='closed').forEach(s=>{const k=String(s.eval.exit).slice(0,7);(m[k]=m[k]||[]).push(s.eval)});return Object.entries(m).map(([k,v])=>({k,lab,n:v.length,hit:v.filter(e=>e.net>0).length/v.length,net:v.reduce((a,e)=>a+e.net,0)/v.length,spy:v.reduce((a,e)=>a+(e.spy||0),0)/v.length}))};
+  const rl=((Q().radar_log||{}).eintraege||[]);
+  const rows=grp(D.signals,'Desk-Ideen').concat(grp(D.shadow||[],'Schattenbuch'),grp(rl,'Radar')).sort((a,b)=>b.k.localeCompare(a.k)||a.lab.localeCompare(b.lab));
+  $('#month').innerHTML='<thead><tr><th>Monat</th><th>Buch</th><th class="r">Anzahl</th><th class="r">Treffer</th><th class="r">Ø netto</th><th class="r">Ø S&amp;P 500</th></tr></thead><tbody>'+(rows.length?rows.map(r=>'<tr><td class="num">'+esc(r.k)+'</td><td>'+esc(r.lab)+'</td><td class="r num">'+r.n+'</td><td class="r num">'+pct(r.hit)+'</td><td class="r num">'+sgn(r.net)+'</td><td class="r num">'+sgn(r.spy)+'</td></tr>').join(''):'<tr><td class="mut" colspan="6">Erscheint mit der ersten abgeschlossenen Idee.</td></tr>')+'</tbody>';
 }
 
 /* Frag das Team: Claude mit den Desk-Unterlagen als Grundlage */

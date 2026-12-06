@@ -1,3 +1,5 @@
 zeit_berlin,ticker,funktion,quelle,zeilen
 2026-12-06 18:31,NFLX,TIME_SERIES_DAILY,Alpha Vantage,100
 2026-12-06 18:31,GS,TIME_SERIES_DAILY,Alpha Vantage,100
+2026-12-06 18:56,LULU,TIME_SERIES_DAILY,Alpha Vantage,100
+2026-12-06 18:56,ADBE,TIME_SERIES_DAILY,Alpha Vantage,100

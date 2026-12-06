@@ -22,6 +22,24 @@ beim Unternehmen bestätigen.
 | ≈ Di 19.01.2027 | nach US-Schluss | NFLX | Q4 2026 | sekundär (unbestätigt; MarketScreener: 21.01.) | AV EARNINGS_CALENDAR 06.12., [Wall Street Horizon](https://wallstreethorizon.com/netflix-earnings-calendar) |
 | ≈ 28.01.2027 | – | SAP.DE | Q4/GJ26 | sekundär | [MarketScreener](https://www.marketscreener.com/quote/stock/SAP-SE-436555/calendar/) |
 
+## Makro-Termine (US) · Stand 06.12.2026
+
+Bedeutung: Einstiegstage an FOMC-/CPI-Tagen werden im Journal markiert (Vorschlag „Folgetag-Messung im Schattenbuch“ wartet auf
+Nutzer-Antwort, QUESTIONS.md). Zeiten New York.
+
+| Datum | Zeit | Ereignis | Status | Quelle |
+|---|---|---|---|---|
+| Mi 09.12.2026 | 14:00 Entscheid | FOMC (08.–09.12.) | bestätigt | [Fed-Kalender](https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm) |
+| Do 10.12.2026 | 08:30 | CPI November | bestätigt | [BLS CPI-Termine](https://www.bls.gov/schedule/news_release/cpi.htm) |
+| Mi 13.01.2027 | 08:30 | CPI Dezember | bestätigt | [BLS CPI-Termine](https://www.bls.gov/schedule/news_release/cpi.htm) |
+| Mi 27.01.2027 | 14:00 Entscheid | FOMC (26.–27.01.) | bestätigt (vorläufiger Kalender, revidiert 12.11.2026) | [Fed 12.11.2026](https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm) |
+| Fr 05.02.2027 | 08:30 | Arbeitsmarktbericht Januar | bestätigt | [BLS Feb. 2027](https://www.bls.gov/schedule/2027/02_sched.htm) |
+| Do 11.02.2027 | 08:30 | CPI Januar | bestätigt | [BLS CPI-Termine](https://www.bls.gov/schedule/news_release/cpi.htm) |
+
+Arbeitsmarktbericht Dezember (Anfang Januar 2027): Termin nicht gefunden – vor dem 04.01. auf [bls.gov/schedule](https://www.bls.gov/schedule/) prüfen.
+Weitere FOMC-Termine 2027 (Fed, revidiert 12.11.2026): 16.–17.03., 27.–28.04., 08.–09.06., 27.–28.07., 14.–15.09., 26.–27.10.
+(nur Strategie, kein Zinsentscheid), 16.–17.11.
+
 Weitere Marktereignisse: DAX-Indexänderungen wirksam 21.12.2026 (DAX unverändert; MDAX: Befesa rein, Suss MicroTec raus –
 [Deutsche Börse 04.12.](https://live.deutsche-boerse.com/nachrichten/auswahlindizes-befesa-steigt-in-den-mdax-auf)); nächste DAX-Überprüfung 03.03.2027.
 

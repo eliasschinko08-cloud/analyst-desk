@@ -186,7 +186,15 @@ def insider_summary(path: Path = ROOT / "data" / "desk" / "insider" / "form4.csv
                      "kauf_usd": float(buy["value_usd"].sum()), "verkaeufe": len(sell),
                      "verkauf_usd": float(sell["value_usd"].sum()), "cluster": cluster,
                      "ceo_cfo_kauf": bool(role.any()), "letzter_kauf": buy["filed"].max() if len(buy) else ""})
-    return pd.DataFrame(rows, columns=cols)
+    res = pd.DataFrame(rows, columns=cols)
+    k = path.parent / "kaeufer.csv"
+    if k.exists() and len(res):
+        kk = pd.read_csv(k)
+        opp = kk.groupby("ticker")["einstufung"].apply(lambda x: (x == "opportunistisch").any())
+        res["opportunistisch"] = res["ticker"].map(opp).fillna(True).astype(bool)
+    elif len(res):
+        res["opportunistisch"] = True
+    return res
 
 
 # ------------------------------------------------------------------ Makro-Regime
@@ -255,6 +263,7 @@ def radar(prices: Path = PRICES, universe: Path = ROOT / "desk" / "universe.csv"
     spy = E.load_prices(prices / "SPY.csv")
     ins = insider_summary().set_index("ticker")
     earn = earnings_dates()
+    est = next_earnings_estimate()
     today = pd.Timestamp.now().normalize()
     rows = []
     for p in sorted(prices.glob("*.csv")):
@@ -278,13 +287,16 @@ def radar(prices: Path = PRICES, universe: Path = ROOT / "desk" / "universe.csv"
                                              zip((f["ueber_sma50"], f["ueber_sma200"]), (" 50T", " 200T")) if x is not None))
         ib = ins.loc[t] if t in ins.index else None
         if ib is not None and ib["kaeufe"] > 0:
-            sc.append(1.0 if ib["cluster"] or ib["ceo_cfo_kauf"] else 0.6)
-            parts.append(f"Insider-Käufe {int(ib['kaeufe'])} ({ib['kauf_usd']/1e3:,.0f} Tsd. $)" + (" – Cluster" if ib["cluster"] else ""))
+            opp = ib.get("opportunistisch", True)
+            sc.append((1.0 if ib["cluster"] or ib["ceo_cfo_kauf"] else 0.6) * (1.0 if opp else 0.5))
+            parts.append(f"Insider-Käufe {int(ib['kaeufe'])} ({ib['kauf_usd']/1e3:,.0f} Tsd. $)" + (" – Cluster" if ib["cluster"] else "") + ("" if opp else " – Routine-Käufer"))
         score = float(np.mean(sc))
         sperre = ""
         ed = earn.get(t)
         if ed and today <= pd.Timestamp(ed) <= today + pd.offsets.BDay(20):
             sperre = f"Zahlen {ed}"
+        elif not ed and est.get(t) and today - pd.Timedelta(days=7) <= pd.Timestamp(est[t]) <= today + pd.offsets.BDay(21):
+            sperre = f"Zahlen ≈ {est[t]} (geschätzt aus SEC 8-K)"
         lv = suggest_levels(px)
         rows.append({"ticker": t, "name": uni.loc[t, "name"], "sektor": uni.loc[t, "sector"], "markt": uni.loc[t, "markt"],
                      "score": round(score, 3), "begruendung": " · ".join(parts), "sperre": sperre, **f,
@@ -382,6 +394,98 @@ def forecast_lab(signals: Path = ROOT / "desk" / "signals.csv", forecasts: Path 
                 row["brier_basis"] = (row["p_basis"] - y) ** 2 if np.isfinite(row["p_basis"]) else float("nan")
         rows.append(row)
     return pd.DataFrame(rows)
+
+
+# ------------------------------------------------------------------ Earnings-Reaktion (SEC 8-K Item 2.02)
+def reaction_day(accepted_utc: str, dates: list) -> int | None:
+    """Index des ersten Handelstags, an dem der Markt auf die Meldung reagieren konnte: vor 09:30 New York → derselbe
+    Tag, sonst der nächste Handelstag (während der Sitzung gemeldet: konservativ der nächste Tag)."""
+    t = pd.Timestamp(accepted_utc).tz_convert("America/New_York")
+    d = t.date() if t.hour * 60 + t.minute < 9 * 60 + 30 else (t + pd.Timedelta(days=1)).date()
+    i = int(np.searchsorted(np.array(dates), d))
+    return i if i < len(dates) else None
+
+
+def earnings_reactions(path: Path = ROOT / "data" / "desk" / "earnings_8k.csv", prices: Path = PRICES) -> pd.DataFrame:
+    """Je Ergebnis-Meldung mit Kursen: Lücke (Eröffnung vs. Vortagsschluss), Tag-0 (Schluss vs. Vortagsschluss),
+    Volumen-Faktor (Tag 0 / Ø 20 Tage davor), Drift Tag 1–5 und 1–20 (ab Schluss Tag 0) und Überrendite gegen SPY.
+    Messung, kein Signal; Grundlage für die eigene PEAD-Prüfung bei Großwerten (desk/research/pead.md)."""
+    cols = ["ticker", "meldung_utc", "reaktionstag", "luecke", "tag0", "vol_faktor", "drift_5", "drift_20", "spy_5",
+            "ueber_5", "url"]
+    if not path.exists():
+        return pd.DataFrame(columns=cols)
+    ev = pd.read_csv(path)
+    ev = ev[ev["form"] == "8-K"]
+    spy = E.load_prices(prices / "SPY.csv")
+    sidx = spy.set_index("date")["close"] if spy is not None else None
+    rows = []
+    for tk, g in ev.groupby("ticker"):
+        px = E.load_prices(prices / f"{tk}.csv")
+        if px is None or len(px) < 25:
+            continue
+        dates = px["date"].tolist()
+        c, o = px["close"].to_numpy(float), px["open"].to_numpy(float)
+        v = px["volume"].to_numpy(float) if "volume" in px else None
+        for _, e in g.iterrows():
+            i = reaction_day(e["accepted_utc"], dates)
+            if i is None or i < 21 or pd.Timestamp(e["accepted_utc"]).date() < dates[0]:
+                continue
+            r = {"ticker": tk, "meldung_utc": e["accepted_utc"], "reaktionstag": str(dates[i]),
+                 "luecke": o[i] / c[i - 1] - 1, "tag0": c[i] / c[i - 1] - 1,
+                 "vol_faktor": float(v[i] / np.nanmean(v[i - 20:i])) if v is not None and np.isfinite(v[i - 20:i + 1]).all() else np.nan,
+                 "drift_5": c[i + 5] / c[i] - 1 if i + 5 < len(c) else np.nan,
+                 "drift_20": c[i + 20] / c[i] - 1 if i + 20 < len(c) else np.nan, "spy_5": np.nan, "url": e["url"]}
+            if sidx is not None and i + 5 < len(c):
+                try:
+                    r["spy_5"] = sidx.loc[dates[i + 5]] / sidx.loc[dates[i]] - 1
+                except KeyError:
+                    pass
+            r["ueber_5"] = r["drift_5"] - r["spy_5"]
+            rows.append(r)
+    return pd.DataFrame(rows, columns=cols).sort_values("reaktionstag", ascending=False) if rows else pd.DataFrame(columns=cols)
+
+
+def next_earnings_estimate(path: Path = ROOT / "data" / "desk" / "earnings_8k.csv", today=None) -> dict:
+    """Geschätzter nächster Ergebnistermin = letzte 8-K-2.02-Meldung + Abstand der beiden letzten Meldungen
+    (Fallback 91 Tage). Nur ein Hinweis (Status „geschätzt“) – vor einer Idee beim Unternehmen bestätigen."""
+    if not path.exists():
+        return {}
+    ev = pd.read_csv(path)
+    ev = ev[ev["form"] == "8-K"]
+    today = pd.Timestamp(today) if today is not None else pd.Timestamp.now()
+    out = {}
+    for tk, g in ev.groupby("ticker"):
+        t = pd.to_datetime(g["accepted_utc"]).dt.tz_localize(None).sort_values().reset_index(drop=True)
+        last = t.iloc[-1]
+        # 1. Wahl: Termin desselben Quartals im Vorjahr + 52 Wochen (Q4-Berichte kommen später als der Quartalsabstand)
+        prev = t[(t > last - pd.Timedelta(days=365) + pd.Timedelta(days=45)) & (t < last - pd.Timedelta(days=365) + pd.Timedelta(days=140))]
+        if len(prev):
+            nxt = prev.iloc[-1] + pd.Timedelta(days=364)   # letzte im Fenster (z. B. TSLA meldet Auslieferungen vorab per 2.02)
+        else:
+            gaps = t.diff().dt.days.dropna()
+            gaps = gaps[gaps.between(60, 120)].tail(4)
+            nxt = last + pd.Timedelta(days=int(gaps.median()) if len(gaps) else 91)
+        while nxt < today - pd.Timedelta(days=7):
+            nxt += pd.Timedelta(days=91)
+        out[tk] = nxt.strftime("%Y-%m-%d")
+    return out
+
+
+# ------------------------------------------------------------------ Kalibrierung
+def calibration(lab: pd.DataFrame, bins=(0, .2, .3, .4, .5, .6, 1.0)) -> pd.DataFrame:
+    """Prognose-Bänder gegen tatsächliche Zielquote, getrennt für Analysten (p_analyst) und Basisrate (p_basis).
+    Nur abgeschlossene Fälle (Spalte ziel 0/1)."""
+    cl = lab[lab["ziel"].notna()] if len(lab) and "ziel" in lab else pd.DataFrame()
+    rows = []
+    for col, who in (("p_analyst", "Analysten"), ("p_basis", "Basisrate")):
+        if not len(cl) or col not in cl:
+            continue
+        x = cl[cl[col].notna()]
+        b = pd.cut(x[col], list(bins), include_lowest=True)
+        for k, g in x.groupby(b, observed=True):
+            rows.append({"quelle": who, "band": f"{k.left:.0%}–{k.right:.0%}", "n": len(g),
+                         "prognose": float(g[col].mean()), "trefferquote": float(g["ziel"].astype(float).mean())})
+    return pd.DataFrame(rows, columns=["quelle", "band", "n", "prognose", "trefferquote"])
 
 
 def fundamentals(path: Path = ROOT / "data" / "desk" / "fundamentals.csv") -> pd.DataFrame:

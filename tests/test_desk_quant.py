@@ -98,3 +98,27 @@ def test_radar_snapshot_once_per_day_and_append_only(tmp_path, monkeypatch):
     d = pd.read_csv(log)
     from tools import desk_check as C
     assert list(d.columns) == C.COLS and len(d) == 2
+
+
+def test_reaction_day_before_and_after_open():
+    import datetime as dt
+    days = [dt.date(2026, 12, d) for d in (1, 2, 3, 4, 7)]
+    assert Q.reaction_day("2026-12-03T12:00:00Z", days) == 2      # 07:00 New York → selber Tag
+    assert Q.reaction_day("2026-12-03T21:10:00Z", days) == 3      # nach Schluss → nächster Handelstag
+    assert Q.reaction_day("2026-12-04T21:10:00Z", days) == 4      # Freitag abends → Montag
+
+
+def test_calibration_bands():
+    lab = pd.DataFrame({"p_analyst": [0.25, 0.35, 0.35, 0.55], "p_basis": [0.3] * 4, "ziel": [0, 1, 0, 1]})
+    c = Q.calibration(lab)
+    a = c[c["quelle"] == "Analysten"].set_index("band")
+    assert a.loc["30%–40%", "n"] == 2 and a.loc["30%–40%", "trefferquote"] == 0.5
+
+
+def test_next_earnings_same_quarter_last_year(tmp_path):
+    ev = pd.DataFrame({"ticker": "AAA", "form": "8-K", "url": list("abcd"),
+                       "accepted_utc": ["2025-10-20T20:00:00Z", "2026-01-25T20:00:00Z", "2026-04-20T20:00:00Z",
+                                        "2026-10-19T20:00:00Z"]})
+    p = tmp_path / "e.csv"
+    ev.to_csv(p, index=False)
+    assert Q.next_earnings_estimate(p, today="2026-12-06")["AAA"] == "2027-01-24"   # Q4 wie im Vorjahr, nicht +91 Tage

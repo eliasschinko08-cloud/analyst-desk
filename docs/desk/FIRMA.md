@@ -119,18 +119,19 @@ datiert und vorwärts, nichts was Geld kostet, keine Trades/Konten. Jede Umsetzu
       Analysten über das reine Radar hinaus etwas bringen. Dazu Branchenstärke (Median-RS 3M des Sektors, ab 2 Werten) im Radar
       und `python -m tools.desk_daily` (Tageslauf: Quellen, Radar-Protokoll, Auswertung, Quant-Bericht, App-Daten, Abrufplan).
 - [ ] **Geplante Bausteine (Reihenfolge, Stand 06.12. abends):**
-      1. Kursabdeckung: alle 68 US-Werte über den Abrufplan (≈ 3–8 je Tag), danach DAX-Werte (`.DEX`) – Voraussetzung für Radar,
+      1. *(läuft, 06.12.: 8/68 US-Werte; +LULU, ADBE)* Kursabdeckung: alle 68 US-Werte über den Abrufplan (≈ 3–8 je Tag), danach DAX-Werte (`.DEX`) – Voraussetzung für Radar,
          Branchenstärke und Basisraten mit 200-Tage-Linie.
-      2. Insider „opportunistisch vs. Routine“ (Cohen/Malloy/Pomorski): 3 Jahre Form-4-Historie je Insider, Routine = gleicher
+      2. *(erledigt 06.12.: `desk_sources.classify_insiders` → `data/desk/insider/kaeufer.csv`; Routine-Käufe zählen im Radar halb)* Insider „opportunistisch vs. Routine“ (Cohen/Malloy/Pomorski): 3 Jahre Form-4-Historie je Insider, Routine = gleicher
          Monat in Vorjahren → nur opportunistische Käufe zählen im Radar.
-      3. Kalibrierungs-Diagramm (Prognose-Bänder 0–20 %, 20–40 % … gegen echte Trefferquote) für Analysten, Basisrate und Radar.
-      4. Earnings-Reaktionsmodul: nach jedem Zahlentermin automatisch Gap, Volumen-Faktor, Tag-1-Drift und SEC-8-K-Link je Wert
+      3. *(erledigt 06.12.: `desk_quant.calibration`, Tabelle im Prognose-Labor der App)* Kalibrierungs-Diagramm (Prognose-Bänder 0–20 %, 20–40 % … gegen echte Trefferquote) für Analysten, Basisrate und Radar.
+      4. *(erledigt 06.12.: SEC 8-K Item 2.02 → `data/desk/earnings_8k.csv` (2.115 Meldungen), `desk_quant.earnings_reactions`,
+         geschätzte nächste Termine (Vorjahresquartal + 52 Wochen) als Radar-Sperre, wenn der Kalender nichts weiß; App: Kalender)* Earnings-Reaktionsmodul: nach jedem Zahlentermin automatisch Gap, Volumen-Faktor, Tag-1-Drift und SEC-8-K-Link je Wert
          → Datenbasis für die Earnings-Analyse und spätere eigene PEAD-Messung bei Großwerten.
-      5. Makro-Kalender (FOMC, CPI, Arbeitsmarkt) aus Primärquellen in `desk/kalender.md` + Messung „Einstieg am Ereignistag vs.
+      5. *(Kalender erledigt 06.12.: FOMC/CPI/Arbeitsmarkt bis Feb. 2027 in `desk/kalender.md`; Messung wartet auf QUESTIONS.md)* Makro-Kalender (FOMC, CPI, Arbeitsmarkt) aus Primärquellen in `desk/kalender.md` + Messung „Einstieg am Ereignistag vs.
          Folgetag“ im Schattenbuch (wartet auf Nutzer-Antwort in QUESTIONS.md).
       6. Kongress-Trades und 13F-Bestände (SEC 13F frei) als weitere Flow-Säule.
-      7. Monatsbericht-Vorlage + App-Ansicht „Monatsbilanz“; Bitcoin-Bedingungen als Ampel-Checkliste.
-      8. Europa: Directors' Dealings (BaFin/Art. 19 MAR) als Insider-Quelle für DAX-Werte, sofern frei abrufbar.
+      7. *(App-Monatsbilanz erledigt 06.12.: Ideen/Schattenbuch/Radar je Ausstiegsmonat; Bitcoin-Fortschritt steht in der Watchlist-Karte)* Monatsbericht-Vorlage + App-Ansicht „Monatsbilanz“; Bitcoin-Bedingungen als Ampel-Checkliste.
+      8. *(offen: BaFin-Datenbank aus der Cloud nicht freigegeben – Host müsste in der Umgebung ergänzt werden)* Europa: Directors' Dealings (BaFin/Art. 19 MAR) als Insider-Quelle für DAX-Werte, sofern frei abrufbar.
 - [ ] Monatsbericht-Vorlage (06.12.: erste Monatsbilanz als Abschnitt im Wochenbericht `docs/desk/wochenberichte/2026-12-06.md`; eigene Vorlage offen)
 
 ## 6. Universum als Trichter (seit 05.12.2026)

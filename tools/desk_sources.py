@@ -118,9 +118,10 @@ def parse_form4(xml: str) -> list[dict]:
     """Nicht-derivative Transaktionen eines Form-4-XML (Code, Datum, Stück, Preis, Insider, Rolle, 10b5-1-Hinweis)."""
     xml = re.sub(r"\sxmlns(:\w+)?=\"[^\"]+\"", "", xml, count=5)
     root = ET.fromstring(xml)
-    owners, roles = [], []
+    owners, roles, ocik = [], [], []
     for ro in root.findall("reportingOwner"):
         owners.append(_txt(ro, "reportingOwnerId/rptOwnerName"))
+        ocik.append(_txt(ro, "reportingOwnerId/rptOwnerCik").lstrip("0"))
         rel = ro.find("reportingOwnerRelationship")
         r = []
         if rel is not None:
@@ -144,7 +145,7 @@ def parse_form4(xml: str) -> list[dict]:
         out.append({"trade_date": _txt(t, "transactionDate/value")[:10], "code": code,
                     "ad": _txt(t, "transactionAmounts/transactionAcquiredDisposedCode/value"),
                     "shares": sh, "price": px, "value_usd": round(sh * px, 2),
-                    "issuer_cik": issuer, "insider": "; ".join(owners), "role": "; ".join(x for x in roles if x), "plan_10b5_1": plan})
+                    "issuer_cik": issuer, "owner_cik": (lambda c: c[0] if len(c) == 1 else "")(sorted({x for x in ocik if x})), "insider": "; ".join(owners), "role": "; ".join(x for x in roles if x), "plan_10b5_1": plan})
     return out
 
 
@@ -199,6 +200,94 @@ def fetch_insider(days: int = 120, out: Path = DATA / "insider" / "form4.csv", t
     with seen_path.open("a") as f:
         f.writelines(a + "\n" for a in newseen)
     return {"neue_meldungen": len(newseen), "neue_transaktionen": len(new), "gesamt": len(allr), "je_ticker": stat}
+
+
+def fetch_earnings_8k(out: Path = DATA / "earnings_8k.csv", tickers: list[str] | None = None) -> dict:
+    """Ergebnis-Meldungen (8-K mit Item 2.02 „Results of Operations“) aus SEC EDGAR: Zeitpunkt der Annahme (UTC) je
+    Meldung. Grundlage für das Earnings-Reaktionsmodul und die Schätzung des nächsten Termins (≈ +91 Tage, nur Hinweis)."""
+    cmap = cik_map()
+    rows, stat = [], {}
+    for tk in tickers or us_tickers():
+        cik = cmap.get(tk.upper())
+        if not cik:
+            stat[tk] = "kein CIK"
+            continue
+        try:
+            rec = _get(f"https://data.sec.gov/submissions/CIK{cik:010d}.json").json()["filings"]["recent"]
+        except Exception as e:
+            stat[tk] = f"fehler {str(e)[:40]}"
+            continue
+        n = 0
+        for form, items, acc, acc_t, doc in zip(rec["form"], rec["items"], rec["accessionNumber"],
+                                                rec["acceptanceDateTime"], rec["primaryDocument"]):
+            if form in ("8-K", "8-K/A") and "2.02" in str(items).split(","):
+                rows.append({"ticker": tk, "accepted_utc": acc_t[:19] + "Z", "form": form, "items": items,
+                             "url": f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc.replace('-', '')}/{doc}"})
+                n += 1
+        stat[tk] = n
+        time.sleep(0.12)
+    if rows:
+        new = pd.DataFrame(rows)
+        if out.exists():
+            old = pd.read_csv(out)
+            new = pd.concat([old, new]).drop_duplicates("url", keep="last")
+        new.sort_values(["ticker", "accepted_utc"]).to_csv(out, index=False)
+    return stat
+
+
+def classify_insiders(path: Path = DATA / "insider" / "form4.csv", out: Path = DATA / "insider" / "kaeufer.csv",
+                      years: int = 3) -> pd.DataFrame:
+    """Opportunistisch vs. Routine (Cohen, Malloy & Pomorski 2012): Ein Insider ist „Routine“, wenn er in jedem der
+    `years` Vorjahre im selben Kalendermonat wie der aktuelle Kauf Aktien seiner Firma gehandelt hat (Code P oder S).
+    Grundlage: alle Form-4-Meldungen des Insiders (SEC, Einreicher-CIK). Nur für Käufer (Code P) der Insider-Datei."""
+    d = pd.read_csv(path, dtype={"owner_cik": str})
+    buys = d[(d["code"] == "P") & (d["ad"] == "A")].copy()
+    if "owner_cik" not in buys or buys["owner_cik"].isna().any():   # ältere Zeilen: Einreicher aus dem XML nachtragen
+        for i, r in buys[buys.get("owner_cik", pd.Series(index=buys.index, dtype=str)).isna()].iterrows():
+            try:
+                buys.loc[i, "owner_cik"] = parse_form4(_get(r["url"]).text)[0]["owner_cik"]
+            except Exception:
+                pass
+            time.sleep(0.12)
+    cmap = cik_map()
+    rows = []
+    for (tk, oc), g in buys.dropna(subset=["owner_cik"]).groupby(["ticker", "owner_cik"]):
+        if not oc:
+            continue
+        issuer = cmap.get(tk.upper())   # Ticker → CIK (umgekehrt wäre mehrdeutig: eine CIK kann mehrere Ticker haben)
+        try:
+            rec = _get(f"https://data.sec.gov/submissions/CIK{int(oc):010d}.json").json()["filings"]["recent"]
+            irec = _get(f"https://data.sec.gov/submissions/CIK{int(issuer):010d}.json").json()["filings"]["recent"]
+        except Exception as e:
+            print(f"Insider-Einstufung {tk}/{oc} übersprungen: {str(e)[:80]}")
+            continue
+        # nur Meldungen, die in beiden Listen stehen (Insider UND diese Firma) – Meldungen zu anderen Firmen überspringen
+        own_issuer = {a for f_, a in zip(irec["form"], irec["accessionNumber"]) if f_ == "4"}
+        months = set()
+        first = pd.Timestamp(g["trade_date"].min())
+        since = first - pd.DateOffset(years=years + 1)
+        for form, acc, fdate, doc in zip(rec["form"], rec["accessionNumber"], rec["filingDate"], rec["primaryDocument"]):
+            if form != "4" or acc not in own_issuer or not (since.strftime("%Y-%m-%d") <= fdate < first.strftime("%Y-%m-%d")):
+                continue
+            url = f"https://www.sec.gov/Archives/edgar/data/{issuer}/{acc.replace('-', '')}/{doc.split('/')[-1]}"
+            try:
+                for t in parse_form4(_get(url).text):
+                    if t["issuer_cik"] == str(issuer) and t["code"] in ("P", "S") and t["trade_date"]:
+                        months.add(t["trade_date"][:7])
+            except Exception:
+                pass
+            time.sleep(0.12)
+        m = first.month
+        prior = [f"{first.year - k}-{m:02d}" for k in range(1, years + 1)]
+        routine = all(x in months for x in prior)
+        rows.append({"ticker": tk, "owner_cik": oc, "insider": g["insider"].iloc[0], "erster_kauf": str(first.date()),
+                     "kauf_usd": float(g["value_usd"].sum()), "handelsmonate_vorher": len(months),
+                     "einstufung": "Routine" if routine else "opportunistisch",
+                     "regel": f"Routine = Handel in {', '.join(prior)}"})
+    res = pd.DataFrame(rows)
+    if len(res):
+        res.to_csv(out, index=False)
+    return res
 
 
 # XBRL-Konzepte: erster vorhandener Name gewinnt (Unternehmen nutzen unterschiedliche Tags)
@@ -305,7 +394,7 @@ def fetch_fundamentals(out: Path = DATA / "fundamentals.csv", tickers: list[str]
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("what", choices=["macro", "insider", "fundamentals", "all"])
+    ap.add_argument("what", choices=["macro", "insider", "fundamentals", "earnings", "kaeufer", "all"])
     ap.add_argument("--tickers", help="Komma-Liste statt US-Universum")
     ap.add_argument("--days", type=int, default=120)
     a = ap.parse_args(argv)
@@ -315,6 +404,12 @@ def main(argv=None):
     if a.what in ("insider", "all"):
         r = fetch_insider(a.days, tickers=tk)
         print("SEC Form 4:", {k: v for k, v in r.items() if k != "je_ticker"})
+    if a.what in ("earnings", "all"):
+        r = fetch_earnings_8k(tickers=tk)
+        print("SEC 8-K 2.02:", sum(v for v in r.values() if isinstance(v, int)), "Meldungen")
+    if a.what in ("insider", "kaeufer", "all"):
+        k = classify_insiders()
+        print("Insider-Käufer eingestuft:", k["einstufung"].value_counts().to_dict() if len(k) else {})
     if a.what in ("fundamentals", "all"):
         print("SEC XBRL:", fetch_fundamentals(tickers=tk))
 

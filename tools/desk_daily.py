@@ -42,6 +42,8 @@ def main(argv=None):
     if not a.offline:
         step("FRED-Makro", lambda: sum(1 for v in desk_sources.fetch_macro().values() if v[0] != "fehler"))
         step("SEC Form 4", lambda: {k: v for k, v in desk_sources.fetch_insider().items() if k != "je_ticker"})
+        step("SEC 8-K Ergebnismeldungen", lambda: sum(v for v in desk_sources.fetch_earnings_8k().values() if isinstance(v, int)))
+        step("Insider-Einstufung (Routine/opportunistisch)", lambda: len(desk_sources.classify_insiders()))
         fp = ROOT / "data" / "desk" / "fundamentals.csv"
         if not fp.exists() or time.time() - fp.stat().st_mtime > 7 * 86400:
             step("SEC-Quartalszahlen", lambda: len(desk_sources.fetch_fundamentals()))

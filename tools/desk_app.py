@@ -140,6 +140,11 @@ def quant(pdir: Path) -> dict:
         "abrufe": lambda: _records(pd.read_csv(DD.LOG).tail(60)) if DD.LOG.exists() else [],
         "plan": lambda: [{"ticker": t, "grund": g} for t, g in DD.plan(8)],
         "radar_log": lambda: _radar_log(pdir),
+        "reaktionen": lambda: _records(Q.earnings_reactions(prices=pdir).head(80)),
+        "termine_geschaetzt": lambda: Q.next_earnings_estimate(),
+        "kalibrierung": lambda: _records(Q.calibration(Q.forecast_lab(prices=pdir))),
+        "kaeufer": lambda: _records(pd.read_csv(ROOT / "data" / "desk" / "insider" / "kaeufer.csv"))
+        if (ROOT / "data" / "desk" / "insider" / "kaeufer.csv").exists() else [],
     }
     for k, f in parts.items():
         try:

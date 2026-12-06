@@ -1,0 +1,28 @@
+# Desk-Watchlist (Stufe 2 des Trichters) – von jeder Tages-/Abendsitzung prüfen
+
+**Nutzer 05.12.2026 11:38: „Alle anderen interessanten Dinge, die du mit dem Analysten-Team herausfindest, automatisch auf die
+Watchlist und mir schicken.“** → Jede Sitzung trägt interessante Funde, die (noch) keine Idee sind, hier ein: Werte/Themen mit
+kommendem Katalysator, starke Zahlen ohne sauberen Einstieg, auffällige Insider-/Kongress-Käufe, ungewöhnliche Kursbewegungen,
+Sektor-Themen, Makro-Wendepunkte. Pflichtfelder: Grund (mit Quelle), konkrete Bedingungen für eine Idee, Ablaufdatum
+(Standard 4 Wochen; abgelaufene Zeilen in den Abschnitt „Archiv“ verschieben, nicht löschen). Jeder Neuzugang erscheint in der
+Push-Nachricht der Sitzung unter „Neu auf der Watchlist“.
+
+| Wert | aufgenommen | Grund | Bedingungen für eine Idee (alle nötig) | Stand | läuft ab |
+|---|---|---|---|---|---|
+| **Bitcoin** (über Krypto-ETP bei Scalable) | 05.12.2026, Nutzerwunsch „beobachten, um später evtl. zu kaufen“ | Kapitulation nach Quanten-/KI-Kryptografie-Angst: −54 % seit Jan., RSI(14) ≈ 12, Rekord-Liquidationen, Rekord-ETF-Abflüsse (`desk/journal/2026-12-05_bitcoin.md`) | 1) höheres Tief über 41.700 $ **nach** der Fed-Sitzung 09.12.; 2) Spot-ETF-Nettozuflüsse an ≥ 3 aufeinanderfolgenden Tagen; 3) Liquidationen wieder normal (< 300 Mio. $/Tag) und Finanzierungssätze nicht stark positiv; 4) Tagesschluss über 50.000 $ | 05.12.: 0/4 erfüllt – Ampel Rot · **06.12. (Wochenbericht): 0/4** – neues Tief 40.810,66 $ am 05.12. (unter 41.700 $), Schluss 05.12. 43.023 $, 06.12. ≈ 43.555 $ (AV DIGITAL_CURRENCY_DAILY, Abruf 06.12.); Fed noch nicht gelaufen; ETF-Flüsse 01.12. −314 Mio. $ ([CryptoSlate/Farside](https://cryptoslate.com/bitcoin-etfs-begin-december-with-314-million-in-outflows-after-record-6-2-billion-investor-exodus/)), Fr 04.12. nicht belegt | offen (Nutzerwunsch) |
+| **NFLX** (US) | 06.12.2026, Aufbau-Sitzung (Coverage) | Schluss 57,98 $ (04.12., AV) unter bisherigem 52-W-Tief 59,68 $; ≈ 16× erw. Gewinn = 5-Jahres-Tief ([TIKR 04.12.](https://www.tikr.com/blog/no-netflix-is-not-a-value-stock-its-p-e-of-18-includes-the-2-8-billion-break-up-fee), sekundär); Rekord-Rückkauf Q3 4,8 Mrd. $ ([Aktionärsbrief Q3](https://s22.q4cdn.com/959853165/files/doc_financials/2026/q3/FINAL-Q3-26-Shareholder-Letter.pdf)); Akte `desk/coverage/NFLX.md` | 1) Tagesschluss zurück über 59,68 $ (Fehlausbruch nach unten) **oder** höheres Tief nach neuem Tief; 2) kein neues negatives Werbe-/Guidance-Signal; 3) Zahlentermin (≈ 19.01., unbestätigt) außerhalb der Haltedauer bzw. erst nach den Zahlen | 06.12.: 0/3 (Wochenbericht 06.12.: kein neuer Handelstag) | 03.01.2027 |
+| **GS** (US) | 06.12.2026, Aufbau-Sitzung (Coverage) | ≈ −29 % vom Hoch 1.152 $ (15.07.) trotz Q3-EPS 17,01 $ vs. 13,09 $ Konsens, ROE 18,7 % ([Ex. 99.1](https://last10k.com/sec-filings/gs/0000886982-26-000532.htm)); Kurs ≈ 22 % unter Ø-Rückkaufpreis Q3 1.048,73 $ (eigene Rechnung, Schluss 819,50 $ 04.12.); Auslöser laut [Trefis](https://www.trefis.com/stock/gs/articles/627828/why-is-goldman-sachs-stock-falling/2026-11-23) marktbreit | 1) Fed 09.12. ohne Schock für Finanzwerte (XLF/Bankenindex nicht −3 % am Tag); 2) Tagesschluss über 20-Tage-Hoch, 790/774 $ gehalten; 3) relative Stärke gegenüber Banken-Peers (JPM/MS); Zahlen 19.01. (bestätigt) beachten | 06.12.: 0/3 | 03.01.2027 |
+| **LULU** (US) | 06.12.2026, Aufbau-Sitzung (Coverage) | Zahlen Di 08.12. nach Schluss; Konsens 0,98 $ = oberes Ende der Guidance trotz drei Guidance-Kürzungen, Bären-Stimmung 53,6 % ([Earnings Whispers via Finviz](https://finviz.com/news/428721/lululemons-first-report-under-heidi-oneill-tests-whether-three-guidance-cuts-were-enough)); Kurs unter 200-Tage-Linie; erster Bericht unter neuer CEO | Earnings-Analyse am 09.12.: Idee nur, wenn Überraschung + Guidance in dieselbe Richtung zeigen **und** Kursreaktion ≥ 1 ATR in diese Richtung bestätigt; laut `desk/research/README.md` (06.12.) ist PEAD bei Großwerten nur Richtungsfilter → zusätzlich Insider-Cluster-Kauf oder Branchenstärke nötig | Termin 08.12. | 23.12.2026 |
+| **ADBE** (US) | 06.12.2026, Aufbau-Sitzung (Coverage) | Zahlen Mi 09.12. nach Schluss, erster GJ27-Ausblick unter CEO Chakravarthy; ≈ 8× GJ27-Konsens-EPS (eigene Rechnung 218,60 $ / 27,41 $); Netto-Neu-ARR ≈ −36 % J/J, RPO-Wachstum 8 % ([Earnings Whispers via Finviz](https://finviz.com/news/428867/adobes-fourth-quarter-tests-whether-ai-momentum-can-offset-slowing-arr-and-rpo), sekundär) | Earnings-Analyse am 10.12.: Idee nur bei GJ27-Ziel ≥ Konsens **und** stabilisiertem RPO-Wachstum **und** positiver Kursreaktion ≥ 1 ATR **und** (laut Research-Checkliste 06.12.) zweites Muster: Insider-Cluster-Kauf oder Branchenstärke | Termin 09.12. | 24.12.2026 |
+
+## Regeln für die Bitcoin-Beobachtung
+- Täglich in der Tagesanalyse eine Zeile im Journal: Kurs, Tief seit 04.12., ETF-Fluss Vortag, Liquidationen, erfüllte Bedingungen x/4.
+- Sind alle 4 erfüllt: Krypto-Idee nach KONZEPT vorbereiten. Instrument vorher klären: welcher Bitcoin-ETP bei Scalable,
+  tatsächliche Kosten (Krypto-Aufschlag 0,99 % je Seite im FREE-Tarif), Handelsplatz; Stop ≈ 2 ATR, Positionsgröße nach
+  0,75-%-Regel. Auswertung erst, wenn die Krypto-Auswertung (Aufbauplan) gebaut ist – bis dahin als Idee mit Kategorie `macro`
+  nur im Journal und Schattenbuch, nicht in signals.csv.
+- Push an den Nutzer, sobald 3 von 4 Bedingungen erfüllt sind („Bitcoin nähert sich Einstiegsbedingungen“).
+- Neue Lage (z. B. echter Quanten-Durchbruch, Protokoll-Upgrade beschlossen, ETF-Wende) → Bedingungen datiert überprüfen.
+
+## Archiv
+_(06.12.2026 Wochenbericht: keine abgelaufenen Einträge – früheste Ablaufdaten LULU 23.12., ADBE 24.12.)_

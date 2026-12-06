@@ -1,0 +1,169 @@
+"""Compliance-Prüfung Analyst-Desk (docs/desk/KONZEPT.md, FIRMA.md) – muss vor jedem Push neuer Ideen grün sein.
+
+    python -m tools.desk_check [--signals desk/signals.csv] [--no-git]
+
+Prüft:
+1. Schema/Werte je Zeile (Spalten, eindeutige ID, ISO-Zeit, direction, Stop 1–20 %, Ziel 2–50 %, Ziel ≥ 1,2 × Stop,
+   max_days 5–30, conviction 1–3, category erlaubt, Ticker im Universum; Universum-Spalten markt/status:
+   nur Werte mit status „aktiv“ in einem freigegebenen Markt – FREIGEGEBENE_MAERKTE, siehe KONZEPT-Nachträge 05.12. 10:55 und 10:57).
+2. Nur Anhängen: jede frühere Git-Fassung von signals.csv ist ein Präfix der nächsten (keine Zeile geändert/gelöscht).
+3. Limits zum Veröffentlichungszeitpunkt jeder neuen Idee: ≤ 10 gleichzeitig „frisch“ offene Ideen (vereinfachend:
+   veröffentlicht innerhalb der letzten max_days Handelstage ≈ 1,45 × max_days Kalendertage) und ≤ 3 je Sektor;
+   ≤ 3 Ideen je Veröffentlichungstag; kein Ticker doppelt offen.
+Rückgabe 0 = ok, 1 = Verstöße (werden aufgelistet).
+"""
+from __future__ import annotations
+
+import argparse
+import io
+import subprocess
+import sys
+from pathlib import Path
+
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[1]
+COLS = ["id", "published_utc", "ticker", "name", "direction", "stop_pct", "target_pct", "max_days", "conviction",
+        "category", "thesis", "sources"]
+CATS = {"earnings", "news", "macro", "flow", "other"}
+# Märkte, für die Einstieg/Kosten/Vergleichsmaßstab in tools.desk_eval festgelegt sind (KONZEPT-Nachträge 05.12. 10:55 und 10:57).
+# Erweiterung nur zusammen mit dem Auswertungs-Nachtrag (FIRMA-Aufbauplan „Auswertung für Nicht-US-Märkte“).
+FREIGEGEBENE_MAERKTE = {"US", "XETRA", "EU"}          # KRYPTO-ETP erst nach Kostenbeleg (Nachtrag 10:57)
+
+
+def check_rows(sig: pd.DataFrame, universe: pd.DataFrame) -> list[str]:
+    err = []
+    if list(sig.columns) != COLS:
+        return [f"Spalten falsch: {list(sig.columns)}"]
+    if sig["id"].duplicated().any():
+        err.append(f"doppelte IDs: {sig.loc[sig['id'].duplicated(), 'id'].tolist()}")
+    known = set(universe["ticker"])
+    markt = dict(zip(universe["ticker"], universe["markt"])) if "markt" in universe else {}
+    status = dict(zip(universe["ticker"], universe["status"])) if "status" in universe else {}
+    for _, r in sig.iterrows():
+        p = f"{r['id']}:"
+        try:
+            pd.Timestamp(r["published_utc"])
+        except Exception:
+            err.append(f"{p} Zeit ungültig")
+        if r["direction"] not in ("long", "short"):
+            err.append(f"{p} direction {r['direction']}")
+        s, t, m, c = float(r["stop_pct"]), float(r["target_pct"]), int(r["max_days"]), int(r["conviction"])
+        if not 0.01 <= s <= 0.20:
+            err.append(f"{p} Stop {s} außerhalb 1–20 %")
+        if not 0.02 <= t <= 0.50:
+            err.append(f"{p} Ziel {t} außerhalb 2–50 %")
+        if t < 1.2 * s:
+            err.append(f"{p} Ziel < 1,2 × Stop")
+        if not 5 <= m <= 30:
+            err.append(f"{p} max_days {m} außerhalb 5–30")
+        if c not in (1, 2, 3):
+            err.append(f"{p} conviction {c}")
+        if r["category"] not in CATS:
+            err.append(f"{p} Kategorie {r['category']}")
+        if r["ticker"] not in known:
+            err.append(f"{p} Ticker {r['ticker']} nicht in desk/universe.csv (erst ins Universum aufnehmen)")
+        else:
+            if markt and markt[r["ticker"]] not in FREIGEGEBENE_MAERKTE:
+                err.append(f"{p} Markt {markt[r['ticker']]} noch nicht für Ideen freigegeben (Auswertung fehlt)")
+            if status and status[r["ticker"]] != "aktiv":
+                err.append(f"{p} {r['ticker']} hat Universum-Status „{status[r['ticker']]}“ (nur „aktiv“ erlaubt)")
+    return err
+
+
+def check_limits(sig: pd.DataFrame, universe: pd.DataFrame) -> list[str]:
+    err = []
+    sec = dict(zip(universe["ticker"], universe["sector"]))
+    sig = sig.assign(t=pd.to_datetime(sig["published_utc"], utc=True)).sort_values("t")
+    for i, r in sig.iterrows():
+        prev = sig[sig["t"] < r["t"]]
+        alive = prev[prev["t"] + pd.to_timedelta(prev["max_days"] * 1.45, unit="D") > r["t"]]
+        alive = alive[alive["direction"] == "long"]
+        if len(alive) >= 10:
+            err.append(f"{r['id']}: bereits {len(alive)} offene Ideen (max. 10)")
+        if (alive["ticker"] == r["ticker"]).any():
+            err.append(f"{r['id']}: {r['ticker']} ist bereits offen")
+        same = sum(sec.get(x) == sec.get(r["ticker"]) for x in alive["ticker"])
+        if same >= 3:
+            err.append(f"{r['id']}: Sektor {sec.get(r['ticker'])} hat schon {same} offene Ideen (max. 3)")
+    day = sig["t"].dt.tz_convert("Europe/Berlin").dt.date
+    for d, n in day.value_counts().items():
+        if n > 3:
+            err.append(f"{d}: {n} Ideen an einem Tag (max. 3)")
+    return err
+
+
+def check_append_only(path: Path) -> list[str]:
+    rel = path.resolve().relative_to(ROOT)
+    try:
+        revs = subprocess.run(["git", "-C", str(ROOT), "log", "--format=%H", "--reverse", "--", str(rel)],
+                              capture_output=True, text=True, check=True).stdout.split()
+    except Exception as e:  # kein Git verfügbar
+        return [f"Git-Prüfung nicht möglich: {e}"]
+    versions = []
+    for h in revs:
+        out = subprocess.run(["git", "-C", str(ROOT), "show", f"{h}:{rel}"], capture_output=True, text=True)
+        if out.returncode == 0:
+            versions.append((h[:8], out.stdout))
+    versions.append(("Arbeitskopie", path.read_text(encoding="utf-8")))
+    err = []
+    for (h0, a), (h1, b) in zip(versions, versions[1:]):
+        la, lb = a.strip("\n").splitlines(), b.strip("\n").splitlines()
+        if lb[: len(la)] != la:
+            err.append(f"Nur-Anhängen verletzt zwischen {h0} und {h1}")
+    return err
+
+
+FORECAST_FROM = pd.Timestamp("2026-12-05T10:30:00Z")   # KONZEPT-Nachtrag 05.12.: ab hier Prognose Pflicht
+
+
+def check_forecasts(sig: pd.DataFrame, fc: pd.DataFrame) -> list[str]:
+    err = []
+    if list(fc.columns) != ["id", "p_target"]:
+        return [f"forecasts.csv Spalten falsch: {list(fc.columns)}"]
+    unknown = set(fc["id"]) - set(sig["id"])
+    if unknown:
+        err.append(f"Prognosen ohne Idee: {sorted(unknown)}")
+    bad = fc[(fc["p_target"] < 0.05) | (fc["p_target"] > 0.95)]
+    if len(bad):
+        err.append(f"p_target außerhalb 0,05–0,95: {bad['id'].tolist()}")
+    need = sig[pd.to_datetime(sig["published_utc"], utc=True) >= FORECAST_FROM]["id"]
+    missing = sorted(set(need) - set(fc["id"]))
+    if missing:
+        err.append(f"Ideen ohne Prognose p_target: {missing}")
+    return err
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--signals", default=str(ROOT / "desk" / "signals.csv"))
+    ap.add_argument("--universe", default=str(ROOT / "desk" / "universe.csv"))
+    ap.add_argument("--no-git", action="store_true")
+    a = ap.parse_args(argv)
+    p = Path(a.signals)
+    sig = pd.read_csv(io.StringIO(p.read_text(encoding="utf-8")))
+    uni = pd.read_csv(a.universe)
+    err = check_rows(sig, uni)
+    if not err:
+        err += check_limits(sig, uni)
+    fpath = p.parent / "forecasts.csv"
+    if fpath.exists():
+        err += check_forecasts(sig, pd.read_csv(fpath))
+    spath = p.parent / "shadow.csv"
+    if spath.exists():
+        sh = pd.read_csv(spath)
+        if len(sh):
+            err += [f"Schatten {e}" for e in check_rows(sh, pd.DataFrame({"ticker": sh["ticker"]}))]
+    if not a.no_git:
+        for f in (p, fpath, spath):
+            if f.exists():
+                err += check_append_only(f)
+    if err:
+        print("COMPLIANCE: VERSTÖSSE\n- " + "\n- ".join(err))
+        return 1
+    print(f"COMPLIANCE: ok ({len(sig)} Ideen)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

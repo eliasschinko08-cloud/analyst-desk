@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analyst-Desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: research house desk, dense and calm
+   IDEA the morning note of a sell-side research desk, pinned to a stone board
+   PICTURE the market signal as a large colour field + each idea drawn as its stop–entry–target ladder
+   COLOUR stone ground, black ink, white panels, brick for risk/red, ochre for caution, moss for go
+   TYPE Schibsted Grotesk throughout, weight contrast
+   LAYOUT laptop: signal field left, key figures + ideas right; phone: signal, figures, ideas, then sections */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141210,#ece8e2);--mut:light-dark(#5d5850,#a39d94);--pan:light-dark(#ffffff,#221f1c);--line:light-dark(#d3cec6,#35312c);--brick:#c8371e;--ochre:light-dark(#c08a12,#d9a531);--moss:light-dark(#3f7a3a,#6fae63)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.pan{background:var(--pan);border:1px solid var(--line);border-radius:6px}
+.mut{color:var(--mut)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{border-bottom:2px solid var(--ink);background:var(--bg);position:sticky;top:0;z-index:5}
+.bar{display:flex;align-items:center;gap:16px;padding-block:12px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:22px;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.brand i{width:14px;height:14px;border-radius:50%;background:var(--sig,var(--mut));display:inline-block}
+.stand{font-size:13px;color:var(--mut);margin-inline-start:auto}
+nav{display:flex;gap:4px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;padding:8px 12px;border-radius:4px;font-weight:500;min-height:40px;display:flex;align-items:center}
+nav a:hover{background:var(--pan)}
+nav a[aria-current=page]{background:var(--ink);color:var(--bg)}
+</style>
+<header class="top"><div class="wrap">
+  <div class="bar"><div class="brand"><i id="dot"></i>Analyst-Desk</div><div class="stand" id="stand">Lade Daten …</div><button class="btn ghost" id="inst" hidden>Als App installieren</button></div>
+  <nav id="nav">
+    <a href="#heute">Heute</a><a href="#ideen">Ideen</a><a href="#depot">Mein Depot</a><a href="#watchlist">Watchlist</a><a href="#analysen">Analysen</a>
+    <a href="#akten">Akten</a><a href="#research">Research</a><a href="#kalender">Kalender</a><a href="#team">Team &amp; Regeln</a>
+  </nav>
+</div></header>
+
+<style>
+main{padding-block:24px 64px}
+.view{display:none}.view.on{display:block}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:stretch}
+.signal{border-radius:6px;padding:28px;color:#fff;background:var(--sigbg,#5d5850);display:flex;flex-direction:column;justify-content:space-between;min-height:340px;position:relative;overflow:hidden}
+.signal .k{font-size:15px;opacity:.9}
+.signal .v{font-size:clamp(40px,6vw,68px);padding-right:44px;font-weight:800;line-height:1;letter-spacing:-.03em;margin:10px 0 14px}
+.signal ul{margin:0;padding-left:18px;font-size:15px;line-height:1.45}
+.signal li{margin-bottom:6px}
+.ahist{display:flex;gap:4px;flex-wrap:wrap;margin-top:14px;font-size:12px;align-items:center}
+.ahist i{width:16px;height:16px;border-radius:3px;display:inline-block;border:1px solid rgba(255,255,255,.6)}
+.lamps{position:absolute;right:20px;top:20px;display:grid;gap:8px}
+.signal>div:first-of-type+div{padding-right:44px}
+.lamps b{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.18);display:block}
+.lamps b.on{background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.25)}
+.right{display:grid;gap:20px;align-content:start}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px}
+.fig1{padding:14px 16px}
+.fig1 .n{font-size:32px;font-weight:800;line-height:1.1}
+.fig1 .l{font-size:13px;color:var(--mut)}
+.sec{margin-top:28px}
+.sech{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.sech h2{font-size:26px}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.signal{min-height:280px}}
+</style>
+<main class="wrap">
+
+<section class="view" id="v-heute">
+  <div class="hero">
+    <div class="signal" id="signal">
+      <div class="lamps"><b id="l-r"></b><b id="l-y"></b><b id="l-g"></b></div>
+      <div><div class="k" id="sig-date">Markt-Ampel</div><div class="v" id="sig-v">–</div></div>
+      <ul id="sig-notes"></ul>
+      <div class="ahist" id="ahist"></div>
+    </div>
+    <div class="right">
+      <div class="figs" id="figs"></div>
+      <div class="pan" style="padding:16px 18px"><div class="sech"><h2>Offene Ideen</h2><a href="#ideen" class="mut">alle Ideen</a></div><div id="ladders"></div></div>
+    </div>
+  </div>
+
+<style>
+.lad{padding:12px 0;border-top:1px solid var(--line)}
+.lad:first-child{border-top:0}
+.lad .h{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.lad .t{font-weight:800;font-size:18px}
+.lad .meta{font-size:13px;color:var(--mut)}
+.track{position:relative;height:30px;margin:10px 0 4px;border-radius:4px;background:linear-gradient(90deg,color-mix(in srgb,var(--brick) 22%,transparent) 0 var(--e),color-mix(in srgb,var(--moss) 22%,transparent) var(--e) 100%)}
+.track .m{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.track .now{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;background:var(--ink);transform:translate(-50%,-50%);border:2px solid var(--pan)}
+.spark{height:64px;margin:8px 0 2px;position:relative}.spark svg{position:absolute;inset:0;width:100%;height:100%}
+.spark text{font-size:11px;fill:var(--mut)}
+.ticks{display:flex;justify-content:space-between;font-size:13px}
+.ticks span:nth-child(2){position:relative}
+.ask{padding:18px}
+.ask form{display:flex;gap:8px;flex-wrap:wrap}
+.ask input{flex:1 1 220px;font:16px inherit;padding:11px 12px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);min-height:44px}
+.btn{background:var(--ink);color:var(--bg);border:0;border-radius:4px;padding:0 18px;min-height:44px;font-weight:700}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}
+.chips button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:6px 12px;font-size:14px;min-height:36px}
+.log{margin-top:14px;display:grid;gap:12px}
+.msg{padding:12px 14px;border-radius:6px;border:1px solid var(--line)}
+.msg.me{background:var(--bg)}
+.msg .who{font-size:13px;font-weight:700;margin-bottom:4px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+@media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
+</style>
+  <div class="grid2 sec">
+    <div class="pan ask" id="askbox">
+      <div class="sech"><h2>Frag das Team</h2><span class="mut" style="font-size:13px">Antwort auf Basis der Desk-Unterlagen</span></div>
+      <form id="askf"><input id="q" autocomplete="off" placeholder="z. B. Was spricht gegen die ULTA-Idee?" aria-label="Frage an das Analysten-Team"><button class="btn" id="askb">Fragen</button></form>
+      <div class="chips" id="chips"></div>
+      <div class="log" id="log"></div>
+      <p class="mut" id="askoff" style="display:none;font-size:14px">Fragen an das Team gehen nur, wenn die Seite in Claude geöffnet ist.</p>
+    </div>
+    <div class="pan" style="padding:18px"><div class="sech"><h2>Watchlist</h2><a href="#watchlist" class="mut">alle Einträge</a></div><div id="wl-short"></div></div>
+  </div>
+</section>
+
+<style>
+.md{font-size:16px}
+.md h1{font-size:30px;margin:0 0 12px}.md h2{font-size:22px;margin:26px 0 8px}.md h3{font-size:18px;margin:18px 0 6px}
+.md table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}
+.md th,.md td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+.md th{border-bottom:2px solid var(--ink)}
+.md code{font-size:14px;background:var(--bg);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+.md blockquote{margin:0;padding:8px 14px;border-left:3px solid var(--brick);background:var(--bg)}
+.md p,.md li{max-width:78ch}
+.md .tw{overflow-x:auto}
+table.t{border-collapse:collapse;width:100%;font-size:15px}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+table.t th{border-bottom:2px solid var(--ink);font-size:13px}
+table.t td.r,table.t th.r{text-align:right}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.split{display:grid;grid-template-columns:minmax(200px,260px) minmax(0,1fr);gap:20px}
+.list{display:grid;gap:6px;align-content:start}
+.list button{text-align:left;border:1px solid var(--line);background:var(--pan);color:var(--ink);padding:10px 12px;border-radius:4px;min-height:44px}
+.list button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.reader{padding:20px 22px}
+.cov{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:16px}
+.cov button{border:1px solid var(--line);background:var(--pan);color:var(--ink);border-radius:4px;padding:10px;text-align:left;min-height:56px}
+.cov button b{display:block;font-size:17px}
+.cov button span{font-size:12px;color:var(--mut)}
+.cov button[aria-pressed=true]{outline:2px solid var(--ink)}
+@media(max-width:700px){.split{grid-template-columns:minmax(0,1fr)}.list{grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto}}
+@media(max-width:600px){table.t{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mut);font-size:13px;flex:none}}
+</style>
+
+<section class="view" id="v-ideen">
+  <div class="sech"><h2 style="font-size:34px">Ideen und Auswertung</h2><span class="mut" id="verdict"></span></div>
+  <div class="figs" id="figs2" style="margin-bottom:18px"></div>
+  <div class="pan" style="padding:16px 18px;margin-bottom:18px"><div class="sech"><h2>Performance</h2><span class="mut" style="font-size:13px">kumuliert, netto nach Kosten, je abgeschlossener Idee gleich gewichtet</span></div><div class="fig" id="perf" style="min-height:260px"></div><div class="dnote" id="perfnote"></div></div>
+  <div class="pan" style="padding:6px 14px"><div class="scroll"><table class="t stack" id="ideas"></table></div></div>
+  <div class="sec"><div class="sech"><h2>Schattenbuch</h2><span class="mut">verworfene Kandidaten, gleich bewertet – prüft, ob die Auswahl Wert hat</span></div>
+  <div class="pan" style="padding:6px 14px"><div class="scroll"><table class="t stack" id="shadow"></table></div></div></div>
+  <p class="mut" style="font-size:14px;margin-top:18px">Vorwärtstest, kein Handelsrat. Jede Idee steht mit Zeitstempel im Git-Verlauf, bevor der Einstiegskurs feststeht. Kosten 0,40 % je Runde (Scalable FREE). Positionsgröße: 0,75 % von 10.000 € Risiko bis zum Stop, höchstens 1.500 €.</p>
+</section>
+
+
+<style>
+.dform{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end}
+.dform label{display:grid;gap:4px;font-size:13px;color:var(--mut)}
+.dform input,.dform select,.kin{font:16px inherit;padding:9px 10px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);min-height:44px;width:100%}
+.kin{width:7.5em;min-height:38px;padding:6px 8px}
+.pos{color:var(--moss)}.neg{color:var(--brick)}
+.dnote{font-size:14px;color:var(--mut);margin:8px 0 0}
+.del{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:4px;min-height:36px;padding:0 10px}
+.del.arm{background:var(--brick);color:#fff;border-color:var(--brick)}
+.ihint{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:14px;margin-top:10px}
+</style>
+<section class="view" id="v-depot">
+  <div class="sech"><h2 style="font-size:34px">Mein Depot</h2><span class="mut" id="dstate">privat – nur du siehst diese Daten</span></div>
+  <div class="figs" id="dfigs" style="margin-bottom:18px"></div>
+  <div class="grid2">
+    <div class="pan" style="padding:18px">
+      <div class="sech"><h2>Trade eintragen</h2><span class="mut" style="font-size:13px">Kurse in € wie bei Scalable</span></div>
+      <form class="dform" id="tf">
+        <label>Depot<select id="f-depot"><option value="trading">Trading (10.000 €)</option><option value="etf">ETF-Fundament (7.000 €)</option></select></label>
+        <label>Art<select id="f-typ"><option value="kauf">Kauf</option><option value="verkauf">Verkauf</option></select></label>
+        <label>Ticker / ISIN<input id="f-ticker" required maxlength="20"></label>
+        <label>Name<input id="f-name" maxlength="60"></label>
+        <label>Datum<input id="f-datum" type="date" required></label>
+        <label>Stück<input id="f-stueck" type="number" step="any" min="0" required></label>
+        <label>Kurs je Stück (€)<input id="f-kurs" type="number" step="any" min="0" required></label>
+        <label>Gebühr (€)<input id="f-geb" type="number" step="any" min="0" value="0"></label>
+        <label>Desk-Idee<select id="f-idee"><option value="">keine</option></select></label>
+        <label style="grid-column:1/-1">Notiz<input id="f-notiz" maxlength="200"></label>
+        <button class="btn" id="f-save" style="grid-column:1/-1">Speichern</button>
+      </form>
+      <p class="dnote" id="f-msg"></p>
+      <div class="ihint" id="etfhint"><span>Fundament laut Desk-Empfehlung: <b>Vanguard FTSE All-World (Acc)</b>, ISIN IE00BK5BQT80</span><button type="button" class="btn ghost" id="etffill">übernehmen</button></div>
+    </div>
+    <div class="pan" style="padding:18px">
+      <div class="sech"><h2>Positionen</h2><span class="mut" style="font-size:13px">aktuellen €-Kurs eintragen für den Depotwert</span></div>
+      <div class="scroll"><table class="t stack" id="dpos"></table></div>
+    </div>
+  </div>
+  <div class="pan sec" style="padding:6px 14px"><div class="sech" style="padding-top:12px"><h2>Trade-Journal</h2><button type="button" class="btn ghost" id="dcopy">als CSV kopieren</button></div><div class="scroll"><table class="t stack" id="dtr"></table></div></div>
+  <div class="pan sec" style="padding:6px 14px"><div class="sech" style="padding-top:12px"><h2>Desk-Idee gegen deinen Trade</h2><span class="mut" style="font-size:13px">gleiche Idee, Ergebnis in % – zeigt, ob Ein- und Ausstieg dem Modell folgen</span></div><div class="scroll"><table class="t stack" id="dvs"></table></div></div>
+  <p class="dnote">Gespeichert in deinem privaten Bereich dieser App (nur für dich sichtbar). Desk-Kurse der Ideen sind in US-Dollar und dienen nur als Hinweis.</p>
+</section>
+
+<style>
+.wcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.wc{padding:16px 18px;display:grid;gap:8px;align-content:start}
+.wc h3{font-size:20px}
+.wc .lbl{font-size:12px;color:var(--mut)}
+.wc .txt,.cond{font-size:14px;overflow-wrap:anywhere}
+.prog{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.prog b{display:block;height:100%;background:var(--moss)}
+.cond{margin:0;padding-left:18px;font-size:14px}
+.tl{display:grid;gap:0}
+.tl .row{display:grid;grid-template-columns:minmax(92px,120px) minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+.tl .d{font-weight:800;font-size:18px;line-height:1.2}.tl .d span{display:block;font-size:13px;font-weight:400;color:var(--mut)}
+.tl .ev b{font-size:17px}
+</style>
+<section class="view" id="v-watchlist">
+  <div class="sech"><h2 style="font-size:34px">Watchlist</h2><span class="mut">Funde des Teams, die noch keine Idee sind – mit Bedingungen</span></div>
+  <div class="wcards" id="wcards"></div>
+  <details class="pan sec" style="padding:14px 18px"><summary>Volltext und Regeln der Watchlist</summary><div class="md" id="wl"></div></details>
+</section>
+<section class="view" id="v-analysen"><div class="split"><div class="list" id="jl"></div><div class="pan reader md" id="jr"></div></div></section>
+<section class="view" id="v-akten"><div class="sech"><h2 style="font-size:34px">Akten</h2><input id="csearch" class="kin" style="width:min(320px,100%);min-height:44px" placeholder="Suchen: Ticker, Name, Sektor" aria-label="Akten durchsuchen"></div><div class="cov" id="cl"></div><div class="pan reader md" id="cr"></div></section>
+<section class="view" id="v-research"><div class="split"><div class="list" id="rl"></div><div class="pan reader md" id="rr"></div></div></section>
+<section class="view" id="v-kalender">
+  <div class="sech"><h2 style="font-size:34px">Kalender</h2><span class="mut">Quartalszahlen im Universum – Werte mit Termin in der Haltedauer sind für Ideen gesperrt</span></div>
+  <div class="pan" style="padding:6px 18px"><div class="tl" id="tl"></div></div>
+  <details class="pan sec" style="padding:14px 18px"><summary>Volltext mit Quellen</summary><div class="md" id="kal"></div></details>
+</section>
+<section class="view" id="v-team"><div class="pan reader md" id="team"></div></section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/4.3.0/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.6/purify.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const md=t=>{try{const h=DOMPurify.sanitize(marked.parse(String(t||''),{mangle:false,headerIds:false}),{ADD_ATTR:['target']});return h.replace(/<table>/g,'<div class="tw"><table>').replace(/<\/table>/g,'</table></div>')}catch(e){return '<pre style="white-space:pre-wrap">'+esc(t)+'</pre>'}};
+const mdi=t=>{try{return DOMPurify.sanitize(marked.parseInline(String(t||'')))}catch(e){return esc(t)}};
+const pct=x=>x==null?'–':(x*100).toFixed(1).replace('.',',')+' %';
+const eur=x=>Math.round(x).toLocaleString('de-DE')+' €';
+let D=null;
+
+function signal(){
+  const a=(D.ampel||'').toUpperCase(), r=a.includes('ROT'), y=a.includes('GELB'), g=a.includes('GRÜN')||a.includes('GRUEN');
+  const col=r&&y?'linear-gradient(135deg,var(--brick) 0 55%,var(--ochre) 55%)':r?'var(--brick)':y?'var(--ochre)':g?'var(--moss)':'#5d5850';
+  $('#signal').style.setProperty('--sigbg',col);
+  document.documentElement.style.setProperty('--sig',r?'var(--brick)':y?'var(--ochre)':g?'var(--moss)':'var(--mut)');
+  $('#l-r').classList.toggle('on',r);$('#l-y').classList.toggle('on',y);$('#l-g').classList.toggle('on',g);
+  $('#sig-v').textContent=D.ampel||'offen';
+  $('#sig-date').textContent='Markt-Ampel · Journal '+(D.ampel_datum||'');
+  const j=(D.journals.find(x=>x.name===D.ampel_datum)||{}).text||'';
+  const sec=j.split(/\n## /)[1]||'';
+  const bullets=sec.split('\n').filter(l=>/^- /.test(l)).slice(0,3).map(l=>l.replace(/^- /,'').replace(/\*\*/g,'').slice(0,170)+(l.length>172?' …':''));
+  $('#sig-notes').innerHTML=bullets.map(b=>'<li>'+esc(b)+'</li>').join('');
+}
+
+function figs(el,full){
+  const s=D.summary||{}, open=D.signals.filter(x=>(x.eval||{}).status!=='closed').length;
+  const items=[[open,'offene Ideen'],[(s.abgeschlossen||0)+' / 40','abgeschlossen bis zum Urteil'],[D.btc||'–','Bitcoin-Bedingungen'],[wlRows().length,'auf der Watchlist']];
+  if(full&&s.pf!=null)items.push([String(s.pf.toFixed(2)).replace('.',','),'Profit-Faktor netto']);
+  $(el).innerHTML=items.map(([n,l])=>'<div class="pan fig1"><div class="n num">'+esc(n)+'</div><div class="l">'+esc(l)+'</div></div>').join('');
+}
+
+function ladders(){
+  const open=D.signals.filter(x=>(x.eval||{}).status!=='closed');
+  if(!open.length){$('#ladders').innerHTML='<p class="mut">Keine offene Idee.</p>';return}
+  $('#ladders').innerHTML=open.map(s=>{
+    const st=+s.stop_pct, tg=+s.target_pct, span=st+tg, e=(st/span*100).toFixed(1);
+    let now='', note='Einstieg zur US-Eröffnung am nächsten Handelstag nach Veröffentlichung';
+    const ev=s.eval||{};
+    if(ev.entry)note='eröffnet '+ev.entry;
+    if(s.last&&ev.entry){note+=' · zuletzt '+s.last.close.toFixed(2).replace('.',',')+' $ ('+s.last.date+')'}
+    return '<div class="lad"><div class="h"><div><span class="t">'+esc(s.ticker)+'</span> <span class="mut">'+esc(s.name)+'</span></div>'+
+      '<div class="meta num">'+eur(s.position_eur)+' · Überzeugung '+esc(s.conviction)+'/3'+(s.p_target!=null?' · P(Ziel) '+pct(s.p_target):'')+'</div></div>'+
+      '<div class="track" style="--e:'+e+'%"><div class="m" style="left:'+e+'%"></div>'+now+'</div>'+
+      '<div class="ticks num"><span>Stop −'+pct(st)+'</span><span>Einstieg</span><span>Ziel +'+pct(tg)+'</span></div>'+
+      '<div class="meta" style="margin-top:6px">'+esc(note)+' · max. '+esc(s.max_days)+' Handelstage</div>'+
+      '<div style="font-size:15px;margin-top:6px">'+esc(s.thesis)+'</div>'+
+      '<div class="spark" data-t="'+esc(s.ticker)+'" data-id="'+esc(s.id)+'"></div>'+
+      '<button type="button" class="btn ghost buyidea" data-id="'+esc(s.id)+'" style="margin-top:6px;min-height:38px">Gekauft? Im Depot eintragen</button></div>';
+  }).join('');
+}
+
+function wlRows(){
+  return (D.watchlist||'').split('\n').filter(l=>/^\| \*\*/.test(l)).map(l=>l.split('|').slice(1,-1).map(c=>c.trim()));
+}
+function wlShort(){
+  const rows=wlRows();
+  $('#wl-short').innerHTML=rows.length?'<table class="t"><thead><tr><th>Wert</th><th>Bedingung / Stand</th></tr></thead><tbody>'+rows.map(r=>
+    '<tr><td>'+mdi(r[0])+'<div class="mut" style="font-size:12px">'+esc((r[1]||'').slice(0,10))+'</div></td><td style="font-size:14px">'+mdi((r[4]||r[3]||'').slice(0,220))+'</td></tr>').join('')+'</tbody></table>':'<p class="mut">Leer.</p>';
+}
+
+function ideas(){
+  const st={closed:'abgeschlossen',open:'läuft',no_data:'wartet auf Einstieg'};
+  const head='<thead><tr><th>Idee</th><th>Status</th><th class="r">Stop</th><th class="r">Ziel</th><th class="r">Tage</th><th class="r">Position</th><th class="r">P(Ziel)</th><th class="r">Ergebnis</th><th class="r">vs. S&amp;P</th></tr></thead>';
+  const row=s=>{const ev=s.eval||{};return '<tr><td><b>'+esc(s.ticker)+'</b> <span class="mut">'+esc(s.name)+'</span><div class="mut" style="font-size:13px">'+esc(s.id)+' · '+esc(s.category)+'</div><div style="font-size:14px;max-width:46ch">'+esc(s.thesis)+'</div></td>'+
+    '<td><span class="tag">'+esc(st[ev.status]||ev.status||'–')+'</span>'+(ev.reason?'<div class="mut" style="font-size:13px">'+esc(ev.reason)+'</div>':'')+'</td>'+
+    '<td class="r num">−'+pct(+s.stop_pct)+'</td><td class="r num">+'+pct(+s.target_pct)+'</td><td class="r num">'+esc(s.max_days)+'</td><td class="r num">'+eur(s.position_eur||0)+'</td><td class="r num">'+(s.p_target!=null?pct(s.p_target):'–')+'</td>'+
+    '<td class="r num">'+(ev.net!=null?pct(ev.net):'–')+'</td><td class="r num">'+(ev.excess!=null?pct(ev.excess):'–')+'</td></tr>'};
+  $('#ideas').innerHTML=head+'<tbody>'+D.signals.slice().reverse().map(row).join('')+'</tbody>';
+  $('#shadow').innerHTML=D.shadow.length?head.replace('<th class="r">Position</th>','').replace('<th class="r">P(Ziel)</th>','')+'<tbody>'+D.shadow.slice().reverse().map(s=>row(s).replace(/<td class="r num">[^<]*€<\/td><td class="r num">[^<]*<\/td>/,'')).join('')+'</tbody>':'<tbody><tr><td class="mut">Noch keine verworfenen Kandidaten eingetragen.</td></tr></tbody>';
+  $('#verdict').textContent=D.verdict||'';
+  figs('#figs2',true);
+}
+
+function reader(listSel,readSel,items,key,label){
+  const list=$(listSel);
+  list.innerHTML=items.map((it,i)=>'<button data-i="'+i+'" aria-pressed="'+(i===0)+'">'+esc(label(it))+'</button>').join('');
+  const show=i=>{$(readSel).innerHTML=md(items[i]?items[i].text:'Noch nichts vorhanden.');list.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i))};
+  list.onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)};
+  show(0);
+}
+
+function covers(){
+  const u=Object.fromEntries((D.universe||[]).map(x=>[x.ticker,x]));
+  const items=D.coverage;
+  $('#cl').innerHTML=items.map((c,i)=>{const x=u[c.ticker]||{};return '<button data-i="'+i+'" aria-pressed="'+(i===0)+'"><b>'+esc(c.ticker)+'</b><span>'+esc(x.name||'')+' · '+esc(x.sector||'')+'</span></button>'}).join('');
+  const show=i=>{$('#cr').innerHTML=md(items[i]?items[i].text:'Noch keine Akte.');$('#cl').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i))};
+  $('#cl').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)};
+  show(0);
+  $('#csearch').oninput=e=>{const q=e.target.value.trim().toLowerCase();$('#cl').querySelectorAll('button').forEach(b=>{b.style.display=!q||b.textContent.toLowerCase().includes(q)?'':'none'})};
+}
+
+function team(){
+  const f=D.firma||'', k=D.konzept||'';
+  const part=(t,from,to)=>{const a=t.indexOf(from);if(a<0)return '';const b=to?t.indexOf(to,a+1):-1;return t.slice(a,b>0?b:undefined)};
+  $('#team').innerHTML=md('# Das Team hinter dem Desk\n\n'+part(f,'## 1.','## 3.')+'\n'+part(k,'## Annahme-Regel','## Datenquellen')+'\n'+part(k,'## Nachtrag 05.12.2026 10:40')+'\n\n'+part(f,'## 5.'));
+}
+
+const views=['heute','ideen','depot','watchlist','analysen','akten','research','kalender','team'];
+function route(){
+  const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'heute';
+  views.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
+  document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v)&&a.setAttribute('aria-current','page'));
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+
+function render(){
+  $('#stand').textContent='Stand '+D.stand;
+  signal();figs('#figs',false);ladders();wlShort();ideas();
+  $('#wl').innerHTML=md(D.watchlist);$('#kal').innerHTML=md(D.kalender);
+  reader('#jl','#jr',D.journals,'name',j=>j.name.replace('_',' · '));
+  reader('#rl','#rr',D.research,'name',r=>r.name==='README'?'Überblick & Checkliste':r.name);
+  covers();team();ahist();sparks();perf();wcards();timeline();initDepot();
+}
+
+
+/* Ampel-Verlauf */
+function ahist(){
+  const col=a=>{a=(a||'').toUpperCase();return a.includes('ROT')&&a.includes('GELB')?'linear-gradient(135deg,var(--brick) 50%,var(--ochre) 50%)':a.includes('ROT')?'var(--brick)':a.includes('GELB')?'var(--ochre)':a.includes('GR')?'var(--moss)':'#888'};
+  const h=(D.ampel_hist||[]).slice(-20);
+  $('#ahist').innerHTML=h.length?'<span style="opacity:.9">Verlauf</span>'+h.map(x=>'<i title="'+esc(x.datum+': '+x.ampel)+'" style="background:'+col(x.ampel)+'"></i>').join(''):'';
+}
+
+/* Mini-Charts: Kurs seit Veröffentlichung mit Einstieg, Stop, Ziel */
+function sparks(){
+  document.querySelectorAll('.spark').forEach(box=>{
+    const s=D.signals.find(x=>x.id===box.dataset.id), ser=(D.series||{})[box.dataset.t];
+    const ev=(s&&s.eval)||{};
+    if(!ser||!ser.length||!ev.entry){box.style.display='none';return}
+    const i0=Math.max(0,ser.findIndex(r=>r[0]>=ev.entry)-10), pts=ser.slice(i0);
+    const ei=pts.findIndex(r=>r[0]>=ev.entry); if(ei<0){box.style.display='none';return}
+    const e=pts[ei][1], st=e*(1-s.stop_pct), tg=e*(1+s.target_pct);
+    const draw=()=>{const W=box.clientWidth,H=box.clientHeight;if(!W)return;
+      const vals=pts.map(r=>r[2]).concat([st,tg]),lo=Math.min(...vals),hi=Math.max(...vals);
+      const x=i=>8+i*(W-60)/Math.max(1,pts.length-1), y=v=>4+(hi-v)/(hi-lo||1)*(H-8);
+      const line=(v,c,l)=>'<line x1="8" x2="'+(W-52)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="'+c+'" stroke-dasharray="3 3"/><text x="'+(W-48)+'" y="'+(y(v)+4)+'">'+l+'</text>';
+      box.innerHTML='<svg>'+line(tg,'var(--moss)','Ziel')+line(e,'var(--mut)','Einstieg')+line(st,'var(--brick)','Stop')+
+        '<polyline fill="none" stroke="var(--ink)" stroke-width="2" points="'+pts.map((r,i)=>x(i)+','+y(r[2])).join(' ')+'"/>'+
+        '<circle cx="'+x(ei)+'" cy="'+y(e)+'" r="4" fill="var(--ink)"/></svg>'};
+    draw(); new ResizeObserver(draw).observe(box);
+  });
+}
+
+
+/* Performance: kumulierte Netto-Rendite der abgeschlossenen Ideen, SPY und Schattenbuch */
+function perf(){
+  const box=$('#perf'), cl=D.signals.filter(s=>(s.eval||{}).status==='closed').sort((a,b)=>String(a.eval.exit).localeCompare(String(b.eval.exit)));
+  const sh=(D.shadow||[]).filter(s=>(s.eval||{}).status==='closed').sort((a,b)=>String(a.eval.exit).localeCompare(String(b.eval.exit)));
+  if(!cl.length){box.style.minHeight='0';box.innerHTML='';$('#perfnote').textContent='Erscheint, sobald die erste Idee abgeschlossen ist (Stop, Ziel oder Zeitablauf). Bis dahin: 0 von 40 bis zum Urteil.';return}
+  const cum=a=>{let v=0;return a.map(x=>v+=+x)};
+  const ser=[['Desk-Ideen',cum(cl.map(s=>s.eval.net)),'var(--ink)'],['S&P 500 gleiche Zeiträume',cum(cl.map(s=>s.eval.spy||0)),'var(--mut)']];
+  if(sh.length)ser.push(['Schattenbuch',cum(sh.map(s=>s.eval.net)),'var(--brick)']);
+  const draw=()=>{const W=box.clientWidth,H=box.clientHeight;if(!W)return;const all=ser.flatMap(x=>x[1]).concat([0]),lo=Math.min(...all),hi=Math.max(...all),n=Math.max(...ser.map(x=>x[1].length));
+    const L=44,R=150,x=i=>L+i*(W-L-R)/Math.max(1,n-1),y=v=>10+(hi-v)/(hi-lo||1)*(H-34);
+    let g='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(0)+'" y2="'+y(0)+'" stroke="var(--line)"/><text x="4" y="'+(y(0)+4)+'" font-size="12" fill="var(--mut)">0 %</text><text x="4" y="'+(y(hi)+4)+'" font-size="12" fill="var(--mut)">'+(hi*100).toFixed(1)+' %</text>';
+    ser.forEach(([l,v,c])=>{g+='<polyline fill="none" stroke="'+c+'" stroke-width="'+(c==='var(--ink)'?3:2)+'" points="'+v.map((p,i)=>x(i)+','+y(p)).join(' ')+'"/><text x="'+(x(v.length-1)+8)+'" y="'+(y(v[v.length-1])+4)+'" font-size="13" fill="'+c+'">'+esc(l)+'</text>'});
+    box.innerHTML='<svg>'+g+'</svg>'};
+  draw();new ResizeObserver(draw).observe(box);
+  $('#perfnote').textContent=cl.length+' abgeschlossene Ideen · Summe netto '+pct(cl.reduce((a,s)=>a+s.eval.net,0))+' · S&P 500 '+pct(cl.reduce((a,s)=>a+(s.eval.spy||0),0));
+}
+/* Desk-Idee gegen eigenen Trade (aus dem privaten Depot) */
+function deskVsMine(){
+  const by={};TR.filter(t=>t.idee).forEach(t=>{(by[t.idee]=by[t.idee]||[]).push(t)});
+  const rows=Object.entries(by).map(([id,ts])=>{const s=D.signals.find(x=>x.id===id)||{},ev=s.eval||{};
+    let bq=0,bc=0,sq=0,sv=0;ts.forEach(t=>{if(t.typ==='kauf'){bq+=+t.stueck;bc+=t.stueck*t.kurs+(+t.gebuehr||0)}else{sq+=+t.stueck;sv+=t.stueck*t.kurs-(+t.gebuehr||0)}});
+    const mine=sq>0&&bq>0?(sv/sq)/(bc/bq)-1:null;
+    return '<tr><td><b>'+esc(s.ticker||id)+'</b> <span class="mut">'+esc(id)+'</span></td><td>'+esc(ev.status==='closed'?'abgeschlossen ('+ev.reason+')':'offen')+'</td><td class="r num">'+(ev.net!=null?pct(ev.net):'–')+'</td><td class="r num">'+(mine!=null?pct(mine):(sq?'–':'noch offen'))+'</td><td class="r num">'+(mine!=null&&ev.net!=null?pct(mine-ev.net):'–')+'</td></tr>'});
+  $('#dvs').innerHTML='<thead><tr><th>Idee</th><th>Desk-Status</th><th class="r">Desk netto</th><th class="r">Dein Ergebnis</th><th class="r">Abweichung</th></tr></thead><tbody>'+(rows.join('')||'<tr><td class="mut" colspan="5">Noch kein Trade mit Desk-Idee verknüpft. Nutze „Gekauft? Im Depot eintragen“ an einer Idee.</td></tr>')+'</tbody>';
+}
+
+
+/* Watchlist als Karten */
+function wcards(){
+  const rows=wlRows();
+  $('#wcards').innerHTML=rows.length?rows.map(r=>{
+    const [wert,auf,grund,bed,stand,ab]=r;
+    const m=String(stand||'').match(/(\d)\s*\/\s*(\d)/), prog=m?'<div class="prog"><b style="width:'+(m[1]/m[2]*100)+'%"></b></div><div class="lbl">'+m[1]+' von '+m[2]+' Bedingungen erfüllt</div>':'';
+    const parts=String(bed||'').split(/\s(?=\d\)\s)/).filter(Boolean);
+    const conds=parts.length>1?'<ol class="cond">'+parts.map(c=>'<li>'+mdi(c.replace(/^\d\)\s*/,''))+'</li>').join('')+'</ol>':'<div class="txt">'+mdi(bed)+'</div>';
+    return '<div class="pan wc"><h3>'+mdi(wert)+'</h3><div class="lbl">aufgenommen '+esc(auf)+(ab?' · läuft ab: '+esc(ab):'')+'</div><div class="txt">'+mdi(grund)+'</div><div class="lbl">Bedingungen für eine Idee</div>'+conds+prog+(stand&&!m?'<div class="lbl">Stand</div><div class="txt">'+mdi(stand)+'</div>':(stand?'<div class="txt">'+mdi(stand)+'</div>':''))+'</div>'}).join(''):'<p class="mut">Die Watchlist ist leer.</p>';
+}
+/* Kalender als Zeitleiste */
+function timeline(){
+  const rows=(D.kalender||'').split('\n').filter(l=>/^\|\s*(Mo|Di|Mi|Do|Fr|Sa|So|≈)/.test(l)).map(l=>l.split('|').slice(1,-1).map(c=>c.trim()));
+  $('#tl').innerHTML=rows.length?rows.map(([d,z,t,e,st])=>{const dm=d.match(/^(≈\s*)?(\S+)\s+(.*)$/);return '<div class="row"><div class="d">'+esc(dm?dm[3]:d)+'<span>'+esc(dm?(dm[1]||'')+dm[2]:'')+'</span></div><div class="ev"><b>'+esc(t)+'</b> · '+esc(e)+'<div class="mut" style="font-size:14px">'+esc(z)+' · '+mdi(st)+'</div></div></div>'}).join(''):'<p class="mut">Keine Termine.</p>';
+}
+
+/* Mein Depot: privater Bereich in der App-Datenbank */
+let DBX=null,UID=null,TR=[],KURSE={},dirtyArm=null;
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fmt=(x,d=2)=>x==null||isNaN(x)?'–':x.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d});
+const BUDGET={trading:10000,etf:7000};
+function positions(){
+  const P={};
+  TR.slice().sort((a,b)=>(a.datum+a.id).localeCompare(b.datum+b.id)).forEach(t=>{
+    const k=t.depot+'|'+t.ticker, p=P[k]||(P[k]={depot:t.depot,ticker:t.ticker,name:t.name||'',qty:0,cost:0,real:0,fees:0});
+    const n=+t.stueck||0,kv=+t.kurs||0,g=+t.gebuehr||0; p.fees+=g; if(t.name)p.name=t.name;
+    if(t.typ==='kauf'){p.qty+=n;p.cost+=n*kv+g}else{const avg=p.qty?p.cost/p.qty:0,m=Math.min(n,p.qty);p.real+=m*kv-g-avg*m;p.cost-=avg*m;p.qty-=m}
+  });
+  return Object.values(P);
+}
+function renderDepot(){
+  const P=positions();
+  const sum=dep=>{let inv=0,val=0,real=0,miss=0;P.filter(p=>p.depot===dep).forEach(p=>{inv+=p.cost;real+=p.real;const k=KURSE[p.ticker];if(p.qty>1e-9){if(k)val+=p.qty*k;else{val+=p.cost;miss++}}});return{inv,val,real,miss,cash:BUDGET[dep]-inv+real}};
+  const a=sum('trading'),b=sum('etf');
+  const f=[[fmt(a.val+a.cash,0)+' €','Trading-Depot gesamt (Start 10.000 €)'],[(a.val-a.inv+a.real>=0?'+':'')+fmt(a.val-a.inv+a.real,0)+' €','Trading Gewinn/Verlust'],[fmt(b.val+b.cash,0)+' €','ETF-Fundament gesamt (Start 7.000 €)'],[TR.length,'Trades im Journal']];
+  $('#dfigs').innerHTML=f.map(([n,l])=>'<div class="pan fig1"><div class="n num">'+esc(n)+'</div><div class="l">'+esc(l)+'</div></div>').join('');
+  const open=P.filter(p=>p.qty>1e-9);
+  $('#dpos').innerHTML='<thead><tr><th>Wert</th><th class="r">Stück</th><th class="r">Einstand</th><th class="r">Kurs €</th><th class="r">Wert</th><th class="r">+/−</th></tr></thead><tbody>'+
+    (open.length?open.map(p=>{const k=KURSE[p.ticker],v=k?p.qty*k:null,pl=v==null?null:v-p.cost;return '<tr><td><b>'+esc(p.ticker)+'</b> <span class="mut">'+esc(p.name)+'</span><div class="mut" style="font-size:12px">'+(p.depot==='etf'?'ETF-Fundament':'Trading')+'</div></td><td class="r num">'+fmt(p.qty,p.qty%1?3:0)+'</td><td class="r num">'+fmt(p.cost/p.qty)+'</td><td class="r"><input class="kin" type="number" step="any" min="0" data-k="'+esc(p.ticker)+'" value="'+(k||'')+'" aria-label="aktueller Kurs '+esc(p.ticker)+'"></td><td class="r num">'+(v==null?'–':fmt(v,0)+' €')+'</td><td class="r num '+(pl==null?'':pl>=0?'pos':'neg')+'">'+(pl==null?'–':(pl>=0?'+':'')+fmt(pl,0)+' €')+'</td></tr>'}).join(''):'<tr><td class="mut" colspan="6">Noch keine offene Position.</td></tr>')+'</tbody>';
+  $('#dtr').innerHTML='<thead><tr><th>Datum</th><th>Depot</th><th>Art</th><th>Wert</th><th class="r">Stück</th><th class="r">Kurs €</th><th class="r">Gebühr</th><th>Idee / Notiz</th><th></th></tr></thead><tbody>'+
+    (TR.length?TR.slice().sort((x,y)=>(y.datum+y.id).localeCompare(x.datum+x.id)).map(t=>'<tr><td class="num">'+esc(t.datum)+'</td><td>'+(t.depot==='etf'?'ETF':'Trading')+'</td><td>'+(t.typ==='kauf'?'Kauf':'Verkauf')+'</td><td><b>'+esc(t.ticker)+'</b> '+esc(t.name||'')+'</td><td class="r num">'+fmt(+t.stueck,(+t.stueck)%1?3:0)+'</td><td class="r num">'+fmt(+t.kurs)+'</td><td class="r num">'+fmt(+t.gebuehr)+'</td><td style="font-size:14px">'+esc(t.idee||'')+(t.notiz?' · '+esc(t.notiz):'')+'</td><td><button type="button" class="del" data-del="'+esc(t.id)+'">löschen</button></td></tr>').join(''):'<tr><td class="mut" colspan="9">Noch keine Trades. Trage deinen ersten Kauf links ein.</td></tr>')+'</tbody>';
+  deskVsMine();
+  const miss=a.miss+b.miss; $('#dstate').textContent=miss?'privat – für '+miss+' Position(en) fehlt der aktuelle Kurs (bis dahin zum Einstand gerechnet)':'privat – nur du siehst diese Daten';
+}
+function depotOff(msg){$('#tf').querySelectorAll('input,select,button').forEach(x=>x.disabled=true);$('#f-msg').textContent=msg}
+async function initDepot(){
+  $('#f-datum').value=today();
+  $('#f-idee').innerHTML='<option value="">keine</option>'+D.signals.map(s=>'<option value="'+esc(s.id)+'">'+esc(s.id+' '+s.ticker)+'</option>').join('');
+  renderDepot();
+  const use=n=>window.claude?.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
+  const [db,user]=await Promise.all([use('db'),use('user')]);
+  const id=user?await user.id().catch(()=>null):null;
+  if(!db||!id){depotOff('Das Depot funktioniert, wenn die App in Claude geöffnet und du angemeldet bist.');return}
+  DBX=db;UID=id;
+  const timer=setTimeout(()=>{$('#f-msg').textContent='Depot-Daten sind noch nicht erreichbar …'},10000);
+  db.collection('data/users/'+id).onSnapshot(snap=>{
+    if(!snap.metadata.fromCache){clearTimeout(timer);if($('#f-msg').textContent.startsWith('Depot-Daten'))$('#f-msg').textContent=''}
+    TR=[];KURSE={};snap.docs.forEach(d=>{const x=d.data()||{};if(d.id==='kurse')KURSE=Object.assign({},x.k||{});else if(x.typ)TR.push(Object.assign({id:d.id},x))});renderDepot();
+  },e=>{clearTimeout(timer);depotOff(e&&e.code==='quota_exceeded'?'Speicher voll – bitte alte Trades löschen.':'Depot-Daten nicht erreichbar.')});
+}
+$('#tf').addEventListener('submit',async e=>{
+  e.preventDefault(); if(!DBX)return;
+  const v=id=>$(id).value.trim();
+  const t={typ:v('#f-typ'),depot:v('#f-depot'),ticker:v('#f-ticker').toUpperCase(),name:v('#f-name'),datum:v('#f-datum'),stueck:+v('#f-stueck'),kurs:+v('#f-kurs'),gebuehr:+(v('#f-geb')||0),idee:v('#f-idee'),notiz:v('#f-notiz'),erfasst:new Date().toISOString()};
+  if(!t.ticker||!(t.stueck>0)||!(t.kurs>0)){$('#f-msg').textContent='Bitte Ticker, Stück und Kurs angeben.';return}
+  $('#f-save').disabled=true;
+  try{await DBX.collection('data/users/'+UID).doc('t-'+Date.now()).set(t);$('#f-msg').textContent='Gespeichert: '+t.ticker+' '+(t.typ==='kauf'?'Kauf':'Verkauf');['#f-ticker','#f-name','#f-stueck','#f-kurs','#f-notiz'].forEach(x=>$(x).value='');$('#f-idee').value=''}
+  catch(err){$('#f-msg').textContent=err&&err.code==='invalid_argument'?'Speichern nicht erlaubt (nur lesen).':'Speichern fehlgeschlagen – bitte erneut versuchen.'}
+  $('#f-save').disabled=false;
+});
+let kTimer=null;
+$('#dpos').addEventListener('input',e=>{const i=e.target.closest('.kin');if(!i||!DBX)return;const k=i.dataset.k,v=+i.value;if(v>0)KURSE[k]=v;else delete KURSE[k];clearTimeout(kTimer);kTimer=setTimeout(()=>{DBX.collection('data/users/'+UID).doc('kurse').set({k:Object.assign({},KURSE),stand:new Date().toISOString()}).catch(()=>{});},900)});
+$('#dpos').addEventListener('change',()=>renderDepot());
+$('#dtr').addEventListener('click',async e=>{const b=e.target.closest('[data-del]');if(!b||!DBX)return;
+  if(dirtyArm!==b.dataset.del){dirtyArm=b.dataset.del;document.querySelectorAll('.del.arm').forEach(x=>{x.classList.remove('arm');x.textContent='löschen'});b.classList.add('arm');b.textContent='wirklich löschen?';return}
+  dirtyArm=null;b.disabled=true;try{await DBX.collection('data/users/'+UID).doc(b.dataset.del).delete()}catch(err){b.disabled=false}});
+$('#dcopy').addEventListener('click',async()=>{const h='datum;depot;art;ticker;name;stueck;kurs_eur;gebuehr;idee;notiz';
+  const rows=TR.map(t=>[t.datum,t.depot,t.typ,t.ticker,t.name,t.stueck,t.kurs,t.gebuehr,t.idee,t.notiz].map(x=>String(x??'').replace(/;/g,',')).join(';'));
+  try{await navigator.clipboard.writeText([h].concat(rows).join('\n'));$('#dcopy').textContent='kopiert'}catch(e){$('#dcopy').textContent='Kopieren nicht möglich'}});
+$('#etffill').addEventListener('click',()=>{$('#f-depot').value='etf';$('#f-typ').value='kauf';$('#f-ticker').value='IE00BK5BQT80';$('#f-name').value='Vanguard FTSE All-World Acc';$('#f-geb').value='0';$('#f-stueck').focus()});
+document.addEventListener('click',e=>{const b=e.target.closest('.buyidea');if(!b)return;const s=D.signals.find(x=>x.id===b.dataset.id);if(!s)return;
+  location.hash='#depot';$('#f-depot').value='trading';$('#f-typ').value='kauf';$('#f-ticker').value=s.ticker;$('#f-name').value=s.name;$('#f-idee').value=s.id;$('#f-geb').value='0.99';
+  $('#f-msg').textContent='Vorschlag laut Desk-Regel: Positionsgröße ≈ '+Math.round(s.position_eur)+' € (Stop −'+(s.stop_pct*100).toFixed(1).replace('.',',')+' %). Stück und €-Kurs aus deiner Scalable-Abrechnung eintragen.';setTimeout(()=>$('#f-stueck').focus(),50)});
+
+/* Frag das Team: Claude mit den Desk-Unterlagen als Grundlage */
+const chips=['Wie ist die Marktlage heute?','Was spricht gegen die offenen Ideen?','Wann wird Bitcoin interessant?','Was steht diese Woche an?'];
+$('#chips').innerHTML=chips.map(c=>'<button type="button">'+esc(c)+'</button>').join('');
+let hist=[], busy=false;
+function ctx(){
+  const j=D.journals.slice(0,2).map(x=>'### Journal '+x.name+'\n'+x.text.slice(0,9000)).join('\n\n');
+  const ideasTxt=D.signals.map(s=>[s.id,s.ticker,s.name,'Stop -'+pct(+s.stop_pct),'Ziel +'+pct(+s.target_pct),s.max_days+' Tage','Status '+((s.eval||{}).status||'')].join(' | ')+'\n  These: '+s.thesis).join('\n');
+  return 'Du bist das Analysten-Team des Analyst-Desk (Makro, Earnings, Sektoren, Flows, Technik, Risiko). Antworte auf Deutsch, knapp und präzise, wie ein professionelles Research-Team. '+
+    'Stütze dich NUR auf die Unterlagen unten; was dort nicht steht, sagst du offen ("liegt dem Desk nicht vor") statt es zu erfinden. Nenne Zahlen mit Datum. '+
+    'Gib keine Kauf-/Verkaufsaufforderung: Ideen sind ein Vorwärtstest, Ausführung entscheidet der Nutzer. Stand der Unterlagen: '+D.stand+'.\n\n'+
+    '## Offene/alle Ideen\n'+ideasTxt+'\n\n## Watchlist\n'+(D.watchlist||'').slice(0,7000)+'\n\n## Kalender\n'+(D.kalender||'').slice(0,4000)+'\n\n## Journale\n'+j;
+}
+function addMsg(who,cls){const d=document.createElement('div');d.className='msg '+cls;d.innerHTML='<div class="who">'+esc(who)+'</div><div class="md body"></div>';$('#log').prepend(d);return d.querySelector('.body')}
+async function ask(q){
+  if(busy||!q.trim())return;
+  const sample=await (window.claude?.use?window.claude.use('sample').catch(()=>null):null);
+  if(!sample){$('#askoff').style.display='block';return}
+  busy=true;$('#askb').disabled=true;
+  addMsg('Du','me').textContent=q;
+  const out=addMsg('Analysten-Team','team');out.textContent='Das Team schaut in die Unterlagen …';
+  const msgs=hist.length?hist.concat([{role:'user',content:q}]):[{role:'user',content:ctx()+'\n\n## Frage\n'+q}];
+  try{
+    const r=await sample(msgs,{cache:false,onText:({text})=>{out.innerHTML=md(text)}});
+    out.innerHTML=md(r.text);hist=msgs.concat([{role:'assistant',content:r.text}]).slice(-9);
+    if(hist[0].role!=='user')hist.shift();
+  }catch(e){out.textContent=e&&e.code==='rate_limited'?'Gerade zu viele Anfragen – bitte gleich noch einmal.':e&&e.code==='not_granted'?'Fragen an das Team wurden nicht freigegeben.':'Die Antwort kam nicht zustande.'}
+  busy=false;$('#askb').disabled=false;
+}
+$('#askf').addEventListener('submit',e=>{e.preventDefault();const q=$('#q').value;$('#q').value='';ask(q)});
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ask(b.textContent)});
+
+(async()=>{try{const dt=window.claude?.use?await window.claude.use('desktop'):null;const ins=dt&&dt.install;if(!ins)return;const st=await ins.state();const b=$('#inst');
+  if(st==='available'){b.hidden=false;b.onclick=()=>ins.request().catch(()=>{})}else if(st==='installed'&&ins.open){b.hidden=false;b.textContent='In der App öffnen';b.onclick=()=>ins.open()}}catch(e){}})();
+route();
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;render()}).catch(()=>{$('#stand').textContent='Daten konnten nicht geladen werden.'});
+}
+</script>
+</body>
+</html>

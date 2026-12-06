@@ -1,0 +1,32 @@
+# Earnings-Kalender des Universums (nächste 6 Wochen) · Stand 2026-12-06
+
+Pflege: Aufbau-Sitzung; Tages-/Abendsitzung ergänzen. **Status:** bestätigt = Unternehmensmeldung/IR; sekundär = Datenanbieter/Presse,
+vor einer Idee bestätigen. Bedeutung für den Desk: Werte mit Termin innerhalb der Haltedauer sind für Ideen gesperrt (KONZEPT,
+Risiko-Freigabe); nach dem Termin Kandidat für die Earnings-Analyse. US-Abgleich 06.12. per Alpha Vantage EARNINGS_CALENDAR (horizon=3month, Abruf 06.12.; die Antwort enthielt nur 995 Zeilen –
+vermutlich gekürzt, daher keine Garantie für Vollständigkeit). **AV-Termine und AV-Konsens sind Sekundärdaten:** am 06.12. lag AV
+bei GS zwei Tage daneben (21.01. statt bestätigt 19.01.) und beim ADBE-Konsens falsch (5,11 $ statt non-GAAP ≈ 6,32 $) – vor jeder Idee
+beim Unternehmen bestätigen.
+
+| Datum | Zeit | Ticker | Ereignis | Status | Quelle |
+|---|---|---|---|---|---|
+| Di 08.12.2026 | nach US-Schluss, Call 16:30 ET | LULU | Q3 GJ26 | bestätigt | [Business Wire via Finviz 24.11.](https://finviz.com/news/426616/lululemon-athletica-inc-announces-third-quarter-fiscal-2026-earnings-conference-call) |
+| Mi 09.12.2026 | nach US-Schluss, Call 14:00 PT | ADBE | Q4/GJ26 | bestätigt | [Business Wire via Finviz 30.11.](https://finviz.com/news/428037/adobe-to-announce-q4-fy2026-earnings-results-on-dec-9-2026) |
+| Mi 09.12.2026 | nach US-Schluss, Call 17:00 ET | AVGO | Q4/GJ26 | bestätigt | [Broadcom IR](https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announce-fourth-quarter-and-fiscal-year-2026) |
+| Do 10.12.2026 | nach US-Schluss, Call 14:00 PT | COST | Q1 GJ27 | sekundär | [ifyouspent](https://news.ifyouspent.com/en/news/costco-earnings-what-to-watch-december-2026) |
+| ≈ 10.–14.12.2026 | – | ORCL | Q2 GJ27 | unbestätigt (10.12. / 14.12.; AV 06.12.: Mo 14.12. nach Schluss) | [financecalendar](https://www.financecalendar.com/event/orcl-earnings-december-2026/), [Fool](https://fool.com/investing/2026/11/23/why-oracle-stock-is-rising) |
+| Do 17.12.2026 | nach US-Schluss, Call 14:30 MT | MU | Q1 GJ27 | bestätigt | [Micron IR](https://investors.micron.com/news/press-release/2026/Micron-Technology-to-Report-Fiscal-First-Quarter-Results-on-December-17-2026/default.aspx) |
+| Do 17.12.2026 | ≈ 13:15 PT, Call 14:00 PT | NKE | Q2 GJ27 | bestätigt | [Nike via Finviz](https://finviz.com/news/425890/nike-inc-announces-second-quarter-fiscal-2027-earnings-and-conference-call) |
+| Do 14.01.2027 | vorbörslich ≈ 06:45 ET, Call 08:30 ET | JPM | Q4 2026 | bestätigt | [JPM IR 21.05.2025](https://www.jpmorganchase.com/ir/news/2025/jpmc-announces-conference-calls-to-review-first-quarter-second-quarter-third-quarter-and-fourth-quarter-2026-earnings) |
+| Fr 15.01.2027 | vorbörslich ≈ 06:45 ET, Call 08:30 ET | BAC | Q4 2026 | bestätigt | [BofA-Mitteilung 19.03.2026 (Abdruck)](https://investingnews.com/bank-of-america-announces-fourth-quarter-2026-and-quarterly-2027-financial-reporting-dates/) |
+| Di 19.01.2027 | vorbörslich ≈ 07:30 ET, Call 09:30 ET | GS | Q4 2026 | bestätigt (AV nennt fälschlich 21.01.) | [GS-Pressemitteilung 18.12.2025](https://www.goldmansachs.com/pressroom/press-releases/2025/updated-conference-call-number-for-4q25-and-2026-earnings-results) |
+| ≈ Di 19.01.2027 | nach US-Schluss | NFLX | Q4 2026 | sekundär (unbestätigt; MarketScreener: 21.01.) | AV EARNINGS_CALENDAR 06.12., [Wall Street Horizon](https://wallstreethorizon.com/netflix-earnings-calendar) |
+| ≈ 28.01.2027 | – | SAP.DE | Q4/GJ26 | sekundär | [MarketScreener](https://www.marketscreener.com/quote/stock/SAP-SE-436555/calendar/) |
+
+Weitere Marktereignisse: DAX-Indexänderungen wirksam 21.12.2026 (DAX unverändert; MDAX: Befesa rein, Suss MicroTec raus –
+[Deutsche Börse 04.12.](https://live.deutsche-boerse.com/nachrichten/auswahlindizes-befesa-steigt-in-den-mdax-auf)); nächste DAX-Überprüfung 03.03.2027.
+
+**Nächste Welle (laut AV, sekundär, außerhalb 6 Wochen – vor Aufnahme in die Tabelle bestätigen):** 20.01. JNJ · 21.01. MS ·
+26.01. BA, UNH, V · 27.01. GEV, LRCX, META, MSFT, NOW, SBUX, TSLA · 28.01. AAPL, GE, INTC, ISRG.
+
+Offen: 41 US-Werte ohne AV-Eintrag (meist Berichte erst ab Februar oder gerade erst gemeldet, z. B. CRM/CRWD/SNOW/ULTA Anfang Dez.);
+XETRA/EU über die Finanzkalender der IR-Seiten (Q4-Berichte überwiegend ab Februar).

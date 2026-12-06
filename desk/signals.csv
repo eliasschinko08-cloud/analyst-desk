@@ -1,0 +1,3 @@
+id,published_utc,ticker,name,direction,stop_pct,target_pct,max_days,conviction,category,thesis,sources
+D-20261205-1,2026-12-05T08:36:54Z,ULTA,Ulta Beauty,long,0.06,0.10,20,2,earnings,"Q3 Beat (EPS 5.90, Umsatz +7.8%, Comps +5.8%) + FY-Guidance angehoben; +5.9% bei S&P -1.5% auf Mehrmonatshoch mit 2.5x Volumen (Earnings-Drift)","Ulta Q3-Bericht 03.12.2026 via Zacks/Finexus; Alpha Vantage Kurse; desk/journal/2026-12-05.md"
+D-20261205-2,2026-12-05T08:36:54Z,S,SentinelOne,long,0.09,0.15,20,2,earnings,"Rekord-Netto-Neu-ARR 58 Mio (Beschleunigung), Rekordmarge 14%, FY27-Guidance angehoben, 300 Mio Rueckkauf; +20% bei Nasdaq -2.4% auf 52W-Hoch mit ~4x Volumen","SEC 8-K Ex.99.1 03.12.2026; Earnings-Call; Alpha Vantage Kurse/Insider; desk/journal/2026-12-05.md"

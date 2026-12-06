@@ -1,0 +1,121 @@
+"""Baut die Daten der Analyst-Desk-Web-App (app/desk/data.json) aus den Repo-Dateien.
+
+    python -m tools.desk_app            # schreibt app/desk/data.json
+
+Die App (app/desk/index.html) lädt data.json und zeigt Cockpit, Ideen, Watchlist, Analysen, Akten, Research, Kalender
+und Team. Neu veröffentlichen: data.json (und bei Layout-Änderungen index.html) mit dem Artifact-Werkzeug ins
+bestehende Artifact (Slug in docs/desk/FIRMA.md, Abschnitt „Web-App“).
+"""
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+import pandas as pd
+
+from tools import desk_eval as E
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "app" / "desk" / "data.json"
+
+
+def _md(p: Path) -> str:
+    return p.read_text(encoding="utf-8") if p.exists() else ""
+
+
+def _csv(p: Path) -> list[dict]:
+    if not p.exists():
+        return []
+    df = pd.read_csv(p)
+    return json.loads(df.to_json(orient="records", force_ascii=False))
+
+
+def ampel(text: str) -> str:
+    m = re.search(r"Markt-Ampel:?\s*\**\s*([A-ZÄÖÜa-zäöü\-– ]+?)\**\s*(?:\n|$|\()", text)
+    return m.group(1).strip(" *") if m else ""
+
+
+def btc_score(watch: str) -> str:
+    for line in watch.splitlines():
+        if line.startswith("| **Bitcoin"):
+            m = re.findall(r"(\d)/4", line)
+            return f"{m[-1]}/4" if m else ""
+    return ""
+
+
+def build() -> dict:
+    journals = sorted((ROOT / "desk" / "journal").glob("*.md"), reverse=True)
+    jour = [{"name": p.stem, "text": _md(p)} for p in journals]
+    main = [j for j in jour if re.fullmatch(r"\d{4}-\d{2}-\d{2}", j["name"])]
+    latest = main[0] if main else (jour[0] if jour else {"name": "", "text": ""})
+    cov = [{"ticker": p.stem, "text": _md(p)} for p in sorted((ROOT / "desk" / "coverage").glob("*.md"))
+           if not p.stem.startswith("_")]
+    res = [{"name": p.stem, "text": _md(p)} for p in sorted((ROOT / "desk" / "research").glob("*.md"))]
+    sig = _csv(ROOT / "desk" / "signals.csv")
+    fc = {r["id"]: r["p_target"] for r in _csv(ROOT / "desk" / "forecasts.csv")}
+    # Auswertung (Status, Ergebnis) je Idee
+    status = {}
+    try:
+        r, summ = E.run(ROOT / "desk" / "signals.csv", ROOT / "data" / "desk" / "prices")
+        for _, x in r.iterrows():
+            status[x["id"]] = {k: (None if pd.isna(x[k]) else (str(x[k]) if k in ("entry", "exit") else x[k]))
+                               for k in ("status", "entry", "exit", "reason", "net", "spy", "excess")}
+        summ = {k: (None if isinstance(v, float) and pd.isna(v) else v) for k, v in summ.items()}
+        verdict = E.verdict(summ)
+    except Exception as e:  # Auswertung darf die App nie blockieren
+        summ, verdict = {"fehler": str(e)}, ""
+    last = {}
+    pdir = ROOT / "data" / "desk" / "prices"
+    for s in sig:
+        p = pdir / f"{s['ticker']}.csv"
+        if p.exists():
+            d = pd.read_csv(p).sort_values("date")
+            last[s["ticker"]] = {"date": str(d["date"].iloc[-1]), "close": float(d["close"].iloc[-1])}
+    for s in sig:
+        s["p_target"] = fc.get(s["id"])
+        s["eval"] = status.get(s["id"], {})
+        s["last"] = last.get(s["ticker"])
+        s["position_eur"] = round(E.position_eur(float(s["stop_pct"])), 0)
+    # Kursreihen (letzte 90 Tage) für Ideen-Ticker und SPY – für die Mini-Charts der App
+    series = {}
+    for t in sorted({s["ticker"] for s in sig} | {"SPY"}):
+        p = pdir / f"{t}.csv"
+        if p.exists():
+            d = pd.read_csv(p).sort_values("date").tail(90)
+            series[t] = [[str(r.date), round(float(r.open), 4), round(float(r.close), 4)] for r in d.itertuples()]
+    hist = [{"datum": j["name"], "ampel": ampel(j["text"])} for j in reversed(main) if ampel(j["text"])]
+    # Schattenbuch mit Auswertung (für den Performance-Vergleich)
+    shadow = _csv(ROOT / "desk" / "shadow.csv")
+    try:
+        if shadow:
+            rs, _ = E.run(ROOT / "desk" / "shadow.csv", pdir)
+            st = {x["id"]: x for x in json.loads(rs.to_json(orient="records", date_format="iso"))}
+            for x in shadow:
+                x["eval"] = st.get(x["id"], {})
+    except Exception:
+        pass
+    watch = _md(ROOT / "desk" / "watchlist.md")
+    return {
+        "stand": pd.Timestamp.now(tz="Europe/Berlin").strftime("%d.%m.%Y %H:%M"),
+        "ampel": ampel(latest["text"]), "ampel_datum": latest["name"],
+        "btc": btc_score(watch),
+        "signals": sig, "series": series, "ampel_hist": hist, "shadow": shadow,
+        "summary": summ, "verdict": verdict,
+        "watchlist": watch, "kalender": _md(ROOT / "desk" / "kalender.md"),
+        "journals": jour, "coverage": cov, "research": res,
+        "universe": _csv(ROOT / "desk" / "universe.csv"),
+        "konzept": _md(ROOT / "docs" / "desk" / "KONZEPT.md"), "firma": _md(ROOT / "docs" / "desk" / "FIRMA.md"),
+    }
+
+
+def main():
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    data = build()
+    OUT.write_text(json.dumps(data, ensure_ascii=False, default=str), encoding="utf-8")
+    print(f"{OUT.relative_to(ROOT)}: {OUT.stat().st_size/1024:.0f} KB · Ampel {data['ampel']!r} · BTC {data['btc']} · "
+          f"{len(data['signals'])} Ideen · {len(data['journals'])} Journale · {len(data['coverage'])} Akten")
+
+
+if __name__ == "__main__":
+    main()

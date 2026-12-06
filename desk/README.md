@@ -1,0 +1,39 @@
+# Analyst-Desk – Arbeitsanweisung für jede Sitzung
+
+Verbindlich: `docs/desk/KONZEPT.md` (Regeln, Annahme-Regel) und `docs/desk/FIRMA.md` (Organisation, Takt, Datenbudget). Sprache Deutsch. Ehrlich: keine erfundenen Zahlen, jede
+Kennzahl mit Quelle. Kein Handel, keine Konten, keine Zugangsdaten – der Desk veröffentlicht nur Ideen.
+
+## Morgen-/Mittagssitzung (werktags, Veröffentlichung vor 15:25 Berlin = 09:25 New York)
+1. `git pull`. Lies KONZEPT.md, das letzte Journal in `desk/journal/`, `desk/signals.csv` (offene Ideen) und neue Notizen
+   in `desk/research/`.
+2. **Watchlist** `desk/watchlist.md` prüfen (Bedingungen je Wert, Stand aktualisieren, Bitcoin-Zeile täglich ins Journal).
+   Interessante Funde der Sitzung, die keine Idee werden, **automatisch** neu eintragen (Regeln oben in der Watchlist).
+   **Offene Ideen prüfen:** Kurs-Update nur für offene Ideen und SPY (Alpha Vantage TIME_SERIES_DAILY compact →
+   `data/desk/prices/<TICKER>.csv`, Spalten date,open,high,low,close, vorhandene Zeilen behalten). Neue Nachrichten zu offenen
+   Ideen? → im Journal kommentieren (Ideen werden nicht geändert; Ausstieg nur nach den festen Regeln).
+3. **Team-Analyse** (Abschnitte im Journal `desk/journal/JJJJ-MM-TT.md`):
+   1. Makro/Markt-Ampel (Termine heute, Renditen, USD, VIX, S&P-500-Trend/Breite) mit Quellen.
+   2. Nachrichten der letzten 24 h (Websuche; Alpha Vantage NEWS_SENTIMENT höchstens 2 Abfragen).
+   3. Quartalszahlen gestern nach Börsenschluss und heute vorbörslich (EARNINGS_CALENDAR; Pressemitteilung/IR-Seite/
+      SEC 8-K lesen): Umsatz, EPS, Marge, Guidance gegen Erwartung; FP&A-Kurzraster (Kennzahlen, Abweichungen,
+      Cashflow, Szenario, drei unbequeme Fragen).
+   4. Kapitalflüsse: INSIDER_TRANSACTIONS / CONGRESS_TRADES nur für Kandidaten; auffällige Käufe nennen.
+   5. Technik je Kandidat: Trend 50/200, Reaktion auf die Meldung, ATR(14) → Stop 1,5–2,5 ATR, Ziel ≥ 1,5 × Stop.
+   6. Risiko-Freigabe nach KONZEPT (≥ 2 Säulen, Katalysator, Invalidierung, keine Zahlen in der Haltedauer,
+      ≤ 10 offen, ≤ 3 je Sektor, Marktkapitalisierung ≥ 2 Mrd. USD, Tagesumsatz ≥ 20 Mio. USD).
+   7. **Red Team** je Kandidat: stärkster Gegenfall (3–5 Sätze), die Freigabe antwortet darauf.
+   Für jede verworfene Kandidatin einen Satz, warum; die 1–3 besten verworfenen kommen ins Schattenbuch `desk/shadow.csv` (ID `X-…`).
+4. **Veröffentlichen:** Ticker muss in `desk/universe.csv` stehen (sonst erst aufnehmen). Europa-Ideen (markt XETRA/EU, KONZEPT-Nachtrag 05.12. 10:57): Commit vor 08:55 Berlin für Einstieg am selben Tag, sonst nächster Handelstag; vorher Kursabruf für Wert und Maßstab (EXS1.DE/EXW1.DE) prüfen. 0–3 Ideen als neue Zeilen in `desk/signals.csv` (id = D-JJJJMMTT-n, published_utc = aktuelle UTC-Zeit,
+   ISO-Format) plus je Idee `desk/forecasts.csv` (`id,p_target`, Wahrscheinlichkeit Ziel vor Stop/Zeit), `python -m tools.desk_check` muss „ok“ melden, dann sofort committen und pushen (Commit-Zeit = Beleg). Niemals bestehende Zeilen ändern oder löschen.
+5. Coverage-Datei `desk/coverage/<TICKER>.md` (Vorlage `_VORLAGE.md`) für jede neue Idee anlegen/aktualisieren.
+6. `python -m tools.desk_eval --out docs/desk/auswertung.md`, committen, pushen.
+7. Antwort/Push-Text (immer mit Abschnitt „Neu auf der Watchlist“: je Fund 1 Satz + Bedingung; „keine“ wenn leer): Markt-Ampel in einem Satz, je Idee Ticker, Einstieg (US-Eröffnung heute/morgen), Stop %, Ziel %,
+   Haltedauer, These in einem Satz – plus Hinweis „Vorwärtstest, kein Handelsrat; Ausführung nur nach Nutzer-Entscheidung“.
+
+## Montags zusätzlich: Forschung
+2–3 aktuelle Paper/Studien (SSRN, arXiv q-fin, NBER, Journals) zu Nachrichten-, Earnings-, Insider- oder Flow-Effekten
+lesen → `desk/research/JJJJ-MM-TT.md`: Frage, Daten, Ergebnis, Belastbarkeit (Stichprobe, Kosten, OOS), was es für den Desk
+bedeutet. Prozessänderungen nur mit Datum in KONZEPT.md („gilt ab Idee …“), nie rückwirkend.
+
+## Alpha-Vantage-Budget
+Gratis-Kontingent: höchstens ~20 Abfragen je Sitzung, nacheinander; Kurse nur für offene/neue Ideen und SPY.

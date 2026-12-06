@@ -1,0 +1,116 @@
+# Analyst-Desk – Konzept und Vorab-Festlegung (05.12.2026)
+
+Nutzer 05.12.2026 09:31: „Ja so machen wirs – diese beiden Projekte sollen parallel aufgebaut werden, aber keine halbherzige
+Research, sondern wirklich wie ein Team aus Analysten, die den Markt analysieren, Paper lesen, Quartalszahlen usw.“
+Projekt 1 = SwingBot/K40 in der MT5-Demo (unverändert). Projekt 2 = **Analyst-Desk** (dieses Dokument).
+
+## Ziel und Prüfprinzip
+Ein Analysten-Team (Claude in einer täglichen Cloud-Sitzung) bewertet Nachrichten, Quartalszahlen, Makrolage, Insider-/
+Politiker-Käufe und Marktstruktur und veröffentlicht daraus **0–3 Swing-Ideen pro Handelstag** für echte US-Aktien/ETFs
+(ausführbar bei Scalable Capital über gettex, **ohne Hebel, nur Long**).
+- **Ein Rückwärts-Backtest ist unmöglich** (das Modell kennt den Ausgang vergangener Nachrichten). Deshalb **reiner Vorwärtstest**:
+  Jede Idee steht mit Zeitstempel im Git-Verlauf, bevor der Einstiegskurs feststeht. Nachträgliches Ändern ist verboten;
+  Korrekturen nur als neue Zeile mit Verweis.
+- Echtgeld erst nach bestandener Auswertung (unten) und ausdrücklicher Nutzer-Entscheidung.
+
+## Das Team (Ablauf jeder Sitzung, Ergebnis in `desk/journal/JJJJ-MM-TT.md`)
+1. **Makro-/Marktlage** – Termine des Tages, Zinsen/Renditen, USD, VIX, Trend und Breite der US-Indizes, Regime
+   (Risk-on/-off). Ergebnis: Markt-Ampel (grün/gelb/rot). Bei Rot nur Ideen mit sehr starkem Einzelkatalysator.
+2. **Nachrichten** – Unternehmens- und Branchenmeldungen der letzten 24 h (Websuche, Alpha Vantage NEWS_SENTIMENT),
+   Analysten-Änderungen, Übernahmen, Regulierung; Aussagen einflussreicher Personen (Politiker, Notenbank).
+3. **Quartalszahlen** – Meldungen der letzten 1–2 Tage (EARNINGS_CALENDAR, Pressemitteilung, Präsentation, Transkript):
+   Umsatz/EPS gegen Erwartung, Margen, Ausblick (Guidance), Cashflow. Kurzfassung nach dem FP&A-Raster des Nutzers
+   (Kennzahlen, Abweichungen, Cashflow/Working Capital, Szenario, drei unbequeme Fragen).
+4. **Kapitalflüsse** – Insider-Käufe (INSIDER_TRANSACTIONS), Kongress-Trades (CONGRESS_TRADES), auffällige Optionsdaten,
+   13F, ETF-Zuflüsse – soweit kostenlos verfügbar.
+5. **Technik/Marktstruktur** – Trend (50/200 Tage), Abstand zu Hoch/Tief, Gap-Verhalten nach der Meldung, Liquidität
+   (nur Aktien mit Marktkapitalisierung ≥ 2 Mrd. USD und Tagesumsatz ≥ 20 Mio. USD), ATR für Stop.
+6. **Risiko-Manager** – Freigabe nur, wenn: ≥ 2 unabhängige Säulen (z. B. Zahlen + Ausblick + Kursreaktion), klarer
+   Katalysator, Invalidierung benannt, keine Quartalszahlen innerhalb der Haltedauer, ≤ 10 offene Ideen, ≤ 3 je Sektor,
+   keine zwei Ideen auf denselben Haupttreiber.
+7. **Forschung (montags zusätzlich)** – 2–3 aktuelle Paper/Studien (SSRN, arXiv, NBER, Fachpresse) zu Nachrichten-,
+   Earnings- und Flow-Effekten lesen, Kernaussage und Belastbarkeit in `desk/research/` festhalten; ableiten, ob der
+   Desk-Prozess angepasst wird (Änderungen nur mit Datum, gelten nur für spätere Ideen).
+Keine Idee ist auch ein Ergebnis („heute nichts mit Vorteil“) – kein Zwang zu Signalen.
+
+## Signalformat (`desk/signals.csv`, nur anhängen)
+`id, published_utc, ticker, name, direction, stop_pct, target_pct, max_days, conviction, category, thesis, sources`
+- direction = long (Short-Ideen nur im Journal, nicht gewertet).
+- **Einstieg:** US-Eröffnungskurs des Veröffentlichungstags, wenn vor 09:25 New York (15:25 Berlin) committet, sonst nächster
+  Handelstag. **Ausstieg:** Stop (stop_pct unter Einstieg), Ziel (target_pct über Einstieg) oder Schlusskurs nach max_days
+  Handelstagen (5–30). Bewertung auf Tageskerzen; Stop und Ziel am selben Tag → Stop; Kurslücke über die Marke → Eröffnungskurs.
+- conviction 1–3 (wird separat ausgewertet), category ∈ earnings, news, macro, flow, other.
+
+## Kosten (Scalable FREE-Tarif, konservativ)
+0,99 € je Order (2× auf 1.000 € Positionsgröße = 0,20 %) + 0,10 % Spread je Seite (gettex) → **0,40 % je Runde**.
+Wechselkurs EUR/USD wird nicht modelliert (wirkt auf alle Ideen und den Vergleichsmaßstab gleich).
+
+## Auswertung (`python -m tools.desk_eval`)
+- Je Idee: Netto-Rendite, Rendite des S&P 500 (SPY) im selben Zeitraum, Überrendite.
+- **Placebo:** dieselbe Aktie mit denselben Regeln an 20 zufälligen Einstiegstagen der vorangegangenen 250 Handelstage
+  (misst, ob der Zeitpunkt/die Analyse etwas bringt oder nur die Aktienauswahl).
+- Kennzahlen: Anzahl, Trefferquote, PF, Ø Netto-Rendite, Ø Überrendite gegen SPY (mit t-Wert), Placebo-Rang, je Kategorie und
+  Überzeugung.
+
+## Annahme-Regel (fest, vor der ersten Idee)
+Frühestens nach **8 Wochen und ≥ 40 abgeschlossenen Ideen**:
+- **Bestanden** (→ Vorschlag Echtgeld mit kleiner Positionsgröße, Nutzer entscheidet): Ø Überrendite gegen SPY > 0,5 % je
+  Idee **und** PF netto ≥ 1,3 **und** Placebo-Rang ≥ 90 %.
+- **Abbruch/Umbau:** Ø Überrendite ≤ 0 nach 40 Ideen.
+- Dazwischen: weiter beobachten bis 80 Ideen, dann endgültig nach denselben Schwellen.
+- Hebel (Knock-outs) wird frühestens nach bestandener Auswertung **und** 3 Monaten Echtgeld ohne Hebel besprochen.
+
+## Datenquellen (alle kostenlos)
+Websuche/Webseiten (Pressemitteilungen, SEC-EDGAR, Investor-Relations, Fachpresse, Paper), Alpha Vantage (Gratis-Kontingent,
+sparsam: ≤ 20 Abfragen je Sitzung), vorhandene Repo-Daten. Kursdaten für die Auswertung: Alpha Vantage TIME_SERIES_DAILY
+→ `data/desk/prices/<TICKER>.csv` (date,open,high,low,close).
+
+## Abgrenzung zum SwingBot
+Unabhängig: andere Instrumente, anderer Broker, keine gemeinsamen Signale. Der SwingBot bleibt unverändert in der Demo.
+
+## Nachtrag 05.12.2026 10:30 (gilt für alle Ideen ab diesem Zeitpunkt, nicht rückwirkend)
+Nutzer 10:25: „Wenn du selbst noch Verbesserungsideen hast, einfach selbst implementieren.“ Drei Qualitätsbausteine:
+1. **Red Team:** Vor jeder Freigabe schreibt ein Analyst im Journal den stärksten Gegenfall (3–5 Sätze: warum die Idee scheitert,
+   was der Markt schon eingepreist hat). Die Freigabe muss darauf antworten.
+2. **Kalibrierte Prognose:** Zu jeder Idee im selben Commit eine Zeile in `desk/forecasts.csv` (`id,p_target`) = geschätzte
+   Wahrscheinlichkeit, dass das Ziel vor Stop/Zeitablauf erreicht wird (0,05–0,95). Auswertung mit Brier-Score gegen die
+   naive Prognose. Zeigt, ob die Analysten ihre eigene Treffsicherheit richtig einschätzen; Überzeugung 1–3 bleibt.
+3. **Schattenbuch:** Die 1–3 besten **verworfenen** Kandidaten des Tages kommen mit denselben Feldern in `desk/shadow.csv`
+   (nur anhängen; ID-Präfix `X-`). Gleiche Auswertung. Liegen die Ideen nach 40 Fällen nicht über dem Schattenbuch, hat die
+   Auswahl/Risiko-Freigabe keinen Wert – dann wird der Freigabeprozess überarbeitet.
+`tools/desk_check.py` erzwingt 2. (fehlende Prognose = Verstoß) und das Nur-Anhängen für alle drei Dateien.
+
+## Nachtrag 05.12.2026 10:40 – Budget und Positionsgröße (gilt vorwärts)
+Nutzer 10:33: „Mein Budget wird 10k sein.“ → Depot 10.000 € (erst nach bestandener Auswertung und Nutzer-Entscheidung).
+- **Positionsgröße je Idee = 0,75 % des Depots (75 €) ÷ Stop-Abstand**, höchstens 15 % des Depots (1.500 €).
+  Beispiele: Stop 6 % → 1.250 €, Stop 9 % → 833 €. Risiko bis zum Stop ≈ 75 € je Idee (Kurslücken können mehr kosten).
+- Höchstens 10 offene Ideen → Gesamtrisiko ≤ 7,5 % des Depots; Investitionsgrad meist 60–100 %, **kein Hebel, keine Kredite**.
+- Ab 15 % Drawdown des Depots: Positionsgrößen halbieren; ab 25 %: Pause und Prüfung mit dem Nutzer.
+- Kosten FREE-Tarif: 0,99 € je Order ≈ 0,08–0,24 % je Runde je nach Positionsgröße + Spread. Die Auswertung rechnet weiter
+  konservativ mit 0,40 % je Runde; `tools.desk_eval` zeigt zusätzlich eine Depot-Simulation mit echter Gebühr.
+- Zur Information (Entscheidung des Nutzers, kostet Geld): PRIME+ (4,99 €/Monat) lohnt sich erst ab ≈ 6 Orders pro Monat
+  über 250 € – nur relevant, wenn Echtgeld startet.
+- Steuern (Abgeltungsteuer) werden nicht modelliert.
+
+## Nachtrag 05.12.2026 10:55 – Markt-Freigabe im Universum (gilt vorwärts)
+- `desk/universe.csv` hat die Spalten `markt` (US / US-ETF / XETRA / EU / ETF / KRYPTO-ETP) und `status` (aktiv / pruefen /
+  benchmark). Ideen nur für `status=aktiv` **und** einen Markt, für den Einstieg, Kosten und Vergleichsmaßstab hier festgelegt sind –
+  derzeit nur **US**. Weitere Märkte erst nach eigenem, vorab geschriebenem Nachtrag (FIRMA-Aufbauplan).
+- SPY/QQQ/IWM sind nur Vergleichsmaßstab: US-domizilierte ETFs sind für EU-Privatkunden mangels PRIIPs-Basisinformationsblatt in
+  der Regel nicht kaufbar; eine Idee darauf wäre nicht ausführbar. Bestehende Ideen sind nicht betroffen (keine ETF-Idee bisher).
+
+## Nachtrag 05.12.2026 10:57 – Auswertung für Nicht-US-Märkte (gilt nur für Ideen ab diesem Commit)
+Vorab festgelegt, bevor es eine einzige Nicht-US-Idee gibt (umgesetzt in `tools/desk_eval.py`, `MARKETS`):
+| markt | Einstieg | Vergleichsmaßstab | Kosten je Runde | für Ideen freigegeben |
+|---|---|---|---|---|
+| US | US-Eröffnung, wenn vor 09:25 New York committet, sonst nächster Handelstag (unverändert) | SPY | 0,40 % | ja |
+| XETRA | Xetra-Eröffnung (09:00 Berlin), wenn vor **08:55 Berlin** committet, sonst nächster Handelstag | iShares Core DAX (`EXS1.DE`) | 0,40 % | ja |
+| EU | Eröffnung der Heimatbörse (09:00 MEZ), wenn vor **08:55 Berlin** committet, sonst nächster Handelstag | iShares Core EURO STOXX 50 (`EXW1.DE`) | 0,40 % | ja |
+| KRYPTO-ETP | wie XETRA | keiner (nur Placebo und Netto) – eigene Auswertungsspalte `markt` | **2,0 %** (konservativ; Spread/Gebühr bei Scalable noch nicht belegt) | **nein** – erst nach Beleg der Kosten aus einer Primärquelle (Scalable-Preisverzeichnis) |
+- Kurse der Heimatbörse in Euro, Tageskerzen; Stop/Ziel/Zeit wie bisher. Kursdatei `data/desk/prices/<TICKER>.csv` mit dem
+  Universum-Ticker (z. B. `SAP.DE`). Alpha-Vantage-Symbol per SYMBOL_SEARCH ermitteln (Xetra = Endung `.DEX`; belegt für EXS1:
+  „EXS1.DEX, iShares Core DAX UCITS ETF (DE) EUR (Acc), XETRA“, Abfrage 05.12.2026). **Vor der ersten XETRA-/EU-Idee** muss die
+  Sitzung prüfen, dass Tageskurse für Wert **und** Maßstab abrufbar sind (sonst keine Idee in diesem Markt – nicht auswertbar).
+- Die Annahme-Regel gilt unverändert für die Gesamtheit aller Ideen; die Auswertung zeigt zusätzlich die Aufteilung nach `markt`.
+  Überrendite = gegen den Maßstab des jeweiligen Marktes. Sektor- und Gesamtlimits gelten marktübergreifend.
+- Wechselkurse werden nicht modelliert (US-Ideen in USD gegen SPY in USD; Europa in EUR gegen EUR-Maßstab).

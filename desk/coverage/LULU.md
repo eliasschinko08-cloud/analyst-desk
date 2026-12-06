@@ -1,0 +1,37 @@
+# LULU – Lululemon (Zyklischer Konsum · Sportbekleidung) · zuletzt aktualisiert: 2026-12-06
+
+## These (Arbeitsthese)
+Schrumpfendes Amerika-Geschäft (Q2 Comps Amerika −12 %) und drei Kürzungen des Jahresausblicks in Folge ([Earnings Whispers via Finviz 01.12.](https://finviz.com/news/428721/lululemons-first-report-under-heidi-oneill-tests-whether-three-guidance-cuts-were-enough), Sekundärquelle);
+Aktie ≈ 10,6× Konsens-EPS GJ26 (eigene Rechnung: 102,56 $ / 9,71 $ Alpha-Vantage-Konsens). Der Markt preist weitere Erosion. These „Bodenbildung“:
+Prüfstein 08.12. – Jahres-EPS-Spanne 9,48–9,73 $ wird gehalten/angehoben UND Q3-Umsatz ≥ 2,29 Mrd. $. Eine vierte Kürzung falsifiziert die These.
+
+## Kennzahlen Q2 GJ26 (bis 02.08.2026, gemeldet 03.09.2026 – [IR-Mitteilung](https://corporate.lululemon.com/newsroom/press-releases/2026/09-03-2026-210528733), [SEC Ex. 99.1](https://www.sec.gov/Archives/edgar/data/0001397187/000139718726000126/lulu-20260802xex991.htm))
+| Umsatz | Wachstum J/J | Bruttomarge | op. Marge (GAAP) | EPS verw. (Konsens) | FCF | Netto-Kasse |
+|---|---|---|---|---|---|---|
+| 2,416 Mrd. $ (Konsens 2,459) | −4 % (währungsber. −5 %), Comps −9 % | 60,5 % (davon +560 Bp. Zollerstattung) | 18,8 % | 2,92 $ (1,79 $) | offen (op. CF H1: 589 Mio. $) | ≈ +1,39 Mrd. $ (eigene Rechnung: Kasse 1,39, keine Kreditaufnahme; ohne Leasing) |
+EPS enthält 0,86 $ IEEPA-Zollerstattung → bereinigt ≈ 2,06 $ (eigene Rechnung). Konsens laut Alpha Vantage EARNINGS_ESTIMATES (Abruf 06.12.). Vorräte −1 % ($), Stück −7 %.
+
+## Ausblick Q3 GJ26 (03.09.2026, [IR](https://corporate.lululemon.com/newsroom/press-releases/2026/09-03-2026-210528733))
+Umsatz 2,29–2,32 Mrd. $ (−10 bis −11 %), EPS 0,93–0,98 $. GJ26: Umsatz 10,35–10,50 Mrd. $, EPS 9,48–9,73 $ (inkl. 0,86 $ Erstattung).
+Konsens Q3: EPS 0,98 $ / Umsatz 2,31 Mrd. $ = oberes Ende der Guidance; Whisper 1,09 $ ([Earnings Whispers](https://finviz.com/news/428721/lululemons-first-report-under-heidi-oneill-tests-whether-three-guidance-cuts-were-enough)). Weitere Erstattungen ≈ 105 Mio. $ nicht im Ausblick (ebd.).
+
+## Bewertung
+≈ 10,6× GJ26- bzw. ≈ 12,1× GJ27-Konsens-EPS (9,71 $ / 8,46 $, Alpha Vantage, 20–26 Analysten; eigene Rechnung, Kurs 04.12.). GJ27-Konsens in 30 Tagen 20× gesenkt (ebd.). Peers: offen.
+
+## Katalysatoren & Termine
+- **Q3 GJ26: Di 08.12.2026 nach US-Schluss, Call 16:30 ET (bestätigt, [Business Wire via Finviz 24.11.](https://finviz.com/news/426616/lululemon-athletica-inc-announces-third-quarter-fiscal-2026-earnings-conference-call)).**
+- Erster Bericht unter neuer CEO Heidi O'Neill ([IR 03.09.](https://corporate.lululemon.com/newsroom/press-releases/2026/09-03-2026-210528733); Startdatum dort nur „next week“).
+
+## Flows
+Rückkauf Q2: 2,7 Mio. Aktien für 330 Mio. $ ([IR](https://corporate.lululemon.com/newsroom/press-releases/2026/09-03-2026-210528733)). Bärische Stimmung 53,6 % (vorher 38,2 %, Earnings Whispers). Insider, Leerverkaufsquote: offen.
+
+## Technik
+Schluss 102,56 $ (04.12.); SMA50 ≈ 102,3 $ (eigene Rechnung, Alpha Vantage TIME_SERIES_DAILY); 200-Tage-Linie 126,48 $ (Earnings Whispers) → unter langfristigem Trend.
+Zahlenreaktion 04.09.: −17,4 % (121,77 → 100,61 $, eigene Rechnung). Spanne seitdem 90,38–114,73 $ (Earnings Whispers); Tief Schluss 91,88 $ (07.10.).
+
+## Risiken / Invalidierung
+Amerika guidet „mid-teens“-Rückgang in Q3, SG&A-Deleverage ≈ 800 Bp. (Earnings Whispers, Sekundärquelle); Zölle; CEO-Wechsel (Kitchen-Sinking-Risiko im ersten Bericht).
+Aufwärtsrisiko für Short-Thesen: einmalige Zollerstattungen, Rückkäufe, hohe Bär-Positionierung. Invalidierung „Bodenbildung“: erneute Guidance-Kürzung / Comps Amerika schlechter als −12 %.
+
+## Desk-Historie
+keine

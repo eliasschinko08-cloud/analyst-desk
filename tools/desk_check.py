@@ -154,8 +154,15 @@ def main(argv=None) -> int:
         sh = pd.read_csv(spath)
         if len(sh):
             err += [f"Schatten {e}" for e in check_rows(sh, pd.DataFrame({"ticker": sh["ticker"]}))]
+    rpath = p.parent / "radar_log.csv"
+    if rpath.exists():
+        rl = pd.read_csv(rpath)
+        if list(rl.columns) != COLS:
+            err.append(f"radar_log.csv Spalten falsch: {list(rl.columns)}")
+        elif rl["id"].duplicated().any():
+            err.append("radar_log.csv: doppelte IDs")
     if not a.no_git:
-        for f in (p, fpath, spath):
+        for f in (p, fpath, spath, rpath):
             if f.exists():
                 err += check_append_only(f)
     if err:

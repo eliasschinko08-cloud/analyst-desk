@@ -290,7 +290,63 @@ def radar(prices: Path = PRICES, universe: Path = ROOT / "desk" / "universe.csv"
                      "score": round(score, 3), "begruendung": " · ".join(parts), "sperre": sperre, **f,
                      **{f"vorschlag_{k}": v for k, v in lv.items()}})
     r = pd.DataFrame(rows)
-    return r.sort_values("score", ascending=False).reset_index(drop=True) if len(r) else r
+    if not len(r):
+        return r
+    # Branchenstärke (Research-Checkliste: zweites Muster): Median-RS 3M des Sektors, nur wenn ≥ 2 Werte mit Kursen
+    if "rs_3m" in r:
+        g = r.groupby("sektor")["rs_3m"]
+        r["sektor_rs"] = g.transform("median").where(g.transform("count") >= 2)
+        has = r["sektor_rs"].notna()
+        if has.any():
+            sp = np.clip(0.5 + r.loc[has, "sektor_rs"] / 0.4, 0, 1)
+            n = r.loc[has, "begruendung"].str.count("·") + 1
+            r.loc[has, "score"] = ((r.loc[has, "score"] * n + sp) / (n + 1)).round(3)
+            r.loc[has, "begruendung"] += " · Sektor RS " + r.loc[has, "sektor_rs"].map(lambda x: f"{x:+.0%}")
+    return r.sort_values("score", ascending=False).reset_index(drop=True)
+
+
+# ------------------------------------------------------------------ Radar-Protokoll (Vorwärtstest des Radars)
+RADAR_LOG = ROOT / "desk" / "radar_log.csv"
+RADAR_N, RADAR_MIN_SCORE, RADAR_MIN_DAYS = 5, 0.6, 60
+
+
+def radar_snapshot(path: Path = RADAR_LOG, prices: Path = PRICES, now=None, n: int = RADAR_N) -> list[str]:
+    """Hängt die besten freien Radar-Werte des Tages an desk/radar_log.csv an (gleiches Schema wie signals.csv,
+    Kategorie „other“, ID R-JJJJMMTT-k, Stop/Ziel/20 Tage = Radar-Vorschlag). Nur anhängen; höchstens ein Lauf je Tag;
+    ein Ticker nicht doppelt, solange er im Protokoll noch offen sein kann. Misst, ob das Radar allein Wert hat –
+    getrennt von den Desk-Ideen, zählt nicht für die Annahme-Regel."""
+    now = pd.Timestamp(now) if now is not None else pd.Timestamp.now(tz="UTC")
+    now = now.tz_localize("UTC") if now.tzinfo is None else now.tz_convert("UTC")
+    day = now.tz_convert("Europe/Berlin").strftime("%Y%m%d")
+    old = pd.read_csv(path) if path.exists() else pd.DataFrame(columns=["id"])
+    if old["id"].astype(str).str.startswith(f"R-{day}-").any():
+        return []
+    alive = set()
+    if len(old):
+        t = pd.to_datetime(old["published_utc"], utc=True)
+        alive = set(old.loc[t + pd.to_timedelta(old["max_days"] * 1.45, unit="D") > now, "ticker"])
+    r = radar(prices)
+    if not len(r):
+        return []
+    r = r[(r["sperre"] == "") & (r["score"] >= RADAR_MIN_SCORE) & (r["tage"] >= RADAR_MIN_DAYS)
+          & (~r["ticker"].isin(alive)) & r["vorschlag_stop_pct"].notna()].head(n)
+    rows = []
+    for k, (_, x) in enumerate(r.iterrows(), 1):
+        stop = float(x["vorschlag_stop_pct"])
+        rows.append({"id": f"R-{day}-{k}", "published_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "ticker": x["ticker"],
+                     "name": x["name"], "direction": "long", "stop_pct": round(stop, 3),
+                     "target_pct": round(float(x["vorschlag_target_pct"]), 3), "max_days": 20, "conviction": 1,
+                     "category": "other",
+                     "thesis": f"Radar Punkte {x['score']:.3f}; Basisrate {x['vorschlag_p_basis']:.3f}; {x['begruendung']}",
+                     "sources": "tools/desk_quant.radar (Kurse Alpha Vantage, SEC Form 4)"})
+    if rows:
+        new = pd.DataFrame(rows)
+        if path.exists() and path.stat().st_size:
+            with path.open("a", encoding="utf-8", newline="") as f:
+                new.to_csv(f, header=False, index=False)
+        else:
+            new.to_csv(path, index=False)
+    return [x["id"] for x in rows]
 
 
 # ------------------------------------------------------------------ Prognose-Labor

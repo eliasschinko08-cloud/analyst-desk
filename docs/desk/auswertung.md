@@ -1,6 +1,6 @@
 # Analyst-Desk – Auswertung
 
-Stand: 06.12.2026 18:44
+Stand: 06.12.2026 18:47
 
 - ideen: 2
 - abgeschlossen: 0
@@ -31,4 +31,17 @@ Stand: 06.12.2026 18:44
 - abgeschlossen: 0
 - offen: 0
 - ohne_kurse: 0
+
+
+## Radar-Protokoll (Quant-Vorauswahl ohne Analysten – zählt nicht für die Annahme-Regel)
+
+- ideen: 2
+- abgeschlossen: 0
+- offen: 2
+- ohne_kurse: 0
+
+| id           | ticker   | markt   | category   |   conviction | status   | entry   | exit   | reason   |   net |   spy |   excess |   cost |
+|:-------------|:---------|:--------|:-----------|-------------:|:---------|:--------|:-------|:---------|------:|------:|---------:|-------:|
+| R-20261206-1 | S        | US      | other      |            1 | open     |         |        |          |   nan |   nan |      nan |  0.004 |
+| R-20261206-2 | ULTA     | US      | other      |            1 | open     |         |        |          |   nan |   nan |      nan |  0.004 |
 

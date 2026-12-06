@@ -139,6 +139,7 @@ def quant(pdir: Path) -> dict:
         "bestand": lambda: _records(DD.inventory(pdir)),
         "abrufe": lambda: _records(pd.read_csv(DD.LOG).tail(60)) if DD.LOG.exists() else [],
         "plan": lambda: [{"ticker": t, "grund": g} for t, g in DD.plan(8)],
+        "radar_log": lambda: _radar_log(pdir),
     }
     for k, f in parts.items():
         try:
@@ -147,6 +148,17 @@ def quant(pdir: Path) -> dict:
             out[k] = None
             out.setdefault("fehler", {})[k] = str(e)[:200]
     return out
+
+
+def _radar_log(pdir: Path) -> dict:
+    p = ROOT / "desk" / "radar_log.csv"
+    if not p.exists():
+        return {"eintraege": [], "summary": {}}
+    res, summ = E.run(p, pdir, universe=UNI)
+    log = pd.read_csv(p)
+    ev = {x["id"]: x for x in _records(res)}
+    rows = [{**r, "eval": ev.get(r["id"], {})} for r in _records(log)]
+    return {"eintraege": rows[-40:], "summary": {k: (None if isinstance(v, float) and pd.isna(v) else v) for k, v in summ.items()}}
 
 
 def _buys(days: int = 90) -> pd.DataFrame:

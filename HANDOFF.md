@@ -1,4 +1,8 @@
 # HANDOFF
+> **06.12.2026 ≈ 19:00 – Radar-Protokoll + Tageslauf:** `desk/radar_log.csv` (nur anhängen, desk_check prüft; erste Einträge
+> R-20261206-1 S, -2 ULTA, Einstieg Mo 07.12.), Branchenstärke im Radar, `python -m tools.desk_daily`. Geplante Bausteine 1–8 in
+> FIRMA §5. 31 Tests grün. **Nächster Schritt (genau einer):** Tagesanalyse Mo 07.12. mit `python -m tools.desk_daily`, dann
+> Abrufplan-Kurse laden (QQQ, IWM, LULU, ADBE, BA, CAT, INTC, AVGO), `--offline --no-radar` erneut, Basisrate je Kandidat ins Journal.
 > **06.12.2026 ≈ 19:00 – Datensammler + Quant-Werkbank + App-Ausbau (Nutzer: „vollständige Analysten-App mit Empfehlungen, so viele
 > Daten wie geht“):** Neue Cloud-Umgebung **„analyst-desk“** (Hosts fred.stlouisfed.org, www.sec.gov, data.sec.gov – vom Nutzer
 > freigegeben). `tools/desk_sources.py`: 15 FRED-Makroreihen (`data/desk/macro/`), SEC Form 4 für 68 US-Werte (`data/desk/insider/`,

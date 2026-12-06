@@ -83,3 +83,18 @@ def test_quarterly_q4_derived():
     facts = {"us-gaap": {"Revenues": {"units": {"USD": units}}}}
     q = SRC._quarterly(facts, ["Revenues"])
     assert q.iloc[-1] == 17 and str(q.index[-1].date()) == "2025-12-31"
+
+
+def test_radar_snapshot_once_per_day_and_append_only(tmp_path, monkeypatch):
+    rows = [{"ticker": t, "name": t, "sektor": "X", "markt": "US", "score": sc, "begruendung": "b", "sperre": sp,
+             "tage": 100, "vorschlag_stop_pct": 0.06, "vorschlag_target_pct": 0.1, "vorschlag_p_basis": 0.33}
+            for t, sc, sp in (("AAA", 0.9, ""), ("BBB", 0.8, "Zahlen 2026-12-10"), ("CCC", 0.5, ""), ("DDD", 0.7, ""))]
+    monkeypatch.setattr(Q, "radar", lambda prices=None: pd.DataFrame(rows))
+    log = tmp_path / "radar_log.csv"
+    ids = Q.radar_snapshot(log, now="2026-12-07T12:00:00Z")
+    assert ids == ["R-20261207-1", "R-20261207-2"]                      # gesperrt und Punkte < 0,6 fallen raus
+    assert Q.radar_snapshot(log, now="2026-12-07T18:00:00Z") == []       # ein Lauf je Tag
+    assert Q.radar_snapshot(log, now="2026-12-08T12:00:00Z") == []       # AAA/DDD noch offen → kein Doppel
+    d = pd.read_csv(log)
+    from tools import desk_check as C
+    assert list(d.columns) == C.COLS and len(d) == 2

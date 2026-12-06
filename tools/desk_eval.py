@@ -347,6 +347,12 @@ def main(argv=None):
         lines += ["", *section("Schattenbuch (verworfene Kandidaten – zeigt, ob die Auswahl Wert hat)", sres, ss)]
         if s.get("avg_net") is not None and ss.get("avg_net") is not None:
             lines += [f"Ideen minus Schatten (Ø netto): {s['avg_net'] - ss['avg_net']:+.4f}"]
+    rlog = Path(a.signals).parent / "radar_log.csv"
+    if rlog.exists():
+        rres, rs = run(rlog, Path(a.prices), universe=ap_uni)
+        lines += ["", *section("Radar-Protokoll (Quant-Vorauswahl ohne Analysten – zählt nicht für die Annahme-Regel)", rres, rs)]
+        if s.get("avg_net") is not None and rs.get("avg_net") is not None:
+            lines += [f"Ideen minus Radar (Ø netto): {s['avg_net'] - rs['avg_net']:+.4f}"]
     txt = "\n".join(lines)
     print(txt)
     if a.out:

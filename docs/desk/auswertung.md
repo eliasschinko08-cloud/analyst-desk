@@ -1,6 +1,6 @@
 # Analyst-Desk – Auswertung
 
-Stand: 06.12.2026 17:36
+Stand: 06.12.2026 18:44
 
 - ideen: 2
 - abgeschlossen: 0
@@ -13,6 +13,13 @@ Stand: 06.12.2026 17:36
 |:-------------|:---------|:--------|:-----------|-------------:|:---------|:--------|:-------|:---------|------:|------:|---------:|-------:|
 | D-20261205-1 | ULTA     | US      | earnings   |            2 | open     |         |        |          |   nan |   nan |      nan |  0.004 |
 | D-20261205-2 | S        | US      | earnings   |            2 | open     |         |        |          |   nan |   nan |      nan |  0.004 |
+
+## Offene Ideen zum letzten Schluss (Anzeige, nicht Teil der Annahme-Regel)
+
+| id           | ticker   | status   | entry      |
+|:-------------|:---------|:---------|:-----------|
+| D-20261205-1 | ULTA     | wartet   | 2026-12-07 |
+| D-20261205-2 | S        | wartet   | 2026-12-07 |
 
 ## Kalibrierung (Brier-Score; kleiner = besser, Vergleich: naive Prognose = Zielquote)
 

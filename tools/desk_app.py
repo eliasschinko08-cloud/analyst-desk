@@ -15,6 +15,8 @@ from pathlib import Path
 import pandas as pd
 
 from tools import desk_eval as E
+from tools import desk_data as DD
+from tools import desk_quant as Q
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "app" / "desk" / "data.json"
@@ -105,6 +107,7 @@ def build() -> dict:
         pass
     watch = _md(ROOT / "desk" / "watchlist.md")
     return {
+        "quant": quant(pdir),
         "stand": pd.Timestamp.now(tz="Europe/Berlin").strftime("%d.%m.%Y %H:%M"),
         "ampel": ampel(latest["text"]), "ampel_datum": latest["name"],
         "btc": btc_score(watch),
@@ -115,6 +118,45 @@ def build() -> dict:
         "universe": _csv(ROOT / "desk" / "universe.csv"),
         "konzept": _md(ROOT / "docs" / "desk" / "KONZEPT.md"), "firma": _md(ROOT / "docs" / "desk" / "FIRMA.md"),
     }
+
+
+def _records(df: pd.DataFrame) -> list[dict]:
+    return json.loads(df.to_json(orient="records", force_ascii=False, date_format="iso")) if len(df) else []
+
+
+def quant(pdir: Path) -> dict:
+    """Quant-Werkbank für die App (tools/desk_quant.py): Makro-Regime, Makroreihen, Radar, Insider, Prognose-Labor,
+    Fundamentaldaten, Datenbestand. Jeder Teil darf einzeln fehlen – die App zeigt dann „noch keine Daten“."""
+    out: dict = {}
+    parts = {
+        "regime": lambda: Q.macro_regime(spy=E.load_prices(pdir / "SPY.csv")),
+        "macro": lambda: Q.macro_series(),
+        "radar": lambda: _records(Q.radar(pdir)),
+        "insider": lambda: _records(Q.insider_summary()),
+        "insider_kaeufe": lambda: _records(_buys()),
+        "lab": lambda: _records(Q.forecast_lab(prices=pdir)),
+        "fundamentals": lambda: _records(Q.fundamentals()),
+        "bestand": lambda: _records(DD.inventory(pdir)),
+        "abrufe": lambda: _records(pd.read_csv(DD.LOG).tail(60)) if DD.LOG.exists() else [],
+        "plan": lambda: [{"ticker": t, "grund": g} for t, g in DD.plan(8)],
+    }
+    for k, f in parts.items():
+        try:
+            out[k] = f()
+        except Exception as e:  # ein fehlender Teil blockiert die App nicht
+            out[k] = None
+            out.setdefault("fehler", {})[k] = str(e)[:200]
+    return out
+
+
+def _buys(days: int = 90) -> pd.DataFrame:
+    p = ROOT / "data" / "desk" / "insider" / "form4.csv"
+    if not p.exists():
+        return pd.DataFrame()
+    d = pd.read_csv(p)
+    d = d[(d["code"] == "P") & (d["ad"] == "A") & (pd.to_datetime(d["filed"]) >= pd.Timestamp.now() - pd.Timedelta(days=days))]
+    return d.sort_values("filed", ascending=False)[["ticker", "filed", "trade_date", "insider", "role", "shares", "price",
+                                                     "value_usd", "url"]].head(60)
 
 
 def main():

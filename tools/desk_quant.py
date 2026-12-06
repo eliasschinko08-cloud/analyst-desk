@@ -1,0 +1,368 @@
+"""Quant-Werkbank des Desks (06.12.2026): Faktoren, Basisraten-Prognose, Stop/Ziel-Vorschlag, Kandidaten-Radar,
+Makro-Regime und Insider-Cluster.
+
+    python -m tools.desk_quant                 # Übersicht auf der Konsole
+    python -m tools.desk_quant --out docs/desk/quant.md
+
+Wichtig (KONZEPT): Alles hier ist **Information für das Analystenteam**, keine Idee und keine Regeländerung. Ideen entstehen
+nur über den Team-Prozess mit Risiko-Freigabe; die Annahme-Regel bleibt unverändert. Die Basisrate ist der Vergleichswert
+für die eigene Prognose (`desk/forecasts.csv`): Sie beantwortet „Wie oft hätte diese Aktie mit genau diesem Stop/Ziel/
+Zeitlimit in der Vergangenheit das Ziel zuerst erreicht?“ – nur mit Kursen **vor** dem Einstiegstag (kein Blick in die Zukunft).
+"""
+from __future__ import annotations
+
+import argparse
+import re
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from tools import desk_eval as E
+from tools import desk_sources as SRC
+
+ROOT = Path(__file__).resolve().parents[1]
+PRICES = ROOT / "data" / "desk" / "prices"
+MIN_EMP = 250         # ab so vielen (überlappenden) historischen Fällen zählt nur die Empirie; darunter Mischung mit Simulation
+N_SIM = 4000
+
+
+# ------------------------------------------------------------------ Faktoren
+def atr(px: pd.DataFrame, n: int = 14) -> pd.Series:
+    h, l, c = px["high"], px["low"], px["close"]
+    tr = pd.concat([h - l, (h - c.shift()).abs(), (l - c.shift()).abs()], axis=1).max(axis=1)
+    return tr.rolling(n).mean()
+
+
+def _ret(c: pd.Series, n: int) -> float:
+    return float(c.iloc[-1] / c.iloc[-1 - n] - 1) if len(c) > n else float("nan")
+
+
+def features(px: pd.DataFrame, bench: pd.DataFrame | None = None) -> dict:
+    """Kennzahlen zum letzten Schlusskurs. Fehlende Historie → NaN (z. B. 200-Tage-Linie bei nur 100 Tagen)."""
+    c = px["close"].astype(float).reset_index(drop=True)
+    n = len(c)
+    f = {"tage": n, "datum": str(px["date"].iloc[-1]), "schluss": float(c.iloc[-1])}
+    for k, d in (("r_1w", 5), ("r_1m", 21), ("r_3m", 63), ("r_6m", 126), ("r_12m", 252)):
+        f[k] = _ret(c, d)
+    f["sma50"] = float(c.tail(50).mean()) if n >= 50 else float("nan")
+    f["sma200"] = float(c.tail(200).mean()) if n >= 200 else float("nan")
+    f["ueber_sma50"] = bool(c.iloc[-1] > f["sma50"]) if n >= 50 else None
+    f["ueber_sma200"] = bool(c.iloc[-1] > f["sma200"]) if n >= 200 else None
+    win = px.tail(252)
+    f["hoch_fenster_tage"] = len(win)
+    f["abst_hoch"] = float(c.iloc[-1] / win["high"].max() - 1)   # 52W-Hoch, falls ≥ 252 Tage, sonst Fensterhoch
+    f["abst_tief"] = float(c.iloc[-1] / win["low"].min() - 1)
+    a = atr(px.reset_index(drop=True))
+    f["atr_pct"] = float(a.iloc[-1] / c.iloc[-1]) if n > 15 else float("nan")
+    lr = np.log(c).diff().dropna()
+    f["vol_20d"] = float(lr.tail(20).std() * np.sqrt(252)) if len(lr) >= 20 else float("nan")
+    if "volume" in px and px["volume"].notna().tail(20).all() and n >= 20:
+        dv = (px["close"] * px["volume"]).tail(20)
+        f["umsatz_usd_20d"] = float(dv.mean())
+        f["vol_ratio"] = float(px["volume"].iloc[-1] / px["volume"].tail(20).mean())
+    else:
+        f["umsatz_usd_20d"], f["vol_ratio"] = float("nan"), float("nan")
+    # RSI(14)
+    d = c.diff()
+    up, dn = d.clip(lower=0).rolling(14).mean(), (-d.clip(upper=0)).rolling(14).mean()
+    f["rsi14"] = float(100 - 100 / (1 + up.iloc[-1] / dn.iloc[-1])) if n > 15 and dn.iloc[-1] > 0 else float("nan")
+    if bench is not None and len(bench):
+        b = bench.set_index(bench["date"].astype(str))["close"]
+        common = [x for x in px["date"].astype(str) if x in b.index]
+        if len(common) > 63:
+            s = px.set_index(px["date"].astype(str))["close"].loc[common]
+            bb = b.loc[common]
+            f["rs_3m"] = float((s.iloc[-1] / s.iloc[-64]) / (bb.iloc[-1] / bb.iloc[-64]) - 1)
+        else:
+            f["rs_3m"] = float("nan")
+    return f
+
+
+# ------------------------------------------------------------------ Basisrate
+def base_rate(px: pd.DataFrame, stop_pct: float, target_pct: float, max_days: int, before=None,
+              seed: int = 11) -> dict:
+    """Wahrscheinlichkeit „Ziel vor Stop/Zeitablauf“ aus der eigenen Kursgeschichte (nur Tage vor `before`).
+
+    Empirisch: jeder historische Einstiegstag mit vollständigem Zeitfenster, gleiche Regeln wie die Auswertung
+    (desk_eval.simulate). Bei < MIN_EMP Fällen zusätzlich/ersatzweise Simulation ohne Drift mit der realisierten Tages-
+    volatilität (Bootstrap der eigenen Tagesrenditen, Hoch/Tief über die Tagesspanne angenähert)."""
+    p = px.copy()
+    p["date"] = pd.to_datetime(p["date"]).dt.date
+    if before is not None:
+        p = p[p["date"] < pd.Timestamp(before).date()]
+    p = p.reset_index(drop=True)
+    out = {"n_emp": 0, "p_emp": float("nan"), "p_sim": float("nan"), "p_basis": float("nan"), "methode": "keine Daten",
+           "avg_net_emp": float("nan")}
+    if len(p) < 30:
+        return out
+    hits, nets = [], []
+    for i in range(0, len(p) - max_days):
+        r = E.simulate(p, i, stop_pct, target_pct, max_days)
+        if r is not None:
+            hits.append(r[1].startswith("ziel"))
+            nets.append(r[2] - E.COST)
+    out["n_emp"] = len(hits)
+    if hits:
+        out["p_emp"] = float(np.mean(hits))
+        out["avg_net_emp"] = float(np.mean(nets))
+    # Simulation (Bootstrap der Tagesrenditen, Drift entfernt; Intraday-Spanne über Hoch/Tief relativ zum Schluss)
+    c = p["close"].to_numpy(float)
+    lr = np.diff(np.log(c))
+    lr = lr - lr.mean()
+    hi = np.log(p["high"].to_numpy(float)[1:] / c[1:])
+    lo = np.log(p["low"].to_numpy(float)[1:] / c[1:])
+    rng = np.random.default_rng(seed)
+    idx = rng.integers(0, len(lr), size=(N_SIM, max_days))
+    path = np.cumsum(lr[idx], axis=1)
+    up, dn = np.log(1 + target_pct), np.log(1 - stop_pct)
+    hit_up = (path + hi[idx]) >= up
+    hit_dn = (path + lo[idx]) <= dn
+    first_up = np.where(hit_up.any(1), hit_up.argmax(1), max_days + 1)
+    first_dn = np.where(hit_dn.any(1), hit_dn.argmax(1), max_days + 1)
+    out["p_sim"] = float(np.mean(first_up < first_dn))      # gleicher Tag → Stop (wie Auswertung)
+    # Überlappende Fenster sind stark abhängig (80 Fälle aus 100 Tagen ≈ 4 unabhängige 20-Tage-Fenster) und tragen
+    # den Trend des Ausschnitts in sich. Darum Gewicht der Empirie = n/MIN_EMP, Rest = driftfreie Simulation.
+    w = min(1.0, out["n_emp"] / MIN_EMP)
+    out["gewicht_emp"] = w
+    out["p_basis"] = float(w * out["p_emp"] + (1 - w) * out["p_sim"]) if out["n_emp"] else out["p_sim"]
+    out["methode"] = (f"empirisch ({out['n_emp']} Fälle)" if w >= 1 else
+                      f"{w:.0%} empirisch ({out['n_emp']} Fälle) + {1 - w:.0%} Simulation ohne Drift")
+    return out
+
+
+def suggest_levels(px: pd.DataFrame, atr_mult: float = 2.0, rr: float = 1.67, max_days: int = 20) -> dict:
+    """Stop = 2 ATR (README: 1,5–2,5 ATR), Ziel = 1,67 × Stop (≥ 1,5 × Stop), 20 Tage – mit Basisrate und Break-even."""
+    a = atr(px.reset_index(drop=True)).iloc[-1] / px["close"].iloc[-1]
+    if not np.isfinite(a):
+        return {}
+    stop = float(np.clip(round(atr_mult * a, 3), 0.03, 0.15))
+    tgt = float(round(stop * rr, 3))
+    br = base_rate(px, stop, tgt, max_days)
+    # Break-even-Trefferquote: p·Ziel − (1−p)·Stop − Kosten = 0 (Zeitausstiege vereinfacht ≈ 0)
+    be = (stop + E.COST) / (tgt + stop)
+    return {"stop_pct": stop, "target_pct": tgt, "max_days": max_days, "p_basis": br["p_basis"],
+            "methode": br["methode"], "breakeven_p": float(be)}
+
+
+# ------------------------------------------------------------------ Kalender/Watchlist
+def earnings_dates(path: Path = ROOT / "desk" / "kalender.md") -> dict:
+    out = {}
+    if not path.exists():
+        return out
+    for line in path.read_text(encoding="utf-8").splitlines():
+        m = re.match(r"\|\s*(?:≈\s*)?(?:\w\w\s)?(\d{2})\.(\d{2})\.(\d{4})\s*\|[^|]*\|\s*([A-Z][A-Z0-9.\-]*)\s*\|", line)
+        if m:
+            out.setdefault(m.group(4), f"{m.group(3)}-{m.group(2)}-{m.group(1)}")
+    return out
+
+
+# ------------------------------------------------------------------ Insider
+def insider_summary(path: Path = ROOT / "data" / "desk" / "insider" / "form4.csv", days: int = 90,
+                    asof=None) -> pd.DataFrame:
+    """Je Ticker: Open-Market-Käufe (Code P) und Verkäufe (S) der letzten `days` Tage, Cluster-Kennzeichen
+    nach desk/research/insider.md (≥ 2 verschiedene Insider kaufen binnen 10 Tagen; oder CEO/CFO-Kauf)."""
+    cols = ["ticker", "kaeufe", "kaeufer", "kauf_usd", "verkaeufe", "verkauf_usd", "cluster", "ceo_cfo_kauf", "letzter_kauf"]
+    if not path.exists():
+        return pd.DataFrame(columns=cols)
+    d = pd.read_csv(path)
+    asof = pd.Timestamp(asof) if asof is not None else pd.Timestamp.now().normalize()
+    d["filed_d"] = pd.to_datetime(d["filed"])
+    d = d[d["filed_d"] >= asof - pd.Timedelta(days=days)]
+    rows = []
+    for t, g in d.groupby("ticker"):
+        buy = g[(g["code"] == "P") & (g["ad"] == "A")]
+        sell = g[g["code"] == "S"]
+        cluster = False
+        if len(buy):
+            bd = buy.assign(td=pd.to_datetime(buy["trade_date"], errors="coerce")).dropna(subset=["td"])
+            for _, r in bd.iterrows():
+                w = bd[(bd["td"] >= r["td"]) & (bd["td"] <= r["td"] + pd.Timedelta(days=10))]
+                if w["insider"].nunique() >= 2:
+                    cluster = True
+                    break
+        role = buy["role"].fillna("").str.contains(r"CEO|Chief Executive|CFO|Chief Financial", case=False)
+        rows.append({"ticker": t, "kaeufe": len(buy), "kaeufer": buy["insider"].nunique(),
+                     "kauf_usd": float(buy["value_usd"].sum()), "verkaeufe": len(sell),
+                     "verkauf_usd": float(sell["value_usd"].sum()), "cluster": cluster,
+                     "ceo_cfo_kauf": bool(role.any()), "letzter_kauf": buy["filed"].max() if len(buy) else ""})
+    return pd.DataFrame(rows, columns=cols)
+
+
+# ------------------------------------------------------------------ Makro-Regime
+def macro_regime(base: Path = ROOT / "data" / "desk" / "macro", spy: pd.DataFrame | None = None) -> dict:
+    """Quant-Ampel aus freien Makrodaten (FRED) + SPY-Trend. Jeder Punkt einzeln begründet; Ampel = Zählung.
+    Anzeige für das Makro-Team, ersetzt nicht dessen Urteil (Journal-Ampel bleibt maßgeblich)."""
+    pts = []
+
+    def ago(series, days=30):   # Wert vor 30 Kalendertagen (gleich wie die App-Karten)
+        x = series[series.index <= series.index[-1] - pd.Timedelta(days=days)]
+        return float(x.iloc[-1]) if len(x) else float(series.iloc[0])
+
+    def last(sid):
+        s = SRC.load_macro(sid, base)
+        return (s.dropna(), float(s.dropna().iloc[-1]), str(s.dropna().index[-1].date())) if s is not None and len(s.dropna()) else (None, None, None)
+
+    s, v, d = last("VIXCLS")
+    if v is not None:
+        pts.append(("VIX", v, d, "grün" if v < 18 else "gelb" if v < 25 else "rot", f"VIX {v:.1f} (< 18 ruhig, ≥ 25 Stress)"))
+    s, v, d = last("BAMLH0A0HYM2")
+    if v is not None:
+        chg = v - ago(s)
+        pts.append(("HY-Aufschlag", v, d, "grün" if v < 3.5 and chg < 0.3 else "gelb" if v < 5 and chg < 0.75 else "rot",
+                    f"HY-Aufschlag {v:.2f} %, 1 Monat {chg:+.2f} Pp."))
+    s, v, d = last("T10Y2Y")
+    if v is not None:
+        pts.append(("Zinskurve", v, d, "grün" if v > 0.25 else "gelb" if v > -0.25 else "rot", f"10J–2J {v:+.2f} Pp."))
+    s, v, d = last("DGS10")
+    if v is not None:
+        chg = v - ago(s)
+        pts.append(("10J-Rendite", v, d, "grün" if chg < 0.15 else "gelb" if chg < 0.4 else "rot",
+                    f"10J {v:.2f} %, 1 Monat {chg:+.2f} Pp. (schneller Anstieg belastet Aktien)"))
+    s, v, d = last("DTWEXBGS")
+    if v is not None and len(s) > 22:
+        chg = v / ago(s) - 1
+        pts.append(("US-Dollar", v, d, "grün" if chg < 0.01 else "gelb" if chg < 0.03 else "rot", f"Dollar 1 Monat {chg:+.1%}"))
+    if spy is not None and len(spy) >= 200:
+        c = spy["close"].astype(float)
+        s50, s200 = c.tail(50).mean(), c.tail(200).mean()
+        col = "grün" if c.iloc[-1] > s200 and s50 > s200 else "gelb" if c.iloc[-1] > s200 or s50 > s200 else "rot"
+        pts.append(("SPY-Trend", float(c.iloc[-1]), str(spy["date"].iloc[-1]), col,
+                    f"SPY {c.iloc[-1]:.2f} vs. 50T {s50:.2f} / 200T {s200:.2f}"))
+    n = {k: sum(1 for p in pts if p[3] == k) for k in ("grün", "gelb", "rot")}
+    amp = "–" if not pts else "rot" if n["rot"] >= 2 else "grün" if n["grün"] >= len(pts) - 1 and n["rot"] == 0 else "gelb"
+    return {"ampel": amp, "zaehlung": n,
+            "punkte": [{"name": a, "wert": b, "datum": c, "farbe": e, "text": f} for a, b, c, e, f in pts]}
+
+
+def macro_series(base: Path = ROOT / "data" / "desk" / "macro", days: int = 400) -> dict:
+    out = {}
+    for sid, (name, unit, grp) in SRC.FRED.items():
+        s = SRC.load_macro(sid, base)
+        if s is None or not len(s):
+            continue
+        s = s[s.index >= s.index.max() - pd.Timedelta(days=days)]
+        out[sid] = {"name": name, "einheit": unit, "gruppe": grp,
+                    "punkte": [[str(i.date()), round(float(v), 4)] for i, v in s.items()]}
+    return out
+
+
+# ------------------------------------------------------------------ Radar
+def radar(prices: Path = PRICES, universe: Path = ROOT / "desk" / "universe.csv") -> pd.DataFrame:
+    """Rangliste aller Werte mit Kursen. Punkte (je 0–1, nur vorhandene zählen): relative Stärke 3M, Nähe zum Hoch,
+    Trend (über 50T/200T), Insider-Kauf/Cluster. Sperren: Zahlen in den nächsten 20 Handelstagen, Benchmark, zu wenig Daten."""
+    uni = pd.read_csv(universe).set_index("ticker")
+    spy = E.load_prices(prices / "SPY.csv")
+    ins = insider_summary().set_index("ticker")
+    earn = earnings_dates()
+    today = pd.Timestamp.now().normalize()
+    rows = []
+    for p in sorted(prices.glob("*.csv")):
+        t = p.stem
+        if t not in uni.index or uni.loc[t, "status"] != "aktiv":
+            continue
+        px = E.load_prices(p)
+        if px is None or len(px) < 30:
+            continue
+        f = features(px, spy)
+        sc, parts = [], []
+        if np.isfinite(f.get("rs_3m", np.nan)):
+            sc.append(float(np.clip(0.5 + f["rs_3m"] / 0.4, 0, 1)))
+            parts.append(f"RS 3M {f['rs_3m']:+.0%}")
+        sc.append(float(np.clip(1 + f["abst_hoch"] / 0.3, 0, 1)))
+        parts.append(f"{f['abst_hoch']:+.0%} vom Hoch ({f['hoch_fenster_tage']} T)")
+        tr = [x for x in (f["ueber_sma50"], f["ueber_sma200"]) if x is not None]
+        if tr:
+            sc.append(float(np.mean(tr)))
+            parts.append("Trend " + "/".join(("über" if x else "unter") + l for x, l in
+                                             zip((f["ueber_sma50"], f["ueber_sma200"]), (" 50T", " 200T")) if x is not None))
+        ib = ins.loc[t] if t in ins.index else None
+        if ib is not None and ib["kaeufe"] > 0:
+            sc.append(1.0 if ib["cluster"] or ib["ceo_cfo_kauf"] else 0.6)
+            parts.append(f"Insider-Käufe {int(ib['kaeufe'])} ({ib['kauf_usd']/1e3:,.0f} Tsd. $)" + (" – Cluster" if ib["cluster"] else ""))
+        score = float(np.mean(sc))
+        sperre = ""
+        ed = earn.get(t)
+        if ed and today <= pd.Timestamp(ed) <= today + pd.offsets.BDay(20):
+            sperre = f"Zahlen {ed}"
+        lv = suggest_levels(px)
+        rows.append({"ticker": t, "name": uni.loc[t, "name"], "sektor": uni.loc[t, "sector"], "markt": uni.loc[t, "markt"],
+                     "score": round(score, 3), "begruendung": " · ".join(parts), "sperre": sperre, **f,
+                     **{f"vorschlag_{k}": v for k, v in lv.items()}})
+    r = pd.DataFrame(rows)
+    return r.sort_values("score", ascending=False).reset_index(drop=True) if len(r) else r
+
+
+# ------------------------------------------------------------------ Prognose-Labor
+def forecast_lab(signals: Path = ROOT / "desk" / "signals.csv", forecasts: Path = ROOT / "desk" / "forecasts.csv",
+                 prices: Path = PRICES, universe: Path = ROOT / "desk" / "universe.csv") -> pd.DataFrame:
+    """Je Idee: Analysten-Prognose p_target gegen die Basisrate (nur Kurse vor dem Einstieg) und – wenn abgeschlossen –
+    Brier-Beitrag beider. Zeigt, ob die Analyse über das hinausgeht, was die Volatilität der Aktie ohnehin hergibt."""
+    sig = pd.read_csv(signals)
+    fc = pd.read_csv(forecasts) if forecasts.exists() else pd.DataFrame(columns=["id", "p_target"])
+    res, _ = E.run(signals, prices, universe=universe)
+    res = res.set_index("id") if len(res) else res
+    mk = E.market_map(universe)
+    rows = []
+    for _, s in sig.iterrows():
+        px = E.load_prices(prices / f"{s['ticker']}.csv")
+        markt = mk.get(s["ticker"], "US")
+        markt = markt if markt in E.MARKETS else "US"
+        d0 = E.entry_day(s["published_utc"], markt)
+        br = base_rate(px, float(s["stop_pct"]), float(s["target_pct"]), int(s["max_days"]), before=d0) if px is not None else {}
+        p = fc.loc[fc["id"] == s["id"], "p_target"]
+        pa = float(p.iloc[0]) if len(p) else float("nan")
+        row = {"id": s["id"], "ticker": s["ticker"], "p_analyst": pa, "p_basis": br.get("p_basis", float("nan")),
+               "methode": br.get("methode", "keine Kurse"), "be_p": (float(s["stop_pct"]) + E.COST) /
+               (float(s["stop_pct"]) + float(s["target_pct"])), "status": "", "ziel": None,
+               "brier_analyst": float("nan"), "brier_basis": float("nan")}
+        if len(res) and s["id"] in res.index:
+            x = res.loc[s["id"]]
+            row["status"] = x["status"]
+            if x["status"] == "closed":
+                y = 1.0 if str(x["reason"]).startswith("ziel") else 0.0
+                row["ziel"] = y
+                row["brier_analyst"] = (pa - y) ** 2 if np.isfinite(pa) else float("nan")
+                row["brier_basis"] = (row["p_basis"] - y) ** 2 if np.isfinite(row["p_basis"]) else float("nan")
+        rows.append(row)
+    return pd.DataFrame(rows)
+
+
+def fundamentals(path: Path = ROOT / "data" / "desk" / "fundamentals.csv") -> pd.DataFrame:
+    return pd.read_csv(path) if path.exists() else pd.DataFrame()
+
+
+def report() -> str:
+    spy = E.load_prices(PRICES / "SPY.csv")
+    mr = macro_regime(spy=spy)
+    L = ["# Quant-Werkbank (Information für das Team – keine Ideen, keine Regeländerung)", "",
+         f"Stand: {pd.Timestamp.now(tz='Europe/Berlin'):%d.%m.%Y %H:%M}", "",
+         f"## Makro-Regime (FRED + SPY): **{mr['ampel']}**", ""]
+    L += [f"- {p['farbe']}: {p['text']} (Stand {p['datum']})" for p in mr["punkte"]]
+    r = radar()
+    L += ["", "## Kandidaten-Radar (Quant-Vorauswahl für die Analysten)", ""]
+    if len(r):
+        cols = ["ticker", "score", "sperre", "begruendung", "vorschlag_stop_pct", "vorschlag_target_pct", "vorschlag_p_basis",
+                "vorschlag_breakeven_p", "tage"]
+        L += [r[[c for c in cols if c in r]].to_markdown(index=False, floatfmt=".3f")]
+    fl = forecast_lab()
+    L += ["", "## Prognose-Labor (Analyst vs. Basisrate)", "", fl.to_markdown(index=False, floatfmt=".3f") if len(fl) else "–"]
+    ins = insider_summary()
+    if len(ins):
+        L += ["", "## Insider (SEC Form 4, 90 Tage; Käufe = Code P)", "",
+              ins.sort_values(["cluster", "kauf_usd"], ascending=False).to_markdown(index=False, floatfmt=",.0f")]
+    return "\n".join(L)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out")
+    a = ap.parse_args(argv)
+    txt = report()
+    print(txt)
+    if a.out:
+        Path(a.out).write_text(txt + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

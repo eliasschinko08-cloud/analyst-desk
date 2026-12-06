@@ -1,4 +1,16 @@
 # HANDOFF
+> **06.12.2026 ≈ 19:00 – Datensammler + Quant-Werkbank + App-Ausbau (Nutzer: „vollständige Analysten-App mit Empfehlungen, so viele
+> Daten wie geht“):** Neue Cloud-Umgebung **„analyst-desk“** (Hosts fred.stlouisfed.org, www.sec.gov, data.sec.gov – vom Nutzer
+> freigegeben). `tools/desk_sources.py`: 15 FRED-Makroreihen (`data/desk/macro/`), SEC Form 4 für 68 US-Werte (`data/desk/insider/`,
+> 1.551 Meldungen/4.476 Transaktionen, inkrementell), SEC-XBRL-Quartalszahlen (`data/desk/fundamentals.csv`, 66/68 Werte).
+> `tools/desk_data.py`: AV-Antwort einspielen + Abrufprotokoll `data/desk/abrufe.csv` + Abrufplan. `tools/desk_quant.py`: Basisrate,
+> Stop/Ziel-Vorschlag, Break-even, Radar, Insider-Cluster, Quant-Ampel, Prognose-Labor (`docs/desk/quant.md`). App: Ansichten
+> Empfehlungen / Markt & Makro / Daten, „jetzt“-Punkt auf den Leitern. Kurse neu: NFLX, GS (AV compact, 2 Abfragen). Watchlist +3
+> (Insider: BA-Cluster, CAT-Cluster, INTC-CEO-Kauf). 30 Tests grün, desk_check ok. Befund: Basisrate ohne Drift ≈ 32–36 % vs.
+> Break-even ≈ 39–40 % → Ideen brauchen echten Informationsvorsprung, sonst verlieren sie nach Kosten.
+> Stooq ist aus der Cloud nicht nutzbar (Browser-Prüfung) → Kurse weiter über AV nach `python -m tools.desk_data plan`.
+> **Nächster Schritt (genau einer):** Tagesanalyse Mo 07.12.: `python -m tools.desk_sources all`, Plan-Kurse (QQQ, IWM, LULU, ADBE,
+> BA, CAT, INTC …) laden, Basisrate je Kandidat im Journal nennen; danach Radar-Protokoll (FIRMA §5) bauen.
 > **06.12.2026 18:25 – Mark-to-Market + Post-Mortem-Vorlagen fertig:** `tools/desk_eval.py` hat jetzt `mark_to_market()` (offene/wartende
 > Ideen: Einstiegskurs, letzter Schluss, unrealisiert netto, Abstand zu Stop/Ziel, Tage/Resttage; wartend → frühester Werktag) und
 > `postmortem_drafts()` (`--postmortem` legt `desk/postmortem/<ID>.md` mit Fakten an, überschreibt nie). Auswertung zeigt Abschnitt

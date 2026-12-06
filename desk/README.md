@@ -8,6 +8,11 @@ Kennzahl mit Quelle. Kein Handel, keine Konten, keine Zugangsdaten – der Desk 
    in `desk/research/`.
 2. **Watchlist** `desk/watchlist.md` prüfen (Bedingungen je Wert, Stand aktualisieren, Bitcoin-Zeile täglich ins Journal).
    Interessante Funde der Sitzung, die keine Idee werden, **automatisch** neu eintragen (Regeln oben in der Watchlist).
+   **Daten (seit 06.12.2026 abends):** `python -m tools.desk_sources all` (frei: FRED-Makro, SEC-Insider, SEC-Quartalszahlen),
+   `python -m tools.desk_data plan` → Kurse in dieser Reihenfolge abrufen und mit `python -m tools.desk_data ingest TICKER datei`
+   einspielen (Protokoll für das AV-Budget). `python -m tools.desk_quant` zeigt Quant-Ampel, Radar, Insider-Käufe, Basisraten.
+   **Prognose (06.12., gilt vorwärts, keine Regeländerung):** Vor dem Eintrag in `desk/forecasts.csv` im Journal die Basisrate und die
+   Break-even-Trefferquote der Idee nennen (`desk_quant.base_rate` / Radar) und begründen, warum die eigene Prognose davon abweicht.
    **Offene Ideen prüfen:** Kurs-Update nur für offene Ideen und SPY (Alpha Vantage TIME_SERIES_DAILY compact →
    `data/desk/prices/<TICKER>.csv`, Spalten date,open,high,low,close, vorhandene Zeilen behalten). Neue Nachrichten zu offenen
    Ideen? → im Journal kommentieren (Ideen werden nicht geändert; Ausstieg nur nach den festen Regeln).

@@ -54,6 +54,14 @@ Verbindliche Regeln für Ideen und Auswertung: `docs/desk/KONZEPT.md`. Dieses Ha
 ## 4. Datenbudget (Alpha Vantage Gratis: 25 Abfragen/Tag, 1/Sek.)
 Tagesanalyse ≤ 10 · Abendanalyse ≤ 8 · Aufbau ≤ 4 · Wochenbericht (So) ≤ 15. Kurse nur für offene/neue Ideen und SPY.
 Sonst Websuche/Webseiten (frei). Nichts verwenden, was Geld kostet.
+**Nachtrag 06.12.2026 (Nutzer 06.12. abends: „so viele Daten wie geht sammeln und auswerten“):** Kursabrufe laufen über
+`python -m tools.desk_data plan` (Reihenfolge: offene Ideen > Maßstäbe > Watchlist > Zahlen in 3 Wochen > Universum ohne Kurse >
+älteste Bestände) und werden mit `python -m tools.desk_data ingest TICKER datei` eingespielt und in `data/desk/abrufe.csv`
+protokolliert. Ein nicht verbrauchtes Sitzungsbudget darf für diesen Plan genutzt werden (Tagesgrenze 25 bleibt; Stand prüfen mit
+`python -m tools.desk_data status`). **Freie Quellen ohne Kontingent** (Cloud-Umgebung „analyst-desk“, Hosts fred.stlouisfed.org,
+www.sec.gov, data.sec.gov): `python -m tools.desk_sources all` lädt 15 FRED-Makroreihen, SEC-Form-4-Insidermeldungen des
+US-Universums (inkrementell) und SEC-XBRL-Quartalszahlen. Stooq/Yahoo sind aus der Cloud nicht nutzbar (Browser-Prüfung bzw. nicht
+freigegeben) – Kurse bleiben bei Alpha Vantage.
 
 ## 4b. Ständige Erlaubnis
 Nutzer 05.12. 10:25: Eigene Verbesserungsideen selbst umsetzen. Grenzen: Annahme-Regel nicht aufweichen, Regeländerungen nur
@@ -98,6 +106,16 @@ datiert und vorwärts, nichts was Geld kostet, keine Trades/Konten. Jede Umsetzu
       Revisionen bei Großwerten nach Kosten kaum noch belegt → nur Filter; Insider-Cluster-Käufe vorn) Research-Bibliothek: Grundlagen-Paper zusammenfassen (PEAD, Analysten-Revisionen, Insider-Käufe, 52-Wochen-Hoch,
       Nachrichten-Sentiment/LLM, Event-Drift) → Checkliste, welche Muster der Desk bevorzugt
 - [x] Watchlist-Mechanik: Kandidaten mit bevorstehendem Katalysator vormerken (`desk/watchlist.md`) (erledigt 05./06.12.: Regeln, Ablaufdatum, Archiv; Wochenbericht prüft Ablauf)
+- [x] **Quant-Werkbank + Datensammler (06.12. abends, Nutzerwunsch „vollständige Analysten-App mit Empfehlungen, so viele Daten
+      wie geht“):** `tools/desk_sources.py` (FRED, SEC Form 4, SEC XBRL), `tools/desk_data.py` (AV-Einspielen, Abrufprotokoll,
+      Abrufplan), `tools/desk_quant.py` (Faktoren, **Basisrate** P(Ziel vor Stop) nur aus Kursen vor dem Einstieg, Stop/Ziel-Vorschlag
+      2 ATR / 1,67×, Break-even-Trefferquote, Kandidaten-Radar, Insider-Cluster nach `desk/research/insider.md`, Quant-Makro-Ampel,
+      Prognose-Labor Analyst vs. Basisrate). Web-App: neue Ansichten **Empfehlungen** (Desk-Ideen · Watchlist · Quant-Radar klar
+      getrennt), **Markt & Makro**, **Daten**; „jetzt“-Punkt auf den Ideen-Leitern. Alles ist Information für das Team – keine Idee,
+      keine Regeländerung, Annahme-Regel unverändert.
+- [ ] Nächste Stufe Quant: Radar-Treffer selbst vorwärts messen (eigenes Protokoll `desk/radar_log.csv`, nur anhängen, täglich Top 5
+      mit Zeitstempel → zeigt nach 40 Fällen, ob das Radar allein etwas taugt); Sektor-Stärke über Sektor-Durchschnitt des Universums;
+      Kurse für alle 68 US-Werte per Abrufplan (≈ 3–8 je Tag).
 - [ ] Monatsbericht-Vorlage (06.12.: erste Monatsbilanz als Abschnitt im Wochenbericht `docs/desk/wochenberichte/2026-12-06.md`; eigene Vorlage offen)
 
 ## 6. Universum als Trichter (seit 05.12.2026)

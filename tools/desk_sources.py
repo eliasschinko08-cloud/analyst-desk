@@ -1,0 +1,323 @@
+"""Freie Datensammler des Desks (ohne Schlüssel, ohne Kosten) – FIRMA §4/§5, eingeführt 06.12.2026.
+
+    python -m tools.desk_sources macro          # FRED-Makroreihen → data/desk/macro/<ID>.csv
+    python -m tools.desk_sources insider        # SEC Form 4 (US-Universum, 120 Tage) → data/desk/insider/form4.csv
+    python -m tools.desk_sources fundamentals   # SEC XBRL (Umsatz, Gewinn, Cashflow je Quartal) → data/desk/fundamentals.csv
+    python -m tools.desk_sources all
+
+Quellen (Primärquellen, frei): FRED (Federal Reserve Bank of St. Louis, fredgraph.csv) und SEC EDGAR (data.sec.gov,
+www.sec.gov/Archives). Netzwerk: Cloud-Umgebung „analyst-desk“ (Hosts fred.stlouisfed.org, www.sec.gov, data.sec.gov).
+SEC-Regeln: ≤ 10 Anfragen/s, User-Agent mit Kontakt – der Desk nutzt einen allgemeinen Kennnamen (keine persönlichen Daten).
+Alle Sammler arbeiten inkrementell: Bekanntes bleibt, Neues kommt dazu. Fehler einer Quelle stoppen die anderen nicht.
+Kurse (Tageskerzen) kommen weiter aus Alpha Vantage (tools/desk_data.py), weil Stooq/Yahoo nicht frei erreichbar sind.
+"""
+from __future__ import annotations
+
+import argparse
+import io
+import json
+import re
+import time
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+import pandas as pd
+import requests
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "data" / "desk"
+UA = {"User-Agent": "AnalystDesk research-bot@example.org", "Accept-Encoding": "gzip, deflate"}
+
+# FRED-Reihen: ID → (Name, Einheit, Gruppe). Täglich/wöchentlich/monatlich, alle frei.
+FRED = {
+    "SP500": ("S&P 500 (Index)", "Punkte", "Aktien"),
+    "NASDAQCOM": ("Nasdaq Composite", "Punkte", "Aktien"),
+    "VIXCLS": ("VIX (Volatilität S&P 500)", "Punkte", "Risiko"),
+    "BAMLH0A0HYM2": ("High-Yield-Risikoaufschlag (ICE BofA)", "%", "Risiko"),
+    "DGS2": ("US-Rendite 2 Jahre", "%", "Zinsen"),
+    "DGS10": ("US-Rendite 10 Jahre", "%", "Zinsen"),
+    "T10Y2Y": ("Zinskurve 10J–2J", "%-Punkte", "Zinsen"),
+    "DFF": ("Fed Funds (effektiv)", "%", "Zinsen"),
+    "T10YIE": ("Inflationserwartung 10J (Breakeven)", "%", "Inflation"),
+    "DTWEXBGS": ("US-Dollar (handelsgewichtet, breit)", "Index", "Währung"),
+    "DEXUSEU": ("EUR/USD", "USD je EUR", "Währung"),
+    "DCOILWTICO": ("Rohöl WTI", "USD/Barrel", "Rohstoffe"),
+    "ICSA": ("Erstanträge Arbeitslosenhilfe (wöchentlich)", "Anzahl", "Konjunktur"),
+    "UNRATE": ("Arbeitslosenquote", "%", "Konjunktur"),
+    "CPIAUCSL": ("Verbraucherpreise (CPI, Index)", "Index", "Inflation"),
+}
+FRED_START = "2015-01-01"
+
+
+def _get(url: str, tries: int = 3, timeout: int = 60) -> requests.Response:
+    for k in range(tries):
+        try:
+            r = requests.get(url, headers=UA, timeout=timeout)
+            if r.status_code == 200:
+                return r
+            if r.status_code in (403, 404):
+                r.raise_for_status()
+        except requests.RequestException:
+            if k == tries - 1:
+                raise
+        time.sleep(1.5 * (k + 1))
+    r.raise_for_status()
+    return r
+
+
+# ---------------------------------------------------------------- FRED
+def fetch_macro(out: Path = DATA / "macro") -> dict:
+    out.mkdir(parents=True, exist_ok=True)
+    done = {}
+    for sid in FRED:
+        try:
+            r = _get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}&cosd={FRED_START}")
+            d = pd.read_csv(io.StringIO(r.text))
+            d.columns = ["date", "value"]
+            d["value"] = pd.to_numeric(d["value"], errors="coerce")
+            d = d.dropna()
+            p = out / f"{sid}.csv"
+            if p.exists():  # Bekanntes behalten (Revisionen der Quelle überschreiben nur gleiche Tage)
+                old = pd.read_csv(p)
+                d = pd.concat([old[~old["date"].isin(d["date"])], d]).sort_values("date")
+            d.to_csv(p, index=False)
+            done[sid] = (len(d), str(d["date"].iloc[-1]))
+        except Exception as e:  # eine Reihe darf die anderen nicht stoppen
+            done[sid] = ("fehler", str(e)[:80])
+    return done
+
+
+def load_macro(sid: str, base: Path = DATA / "macro") -> pd.Series | None:
+    p = base / f"{sid}.csv"
+    if not p.exists():
+        return None
+    d = pd.read_csv(p)
+    return pd.Series(d["value"].to_numpy(float), index=pd.to_datetime(d["date"]), name=sid)
+
+
+# ---------------------------------------------------------------- SEC
+def cik_map(cache: Path = DATA / "sec" / "company_tickers.json") -> dict:
+    cache.parent.mkdir(parents=True, exist_ok=True)
+    if not cache.exists() or time.time() - cache.stat().st_mtime > 7 * 86400:
+        cache.write_text(_get("https://www.sec.gov/files/company_tickers.json").text, encoding="utf-8")
+    j = json.loads(cache.read_text(encoding="utf-8"))
+    return {v["ticker"].upper(): int(v["cik_str"]) for v in j.values()}
+
+
+def us_tickers(universe: Path = ROOT / "desk" / "universe.csv") -> list[str]:
+    u = pd.read_csv(universe)
+    return u[(u["markt"] == "US") & (u["status"] == "aktiv")]["ticker"].tolist()
+
+
+def _txt(node, path):
+    x = node.find(path)
+    return (x.text or "").strip() if x is not None and x.text else ""
+
+
+def parse_form4(xml: str) -> list[dict]:
+    """Nicht-derivative Transaktionen eines Form-4-XML (Code, Datum, Stück, Preis, Insider, Rolle, 10b5-1-Hinweis)."""
+    xml = re.sub(r"\sxmlns(:\w+)?=\"[^\"]+\"", "", xml, count=5)
+    root = ET.fromstring(xml)
+    owners, roles = [], []
+    for ro in root.findall("reportingOwner"):
+        owners.append(_txt(ro, "reportingOwnerId/rptOwnerName"))
+        rel = ro.find("reportingOwnerRelationship")
+        r = []
+        if rel is not None:
+            if _txt(rel, "isDirector") in ("1", "true"):
+                r.append("Director")
+            if _txt(rel, "isOfficer") in ("1", "true"):
+                r.append(_txt(rel, "officerTitle") or "Officer")
+            if _txt(rel, "isTenPercentOwner") in ("1", "true"):
+                r.append("10%-Eigner")
+        roles.append("/".join(r))
+    issuer = _txt(root, "issuer/issuerCik").lstrip("0")
+    plan = "10b5-1" in xml or _txt(root, "aff10b5One") in ("1", "true")
+    out = []
+    for t in root.findall("nonDerivativeTable/nonDerivativeTransaction"):
+        code = _txt(t, "transactionCoding/transactionCode")
+        try:
+            sh = float(_txt(t, "transactionAmounts/transactionShares/value") or 0)
+            px = float(_txt(t, "transactionAmounts/transactionPricePerShare/value") or 0)
+        except ValueError:
+            continue
+        out.append({"trade_date": _txt(t, "transactionDate/value")[:10], "code": code,
+                    "ad": _txt(t, "transactionAmounts/transactionAcquiredDisposedCode/value"),
+                    "shares": sh, "price": px, "value_usd": round(sh * px, 2),
+                    "issuer_cik": issuer, "insider": "; ".join(owners), "role": "; ".join(x for x in roles if x), "plan_10b5_1": plan})
+    return out
+
+
+def fetch_insider(days: int = 120, out: Path = DATA / "insider" / "form4.csv", tickers: list[str] | None = None,
+                  limit_per_ticker: int = 60) -> dict:
+    """Form-4-Meldungen der letzten `days` Tage für das US-Universum; bereits gelesene Meldungen werden übersprungen."""
+    out.parent.mkdir(parents=True, exist_ok=True)
+    old = pd.read_csv(out, dtype={"accession": str}) if out.exists() else pd.DataFrame()
+    seen = set(old["accession"]) if len(old) else set()
+    seen_path = out.parent / "gelesen.txt"   # auch Meldungen ohne Transaktion merken
+    if seen_path.exists():
+        seen |= set(seen_path.read_text().split())
+    cmap = cik_map()
+    since = (pd.Timestamp.now() - pd.Timedelta(days=days)).strftime("%Y-%m-%d")
+    rows, newseen, stat = [], [], {}
+    for tk in tickers or us_tickers():
+        cik = cmap.get(tk.upper().replace(".", "-")) or cmap.get(tk.upper())
+        if not cik:
+            stat[tk] = "kein CIK"
+            continue
+        try:
+            sub = _get(f"https://data.sec.gov/submissions/CIK{cik:010d}.json").json()
+            time.sleep(0.12)
+        except Exception as e:
+            stat[tk] = f"fehler {str(e)[:40]}"
+            continue
+        rec = sub.get("filings", {}).get("recent", {})
+        n = 0
+        for form, acc, fdate, doc in zip(rec.get("form", []), rec.get("accessionNumber", []),
+                                         rec.get("filingDate", []), rec.get("primaryDocument", [])):
+            if form != "4" or fdate < since or acc in seen or n >= limit_per_ticker:
+                continue
+            n += 1
+            raw = doc.split("/")[-1]
+            url = f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc.replace('-', '')}/{raw}"
+            try:
+                tx = parse_form4(_get(url).text)
+            except Exception:
+                tx = []
+            time.sleep(0.12)
+            newseen.append(acc)
+            for t in tx:
+                if t.pop("issuer_cik") != str(cik):   # Meldungen, in denen die Firma selbst Käuferin anderer Aktien ist
+                    continue
+                rows.append({"ticker": tk, "filed": fdate, "accession": acc, **t, "url": url})
+        stat[tk] = n
+    new = pd.DataFrame(rows)
+    allr = pd.concat([old, new], ignore_index=True) if len(old) else new
+    if len(allr):
+        allr = allr.sort_values(["filed", "ticker"]).reset_index(drop=True)
+        allr.to_csv(out, index=False)
+    with seen_path.open("a") as f:
+        f.writelines(a + "\n" for a in newseen)
+    return {"neue_meldungen": len(newseen), "neue_transaktionen": len(new), "gesamt": len(allr), "je_ticker": stat}
+
+
+# XBRL-Konzepte: erster vorhandener Name gewinnt (Unternehmen nutzen unterschiedliche Tags)
+CONCEPTS = {
+    "umsatz": ["RevenueFromContractWithCustomerExcludingAssessedTax", "Revenues", "SalesRevenueNet",
+               "RevenuesNetOfInterestExpense"],
+    "nettogewinn": ["NetIncomeLoss"],
+    "op_ergebnis": ["OperatingIncomeLoss"],
+    "eps_verwaessert": ["EarningsPerShareDiluted"],
+    "op_cashflow": ["NetCashProvidedByUsedInOperatingActivities"],
+    "capex": ["PaymentsToAcquirePropertyPlantAndEquipment"],
+}
+
+
+def _quarterly(facts: dict, names: list[str], unit_pref=("USD", "USD/shares")) -> pd.Series:
+    """Quartalswerte (Dauer ≈ 3 Monate) aus 10-Q/10-K; Q4 wird aus Jahr − Q1..Q3 ergänzt, wenn nötig."""
+    best = pd.Series(dtype=float)
+    for nm in names:
+        f = facts.get("us-gaap", {}).get(nm)
+        if not f:
+            continue
+        units = next((f["units"][u] for u in unit_pref if u in f["units"]), None)
+        if not units:
+            continue
+        d = pd.DataFrame(units)
+        if "start" not in d:
+            continue
+        d["start"], d["end"] = pd.to_datetime(d["start"]), pd.to_datetime(d["end"])
+        d["days"] = (d["end"] - d["start"]).dt.days
+        q = d[d["days"].between(80, 100)].sort_values("filed").drop_duplicates("end", keep="last")
+        s = pd.Series(q["val"].to_numpy(float), index=q["end"])
+        # Flussgrößen werden oft nur kumuliert gemeldet (6/9/12 Monate, z. B. Cashflow): Quartal = Differenz zweier
+        # kumulierter Werte mit gleichem Beginn, deren Enden ≈ 3 Monate auseinander liegen (deckt auch Q4 = Jahr − 9 M ab).
+        if nm != "EarningsPerShareDiluted":
+            y = d[d["days"].between(80, 380)].sort_values("filed").drop_duplicates(["start", "end"], keep="last")
+            for _, g in y.groupby("start"):
+                g = g.sort_values("end")
+                for (_, r0), (_, r1) in zip(g.iterrows(), g.iloc[1:].iterrows()):
+                    if r1["end"] in s.index:
+                        continue
+                    if 80 <= (r1["end"] - r0["end"]).days <= 100:
+                        s.loc[r1["end"]] = r1["val"] - r0["val"]
+            # Rückfall: Geschäftsjahr minus drei gemeldete Einzelquartale
+            for _, r in d[d["days"].between(350, 380)].sort_values("filed").drop_duplicates("end", keep="last").iterrows():
+                inner = s[(s.index > r["start"]) & (s.index < r["end"])]
+                if r["end"] not in s.index and len(inner) == 3:
+                    s.loc[r["end"]] = r["val"] - inner.sum()
+        s = s.sort_index()
+        if len(s) and (best.empty or s.index.max() > best.index.max()):
+            best = s
+    return best
+
+
+def summarize_facts(facts: dict) -> dict:
+    out = {}
+    series = {k: _quarterly(facts.get("facts", {}), v) for k, v in CONCEPTS.items()}
+    rev = series["umsatz"]
+    if len(rev) and rev.index.max() < pd.Timestamp.now() - pd.Timedelta(days=460):
+        rev = pd.Series(dtype=float)          # veraltete Reihe (Tag nicht mehr genutzt) → lieber leer als falsch
+    if len(rev):
+        last = rev.index.max()
+        out["quartal_ende"] = last.strftime("%Y-%m-%d")
+        out["umsatz_q"] = float(rev.iloc[-1])
+        prev = rev[(rev.index > last - pd.Timedelta(days=380)) & (rev.index < last - pd.Timedelta(days=350))]
+        out["umsatz_yoy"] = float(rev.iloc[-1] / prev.iloc[-1] - 1) if len(prev) and prev.iloc[-1] else None
+        ttm = rev[rev.index > last - pd.Timedelta(days=360)]
+        out["umsatz_ttm"] = float(ttm.sum()) if len(ttm) == 4 else None
+    for k in ("nettogewinn", "op_ergebnis", "op_cashflow", "capex", "eps_verwaessert"):
+        s = series[k]
+        if len(s) and len(rev) and s.index.max() == rev.index.max():
+            out[f"{k}_q"] = float(s.iloc[-1])
+    if out.get("op_ergebnis_q") is not None and out.get("umsatz_q"):
+        out["op_marge"] = out["op_ergebnis_q"] / out["umsatz_q"]
+    if out.get("nettogewinn_q") is not None and out.get("umsatz_q"):
+        out["netto_marge"] = out["nettogewinn_q"] / out["umsatz_q"]
+    return out
+
+
+def fetch_fundamentals(out: Path = DATA / "fundamentals.csv", tickers: list[str] | None = None) -> dict:
+    cmap = cik_map()
+    rows, stat = [], {}
+    for tk in tickers or us_tickers():
+        cik = cmap.get(tk.upper())
+        if not cik:
+            stat[tk] = "kein CIK"
+            continue
+        try:
+            f = _get(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json", timeout=90).json()
+            s = summarize_facts(f)
+            rows.append({"ticker": tk, "cik": cik, **s,
+                         "quelle": f"SEC XBRL companyfacts CIK{cik:010d}", "abruf": pd.Timestamp.now().strftime("%Y-%m-%d")})
+            stat[tk] = s.get("quartal_ende", "keine Umsatzreihe")
+        except Exception as e:
+            stat[tk] = f"fehler {str(e)[:40]}"
+        time.sleep(0.15)
+    if rows:
+        new = pd.DataFrame(rows)
+        if out.exists():
+            old = pd.read_csv(out)
+            new = pd.concat([old[~old["ticker"].isin(new["ticker"])], new]).sort_values("ticker")
+        new.to_csv(out, index=False)
+    return stat
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("what", choices=["macro", "insider", "fundamentals", "all"])
+    ap.add_argument("--tickers", help="Komma-Liste statt US-Universum")
+    ap.add_argument("--days", type=int, default=120)
+    a = ap.parse_args(argv)
+    tk = a.tickers.split(",") if a.tickers else None
+    if a.what in ("macro", "all"):
+        print("FRED:", fetch_macro())
+    if a.what in ("insider", "all"):
+        r = fetch_insider(a.days, tickers=tk)
+        print("SEC Form 4:", {k: v for k, v in r.items() if k != "je_ticker"})
+    if a.what in ("fundamentals", "all"):
+        print("SEC XBRL:", fetch_fundamentals(tickers=tk))
+
+
+if __name__ == "__main__":
+    main()

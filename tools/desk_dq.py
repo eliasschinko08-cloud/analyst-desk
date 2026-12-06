@@ -6,7 +6,7 @@ Stufen: **Fehler** (Zahl ist so nicht verwendbar), **Warnung** (veraltet/auffäl
 **Hinweis** (ungewöhnlich, aber möglich – z. B. ein Kurssprung an einem Zahlentag).
 Geprüft werden:
 - Kurse `data/desk/prices/*.csv`: doppelte Tage, OHLC-Widersprüche (Tief über Schluss usw.), Werte ≤ 0, Lücken gegenüber dem
-  SPY-Handelskalender, Tagesbewegungen > 25 %, Stand (älter als 5 Handelstage gegenüber SPY).
+  Handelskalender der eigenen Börse, Tagesbewegungen > 25 %, Stand (älter als 5 Handelstage gegenüber SPY).
 - Makro `data/desk/macro/*.csv`: Stand je nach Takt (täglich > 7, wöchentlich > 14, monatlich > 75 Kalendertage).
 - Quartalszahlen `data/desk/fundamentals.csv`: Quartal älter als 150 Tage, unplausible Margen, Aktienzahl ± 15 %/Jahr.
 - Insider `data/desk/insider/form4.csv`: doppelte Zeilen, Käufe ohne Preis, Handelstag nach Meldetag oder in der Zukunft.
@@ -32,9 +32,17 @@ def _f(stufe, bereich, datei, text):
 
 def check_prices(base: Path = DATA / "prices") -> list[dict]:
     out = []
-    spy = pd.read_csv(base / "SPY.csv") if (base / "SPY.csv").exists() else None
-    cal = sorted(pd.to_datetime(spy["date"]).dt.date.unique()) if spy is not None else []
-    for p in sorted(base.glob("*.csv")):
+    # Handelskalender je Börse (Endung .DE, .PA … bzw. US): Tage, an denen mindestens die Hälfte der Werte dieser Börse
+    # eine Kerze hat. So fallen nationale Feiertage nicht als Lücke auf (06.12.2026 spät, mit den Yahoo-Kursen).
+    files = sorted(base.glob("*.csv"))
+    grp = lambda stem: stem.rsplit(".", 1)[1] if "." in stem else "US"
+    cals = {}
+    for g in {grp(f.stem) for f in files}:
+        ds = [pd.read_csv(f, usecols=["date"])["date"].astype(str) for f in files if grp(f.stem) == g]
+        cnt = pd.concat(ds).value_counts()
+        cals[g] = sorted(pd.to_datetime(cnt[cnt >= max(1, len(ds) / 2)].index).date)
+    for p in files:
+        cal = cals.get(grp(p.stem), [])
         rel = f"data/desk/prices/{p.name}"
         d = pd.read_csv(p)
         if not {"date", "open", "high", "low", "close"} <= set(d.columns):
@@ -56,17 +64,17 @@ def check_prices(base: Path = DATA / "prices") -> list[dict]:
         big = d[r > 0.25]
         for _, x in big.iterrows():
             out.append(_f("Hinweis", "Kurse", rel, f"Tagesbewegung {r[x.name]:.0%} am {x['date']} (Zahlentag/Split? prüfen)"))
-        if cal and p.stem not in ("SPY",):
+        if cal:
             have = set(d["date"])
             span = [t for t in cal if d["date"].iloc[0] <= t <= d["date"].iloc[-1]]
             miss = [t for t in span if t not in have]
             if miss:
                 stufe = "Warnung" if len(miss) > 3 else "Hinweis"
-                out.append(_f(stufe, "Kurse", rel, f"{len(miss)} SPY-Handelstage fehlen, z. B. {miss[0]}"
+                out.append(_f(stufe, "Kurse", rel, f"{len(miss)} Handelstage der Börse fehlen, z. B. {miss[0]}"
                               + (" (andere Börse/Feiertag möglich)" if len(miss) <= 3 else "")))
             stale = [t for t in cal if t > d["date"].iloc[-1]]
             if len(stale) > 5:
-                out.append(_f("Warnung", "Kurse", rel, f"Stand {d['date'].iloc[-1]}, {len(stale)} Handelstage hinter SPY"))
+                out.append(_f("Warnung", "Kurse", rel, f"Stand {d['date'].iloc[-1]}, {len(stale)} Handelstage hinter der Börse"))
     return out
 
 

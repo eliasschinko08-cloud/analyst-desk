@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PRICES = ROOT / "data" / "desk" / "prices"
 MIN_EMP = 250         # ab so vielen (überlappenden) historischen Fällen zählt nur die Empirie; darunter Mischung mit Simulation
 N_SIM = 4000
+EMP_MAX = 0.5         # Obergrenze für das Gewicht der Empirie (seit 06.12.2026 spät)
 
 
 # ------------------------------------------------------------------ Faktoren
@@ -123,11 +124,12 @@ def base_rate(px: pd.DataFrame, stop_pct: float, target_pct: float, max_days: in
     out["p_sim"] = float(np.mean(first_up < first_dn))      # gleicher Tag → Stop (wie Auswertung)
     # Überlappende Fenster sind stark abhängig (80 Fälle aus 100 Tagen ≈ 4 unabhängige 20-Tage-Fenster) und tragen
     # den Trend des Ausschnitts in sich. Darum Gewicht der Empirie = n/MIN_EMP, Rest = driftfreie Simulation.
-    w = min(1.0, out["n_emp"] / MIN_EMP)
+    # 06.12.2026 spät (mit 2 Jahren Yahoo-Kursen): auch viele überlappende Fenster stammen aus EINEM Marktabschnitt und
+    # tragen dessen Trend (z. B. SAP 2025/26). Darum höchstens 50 % Empirie, mindestens 50 % driftfreie Simulation.
+    w = EMP_MAX * min(1.0, out["n_emp"] / MIN_EMP)
     out["gewicht_emp"] = w
     out["p_basis"] = float(w * out["p_emp"] + (1 - w) * out["p_sim"]) if out["n_emp"] else out["p_sim"]
-    out["methode"] = (f"empirisch ({out['n_emp']} Fälle)" if w >= 1 else
-                      f"{w:.0%} empirisch ({out['n_emp']} Fälle) + {1 - w:.0%} Simulation ohne Drift")
+    out["methode"] = (f"{w:.0%} empirisch ({out['n_emp']} Fälle) + {1 - w:.0%} Simulation ohne Drift")
     return out
 
 
@@ -261,6 +263,7 @@ def radar(prices: Path = PRICES, universe: Path = ROOT / "desk" / "universe.csv"
     Trend (über 50T/200T), Insider-Kauf/Cluster. Sperren: Zahlen in den nächsten 20 Handelstagen, Benchmark, zu wenig Daten."""
     uni = pd.read_csv(universe).set_index("ticker")
     spy = E.load_prices(prices / "SPY.csv")
+    bench = {m: E.load_prices(prices / f"{v.bench}.csv") for m, v in E.MARKETS.items() if v.bench}   # Maßstab je Markt
     ins = insider_summary().set_index("ticker")
     earn = earnings_dates()
     est = next_earnings_estimate()
@@ -273,7 +276,8 @@ def radar(prices: Path = PRICES, universe: Path = ROOT / "desk" / "universe.csv"
         px = E.load_prices(p)
         if px is None or len(px) < 30:
             continue
-        f = features(px, spy)
+        mk = uni.loc[t, "markt"]
+        f = features(px, bench.get(mk) if bench.get(mk) is not None else spy)   # RS gegen den Maßstab der eigenen Börse
         sc, parts = [], []
         if np.isfinite(f.get("rs_3m", np.nan)):
             sc.append(float(np.clip(0.5 + f["rs_3m"] / 0.4, 0, 1)))
@@ -297,6 +301,8 @@ def radar(prices: Path = PRICES, universe: Path = ROOT / "desk" / "universe.csv"
             sperre = f"Zahlen {ed}"
         elif not ed and est.get(t) and today - pd.Timedelta(days=7) <= pd.Timestamp(est[t]) <= today + pd.offsets.BDay(21):
             sperre = f"Zahlen ≈ {est[t]} (geschätzt aus SEC 8-K)"
+        elif mk != "US" and not (ed and pd.Timestamp(ed) >= today):
+            sperre = "Zahlentermin unbekannt (keine SEC-Meldungen) – erst im Kalender eintragen"   # seit 06.12.2026 spät
         lv = suggest_levels(px)
         rows.append({"ticker": t, "name": uni.loc[t, "name"], "sektor": uni.loc[t, "sector"], "markt": uni.loc[t, "markt"],
                      "score": round(score, 3), "begruendung": " · ".join(parts), "sperre": sperre, **f,

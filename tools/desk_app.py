@@ -151,6 +151,8 @@ def quant(pdir: Path) -> dict:
         "merkmale": lambda: _records(ST.feature_ic()),
         "schnappschuesse": lambda: len(list((ROOT / "data" / "desk" / "snapshots").glob("*.csv"))),
         "werte": lambda: _werte(pdir),
+        "kursquellen": lambda: _records(pd.read_csv(ROOT / "data" / "desk" / "kursquellen.csv"))
+        if (ROOT / "data" / "desk" / "kursquellen.csv").exists() else [],
         "quellen_stand": lambda: _quellen_stand(pdir),
         "kaeufer": lambda: _records(pd.read_csv(ROOT / "data" / "desk" / "insider" / "kaeufer.csv"))
         if (ROOT / "data" / "desk" / "insider" / "kaeufer.csv").exists() else [],
@@ -196,6 +198,9 @@ def _radar_log(pdir: Path) -> dict:
     return {"eintraege": rows[-40:], "summary": {k: (None if isinstance(v, float) and pd.isna(v) else v) for k, v in summ.items()}}
 
 
+KURSE_DIR = ROOT / "app" / "desk" / "kurse"
+
+
 def _werte(pdir: Path) -> dict:
     """Je Ticker für die Wertpapier-Ansicht: Schlusskurse (bis 260 Tage) mit 50/200-Tage-Linie, Insider-Geschäfte
     (Kauf/Verkauf, 365 Tage, höchstens 20) und die letzten Ergebnismeldungen (SEC 8-K 2.02)."""
@@ -208,7 +213,11 @@ def _werte(pdir: Path) -> dict:
         s50, s200 = c.rolling(50).mean(), c.rolling(200).mean()
         k = d.tail(260).index
         r = lambda v: None if pd.isna(v) else round(float(v), 4)
-        out.setdefault(f.stem, {})["kurse"] = [[str(d.at[i, "date"]), r(c[i]), r(s50[i]), r(s200[i])] for i in k]
+        # Kursreihen liegen je Wert in app/desk/kurse/<TICKER>.json (lädt erst beim Öffnen der Wertpapier-Ansicht)
+        KURSE_DIR.mkdir(parents=True, exist_ok=True)
+        (KURSE_DIR / f"{f.stem}.json").write_text(json.dumps([[str(d.at[i, "date"]), r(c[i]), r(s50[i]), r(s200[i])] for i in k]),
+                                                 encoding="utf-8")
+        out.setdefault(f.stem, {})["kurse_tage"] = len(k)
     p = ROOT / "data" / "desk" / "insider" / "form4.csv"
     if p.exists():
         x = pd.read_csv(p)
@@ -234,7 +243,7 @@ def _quellen_stand(pdir: Path) -> list[dict]:
     rows = []
     spy = E.load_prices(pdir / "SPY.csv")
     if spy is not None:
-        rows.append({"quelle": "Kurse", "stand": str(spy["date"].iloc[-1]), "herkunft": "Alpha Vantage"})
+        rows.append({"quelle": "Kurse", "stand": str(spy["date"].iloc[-1]), "herkunft": "Yahoo Finance / Alpha Vantage"})
     m = ROOT / "data" / "desk" / "macro" / "VIXCLS.csv"
     if m.exists():
         v = pd.read_csv(m).dropna()

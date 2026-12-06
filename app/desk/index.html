@@ -290,7 +290,7 @@ table.t td.r,table.t th.r{text-align:right}
   </div>
   <div class="pan" style="padding:16px 18px"><div class="sech"><h2>Aktuelle Desk-Ideen</h2><span class="mut" style="font-size:13px">P(Ziel) der Analysten gegen die Basisrate der Aktie</span></div><div id="e-ideas"></div></div>
   <div class="pan sec" style="padding:6px 14px"><div class="sech" style="padding-top:12px"><h2>Quant-Radar</h2><span class="mut" style="font-size:13px" id="e-rnote"></span></div><div class="scroll"><table class="t stack" id="e-radar"></table></div>
-    <p class="dnote" style="padding-bottom:12px">Punkte (0–1): relative Stärke 3 Monate gegen S&amp;P 500, Nähe zum Hoch, Trend über 50/200-Tage-Linie, Insider-Käufe (Cluster/CEO/CFO stärker). Vorschlag: Stop = 2 ATR, Ziel = 1,67 × Stop, 20 Tage. <b>Break-even</b> = Trefferquote, ab der die Idee nach 0,40 % Kosten etwas verdient; liegt die Basisrate darunter, muss die Analyse den Unterschied liefern.</p></div>
+    <p class="dnote" style="padding-bottom:12px">Punkte (0–1): relative Stärke 3 Monate gegen den Maßstab der eigenen Börse (S&amp;P 500, DAX, Euro Stoxx 50), Nähe zum Hoch, Trend über 50/200-Tage-Linie, Insider-Käufe (Cluster/CEO/CFO stärker). Vorschlag: Stop = 2 ATR, Ziel = 1,67 × Stop, 20 Tage. <b>Break-even</b> = Trefferquote, ab der die Idee nach 0,40 % Kosten etwas verdient; liegt die Basisrate darunter, muss die Analyse den Unterschied liefern.</p></div>
   <div class="pan sec" style="padding:6px 14px"><div class="sech" style="padding-top:12px"><h2>Radar-Protokoll</h2><span class="mut" style="font-size:13px">die besten freien Radar-Werte jedes Tages, mit Zeitstempel festgehalten und nach denselben Regeln ausgewertet – zeigt, ob das Radar ohne Analysten etwas taugt</span></div><div class="figs" id="e-rlfigs" style="margin:6px 0 10px"></div><div class="scroll"><table class="t stack" id="e-rlog"></table></div></div>
   <div class="grid2 sec">
     <div class="pan" style="padding:6px 14px"><div class="sech" style="padding-top:12px"><h2>Insider-Käufe</h2><span class="mut" style="font-size:13px">SEC Form 4, Code P, 90 Tage</span></div><div class="scroll"><table class="t stack" id="e-ins"></table></div></div>
@@ -698,10 +698,11 @@ function chart(K,lv){
   const hl=lv.map(l=>'<line x1="0" x2="'+W+'" y1="'+Y(l.y).toFixed(1)+'" y2="'+Y(l.y).toFixed(1)+'" stroke="'+l.c+'" stroke-width="1.2" stroke-dasharray="6 4" vector-effect="non-scaling-stroke"/>').join('');
   return '<div class="chart"><div class="hov num mut" id="hov"></div><svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="Kursverlauf">'+hl+line(3,'var(--ochre)',1.4,'')+line(2,'var(--moss)',1.4,'')+line(1,'var(--ink)',2,'')+'<line id="xh" y1="0" y2="'+H+'" stroke="var(--mut)" stroke-width="1" vector-effect="non-scaling-stroke" visibility="hidden"/></svg></div>';
 }
-function wert(t){
+const KC={};
+function wert(t,K0){
   const q=Q(),u=(D.universe||[]).find(x=>x.ticker===t);
   if(!u){$('#wert').innerHTML='<p class="mut">'+esc(t)+' ist nicht im Universum (desk/universe.csv).</p>';return}
-  const W=(q.werte||{})[t]||{},K=W.kurse||[],F=(q.fundamentals||[]).find(x=>x.ticker===t)||{},R=(q.radar||[]).find(x=>x.ticker===t);
+  const W=(q.werte||{})[t]||{},K=K0||KC[t]||[],F=(q.fundamentals||[]).find(x=>x.ticker===t)||{},R=(q.radar||[]).find(x=>x.ticker===t);
   const sig=D.signals.filter(x=>x.ticker===t),open=sig.filter(x=>(x.eval||{}).status!=='closed'),RL=((q.radar_log||{}).eintraege||[]).filter(x=>x.ticker===t);
   const wl=String(D.watchlist||'').includes(t),cov=(D.coverage||[]).find(c=>c.ticker===t),ins=(q.insider||[]).find(x=>x.ticker===t)||{};
   const est=(q.termine_geschaetzt||{})[t],kal=String(D.kalender||'').split('\n').filter(l=>/^\s*[|*-]/.test(l)&&new RegExp('(^|[^A-Za-z.])'+t+'([^A-Za-z]|$)').test(l)).slice(0,3);
@@ -714,10 +715,10 @@ function wert(t){
     const last=K[K.length-1],lv=[];const m=(open[0]||{}).mtm||{};
     if(m.entry_px){lv.push({y:m.entry_px,c:'var(--mut)'},{y:m.entry_px*(1-open[0].stop_pct),c:'var(--brick)'},{y:m.entry_px*(1+(+open[0].target_pct)),c:'var(--moss)'})}
     const ch=(a,b)=>b?sgn(a/b-1):'–',at=n=>K.length>n?K[K.length-1-n][1]:null;
-    h+='<div class="pan" style="padding:16px 18px;margin-bottom:18px"><div class="sech"><h2 class="num">'+fmt(last[1])+' $</h2><span class="mut" style="font-variant-numeric:tabular-nums">Schluss '+esc(last[0])+' · 1 M '+ch(last[1],at(21))+' · 3 M '+ch(last[1],at(63))+(K.length>250?' · 12 M '+ch(last[1],at(250)):'')+'</span></div>'+
-      chart(K,lv)+'<div class="leg"><span><i style="border-color:var(--ink)"></i>Schluss</span><span><i style="border-color:var(--moss)"></i>50 Tage</span>'+(K.some(k=>k[3]!=null)?'<span><i style="border-color:var(--ochre)"></i>200 Tage</span>':'<span>200-Tage-Linie ab 200 Handelstagen</span>')+(lv.length?'<span><i style="border-color:var(--brick);border-top-style:dashed"></i>Stop / Ziel der offenen Idee</span>':'')+'<span>Quelle: Alpha Vantage, '+K.length+' Handelstage</span></div>'+
-      (R?'<div class="figs">'+[[R.rsi14!=null?fmt(R.rsi14,0):'–','RSI 14'],[sgn(R.abst_hoch),'Abstand zum Hoch'],[pct(R.atr_pct),'ATR (Tagesschwankung)'],[sgn(R.rs_3m),'3 M gegen S&P 500'],[R.vorschlag_p_basis!=null?pct(R.vorschlag_p_basis):'–','Basisrate (BE '+pct(R.vorschlag_breakeven_p)+')']].map(([n,l])=>'<div class="pan fig1"><div class="n num" style="font-size:24px">'+n+'</div><div class="l">'+esc(l)+'</div></div>').join('')+'</div>':'')+'</div>';
-  } else h+='<div class="pan" style="padding:16px 18px;margin-bottom:18px"><p class="mut" style="margin:0">Noch keine Tageskurse für '+esc(t)+'. Der Abrufplan (Daten → Nächste Kursabrufe) lädt sie nach Priorität; Alpha Vantage erlaubt 25 Abrufe je Tag.</p></div>';
+    h+='<div class="pan" style="padding:16px 18px;margin-bottom:18px"><div class="sech"><h2 class="num">'+fmt(last[1])+(u.markt==='US'||u.markt==='US-ETF'?' $':' €')+'</h2><span class="mut" style="font-variant-numeric:tabular-nums">Schluss '+esc(last[0])+' · 1 M '+ch(last[1],at(21))+' · 3 M '+ch(last[1],at(63))+(K.length>250?' · 12 M '+ch(last[1],at(250)):'')+'</span></div>'+
+      chart(K,lv)+'<div class="leg"><span><i style="border-color:var(--ink)"></i>Schluss</span><span><i style="border-color:var(--moss)"></i>50 Tage</span>'+(K.some(k=>k[3]!=null)?'<span><i style="border-color:var(--ochre)"></i>200 Tage</span>':'<span>200-Tage-Linie ab 200 Handelstagen</span>')+(lv.length?'<span><i style="border-color:var(--brick);border-top-style:dashed"></i>Stop / Ziel der offenen Idee</span>':'')+'<span>Quelle: '+esc(((q.kursquellen||[]).find(x=>x.ticker===t)||{}).quelle||'Alpha Vantage')+', '+K.length+' Handelstage</span></div>'+
+      (R?'<div class="figs">'+[[R.rsi14!=null?fmt(R.rsi14,0):'–','RSI 14'],[sgn(R.abst_hoch),'Abstand zum Hoch'],[pct(R.atr_pct),'ATR (Tagesschwankung)'],[sgn(R.rs_3m),'3 M gegen '+({US:'S&P 500',XETRA:'DAX (EXS1)',EU:'Euro Stoxx 50 (EXW1)'}[u.markt]||'Maßstab')],[R.vorschlag_p_basis!=null?pct(R.vorschlag_p_basis):'–','Basisrate (BE '+pct(R.vorschlag_breakeven_p)+')']].map(([n,l])=>'<div class="pan fig1"><div class="n num" style="font-size:24px">'+n+'</div><div class="l">'+esc(l)+'</div></div>').join('')+'</div>':'')+'</div>';
+  } else h+='<div class="pan" style="padding:16px 18px;margin-bottom:18px"><p class="mut" style="margin:0">Für '+esc(t)+' gibt es keine Tageskurse (bei Yahoo nicht verfügbar, z. B. Krypto-ETPs ohne Börsenkürzel).</p></div>';
   // Fundament vs. Branche
   const peers=(q.fundamentals||[]).filter(f=>{const v=(D.universe||[]).find(x=>x.ticker===f.ticker);return v&&v.sector===u.sector});
   const med=k=>{const v=peers.map(p=>p[k]).filter(x=>x!=null&&!isNaN(x)).sort((a,b)=>a-b);return v.length?(v.length%2?v[(v.length-1)/2]:(v[v.length/2-1]+v[v.length/2])/2):null};
@@ -745,10 +746,12 @@ function wert(t){
   if(cov)h+='<div class="pan reader md" style="padding:16px 20px">'+md(cov.text)+'</div>';
   h+='<p class="mut" style="font-size:14px;margin-top:18px">Alle Zahlen aus den genannten Quellen; Vorwärtstest, kein Handelsrat.</p>';
   $('#wert').innerHTML=h;document.title=t+' · Analyst-Desk';
+  if(!K.length&&W.kurse_tage&&!KC[t]){$('#wert').querySelector('.pan p.mut')&&($('#wert').querySelector('.pan p.mut').textContent='Kurse werden geladen …');
+    fetch('kurse/'+encodeURIComponent(t)+'.json').then(r=>r.json()).then(k=>{KC[t]=k;if(decodeURIComponent(location.hash.slice(1)).toUpperCase()==='WERT/'+t)wert(t)}).catch(()=>{});return}
   // Hover-Anzeige
   const svg=$('#wert svg');if(svg&&K.length>1){const xh=svg.querySelector('#xh'),hov=$('#hov');
     svg.onmousemove=e=>{const b=svg.getBoundingClientRect(),i=Math.max(0,Math.min(K.length-1,Math.round((e.clientX-b.left)/b.width*(K.length-1)))),k=K[i],x=6+i*988/(K.length-1);
-      xh.setAttribute('x1',x);xh.setAttribute('x2',x);xh.setAttribute('visibility','visible');hov.textContent=k[0]+' · '+fmt(k[1])+' $'+(k[2]?' · 50T '+fmt(k[2]):'')+(k[3]?' · 200T '+fmt(k[3]):'')};
+      xh.setAttribute('x1',x);xh.setAttribute('x2',x);xh.setAttribute('visibility','visible');hov.textContent=k[0]+' · '+fmt(k[1])+(u.markt==='US'?' $':' €')+(k[2]?' · 50T '+fmt(k[2]):'')+(k[3]?' · 200T '+fmt(k[3]):'')};
     svg.onmouseleave=()=>{xh.setAttribute('visibility','hidden');hov.textContent=''}}
   window.scrollTo(0,0);
 }
@@ -772,7 +775,7 @@ function daten(){
   $('#d-fund').innerHTML='<thead><tr><th>Wert</th><th>Quartal bis</th><th class="r">Umsatz</th><th class="r">J/J</th><th class="r">op. Marge</th><th class="r">Netto-Marge</th><th class="r">EPS</th><th class="r">FCF*</th><th class="r">SUE*</th><th class="r">Aktien J/J*</th></tr></thead><tbody>'+(fr.map(row).join('')||'<tr><td class="mut">Noch keine Daten.</td></tr>')+'</tbody>';
   $('#fsearch').oninput=e=>{const v=e.target.value.trim().toUpperCase();$('#d-fund').querySelectorAll('tbody tr').forEach(r=>r.style.display=!v||(r.dataset.t||'').includes(v)?'':'none')};
   $('#d-inv').innerHTML='<thead><tr><th>Wert</th><th class="r">Tage</th><th>von</th><th>bis</th></tr></thead><tbody>'+I.map(x=>'<tr><td><b>'+esc(x.ticker)+'</b></td><td class="r num">'+esc(x.tage)+'</td><td class="num">'+esc(x.von)+'</td><td class="num">'+esc(x.bis)+'</td></tr>').join('')+'</tbody>';
-  $('#d-plan').innerHTML='<thead><tr><th>Wert</th><th>Grund</th></tr></thead><tbody>'+(P.map(x=>'<tr><td><b>'+esc(x.ticker)+'</b></td><td>'+esc(x.grund)+'</td></tr>').join('')||'<tr><td class="mut">Alles aktuell.</td></tr>')+'</tbody>';
+  $('#d-plan').innerHTML='<thead><tr><th>Wert</th><th>Grund</th></tr></thead><tbody>'+(P.map(x=>'<tr><td><b>'+esc(x.ticker)+'</b></td><td>'+esc(x.grund)+'</td></tr>').join('')||'<tr><td class="mut">Alle Kurse aktuell.</td></tr>')+'</tbody>';
   const DQ=q.dq||[],nq=k=>DQ.filter(x=>x.stufe===k).length,dqc={Fehler:'var(--rust)',Warnung:'var(--ochre)',Hinweis:'var(--mut)'};
   $('#d-dqn').textContent=nq('Fehler')+' Fehler · '+nq('Warnung')+' Warnungen · '+nq('Hinweis')+' Hinweise';
   $('#d-dq').innerHTML='<thead><tr><th>Stufe</th><th>Bereich</th><th>Feststellung</th><th>Datei</th></tr></thead><tbody>'+(DQ.length?DQ.map(x=>'<tr><td><span class="dot" style="background:'+(dqc[x.stufe]||'var(--mut)')+'"></span>'+esc(x.stufe)+'</td><td data-l="Bereich">'+esc(x.bereich)+'</td><td data-l="Feststellung" style="font-size:14px">'+esc(x.text)+'</td><td data-l="Datei" class="mut" style="font-size:12px">'+esc(x.datei)+'</td></tr>').join(''):'<tr><td class="mut" colspan="4">Keine Auffälligkeiten.</td></tr>')+'</tbody>';

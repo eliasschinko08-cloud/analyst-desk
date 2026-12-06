@@ -1,4 +1,9 @@
 # HANDOFF
+> **06.12.2026 ≈ 22:00 – Kurse aus Yahoo (Nutzer: „nutze auch andere Quellen als Alpha Vantage“, Wahl „Nasdaq + Yahoo“):**
+> 147/150 Werte mit 2 Jahren Tageskerzen (`python -m tools.desk_sources prices`, im Tageslauf täglich 1 Monat). AV-Bestand
+> unverändert (Abgleich 0,0 %). Radar jetzt 131 Werte, Stärke gegen Börsen-Maßstab, Nicht-US ohne Zahlentermin gesperrt,
+> Basisrate ≤ 50 % Empirie (FIRMA §5). Datenqualität: 0 Fehler, 4 Warnungen. **Nächster Schritt:** Tagesanalyse Mo 07.12.
+> mit `python -m tools.desk_daily`; Zahlentermine für DAX/EU-Kandidaten in `desk/kalender.md` eintragen, damit das Radar sie freigibt.
 > **06.12.2026 ≈ 21:30 – Oberfläche (Nutzer: „mach weiter, denke auch an das Interface“):** Wertpapier-Ansicht `#wert/TICKER`
 > für alle 150 Werte (Chart, Kennzahlen, Quartalszahlen vs. Branchen-Median, Insider, Zahlen, Ideen, Akte), Suche (Taste „/“),
 > Ticker überall verlinkt, Datenstand je Quelle im Kopf, Navigation zweistufig. `desk_app` liefert dafür `quant.werte` und

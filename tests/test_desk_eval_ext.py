@@ -68,3 +68,23 @@ def test_dq_prices(tmp_path):
     pd.concat([x, x.iloc[[1]]]).to_csv(b / "AAA.csv", index=False)
     t = " | ".join(f"{f['stufe']}:{f['text']}" for f in DQ.check_prices(b))
     assert "doppelt" in t and "OHLC" in t and "Tagesbewegung" in t
+
+
+def test_parse_yahoo_drops_running_day_and_nulls():
+    ts = [int(pd.Timestamp(f"2026-12-0{d} 14:30", tz="UTC").timestamp()) for d in (2, 3, 4)]
+    j = {"chart": {"result": [{"meta": {"exchangeTimezoneName": "America/New_York",
+                                         "currentTradingPeriod": {"regular": {"end": 4102444800}}},   # Jahr 2100 → läuft noch
+                                "timestamp": ts,
+                                "indicators": {"quote": [{"open": [10, None, 12], "high": [11, None, 13], "low": [9, None, 11],
+                                                          "close": [10.5, None, 12.5], "volume": [100, None, 300]}]}}]}}
+    d = SRC.parse_yahoo(j, today="2026-12-04")
+    assert d["date"].tolist() == ["2026-12-02"]          # 03.12. leer, 04.12. = laufender Tag
+    j["chart"]["result"][0]["meta"]["currentTradingPeriod"]["regular"]["end"] = 1
+    assert SRC.parse_yahoo(j, today="2026-12-04")["date"].tolist() == ["2026-12-02", "2026-12-04"]
+
+
+def test_agree():
+    a = pd.DataFrame({"date": ["2026-12-01", "2026-12-02"], "close": [100.0, 200.0]})
+    b = pd.DataFrame({"date": ["2026-12-02", "2026-12-03"], "close": [202.0, 1.0]})
+    assert abs(SRC._agree(a, b) - 0.01) < 1e-12
+    assert SRC._agree(a, b.assign(date=["2027-01-01", "2027-01-02"])) is None

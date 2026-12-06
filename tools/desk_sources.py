@@ -9,7 +9,9 @@ Quellen (Primärquellen, frei): FRED (Federal Reserve Bank of St. Louis, fredgra
 www.sec.gov/Archives). Netzwerk: Cloud-Umgebung „analyst-desk“ (Hosts fred.stlouisfed.org, www.sec.gov, data.sec.gov).
 SEC-Regeln: ≤ 10 Anfragen/s, User-Agent mit Kontakt – der Desk nutzt einen allgemeinen Kennnamen (keine persönlichen Daten).
 Alle Sammler arbeiten inkrementell: Bekanntes bleibt, Neues kommt dazu. Fehler einer Quelle stoppen die anderen nicht.
-Kurse (Tageskerzen) kommen weiter aus Alpha Vantage (tools/desk_data.py), weil Stooq/Yahoo nicht frei erreichbar sind.
+Kurse (Tageskerzen): seit 06.12.2026 spät aus Yahoo Finance (`fetch_prices`, Nutzer-Entscheidung; inoffizielle, aber frei
+erreichbare Schnittstelle ohne Schlüssel – kann ausfallen). Alpha Vantage bleibt Gegenprobe und Ersatz. Stooq ist aus der Cloud
+nicht nutzbar (Browser-Prüfung), Nasdaq antwortet ohne Browser-Kennung nicht (wird nicht vorgetäuscht).
 """
 from __future__ import annotations
 
@@ -439,9 +441,88 @@ def fetch_fundamentals(out: Path = DATA / "fundamentals.csv", tickers: list[str]
     return stat
 
 
+YAHOO = "https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range={rng}&interval=1d&includeAdjustedClose=true"
+KURSQUELLEN = DATA / "kursquellen.csv"
+
+
+def parse_yahoo(j: dict, today: str | None = None) -> pd.DataFrame:
+    """Yahoo-Chart-JSON → Tageskerzen (Datum der Heimatbörse). Kurse wie von Yahoo geliefert: um Splits bereinigt, nicht um
+    Dividenden. Leere Tage (Feiertage) und der laufende, unfertige Tag werden verworfen."""
+    r = j["chart"]["result"][0]
+    tz = r["meta"].get("exchangeTimezoneName", "America/New_York")
+    q = r["indicators"]["quote"][0]
+    d = pd.DataFrame({"date": pd.to_datetime(r.get("timestamp", []), unit="s", utc=True).tz_convert(tz).strftime("%Y-%m-%d"),
+                      "open": q["open"], "high": q["high"], "low": q["low"], "close": q["close"], "volume": q["volume"]})
+    d = d.dropna(subset=["open", "high", "low", "close"])
+    today = today or pd.Timestamp.now(tz=tz).strftime("%Y-%m-%d")
+    end = r["meta"].get("currentTradingPeriod", {}).get("regular", {}).get("end")
+    if end is None or pd.Timestamp.now(tz="UTC").timestamp() < end:
+        d = d[d["date"] < today]                       # Handelstag läuft noch → Kerze unfertig
+    d = d.drop_duplicates("date", keep="last")
+    for c in ("open", "high", "low", "close"):
+        d[c] = d[c].astype(float).round(4)
+    d["volume"] = d["volume"].fillna(0).astype("int64")
+    return d.reset_index(drop=True)
+
+
+def _agree(old: pd.DataFrame, new: pd.DataFrame) -> float | None:
+    """Median der relativen Schlusskurs-Abweichung an gemeinsamen Tagen (None ohne Überlappung)."""
+    j = old.assign(date=old["date"].astype(str)).merge(new, on="date", suffixes=("_a", "_b"))
+    return float((j["close_b"] / j["close_a"] - 1).abs().median()) if len(j) else None
+
+
+def fetch_prices(tickers: list[str] | None = None, rng: str = "2y", base: Path = DATA / "prices", pause: float = 0.4) -> dict:
+    """Tageskerzen aus Yahoo für das Universum (US, XETRA, EU, ETF). Bestehende Tage werden nie überschrieben – Ideen sind
+    mit diesen Kursen ausgewertet. Neue Tage kommen nur dazu, wenn Yahoo an gemeinsamen Tagen mit dem Bestand übereinstimmt
+    (Median-Abweichung < 0,5 %); sonst bleibt die Datei unverändert und die Abweichung wird gemeldet (Split? falsche Quelle?)."""
+    from tools import desk_data as DD
+    uni = pd.read_csv(ROOT / "desk" / "universe.csv")
+    if tickers is None:
+        tickers = uni[uni["markt"].isin(["US", "US-ETF", "XETRA", "EU", "ETF"])]["ticker"].tolist()
+    stat, src = {}, []
+    prev = pd.read_csv(KURSQUELLEN).set_index("ticker")["quelle"].to_dict() if KURSQUELLEN.exists() else {}
+    for t in tickers:
+        try:
+            r = requests.get(YAHOO.format(sym=t, rng=rng), headers=UA, timeout=30)
+            if r.status_code != 200:
+                stat[t] = f"HTTP {r.status_code}"
+                continue
+            new = parse_yahoo(r.json())
+            if not len(new):
+                stat[t] = "leer"
+                continue
+            p = base / f"{t}.csv"
+            if p.exists():
+                old = pd.read_csv(p)
+                dev = _agree(old, new)
+                if dev is not None and dev > 0.005:
+                    stat[t] = f"abweichend {dev:.1%} – nicht übernommen"
+                    src.append({"ticker": t, "quelle": "Yahoo abgelehnt", "abweichung": round(dev, 5)})
+                    continue
+                n, tot = DD.merge(t, new, base)
+            else:
+                n, tot = DD.merge(t, new, base)
+                dev = None
+            DD.log(t, f"yahoo chart {rng}", n, quelle="Yahoo Finance")
+            q = "Yahoo Finance" if dev is None or prev.get(t) == "Yahoo Finance" else "Alpha Vantage + Yahoo Finance"
+            src.append({"ticker": t, "quelle": q,
+                        "abweichung": None if dev is None else round(dev, 5)})
+            stat[t] = f"+{n} ({tot})"
+        except Exception as e:
+            stat[t] = f"fehler {str(e)[:40]}"
+        time.sleep(pause)
+    if src:
+        d = pd.DataFrame(src).assign(abruf=pd.Timestamp.now(tz="Europe/Berlin").strftime("%Y-%m-%d"))
+        if KURSQUELLEN.exists():
+            o = pd.read_csv(KURSQUELLEN)
+            d = pd.concat([o[~o["ticker"].isin(d["ticker"])], d])
+        d.sort_values("ticker").to_csv(KURSQUELLEN, index=False)
+    return stat
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("what", choices=["macro", "insider", "fundamentals", "earnings", "kaeufer", "all"])
+    ap.add_argument("what", choices=["macro", "insider", "fundamentals", "earnings", "kaeufer", "prices", "all"])
     ap.add_argument("--tickers", help="Komma-Liste statt US-Universum")
     ap.add_argument("--days", type=int, default=120)
     a = ap.parse_args(argv)
@@ -457,6 +538,9 @@ def main(argv=None):
     if a.what in ("insider", "kaeufer", "all"):
         k = classify_insiders()
         print("Insider-Käufer eingestuft:", k["einstufung"].value_counts().to_dict() if len(k) else {})
+    if a.what in ("prices", "all"):
+        r = fetch_prices(tickers=tk)
+        print("Yahoo-Kurse:", r)
     if a.what in ("fundamentals", "all"):
         print("SEC XBRL:", fetch_fundamentals(tickers=tk))
 

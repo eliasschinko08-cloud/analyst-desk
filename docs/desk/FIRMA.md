@@ -158,6 +158,16 @@ datiert und vorwärts, nichts was Geld kostet, keine Trades/Konten. Jede Umsetzu
       Insider 12 Monate je Meldung, Zahlen-Reaktionen + 8-K-Links, Ideen/Radar-Einträge, Datenqualität, Akte); Suche im Kopf
       (Ticker/Name, Taste „/“, Pfeile + Enter); jeder Ticker in Tabellen führt zur Wertpapier-Ansicht; Datenstand je Quelle +
       Datenqualität in der Kopfzeile; Navigation zweistufig (Hauptansichten + Archiv), nichts mehr abgeschnitten.
+- [x] **Kursquelle Yahoo Finance (06.12. spät, Nutzer-Entscheidung: „Nasdaq + Yahoo“):** Hosts in der Umgebung freigegeben
+      (vom Nutzer bestätigt). Nasdaq antwortet ohne Browser-Kennung nicht – wird **nicht** vorgetäuscht, also nur Yahoo
+      (inoffizielle Schnittstelle ohne Schlüssel, kann ausfallen). `desk_sources.fetch_prices`: 147/150 Werte, 2 Jahre
+      Tageskerzen (US, Xetra, EU, ETFs; Krypto-ETPs fehlen bei Yahoo). Bestehende Tage werden nie überschrieben; neue nur, wenn
+      Yahoo an gemeinsamen Tagen mit dem Bestand übereinstimmt (Median < 0,5 %; alle 8 AV-Dateien: Abweichung 0,0 %).
+      Herkunft je Datei: `data/desk/kursquellen.csv`. Tageslauf lädt 1 Monat nach; Alpha Vantage nur noch Gegenprobe/Ersatz.
+      Folgeänderungen (datiert, vorwärts): Radar-Stärke gegen den Maßstab der eigenen Börse (EXS1.DE/EXW1.DE statt SPY);
+      Nicht-US-Werte ohne bekannten künftigen Zahlentermin sind im Radar gesperrt; Basisrate höchstens 50 % Empirie (sonst trägt
+      sie mit 2 Jahren Kursen den Trend dieses einen Abschnitts); Datenqualität prüft Lücken gegen den Kalender der eigenen Börse.
+      App: Kursreihen je Wert in `app/desk/kurse/<TICKER>.json` (lädt beim Öffnen), data.json bleibt ≈ 0,6 MB.
 - [ ] Monatsbericht-Vorlage (06.12.: erste Monatsbilanz als Abschnitt im Wochenbericht `docs/desk/wochenberichte/2026-12-06.md`; eigene Vorlage offen)
 
 ## 6. Universum als Trichter (seit 05.12.2026)

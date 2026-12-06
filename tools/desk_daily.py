@@ -4,7 +4,7 @@
     python -m tools.desk_daily --offline  # ohne Netz (nur rechnen und App-Daten bauen)
 
 Schritte (jeder für sich; ein Fehler stoppt die anderen nicht):
-1. Freie Quellen (tools/desk_sources): FRED-Makro täglich, SEC Form 4 täglich (inkrementell), SEC-Quartalszahlen,
+1. Freie Quellen (tools/desk_sources): Kurse aus Yahoo täglich (seit 06.12.2026 spät, Alpha Vantage nur Ersatz), FRED-Makro täglich, SEC Form 4 täglich (inkrementell), SEC-Quartalszahlen,
    wenn älter als 7 Tage.
 2. Radar-Protokoll (tools/desk_quant.radar_snapshot): höchstens ein Eintrag je Tag, nur anhängen.
    Quant-Ampel → desk/regime_log.csv (einmal je Tag), Daten-Schnappschuss → data/desk/snapshots/, Datenqualität →
@@ -43,6 +43,8 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if not a.offline:
         step("FRED-Makro", lambda: sum(1 for v in desk_sources.fetch_macro().values() if v[0] != "fehler"))
+        step("Kurse (Yahoo, 1 Monat, nur neue Tage)", lambda: sum(1 for v in desk_sources.fetch_prices(rng="1mo").values()
+                                                               if str(v).startswith("+")))
         step("SEC Form 4", lambda: {k: v for k, v in desk_sources.fetch_insider().items() if k != "je_ticker"})
         step("SEC 8-K Ergebnismeldungen", lambda: sum(v for v in desk_sources.fetch_earnings_8k().values() if isinstance(v, int)))
         step("Insider-Einstufung (Routine/opportunistisch)", lambda: len(desk_sources.classify_insiders()))
@@ -68,7 +70,8 @@ def main(argv=None):
     step("Vertiefte Auswertung", lambda: (ROOT / "docs" / "desk" / "statistik.md").write_text(desk_stats.report() + "\n",
                                                                                            encoding="utf-8") and None)
     step("App-Daten", desk_app.main)
-    print(f"\nAlpha Vantage heute: {desk_data.calls_today()} Abrufe protokolliert. Nächste Kursabrufe:")
+    print(f"\nAlpha Vantage heute: {desk_data.calls_today()} Abrufe protokolliert (nur noch Ersatz, wenn Yahoo ausfällt). "
+          "Werte ohne aktuelle Kurse:")
     for t, why in desk_data.plan(8):
         print(f"- {t}: {why}")
 

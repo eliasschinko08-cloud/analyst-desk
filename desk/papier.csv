@@ -1,0 +1,2 @@
+id,published_utc,ticker,name,direction,stop_pct,target_pct,max_days,quelle,score,p_basis,breakeven,begruendung,risiken
+P-20261207-1,2026-12-07T12:43:02Z,LLY,Eli Lilly,long,0.056,0.094,20,Radar (feste Regel),0.961,0.344,0.4,RS 3M +31% · -3% vom Hoch (252 T) · Trend über 50T/über 200T · Sektor RS +18%,"Basisrate 34% unter Break-even 40% – rechnerisch negativer Erwartungswert ohne zusätzlichen Vorteil; Quant-Ampel gelb; nur Kurs-/Radar-Signal, keine Analysten-Prüfung (Red Team) wie bei Desk-Ideen"

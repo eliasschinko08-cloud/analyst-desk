@@ -114,3 +114,23 @@ Vorab festgelegt, bevor es eine einzige Nicht-US-Idee gibt (umgesetzt in `tools/
 - Die Annahme-Regel gilt unverändert für die Gesamtheit aller Ideen; die Auswertung zeigt zusätzlich die Aufteilung nach `markt`.
   Überrendite = gegen den Maßstab des jeweiligen Marktes. Sektor- und Gesamtlimits gelten marktübergreifend.
 - Wechselkurse werden nicht modelliert (US-Ideen in USD gegen SPY in USD; Europa in EUR gegen EUR-Maßstab).
+
+## Nachtrag 07.12.2026 – Papierdepot mit Tagesidee (Nutzer 07.12.2026; gilt vorwärts, ändert die Annahme-Regel nicht)
+Nutzerauftrag: „…ständig Ideen liefern, eine pro Tag mindestens … vorschlagen und dann selbständig in der Datenbank kaufen,
+um es zu simulieren, also ohne Geld, nur theoretisch, um zu testen, ob es funktioniert.“
+- **Eigenes Buch:** Das Papierdepot (`desk/papier.csv`, nur anhängen) ist getrennt von `desk/signals.csv`. Die Annahme-Regel
+  und das Urteil nach 40 Desk-Ideen gelten unverändert und nur für Desk-Ideen. Kein echtes Geld, keine Broker-Verbindung.
+- **Tagesidee (Mo–Fr, mindestens eine je Handelstag):** Die erste Sitzung des Tages hängt genau eine Zeile `P-JJJJMMTT-1` an.
+  Ist am selben Tag eine Desk-Idee veröffentlicht worden, wird sie übernommen. Sonst gilt die feste Auswahlregel: höchste
+  Radar-Punktzahl unter den freien Kandidaten (keine Sperre, Punkte ≥ 0,6, ≥ 60 Kurstage), nicht schon offen im
+  Papierdepot, höchstens 3 offene je Sektor. Stop, Ziel und 20 Handelstage kommen aus dem Radar-Vorschlag. Gibt es keinen
+  Kandidaten, wird der Grund protokolliert; erfunden wird keine Idee. Jede Zeile nennt Begründung, Risiken und Basisrate
+  gegen Break-even.
+- **Simulierter Kauf:** Kauf zur Eröffnung des ersten zulässigen Handelstags (Stichzeiten wie oben, je Börse), dann Stop,
+  Ziel oder Zeitablauf wie in der Auswertung (Kurslücken zum Eröffnungskurs). Stückzahl ganzzahlig nach der Regel vom
+  05.12. 10:40 (0,75 % des **aktuellen** Depotwerts ÷ Stop, höchstens 15 %), nur aus vorhandenem Bargeld, höchstens 10
+  offene Positionen. Kosten wie die Ordervorschau (`desk/broker.json`: Gebühr je Order + Spread nach Liquidität).
+  US-Werte werden zum FRED-Kurs DEXUSEU des Einstiegstags umgerechnet; Wechselkursänderungen während der Haltedauer werden
+  nicht modelliert.
+- **Messung:** Depotwert gegen 10.000 € in SPY und im eigenen Börsen-Maßstab, Trefferquote, Ø netto, MaxDD, Profit-Faktor.
+  Eine Aussage über die Auswahl gibt es frühestens nach 40 abgeschlossenen Papier-Trades (wie bei den Desk-Ideen).

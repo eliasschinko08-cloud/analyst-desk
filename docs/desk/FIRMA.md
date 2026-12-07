@@ -206,7 +206,17 @@ datiert und vorwärts, nichts was Geld kostet, keine Trades/Konten. Jede Umsetzu
       6. *Telefonkonferenzen* `tools/desk_av.py transkript <json>`: AV-Transkript → Stimmung Firma/Analysten, Unsicherheitswörter.
       App: Markt & Makro → „Geopolitik & Notenbanken“; Meldungen → „Pressemitteilungen gelesen“; Research → „Neue Forschung
       (arXiv)“; Wertpapier-Ansicht → „Weitere Quellen“.
-- [ ] Monatsbericht-Vorlage (06.12.: erste Monatsbilanz als Abschnitt im Wochenbericht `docs/desk/wochenberichte/2026-12-06.md`; eigene Vorlage offen)
+- [x] **Verbesserungsliste 07.12.2026 abends (Nutzer: „arbeite die liste eigenständig ab“):**
+      1. *Gesundheit der Läufe* `tools/desk_health.py`, `data/desk/laeufe.csv` (nur anhängen), App → Kopfzeile „Läufe“ und
+         Daten → „Geplante Läufe“. 2. *GitHub Actions* `.github/workflows/pruefung.yml`: Tests + desk_check bei jedem Push.
+      3. *Zusatzquellen testen:* PREREG-Nachtrag B5/B5v/B6 (vor dem Lauf committet), Ergebnis in `docs/desk/backtests.md`.
+      4. *8-K-Leser vermessen* `docs/desk/pruefung_8k.md`; Umsatz/EPS in der App vorrangig aus XBRL.
+      5. *Exakte Zahlentermine* `tools/desk_termine.py` (Alpha-Vantage-Kalender, gezielt; Nasdaq blockiert Automaten).
+      6. *Heute → „Neu seit gestern“*. 7. *Transkripte nach Zahlen* (`desk_av plan`, Vergleich zum Vorquartal).
+      8. *Europa:* geprüft, offen (Hosts gesperrt, s. HANDOFF/QUESTIONS). 9. *Papierdepot* Wechselkurs zum Tageskurs,
+      Auswertung nach Herkunft. 10. *Monatsbericht* `tools/desk_monat.py` → `docs/desk/monatsberichte/`.
+      11. *App-Daten verschlankt* (≈ 1 MB).
+- [x] Monatsbericht-Vorlage: `tools/desk_monat.py` (07.12.2026, s. o.)
 
 ## 6. Universum als Trichter (seit 05.12.2026)
 **Stufe 1 – Screening (jede Tages-/Abendsitzung, nur freie Quellen):** Top-Bewegungen (Alpha Vantage TOP_GAINERS_LOSERS, nur US),

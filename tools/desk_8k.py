@@ -193,6 +193,22 @@ def fetch(per_ticker: int = 2, src: Path = DATA / "earnings_8k.csv", out: Path =
     return stat
 
 
+HIST_OUT = DATA / "pressemitteilungen_historie.csv"
+
+
+def fetch_history(since: str = "2015-06-01", out: Path = HIST_OUT) -> dict:
+    """Alle Ergebnis-Pressemitteilungen seit `since` für das Backtest-Labor (B5, PREREG-Nachtrag 07.12.2026).
+    Inkrementell: schon gelesene Meldungen werden übersprungen."""
+    src = pd.read_csv(DATA / "earnings_8k.csv")
+    src = src[(src["form"] == "8-K") & (src["accepted_utc"] >= since)]
+    tmp = DATA / "_earnings_8k_hist_src.csv"
+    src.to_csv(tmp, index=False)
+    try:
+        return fetch(per_ticker=10_000, src=tmp, out=out, pause=0.11)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
 def latest(out: Path = OUT, n: int = 40) -> list[dict]:
     if not out.exists():
         return []

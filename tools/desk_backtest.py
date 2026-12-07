@@ -253,6 +253,46 @@ def strat_tom(t: str, px: pd.DataFrame) -> list[Trade]:
     return out
 
 
+def strat_events(t: str, px: pd.DataFrame, events_utc, hold: int = 20) -> list[Trade]:
+    """B5: Ereignis mit SEC-Annahmezeit (UTC). Einstieg Eröffnung des ersten Handelstags nach der Meldung (New York:
+    vor 09:30 → derselbe Tag), Ausstieg Eröffnung `hold` Handelstage später; keine Überlappung je Wert."""
+    o, idx = px["open"].to_numpy(float), px.index
+    out, frei_ab = [], idx[0]
+    for ts in sorted(pd.to_datetime(list(events_utc), utc=True)):
+        ny = ts.tz_convert("America/New_York")
+        d = pd.Timestamp(ny.date())
+        j = int(idx.searchsorted(d, side="left" if (ny.hour, ny.minute) < (9, 30) else "right"))
+        k = j + hold
+        if k >= len(idx) or idx[j] < frei_ab:
+            continue
+        out.append(Trade(t, idx[j], idx[k], o[j], o[k], hold, _turnover(px, j)))
+        frei_ab = idx[k]
+    return out
+
+
+def gpr_signals(gpr_path: Path = ROOT / "data" / "desk" / "geo" / "gpr_daily.csv", q: float = 0.9, win: int = 2520,
+                lag_bd: int = 6) -> list[pd.Timestamp]:
+    """B6: Tage, an denen das GPR-7-Tage-Mittel über das 90-%-Quantil der vorangehenden `win` Tage steigt (nur
+    Vergangenheit), verschoben um `lag_bd` Handelstage (Veröffentlichungsverzug)."""
+    g = pd.read_csv(gpr_path, parse_dates=["datum"]).set_index("datum")["gpr_ma7"].dropna()
+    thr = g.shift(1).rolling(win, min_periods=win // 2).quantile(q)
+    cross = (g >= thr) & (g.shift(1) < thr.shift(1))
+    return [d + pd.offsets.BDay(lag_bd) for d in g.index[cross.fillna(False).to_numpy()]]
+
+
+def strat_dates(t: str, px: pd.DataFrame, dates: list[pd.Timestamp], hold: int = 20) -> list[Trade]:
+    o, idx = px["open"].to_numpy(float), px.index
+    out, frei_ab = [], idx[0]
+    for d in sorted(dates):
+        j = int(idx.searchsorted(d, side="left"))
+        k = j + hold
+        if k >= len(idx) or idx[j] < frei_ab:
+            continue
+        out.append(Trade(t, idx[j], idx[k], o[j], o[k], hold, _turnover(px, j)))
+        frei_ab = idx[k]
+    return out
+
+
 # ---------------------------------------------------------------- Kennzahlen
 def net_returns(trades: list[Trade], mult: float = 1.0) -> np.ndarray:
     return np.array([tr.gross - cost_round(tr.turnover, mult) for tr in trades], float)
@@ -359,6 +399,16 @@ STRATEGIES = [
     Strategy("B4", "hoch52", "Desk-Radar Momentum / 52-W-Hoch",
              "Schluss auf 252-Tage-Hoch und 126-Tage-Rendite über Maßstab → 20 Tage halten",
              "Einzelaktien", {"lookback": 252, "rs": 126, "hold": 20}),
+    # PREREG-Nachtrag 07.12.2026 abends (Zusatzquellen)
+    Strategy("B5", "prognose_hoch", "SEC 8-K Anlage 99 (tools/desk_8k)",
+             "Pressemitteilung mit Prognose „angehoben“ → Kauf Eröffnung nach der Meldung, Verkauf Eröffnung 20 Tage später",
+             "US-Einzelaktien", {"signal": "angehoben", "hold": 20}),
+    Strategy("B5v", "prognose_alle", "SEC 8-K Anlage 99 – Vergleich",
+             "jede Ergebnis-Pressemitteilung, gleiche Ausführung (Vergleich zu B5)",
+             "US-Einzelaktien", {"signal": "alle", "hold": 20}),
+    Strategy("B6", "gpr_spitze", "GPR-Index Caldara/Iacoviello",
+             "7-T-Mittel kreuzt 90-%-Quantil der vorangehenden 2.520 Tage → Kauf t+6 Handelstage, 20 Tage halten",
+             "Index-ETFs", {"q": 0.9, "win": 2520, "lag_bd": 6, "hold": 20}),
 ]
 
 
@@ -374,6 +424,23 @@ def run_strategy(s: Strategy, px_map: dict, uni: pd.DataFrame, regimes: dict) ->
         for t in TOM_ETFS:
             if t in px_map:
                 out += strat_tom(t, px_map[t])
+        return out
+    if s.name == "gpr_spitze":
+        dates = gpr_signals()
+        for t in TOM_ETFS:
+            if t in px_map:
+                out += strat_dates(t, px_map[t], dates, s.params["hold"])
+        return out
+    if s.name in ("prognose_hoch", "prognose_alle"):
+        from tools import desk_8k as K8
+        if not K8.HIST_OUT.exists():
+            return out
+        pm = pd.read_csv(K8.HIST_OUT)
+        if s.name == "prognose_hoch":
+            pm = pm[pm["prognose"] == "angehoben"]
+        for t, g in pm.groupby("ticker"):
+            if t in px_map and mk.get(t) == "US" and sec.get(t) not in ("ETF", "Krypto"):
+                out += strat_events(t, px_map[t], g["accepted_utc"], s.params["hold"])
         return out
     for t, px in px_map.items():
         if sec.get(t) in ("ETF", "Krypto") or mk.get(t) not in ("US", "XETRA", "EU"):

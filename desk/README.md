@@ -64,5 +64,18 @@ Seit 07.12.2026: Kandidaten stehen in `data/desk/arxiv_gesehen.csv` (App → Res
   `python -m tools.desk_av transkript <datei.json>`. Sinnvoll nach Earnings eines Watchlist- oder Ideen-Werts.
 - Alles davon ist Information für Akten und Analysen, keine Regel (KONZEPT-Nachtrag 07.12.2026 – Zusatzquellen).
 
+## Seit 07.12.2026 abends
+- **Zahlentermine bestätigen:** Der Tageslauf druckt am Ende „Zahlentermine bestätigen“ (`python -m tools.desk_termine plan`).
+  Je genanntem Wert EARNINGS_CALENDAR (symbol, horizon=3month) über das Alpha-Vantage-Werkzeug abfragen, die CSV-Antwort
+  speichern und `python -m tools.desk_termine ingest <datei>` ausführen. Höchstens 6 je Sitzung.
+- **Transkripte nach Zahlen:** Ebenso „Telefonkonferenzen“ (`python -m tools.desk_av plan`): Werte im Fokus mit Zahlen in den
+  letzten 4 Tagen. Quartale der Reihe nach probieren (Alpha Vantage zählt nach Geschäftsjahr); leere Antwort = nächstes
+  Quartal oder 1–3 Tage warten. Höchstens 4 je Sitzung.
+- **Gesundheit:** Jeder Tageslauf schreibt `data/desk/laeufe.csv`. `python -m tools.desk_health` zeigt, ob ein geplanter Lauf
+  fehlt (= ausgefallen oder Push misslungen). Fehlt einer, im Journal vermerken.
+- **Monatsbericht:** Die Wochenbericht-Sitzung am ersten Sonntag eines Monats führt `python -m tools.desk_monat` aus (Vormonat),
+  füllt die Abschnitte „TEAM:“ in `docs/desk/monatsberichte/JJJJ-MM.md` und committet.
+- **8-K-Leser:** Trefferquote in `docs/desk/pruefung_8k.md` (täglich neu). Umsatz/EPS für Urteile aus SEC XBRL nehmen.
+
 ## Alpha-Vantage-Budget
 Gratis-Kontingent: höchstens ~20 Abfragen je Sitzung, nacheinander; Kurse nur für offene/neue Ideen und SPY.

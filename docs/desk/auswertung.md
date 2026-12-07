@@ -1,6 +1,6 @@
 # Analyst-Desk – Auswertung
 
-Stand: 07.12.2026 11:16
+Stand: 07.12.2026 17:26
 
 - ideen: 2
 - abgeschlossen: 0
@@ -27,10 +27,15 @@ Stand: 07.12.2026 11:16
 
 ## Schattenbuch (verworfene Kandidaten – zeigt, ob die Auswahl Wert hat)
 
-- ideen: 0
+- ideen: 2
 - abgeschlossen: 0
-- offen: 0
+- offen: 2
 - ohne_kurse: 0
+
+| id           | ticker   | markt   | category   |   conviction | status   | entry   | exit   | reason   |   net |   spy |   excess |   cost |
+|:-------------|:---------|:--------|:-----------|-------------:|:---------|:--------|:-------|:---------|------:|------:|---------:|-------:|
+| X-20261207-1 | LLY      | US      | other      |            1 | open     |         |        |          |   nan |   nan |      nan |  0.004 |
+| X-20261207-2 | HOOD     | US      | flow       |            1 | open     |         |        |          |   nan |   nan |      nan |  0.004 |
 
 
 ## Radar-Protokoll (Quant-Vorauswahl ohne Analysten – zählt nicht für die Annahme-Regel)

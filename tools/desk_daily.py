@@ -28,7 +28,7 @@ from pathlib import Path
 
 import json
 
-from tools import desk_13f, desk_8k, desk_termine, desk_cb, desk_finra, desk_geo, desk_app, desk_backtest, desk_paper, desk_data, desk_dq, desk_eval, desk_instruments, desk_quant, desk_snapshot, desk_sources, desk_stats
+from tools import desk_13f, desk_8k, desk_av, desk_termine, desk_cb, desk_finra, desk_geo, desk_app, desk_backtest, desk_paper, desk_data, desk_dq, desk_eval, desk_instruments, desk_quant, desk_snapshot, desk_sources, desk_stats
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -145,6 +145,13 @@ def main(argv=None):
           "`python -m tools.desk_termine ingest <datei>` einspielen):")
     for t, why in desk_termine.plan():
         print(f"- {t}: {why}")
+    print("\nTelefonkonferenzen (Alpha Vantage EARNINGS_CALL_TRANSCRIPT, je Wert 1 Abfrage; JSON speichern und mit "
+          "`python -m tools.desk_av transkript <datei>` einspielen):")
+    try:
+        for t, q, why in desk_av.plan():
+            print(f"- {t} quarter={q}: {why}")
+    except Exception as e:
+        print(f"- Plan nicht verfügbar: {str(e)[:100]}")
 
 
 if __name__ == "__main__":

@@ -847,7 +847,8 @@ function wert(t,K0){
     if(IS)x+=box('Institutionen (13F) zum '+esc(IS.stichtag),'SEC Form 13F Data Sets · erscheint bis 45 Tage nach Quartalsende',
       '<div class="num" style="font-size:18px">'+fmt(IS.melder,0)+' Melder'+(IS.melder_veraenderung!=null?' <span class="mut" style="font-size:14px">('+(IS.melder_veraenderung>0?'+':'')+fmt(IS.melder_veraenderung,0)+' zum Vorquartal)</span>':'')+'</div><div>Stückzahl zum Vorquartal: <b class="num">'+(IS.split_verdacht?'nicht vergleichbar (Aktiensplit?)':IS.stueck_veraenderung_pct!=null?(IS.stueck_veraenderung_pct>0?'+':'')+fmt(IS.stueck_veraenderung_pct,1)+' %':'–')+'</b></div>');
     if(TK)x+=box('Telefonkonferenz '+esc(TK.quartal||''),'Alpha Vantage Transkript · Stimmungswerte der Quelle',
-      '<div class="num" style="font-size:18px">Firma '+fmt(TK.stimmung_unternehmen,2)+' · Analysten '+fmt(TK.stimmung_analysten,2)+'</div><div>Unsicherheitswörter: <b class="num">'+fmt(TK.unsicherheit_pro_1000,1)+'</b> je 1000</div>');
+      '<div class="num" style="font-size:18px">Firma '+fmt(TK.stimmung_unternehmen,2)+' · Analysten '+fmt(TK.stimmung_analysten,2)+'</div><div>Unsicherheitswörter: <b class="num">'+fmt(TK.unsicherheit_pro_1000,1)+'</b> je 1000</div>'+
+      (TK.quartal_vorher?'<div class="mut" style="font-size:13px">gegen '+esc(TK.quartal_vorher)+': Firma '+(TK.stimmung_unternehmen_delta>=0?'+':'')+fmt(TK.stimmung_unternehmen_delta,2)+' · Analysten '+(TK.stimmung_analysten_delta>=0?'+':'')+fmt(TK.stimmung_analysten_delta,2)+' · Unsicherheit '+(TK.unsicherheit_pro_1000_delta>=0?'+':'')+fmt(TK.unsicherheit_pro_1000_delta,1)+'</div>':''));
     h+='<div class="sech"><h2>Weitere Quellen</h2><span class="mut" style="font-size:13px">nur Information – gehen nicht in die Annahme-Regel ein</span></div><div class="grid2" style="margin-bottom:18px">'+x+'</div>';
   }
   // Ideen + Radar-Protokoll

@@ -21,3 +21,16 @@ def test_empty_response_rejected(tmp_path):
     p = tmp_path / "t.json"; p.write_text(json.dumps({"Information": "rate limit"}))
     with pytest.raises(ValueError):
         A.ingest_transcript(p, base=tmp_path)
+
+
+def test_plan_nur_fokus_und_neu(tmp_path, monkeypatch):
+    import pandas as pd
+    from tools import desk_av as A
+    ev = tmp_path / "data" / "desk"; ev.mkdir(parents=True)
+    pd.DataFrame([{"ticker": "LULU", "accepted_utc": "2026-12-08T21:05:00Z", "form": "8-K"},
+                  {"ticker": "XYZ", "accepted_utc": "2026-12-08T21:05:00Z", "form": "8-K"},
+                  {"ticker": "ADBE", "accepted_utc": "2026-11-01T21:05:00Z", "form": "8-K"}]).to_csv(ev / "earnings_8k.csv", index=False)
+    monkeypatch.setattr(A, "ROOT", tmp_path)
+    p = A.plan(now="2026-12-09T08:00:00Z", base=tmp_path / "av", focus={"LULU", "ADBE"})
+    assert p == [("LULU", "2026Q4 / 2026Q3 / 2027Q4", "Zahlen am 08.12.")]
+    assert A.kandidaten("ULTA", pd.Timestamp("2027-03-05"), ["2026Q3"]) == ["2026Q4"]

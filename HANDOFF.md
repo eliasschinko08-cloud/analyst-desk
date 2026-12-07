@@ -3,8 +3,10 @@
 > (kein Connector Claude_Code_Remote, kein add_repo in der Sitzung). Aufbau 10:47 und Tagesanalyse 13:39 liefen, ihre Commits blieben im Container.
 > Die interaktive Sitzung hat die Tagesanalyse aus dem Verlauf übernommen (Journal, Forschung, Watchlist +HOOD +Kühlung, Schattenbuch LLY/HOOD mit
 > Übertragungszeit, Vermerk im Journal). Der Aufbau-Lauf von heute ist verloren. Außerdem: `requirements.txt` + Einrichtungsskript (tabulate fehlte);
-> `tools/desk_scalable.py` (Scalable-Connector nur lesend, Handelsfunktionen gesperrt). **Nächster Schritt:** Prüfen, ob die geplanten Aufgaben über
-> die Läufer-Sitzung pushen können; sonst muss der Nutzer die Aufgaben in claude.ai mit Repo-Zugriff einrichten.
+> `tools/desk_scalable.py` (Scalable-Connector nur lesend, Handelsfunktionen gesperrt). **Lösung (Nutzer-OK 07.12.):** Neue geplante Aufgaben
+> feuern in die Läufer-Sitzung `session_01Pxo6QWue2WDXQfLGtWUMCG` (Repo angehängt, Push-Probe ok): Aufbau trig_01JpneK4zX8yWz6r2URdmwsA,
+> Tagesanalyse trig_0117qstNLCaxsXfaZyNa9ZcG, Abendanalyse trig_01SfyqvrUsyKQVxVGona1zSc, Wochenbericht trig_01Nvc4Pbag4QLxDAfd9Nudx3. Die alten
+> (…(analyst-desk)) sind deaktiviert. **Nächster Schritt:** Abendanalyse 07.12. 22:41 – prüfen, ob ihr Commit auf main ankommt.
 > **07.12.2026 ≈ 13:50 – Tagesanalyse Mo 07.12. (geplanter Lauf, um ≈ 16:35 übertragen):** Heute keine Idee (Ampel ROT-GELB, FOMC 09.12./CPI 10.12.
 > in jeder Haltedauer, alle Radar-Basisraten 0,20–0,34 < Break-even 0,385–0,42). Schattenbuch X-20261207-1 LLY, -2 HOOD. Watchlist +HOOD (Direktor
 > Malka ≈ 15 Mio. $, 25.11., SEC Form 4), +Thema Rechenzentrums-Kühlung (Samsung/Modexus). Bitcoin 0/4. Forschung `desk/research/2026-12-07.md`

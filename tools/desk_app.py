@@ -183,8 +183,8 @@ def quant(pdir: Path) -> dict:
         "neu": lambda: _neu(),
         "geo": lambda: GEO.overview(),
         "notenbanken": lambda: _notenbanken(),
-        "arxiv": lambda: CB.latest(CB.DATA / "arxiv_gesehen.csv", 30),
-        "pressemitteilungen": lambda: K8.latest(n=40),
+        "arxiv": lambda: [{k: v for k, v in r.items() if k != "zusammenfassung"} for r in CB.latest(CB.DATA / "arxiv_gesehen.csv", 20)],
+        "pressemitteilungen": lambda: [{k: v for k, v in r.items() if k != "kernsaetze"} for r in K8.latest(n=30)],
         "transkripte": lambda: AVT.overview().get("transkripte", []),
     }
     for k, f in parts.items():
@@ -348,8 +348,9 @@ def _werte(pdir: Path) -> dict:
     for r in K8.latest(n=100000):
         out.setdefault(r["ticker"], {}).setdefault("pm", [])
         if len(out[r["ticker"]]["pm"]) < 2:
-            out[r["ticker"]]["pm"].append({k: r.get(k) for k in ("accepted_utc", "ex99_url", "umsatz_yoy", "eps",
-                                                                 "eps_vorjahr", "prognose", "kernsaetze")})
+            x = {k: r.get(k) for k in ("accepted_utc", "ex99_url", "umsatz_yoy", "eps", "eps_vorjahr", "prognose")}
+            x["kernsaetze"] = str(r.get("kernsaetze") or "").split(" | ")[0][:240]   # App zeigt nur den ersten Satz
+            out[r["ticker"]]["pm"].append(x)
     for r in AVT.overview().get("transkripte", []):
         out.setdefault(r["ticker"], {})["transkript"] = r
     return out

@@ -1,5 +1,9 @@
 # QUESTIONS – Nutzer-Entscheidungen und offene Fragen (neueste gehen vor)
 
+## 07.12.2026 – Nutzer-Entscheidung: kein DeepSeek
+Frage: DeepSeek-Schnittstelle einbinden? Kostenpflichtig, bräuchte einen API-Schlüssel. **Antwort Nutzer: „lass deepseek weg“.** Es wird
+kein zweites Sprachmodell angebunden. Der Grundsatz „nichts was Geld kostet“ bleibt unverändert.
+
 ## 07.12.2026 – Nutzer-Auftrag Trading-Desk (Scalable), umgesetzt mit Grenzen
 - Auftrag: Ideen aus dem Bot nutzen und das Projekt zum Trading-Desk ausbauen. Umfang: Marktbeobachtung, Instrumente,
   Research mit Quellen und Zeitstempeln, Ideen mit Risiken, Strategietests, Ordervorschau bei Scalable. Wörtlich: „Die App darf keine

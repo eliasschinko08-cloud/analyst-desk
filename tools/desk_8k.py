@@ -57,12 +57,14 @@ def revenue_yoy(sents: list[str]) -> float | None:
         k = re.search(r"(?i)\b(total (?:net )?revenues?|total net sales|net sales|net revenues?|consolidated revenues?|revenues?|sales)\b", s)
         if not k:
             continue
-        m = re.search(r"(?i)\b(increased|grew|rose|up|decreased|declined|fell|down)\b[^.%]{0,40}?(\d+(?:\.\d+)?)\s?(%|percent)", s[k.start():k.start() + 220])
+        if re.search(r"(?i)(percentage of|% of|percent of)\s*(total )?(net )?$", s[max(0, k.start() - 25):k.start()]):
+            continue  # „As a percentage of net sales, gross profit increased to 40.5%“ ist eine Marge (Vermessung 07.12.2026)
+        m = re.search(r"(?i)\b(increased|grew|rose|up|decreased|declined|fell|down)\b(?!\s+to\b)[^.%]{0,40}?(\d+(?:\.\d+)?)\s?(%|percent)", s[k.start():k.start() + 220])
         if not m:
             continue
         v = float(m.group(2))
         v = -v if m.group(1).lower() in ("decreased", "declined", "fell", "down") else v
-        seg = bool(SEGMENT.search(s[max(0, k.start() - 60):k.start() + 160]))
+        seg = bool(SEGMENT.search(s[max(0, k.start() - 60):k.start() + m.end()]))  # nur bis zur Zahl, nicht der Nachbar-Stichpunkt
         score = (0 if seg else 2) + (1 if re.search(r"(?i)total|consolidated|net sales|revenues? of \$|revenue was \$", s) else 0)
         if best is None or score > best[0]:
             best = (score, i, v)
@@ -209,6 +211,28 @@ def fetch_history(since: str = "2015-06-01", out: Path = HIST_OUT) -> dict:
         tmp.unlink(missing_ok=True)
 
 
+def reparse(out: Path = OUT, pause: float = 0.12) -> dict:
+    """Alle gespeicherten Anlagen mit dem aktuellen Leser neu lesen (nach einer Leser-Korrektur; nur SEC-Abrufe)."""
+    d = pd.read_csv(out)
+    stat = {"neu_gelesen": 0, "fehler": 0, "umsatz_geaendert": 0}
+    for i, r in d.iterrows():
+        if not isinstance(r["ex99_url"], str) or not r["ex99_url"]:
+            continue
+        try:
+            p = parse_release(html_to_text(_get(r["ex99_url"]).text))
+        except Exception:
+            stat["fehler"] += 1
+            continue
+        alt = r["umsatz_yoy"]
+        for k, v in p.items():
+            d.at[i, k] = v
+        stat["neu_gelesen"] += 1
+        stat["umsatz_geaendert"] += int(not ((pd.isna(alt) and p["umsatz_yoy"] is None) or alt == p["umsatz_yoy"]))
+        time.sleep(pause)
+    d.to_csv(out, index=False)
+    return stat
+
+
 def latest(out: Path = OUT, n: int = 40) -> list[dict]:
     if not out.exists():
         return []
@@ -281,8 +305,9 @@ Urteil die Quelle öffnen.
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--je-wert", type=int, default=2)
+    ap.add_argument("--neu-lesen", action="store_true", help="alle gespeicherten Anlagen mit dem aktuellen Leser neu lesen")
     a = ap.parse_args(argv)
-    print(fetch(a.je_wert))
+    print(reparse() if a.neu_lesen else fetch(a.je_wert))
 
 
 if __name__ == "__main__":

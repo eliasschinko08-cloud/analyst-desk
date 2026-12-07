@@ -39,3 +39,11 @@ def test_revenue_gesamt_vor_sparte():
     ss = ["AWS segment sales increased 39% year-over-year to $33.0 billion.",
           "Net sales increased 12% to $180.2 billion in the third quarter, compared with $158.9 billion."]
     assert K.revenue_yoy(ss) == 12.0
+
+
+def test_revenue_marge_ist_kein_wachstum():
+    """ULTA Q3 2026: „As a percentage of net sales, gross profit increased to 40.5%“ ist eine Marge."""
+    from tools import desk_8k as K
+    ss = ["● Net sales increased 7.8% ● Comparable sales increased 5.8% ● Operating income increased 11.7%",
+          "As a percentage of net sales, gross profit increased to 40.5% compared to 40.4%, primarily due to mix."]
+    assert K.revenue_yoy(ss) == 7.8

@@ -28,7 +28,7 @@ from pathlib import Path
 
 import json
 
-from tools import desk_13f, desk_8k, desk_cb, desk_finra, desk_geo, desk_app, desk_backtest, desk_paper, desk_data, desk_dq, desk_eval, desk_instruments, desk_quant, desk_snapshot, desk_sources, desk_stats
+from tools import desk_13f, desk_8k, desk_termine, desk_cb, desk_finra, desk_geo, desk_app, desk_backtest, desk_paper, desk_data, desk_dq, desk_eval, desk_instruments, desk_quant, desk_snapshot, desk_sources, desk_stats
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -139,6 +139,10 @@ def main(argv=None):
     print(f"\nAlpha Vantage heute: {desk_data.calls_today()} Abrufe protokolliert (nur noch Ersatz, wenn Yahoo ausfällt). "
           "Werte ohne aktuelle Kurse:")
     for t, why in desk_data.plan(8):
+        print(f"- {t}: {why}")
+    print("\nZahlentermine bestätigen (Alpha Vantage EARNINGS_CALENDAR, je Wert 1 Abfrage; Antwort als CSV speichern und mit "
+          "`python -m tools.desk_termine ingest <datei>` einspielen):")
+    for t, why in desk_termine.plan():
         print(f"- {t}: {why}")
 
 

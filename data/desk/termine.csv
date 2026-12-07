@@ -1,0 +1,3 @@
+ticker,datum,zeit,quartal_ende,eps_konsens,abgerufen_utc,quelle
+LULU,2026-12-08,nach Börse,2026-10-31,0.98,2026-12-07T17:46:58Z,Alpha Vantage
+ORCL,2026-12-14,nach Börse,2026-11-30,1.56,2026-12-07T17:47:07Z,Alpha Vantage

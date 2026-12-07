@@ -156,6 +156,7 @@ def quant(pdir: Path) -> dict:
         "radar_log": lambda: _radar_log(pdir),
         "reaktionen": lambda: _records(Q.earnings_reactions(prices=pdir).head(80)),
         "termine_geschaetzt": lambda: Q.next_earnings_estimate(),
+        "termine": lambda: Q.next_earnings(),
         "kalibrierung": lambda: _records(Q.calibration(Q.forecast_lab(prices=pdir))),
         "dq": lambda: _records(DQ.run()),
         "statistik": lambda: _statistik(),
@@ -179,6 +180,7 @@ def quant(pdir: Path) -> dict:
         "verzoegerung": lambda: FD.VERZOEGERUNG,
         # Zusatzquellen seit 07.12.2026 (nur Information, keine Regeländerung)
         "gesundheit": lambda: HE.status(),
+        "neu": lambda: _neu(),
         "geo": lambda: GEO.overview(),
         "notenbanken": lambda: _notenbanken(),
         "arxiv": lambda: CB.latest(CB.DATA / "arxiv_gesehen.csv", 30),
@@ -191,6 +193,60 @@ def quant(pdir: Path) -> dict:
         except Exception as e:  # ein fehlender Teil blockiert die App nicht
             out[k] = None
             out.setdefault("fehler", {})[k] = str(e)[:200]
+    return out
+
+
+def _neu(stunden: int = 36, now=None) -> list[dict]:
+    """„Neu seit gestern“ (07.12.2026): je Quelle die Einträge der letzten `stunden` (Veröffentlichung laut Quelle bzw.
+    erster Abruf durch den Desk), plus Termine der nächsten 2 Handelstage. Nur Daten, keine Bewertung."""
+    now = pd.Timestamp(now, tz="UTC") if now is not None else pd.Timestamp.now("UTC")
+    ab = now - pd.Timedelta(hours=stunden)
+    out = []
+    t = lambda x: pd.to_datetime(x, utc=True, errors="coerce")
+    pm = ROOT / "data" / "desk" / "pressemitteilungen.csv"
+    if pm.exists():
+        d = pd.read_csv(pm)
+        for r in d[t(d["accepted_utc"]) >= ab].sort_values("accepted_utc", ascending=False).to_dict("records"):
+            uy = r.get("umsatz_yoy")
+            out.append({"art": "Zahlen", "ticker": r["ticker"], "zeit": r["accepted_utc"], "url": r.get("ex99_url") or r["url"],
+                        "text": "Ergebnis-Pressemitteilung" + (f": Umsatz {uy:+.1f} % J/J" if pd.notna(uy) else "")
+                                + f", Prognose {r.get('prognose') or '–'}"})
+    f4 = ROOT / "data" / "desk" / "insider" / "form4.csv"
+    if f4.exists():
+        d = pd.read_csv(f4)
+        d = d[(d["code"] == "P") & (t(d["filed"]) >= ab.normalize())]
+        for (tk, ins_), g in d.groupby(["ticker", "insider"]):
+            out.append({"art": "Insider-Kauf", "ticker": tk, "zeit": str(g["filed"].max()), "url": g["url"].iloc[0],
+                        "text": f"{ins_} ({g['role'].iloc[0]}) kauft für {g['value_usd'].sum() / 1e3:,.0f} Tsd. $".replace(",", ".")})
+    nb = ROOT / "data" / "desk" / "notenbank_gesehen.csv"
+    if nb.exists():
+        d = pd.read_csv(nb)
+        for r in d[t(d["veroeffentlicht_utc"]) >= ab].to_dict("records"):   # Veröffentlichung, nicht Erstabruf
+            out.append({"art": "Notenbank", "ticker": r["quelle"], "zeit": r["veroeffentlicht_utc"], "url": r["url"], "text": r["titel"]})
+    ax = ROOT / "data" / "desk" / "arxiv_gesehen.csv"
+    if ax.exists():
+        d = pd.read_csv(ax)
+        n = d[t(d["eingereicht_utc"]) >= ab - pd.Timedelta(days=2)]   # arXiv erscheint gebündelt, Wochenenden ohne
+        if len(n):
+            out.append({"art": "Forschung", "ticker": "arXiv", "zeit": str(n["erstmals_gesehen"].max()), "url": "#research",
+                        "text": f"{len(n)} neue Studie{'n' if len(n) > 1 else ''} (q-fin), z. B. „{n['titel'].iloc[0][:90]}“"})
+    try:
+        g = GEO.overview().get("gpr") or {}
+        v = g.get("verlauf") or []
+        if len(v) > 8 and v[-8] and (v[-1] / v[-8] - 1) > 0.25:
+            out.append({"art": "Geopolitik", "ticker": "GPR", "zeit": g["datum"], "url": "#makro",
+                        "text": f"Risiko-Index 7-T-Mittel {v[-1]:.0f} (vor einer Woche {v[-8]:.0f}, +{100 * (v[-1] / v[-8] - 1):.0f} %)"})
+    except Exception:
+        pass
+    for tk, v in FI.summary().items():
+        if v.get("z5") is not None and abs(v["z5"]) >= 2:
+            out.append({"art": "Leerverkäufe", "ticker": tk, "zeit": v["stand"], "url": f"#wert/{tk}",
+                        "text": f"Leerverkaufsanteil 5 T weicht {v['z5']:+.1f} σ ab ({100 * v['anteil']:.0f} % zuletzt)"})
+    bis = (now.tz_localize(None) + pd.offsets.BDay(2)).strftime("%Y-%m-%d")
+    for tk, v in Q.next_earnings().items():
+        if now.strftime("%Y-%m-%d") <= v["datum"] <= bis and not v["quelle"].startswith("geschätzt"):
+            out.append({"art": "Termin", "ticker": tk, "zeit": v["datum"], "url": f"#wert/{tk}",
+                        "text": f"Quartalszahlen {v['datum']}" + (f" ({v['zeit']})" if v.get("zeit") else "") + f" – {v['quelle']}"})
     return out
 
 

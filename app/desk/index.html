@@ -113,6 +113,7 @@ main{padding-block:24px 64px}
   </div>
 
   <div class="pan sec" style="padding:16px 18px" id="tidee"></div>
+  <div class="pan sec" style="padding:6px 14px" id="neu"></div>
   <div class="sec"><div class="sech"><h2>Lagebild</h2><span class="mut" style="font-size:13px" id="lage-n">jede Kachel führt zu den Details</span></div><div class="lage" id="lage"></div></div>
 
 <style>
@@ -265,7 +266,7 @@ table.t td.r,table.t th.r{text-align:right}
   <div class="sech"><h2 style="font-size:34px">Kalender</h2><span class="mut">Quartalszahlen im Universum – Werte mit Termin in der Haltedauer sind für Ideen gesperrt</span></div>
   <div class="pan" style="padding:6px 18px"><div class="tl" id="tl"></div></div>
   <div class="pan sec" style="padding:6px 14px"><div class="sech" style="padding-top:12px"><h2>Reaktion auf Quartalszahlen</h2><span class="mut" style="font-size:13px">gemessen ab SEC-Meldung (8-K Item 2.02) – Lücke, Tag 0, Volumen, Drift danach</span></div><div class="scroll"><table class="t stack" id="k-reak"></table></div><p class="dnote" style="padding-bottom:12px">Drift = ab Schluss des Reaktionstags. Laut Research ist die Drift nach Zahlen bei Großwerten seit 2006 kaum noch nachweisbar – diese Tabelle prüft das mit eigenen Daten.</p></div>
-  <div class="pan sec" style="padding:6px 14px"><div class="sech" style="padding-top:12px"><h2>Geschätzte nächste Termine</h2><span class="mut" style="font-size:13px">letzte SEC-Ergebnismeldung + üblicher Abstand · nur Hinweis, vor einer Idee bestätigen</span></div><div id="k-est" style="padding-bottom:12px"></div></div>
+  <div class="pan sec" style="padding:6px 14px"><div class="sech" style="padding-top:12px"><h2>Nächste Termine (45 Tage)</h2><span class="mut" style="font-size:13px">Alpha-Vantage-Ergebniskalender, sonst geschätzt aus SEC 8-K (≈) · vor einer Idee beim Unternehmen bestätigen</span></div><div id="k-est" style="padding-bottom:12px"></div></div>
   <details class="pan sec" style="padding:14px 18px"><summary>Volltext mit Quellen</summary><div class="md" id="kal"></div></details>
 </section>
 
@@ -542,7 +543,7 @@ function render(){
   reader('#jl','#jr',D.journals,'name',j=>j.name.replace('_',' · '));
   reader('#rl','#rr',D.research,'name',r=>r.name==='README'?'Überblick & Checkliste':r.name);
   covers();team();ahist();sparks();perf();wcards();timeline();initDepot();recs();makro();daten();monat();
-  [tidee,papier,lage,idxv,instr,meld,testsv,geov,pmv,arxv,gesundv].forEach(f=>{try{f()}catch(e){console.error(f.name,e)}});
+  [tidee,papier,lage,idxv,instr,meld,testsv,geov,pmv,arxv,gesundv,neuv].forEach(f=>{try{f()}catch(e){console.error(f.name,e)}});
   standbar();linkify(document.querySelector('main'));search();route();
 }
 
@@ -745,6 +746,13 @@ function statv(){
     '<div><b style="font-size:14px">Merkmals-Labor</b><div class="mut" style="font-size:13px">'+(M.length?M.map(m=>esc(m.merkmal)+' IC '+fmt(m.ic_mittel,3)+' ('+m.tage+' Tage)').join(' · '):(q.schnappschuesse||0)+' Tages-Schnappschüsse gespeichert (Kurse, Quartalszahlen, SUE, Insider je Ticker). Ab 20 Handelstagen Zukunft wird gemessen, welches Merkmal spätere Überrendite tatsächlich vorhersagt – frühestens Anfang Januar 2027.')+'</div></div></div>';
 }
 /* Kopfzeile: Datenstand je Quelle + Datenqualität */
+function neuv(){
+  const N=Q().neu||[],ord=['Termin','Zahlen','Insider-Kauf','Notenbank','Geopolitik','Leerverkäufe','Forschung'],cl={Termin:'y','Insider-Kauf':'g',Zahlen:'',Geopolitik:'r'};
+  const by={};N.forEach(x=>(by[x.art]=by[x.art]||[]).push(x));
+  const rows=ord.filter(k=>by[k]).map(k=>'<tr><td style="width:150px"><span class="tag '+(cl[k]||'')+'">'+esc(k)+'</span> <span class="mut">'+by[k].length+'</span></td><td>'+by[k].slice(0,6).map(x=>'<div style="padding:2px 0"><b>'+esc(x.ticker)+'</b> <a href="'+esc(x.url)+'"'+(String(x.url).startsWith('#')?'':' target="_blank" rel="noopener"')+'>'+esc(x.text)+'</a></div>').join('')+(by[k].length>6?'<div class="mut">… und '+(by[k].length-6)+' weitere</div>':'')+'</td></tr>');
+  $('#neu').innerHTML='<div class="sech" style="padding-top:12px"><h2>Neu seit gestern</h2><span class="mut" style="font-size:13px">letzte 36 Std. aus allen Quellen · Termine der nächsten 2 Handelstage · nur Daten, keine Bewertung</span></div>'+
+    (rows.length?'<table class="t"><tbody>'+rows.join('')+'</tbody></table>':'<p class="mut">Seit gestern nichts Neues in den Quellen.</p>')+'<div style="height:10px"></div>';
+}
 function gesundv(){
   const G=Q().gesundheit;if(!G){$('#d-gs').innerHTML='';return}
   const c={ok:'g',fehlt:'r'};
@@ -822,7 +830,7 @@ function wert(t,K0){
     (I.length?'<div class="scroll"><table class="t stack"><thead><tr><th>Datum</th><th>Insider</th><th class="r">Betrag</th></tr></thead><tbody>'+I.map(x=>'<tr><td class="num"><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.trade_date)+'</a></td><td data-l="Insider" style="font-size:14px">'+esc(x.insider)+'<div class="mut" style="font-size:12px">'+esc(x.role||'')+(x.plan?' · 10b5-1-Plan':'')+'</div></td><td class="r num" data-l="Betrag"><b style="color:'+(x.code==='P'?'var(--moss)':'var(--brick)')+'">'+(x.code==='P'?'Kauf ':'Verkauf ')+usd(x.value_usd)+'</b><div class="mut" style="font-size:12px">'+fmt(x.shares,0)+(x.price?' × '+fmt(x.price)+' $':'')+'</div></td></tr>').join('')+'</tbody></table></div>':'<p class="mut">Keine Käufe oder Verkäufe in 12 Monaten gemeldet.</p>')+
     '<p class="dnote" style="padding-bottom:12px">Verkäufe sind meist Steuern/Diversifikation und kein Signal; 10b5-1 = vorab festgelegter Plan.</p></div>';
   const RE=(q.reaktionen||[]).filter(x=>x.ticker===t),M=W.meldungen||[];
-  h+='<div class="pan" style="padding:6px 14px"><div class="sech" style="padding-top:12px"><h2>Zahlen</h2><span class="mut" style="font-size:13px">'+(kal.length?'Kalender: '+esc(kal[0].replace(/^[-*|\s]+/,'').replace(/\s*\|\s*/g,' · ').replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').slice(0,90)):est?'nächster Termin ≈ '+esc(est)+' (geschätzt aus SEC 8-K)':'kein Termin bekannt')+'</span></div>'+
+  h+='<div class="pan" style="padding:6px 14px"><div class="sech" style="padding-top:12px"><h2>Zahlen</h2><span class="mut" style="font-size:13px">'+(kal.length?'Kalender: '+esc(kal[0].replace(/^[-*|\s]+/,'').replace(/\s*\|\s*/g,' · ').replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').slice(0,90)):(q.termine||{})[t]?'nächster Termin '+esc(q.termine[t].datum)+(q.termine[t].zeit?' '+esc(q.termine[t].zeit):'')+' · '+esc(q.termine[t].quelle):est?'nächster Termin ≈ '+esc(est)+' (geschätzt aus SEC 8-K)':'kein Termin bekannt')+'</span></div>'+
     (RE.length?'<table class="t stack"><thead><tr><th>Reaktionstag</th><th class="r">Lücke</th><th class="r">Tag 0</th><th class="r">5 Tage vs. SPY</th></tr></thead><tbody>'+RE.map(r=>'<tr><td class="num"><a href="'+esc(r.url)+'" target="_blank" rel="noopener">'+esc(r.reaktionstag)+'</a></td><td class="r num" data-l="Lücke">'+sgn(r.luecke)+'</td><td class="r num" data-l="Tag 0">'+sgn(r.tag0)+'</td><td class="r num" data-l="5 Tage vs. SPY">'+sgn(r.ueber_5)+'</td></tr>').join('')+'</tbody></table>':'<p class="mut" style="font-size:14px">Kursreaktionen erscheinen, sobald Kurse um den Meldetag vorliegen.</p>')+
     (M.length?'<p class="dnote">Letzte Ergebnismeldungen (8-K 2.02): '+M.map(m=>'<a href="'+esc(m.url)+'" target="_blank" rel="noopener">'+esc(String(m.accepted_utc).slice(0,10))+'</a>').join(' · ')+'</p>':'')+'<div style="height:12px"></div></div></div>';
   // Weitere Quellen (07.12.2026): Pressemitteilung, Leerverkaufsvolumen, 13F, Transkript
@@ -917,8 +925,9 @@ function earn(){
   const q=Q(),R=q.reaktionen||[],E=q.termine_geschaetzt||{},kal=D.kalender||'';
   $('#k-reak').innerHTML='<thead><tr><th>Wert</th><th>Reaktionstag</th><th class="r">Lücke</th><th class="r">Tag 0</th><th class="r">Volumen</th><th class="r">Drift 5 T</th><th class="r">vs. S&amp;P 5 T</th><th class="r">Drift 20 T</th></tr></thead><tbody>'+(R.length?R.map(r=>'<tr><td><b>'+esc(r.ticker)+'</b> <a class="mut" style="font-size:12px" href="'+esc(r.url)+'" target="_blank" rel="noopener">8-K</a></td><td class="num" data-l="Reaktionstag">'+esc(r.reaktionstag)+'</td><td class="r num" data-l="Lücke">'+sgn(r.luecke)+'</td><td class="r num" data-l="Tag 0">'+sgn(r.tag0)+'</td><td class="r num" data-l="Volumen">'+(r.vol_faktor!=null?fmt(r.vol_faktor,1)+'×':'–')+'</td><td class="r num" data-l="Drift 5 T">'+sgn(r.drift_5)+'</td><td class="r num" data-l="vs. S&P 5 T">'+sgn(r.ueber_5)+'</td><td class="r num" data-l="Drift 20 T">'+sgn(r.drift_20)+'</td></tr>').join(''):'<tr><td class="mut" colspan="8">Noch keine Meldung im Kurszeitraum.</td></tr>')+'</tbody>';
   const today=new Date(),lim=new Date(today.getTime()+45*864e5),iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-  const soon=Object.entries(E).filter(([t,d])=>d>=iso(today)&&d<=iso(lim)&&!new RegExp('\\|\\s*'+t.replace('.','\\.')+'\\s*\\|').test(kal)).sort((a,b)=>a[1].localeCompare(b[1]));
-  $('#k-est').innerHTML=soon.length?'<div class="chips">'+soon.map(([t,d])=>'<span class="tag">'+esc(t)+' ≈ '+esc(d.slice(8,10)+'.'+d.slice(5,7)+'.')+'</span>').join('')+'</div>':'<p class="mut">Keine geschätzten Termine in den nächsten 45 Tagen außerhalb des bestätigten Kalenders.</p>';
+  const T=q.termine||{};
+  const soon=Object.entries(T).filter(([t,v])=>v.datum>=iso(today)&&v.datum<=iso(lim)&&!new RegExp('\\|\\s*'+t.replace('.','\\.')+'\\s*\\|').test(kal)).sort((a,b)=>a[1].datum.localeCompare(b[1].datum));
+  $('#k-est').innerHTML=soon.length?'<div class="chips">'+soon.map(([t,v])=>{const g=v.quelle.startsWith('geschätzt');return '<span class="tag'+(g?'':' y')+'" title="'+esc(v.quelle+(v.zeit?' · '+v.zeit:'')+(v.eps_konsens!=null?' · EPS-Konsens '+v.eps_konsens:''))+'">'+esc(t)+(g?' ≈ ':' ')+esc(v.datum.slice(8,10)+'.'+v.datum.slice(5,7)+'.')+(v.zeit==='nach Börse'?' ☾':v.zeit==='vor Börse'?' ☀':'')+'</span>'}).join('')+'</div><p class="dnote">☀ vor Börsenbeginn · ☾ nach Börsenschluss · ≈ geschätzt</p>':'<p class="mut">Keine Termine in den nächsten 45 Tagen außerhalb des bestätigten Kalenders.</p>';
 }
 function monat(){
   const grp=(arr,lab)=>{const m={};arr.filter(s=>(s.eval||{}).status==='closed').forEach(s=>{const k=String(s.eval.exit).slice(0,7);(m[k]=m[k]||[]).push(s.eval)});return Object.entries(m).map(([k,v])=>({k,lab,n:v.length,hit:v.filter(e=>e.net>0).length/v.length,net:v.reduce((a,e)=>a+e.net,0)/v.length,spy:v.reduce((a,e)=>a+(e.spy||0),0)/v.length}))};
@@ -1009,7 +1018,7 @@ function ideaDetail(s){
   if(s.p_target!=null)why.push('P(Ziel) Analysten '+pct(s.p_target)+(R.vorschlag_p_basis!=null?' gegen Basisrate '+pct(R.vorschlag_p_basis)+' (Break-even '+pct(R.vorschlag_breakeven_p)+')':''));
   if(rg.ampel&&rg.ampel!=='grün')risks.push('Quant-Ampel '+rg.ampel+' (Marktrisiko)');
   if(R.atr_pct&&+s.stop_pct<1.5*R.atr_pct)risks.push('Stop −'+pct(+s.stop_pct)+' ist weniger als 1,5 × Tagesschwankung (ATR '+pct(R.atr_pct)+') – Rauschen kann ihn auslösen');
-  if(est)risks.push('Nächste Zahlen ≈ '+est+' (geschätzt aus SEC 8-K) – prüfen, ob innerhalb der Haltedauer');
+  const NT=(q.termine||{})[s.ticker];if(NT)risks.push('Nächste Zahlen '+(NT.quelle.startsWith('geschätzt')?'≈ ':'')+NT.datum+(NT.zeit?' ('+NT.zeit+')':'')+' laut '+NT.quelle+' – prüfen, ob innerhalb der Haltedauer');else if(est)risks.push('Nächste Zahlen ≈ '+est+' (geschätzt aus SEC 8-K) – prüfen, ob innerhalb der Haltedauer');
   if(s.p_target!=null&&R.vorschlag_p_basis!=null&&s.p_target-R.vorschlag_p_basis>0.1)risks.push('P(Ziel) liegt deutlich über der Basisrate – die Begründung muss das tragen');
   if(I.liquiditaet==='niedrig')risks.push('geringe Liquidität – Spread höher als angesetzt');
   risks.push('Invalidierung und Gegenargumente laut Journal/Red Team: siehe Analysen');

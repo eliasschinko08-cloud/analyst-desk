@@ -267,6 +267,8 @@ def radar(prices: Path = PRICES, universe: Path = ROOT / "desk" / "universe.csv"
     ins = insider_summary().set_index("ticker")
     earn = earnings_dates()
     est = next_earnings_estimate()
+    from tools import desk_termine as TM          # Alpha-Vantage-Kalender (seit 07.12.2026, vor der Schätzung)
+    nas = TM.upcoming()
     today = pd.Timestamp.now().normalize()
     rows = []
     for p in sorted(prices.glob("*.csv")):
@@ -299,7 +301,9 @@ def radar(prices: Path = PRICES, universe: Path = ROOT / "desk" / "universe.csv"
         ed = earn.get(t)
         if ed and today <= pd.Timestamp(ed) <= today + pd.offsets.BDay(20):
             sperre = f"Zahlen {ed}"
-        elif not ed and est.get(t) and today - pd.Timedelta(days=7) <= pd.Timestamp(est[t]) <= today + pd.offsets.BDay(21):
+        elif not ed and nas.get(t) and pd.Timestamp(nas[t]["datum"]) <= today + pd.offsets.BDay(20):
+            sperre = f"Zahlen {nas[t]['datum']} ({nas[t]['zeit']}, Alpha-Vantage-Kalender)"
+        elif not ed and not nas.get(t) and est.get(t) and today - pd.Timedelta(days=7) <= pd.Timestamp(est[t]) <= today + pd.offsets.BDay(21):
             sperre = f"Zahlen ≈ {est[t]} (geschätzt aus SEC 8-K)"
         elif mk != "US" and not (ed and pd.Timestamp(ed) >= today):
             sperre = "Zahlentermin unbekannt (keine SEC-Meldungen) – erst im Kalender eintragen"   # seit 06.12.2026 spät
@@ -449,6 +453,20 @@ def earnings_reactions(path: Path = ROOT / "data" / "desk" / "earnings_8k.csv", 
             r["ueber_5"] = r["drift_5"] - r["spy_5"]
             rows.append(r)
     return pd.DataFrame(rows, columns=cols).sort_values("reaktionstag", ascending=False) if rows else pd.DataFrame(columns=cols)
+
+
+def next_earnings(today=None) -> dict:
+    """Nächster Zahlentermin je Ticker mit Herkunft: desk/kalender.md (bestätigt) > Alpha-Vantage-Kalender > Schätzung aus 8-K.
+    {ticker: {"datum": "JJJJ-MM-TT", "quelle": "Desk-Kalender (bestätigt)"|"Alpha-Vantage-Kalender"|"geschätzt (SEC 8-K)", "zeit": …}} (07.12.2026)."""
+    from tools import desk_termine as TM
+    td = (pd.Timestamp(today) if today is not None else pd.Timestamp.now()).normalize()
+    out = {t: {"datum": d, "quelle": "geschätzt (SEC 8-K)", "zeit": ""} for t, d in next_earnings_estimate(today=today).items()}
+    for t, v in TM.upcoming(today=today).items():
+        out[t] = {"datum": v["datum"], "quelle": "Alpha-Vantage-Kalender", "zeit": v["zeit"], "eps_konsens": v["eps_konsens"]}
+    for t, d in earnings_dates().items():
+        if pd.Timestamp(d) >= td:
+            out[t] = {"datum": d, "quelle": "Desk-Kalender (bestätigt)", "zeit": ""}
+    return out
 
 
 def next_earnings_estimate(path: Path = ROOT / "data" / "desk" / "earnings_8k.csv", today=None) -> dict:

@@ -66,7 +66,7 @@ a.tk:hover{border-bottom-color:var(--ink)}
     <div class="srch"><input id="q" type="search" placeholder="Wert suchen … ( / )" aria-label="Wertpapier suchen (Ticker oder Name)" autocomplete="off"><div id="qres" class="qres pan" role="listbox" hidden></div></div>
     <a class="stand" id="stand" href="#daten" title="Datenstand je Quelle – Details unter Daten">Lade Daten …</a><button class="btn ghost" id="inst" hidden>Als App installieren</button></div>
   <div class="navrow"><nav id="nav">
-    <a href="#heute">Heute</a><a href="#empfehlungen">Empfehlungen</a><a href="#ideen">Ideen</a><a href="#depot">Mein Depot</a><a href="#watchlist">Watchlist</a><a href="#instrumente">Instrumente</a><a href="#makro">Markt &amp; Makro</a><a href="#meldungen">Meldungen</a><a href="#kalender">Kalender</a>
+    <a href="#heute">Heute</a><a href="#empfehlungen">Empfehlungen</a><a href="#ideen">Ideen</a><a href="#papier">Papierdepot</a><a href="#depot">Mein Depot</a><a href="#watchlist">Watchlist</a><a href="#instrumente">Instrumente</a><a href="#makro">Markt &amp; Makro</a><a href="#meldungen">Meldungen</a><a href="#kalender">Kalender</a>
     <span class="nsep" aria-hidden="true"></span><a href="#analysen" class="n2">Analysen</a><a href="#akten" class="n2">Akten</a><a href="#research" class="n2">Research</a><a href="#tests" class="n2">Tests</a><a href="#daten" class="n2">Daten</a><a href="#team" class="n2">Regeln</a>
   </nav></div>
 </div></header>
@@ -112,6 +112,7 @@ main{padding-block:24px 64px}
     </div>
   </div>
 
+  <div class="pan sec" style="padding:16px 18px" id="tidee"></div>
   <div class="sec"><div class="sech"><h2>Lagebild</h2><span class="mut" style="font-size:13px" id="lage-n">jede Kachel führt zu den Details</span></div><div class="lage" id="lage"></div></div>
 
 <style>
@@ -341,7 +342,8 @@ table.t td.r,table.t th.r{text-align:right}
 .lage a{padding:14px 16px;text-decoration:none;display:grid;gap:4px;border-left:5px solid var(--c,var(--line))}
 .lage a:hover{border-color:var(--ink)}
 .lage .k{font-size:13px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
-.lage .v{font-size:22px;font-weight:800;line-height:1.15}
+.lage .v{font-size:20px;font-weight:800;line-height:1.2;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:600px){#pp-open td[data-l="Warum"]{display:block}#pp-open td[data-l="Warum"]::before{display:block;margin-bottom:2px}}
 .lage .s{font-size:13px;color:var(--mut)}
 .fbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10.5em),1fr));gap:8px;margin:0 0 12px}
 .fbar label{display:grid;gap:3px;font-size:12px;color:var(--mut)}
@@ -388,6 +390,23 @@ details.why ul{margin:0;padding-inline-start:18px;font-size:14px}
   <div class="warnbox" id="t-warn"></div>
   <div class="pan" style="padding:6px 14px"><div class="scroll"><table class="t stack" id="t-tab"></table></div><p class="dnote" style="padding-bottom:12px" id="t-note"></p></div>
   <div id="t-det"></div>
+</section>
+<style>
+.tid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px}
+@media(max-width:820px){.tid{grid-template-columns:minmax(0,1fr)}}
+.tid .big{font-size:30px;font-weight:800;line-height:1.1}
+.stp{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.stp span{font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid var(--line)}
+.stp span.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.eqc svg{width:100%;height:240px;display:block}
+</style>
+<section class="view" id="v-papier">
+  <div class="sech"><h2 style="font-size:34px">Papierdepot</h2><span class="mut" id="pp-n"></span></div>
+  <div class="warnbox"><b>Simulation ohne Geld.</b> Der Desk schlägt jeden Handelstag mindestens eine Idee vor und kauft sie hier theoretisch: zur nächsten Eröffnung, mit Stückzahl nach der Positionsregel, Kosten wie bei Scalable (Annahme) und festem Stop, Ziel und Zeitlimit. Nichts davon wird an einen Broker gesendet. Die Auswahlregel ist vorab festgelegt (KONZEPT-Nachtrag 07.12.2026); jede Idee steht mit Git-Zeitstempel fest, bevor der Kaufkurs bekannt ist.</div>
+  <div class="figs" id="pp-figs" style="margin:14px 0 18px"></div>
+  <div class="pan" style="padding:16px 18px;margin-bottom:18px"><div class="sech"><h2>Depotwert</h2><span class="mut" style="font-size:13px">gegen 10.000 € in SPY ab dem ersten Kauf · Schlusskurse</span></div><div class="eqc" id="pp-chart"></div></div>
+  <div class="pan" style="padding:6px 14px;margin-bottom:18px"><div class="sech" style="padding-top:12px"><h2>Offen und wartend</h2></div><div class="scroll"><table class="t stack" id="pp-open"></table></div><div style="height:8px"></div></div>
+  <div class="pan" style="padding:6px 14px"><div class="sech" style="padding-top:12px"><h2>Abgeschlossen</h2><span class="mut" style="font-size:13px" id="pp-cn"></span></div><div class="scroll"><table class="t stack" id="pp-closed"></table></div><div style="height:8px"></div></div>
 </section>
 <section class="view" id="v-wert"><div id="wert"></div></section>
 <section class="view" id="v-team"><div class="pan reader md" id="team"></div></section>
@@ -498,7 +517,7 @@ function team(){
   $('#team').innerHTML=md('# Das Team hinter dem Desk\n\n'+part(f,'## 1.','## 3.')+'\n'+part(k,'## Annahme-Regel','## Datenquellen')+'\n'+part(k,'## Nachtrag 05.12.2026 10:40')+'\n\n'+part(f,'## 5.'));
 }
 
-const views=['heute','empfehlungen','ideen','depot','watchlist','instrumente','meldungen','tests','analysen','akten','research','makro','kalender','daten','team'];
+const views=['heute','empfehlungen','ideen','papier','depot','watchlist','instrumente','meldungen','tests','analysen','akten','research','makro','kalender','daten','team'];
 function route(){
   const h=decodeURIComponent(location.hash.slice(1));
   const isW=h.startsWith('wert/')&&D;
@@ -518,7 +537,7 @@ function render(){
   reader('#jl','#jr',D.journals,'name',j=>j.name.replace('_',' · '));
   reader('#rl','#rr',D.research,'name',r=>r.name==='README'?'Überblick & Checkliste':r.name);
   covers();team();ahist();sparks();perf();wcards();timeline();initDepot();recs();makro();daten();monat();
-  [lage,idxv,instr,meld,testsv].forEach(f=>{try{f()}catch(e){console.error(f.name,e)}});
+  [tidee,papier,lage,idxv,instr,meld,testsv].forEach(f=>{try{f()}catch(e){console.error(f.name,e)}});
   standbar();linkify(document.querySelector('main'));search();route();
 }
 
@@ -959,6 +978,44 @@ function ideaDetail(s){
 document.addEventListener('click',e=>{const b=e.target.closest('.cpy');if(!b)return;const O=(Q().orders||{})[b.dataset.id]||{};
   navigator.clipboard&&navigator.clipboard.writeText(O.uebergabe+(O.cli_vorschau?'\n'+O.cli_vorschau:'')).then(()=>{b.textContent='Kopiert – Order nur selbst prüfen und bestätigen'},()=>{b.textContent='Kopieren nicht möglich – Text markieren'})});
 
+
+/* Papierdepot: Tagesidee + simulierte Käufe (ohne Geld) */
+const PST=p=>p.status==='offen'?'simuliert gekauft':p.status;
+function tidee(){
+  const P=Q().papier||{},L=(P.positionen||[]).slice(-1)[0];
+  if(!L){$('#tidee').innerHTML='<div class="sech"><h2>Idee des Tages</h2></div><p class="mut">Noch keine Tagesidee. Die erste Sitzung jedes Handelstags legt eine an (python -m tools.desk_paper propose).</p>';return}
+  const d=String(L.published_utc).slice(0,10),O=(Q().orders||{})[L.id]||{};
+  const steps=['vorgeschlagen','simuliert gekauft','geschlossen'],cur=L.status==='geschlossen'?2:L.status==='offen'?1:0;
+  const res=L.status==='geschlossen'?'Ergebnis '+sgn(L.netto)+' ('+fmt(L.pnl_eur)+' €, '+esc(L.grund)+')':L.status==='offen'?'gekauft '+esc(L.entry_date)+': '+L.stueck+' Stück zu '+fmt(L.entry_px)+(L.waehrung==='USD'?' $':' €')+' · jetzt '+sgn(L.unreal)+' ('+fmt(L.unreal_eur)+' €)':esc(L.status)+(String(L.status).startsWith('wartet')?' – Kauf zur nächsten Eröffnung der Heimatbörse':'');
+  $('#tidee').innerHTML='<div class="sech"><h2>Idee des Tages</h2><a href="#papier" class="mut">Papierdepot</a></div><div class="tid"><div>'+
+    '<div class="big"><b>'+esc(L.ticker)+'</b> <span class="mut" style="font-size:20px;font-weight:500">'+esc(L.name)+'</span></div>'+
+    '<div class="mut" style="font-size:13px">'+esc(L.id)+' · '+esc(L.quelle)+' · vorgeschlagen '+esc(String(L.published_utc).replace('T',' ').replace('Z',' UTC'))+'</div>'+
+    '<div class="stp">'+steps.map((x,i)=>'<span class="'+(i<=cur?'on':'')+'">'+(i+1)+' · '+x+'</span>').join('')+'</div>'+
+    '<div style="font-size:15px">'+res+'</div>'+
+    '<p style="font-size:15px;margin:8px 0 0"><b>Warum:</b> '+esc(L.begruendung)+(L.score!=null?' · Radar '+Math.round(L.score*100)+' Punkte':'')+'</p></div>'+
+    '<div style="font-size:14px"><div><b>Plan:</b> Kauf, Stop −'+pct(+L.stop_pct)+', Ziel +'+pct(+L.target_pct)+', höchstens '+esc(L.max_days)+' Handelstage</div>'+
+    (L.p_basis!=null?'<div><b>Basisrate</b> '+pct(L.p_basis)+' gegen Break-even '+pct(L.breakeven)+(L.p_basis<L.breakeven?' <span class="tag r">rechnerisch unter Break-even</span>':' <span class="tag g">über Break-even</span>')+'</div>':'')+
+    '<div style="margin-top:6px"><b>Risiken:</b> '+esc(L.risiken)+'</div>'+
+    (O.uebergabe?'<div class="mut" style="margin-top:6px">Ordervorschau für echtes Handeln: '+O.stueck+' Stück, Limit '+fmt(O.limit_eur)+' € – nur du entscheidest.</div>':'')+'</div></div>';
+  linkify($('#tidee'));
+}
+function papier(){
+  const P=Q().papier||{},K=P.kennzahlen||{},A=P.positionen||[],V=P.verlauf||[];
+  $('#pp-n').textContent=A.length+' Tagesideen seit '+(A.length?String(A[0].published_utc).slice(0,10):'–')+' · Stand '+D.stand;
+  $('#pp-figs').innerHTML=[[eur(K.depotwert||P.start||10000),'Depotwert (Start 10.000 €)'],[sgn(K.rendite||0),'Rendite'],[K.spy_rendite!=null?sgn(K.spy_rendite):'–','SPY gleicher Zeitraum'],[(K.offen||0)+' / '+(K.wartet||0),'offen / wartet'],[(K.trades||0)+' / 40','abgeschlossen bis zum Urteil'],[K.treffer!=null?pct(K.treffer):'–','Trefferquote'],[K.max_dd!=null?pct(K.max_dd):'–','größter Rückgang']].map(([n,l])=>'<div class="pan fig1"><div class="n num">'+esc(n)+'</div><div class="l">'+esc(l)+'</div></div>').join('');
+  const box=$('#pp-chart');
+  if(V.length<2){box.innerHTML='<p class="mut">Die Kurve erscheint nach dem ersten simulierten Kauf und mindestens zwei Handelstagen.</p>'}
+  else{const W=1000,H=240,all=V.flatMap(v=>[v.depot,v.spy]),lo=Math.min(...all),hi=Math.max(...all),X=i=>8+i*(W-16)/(V.length-1),Y=v=>8+(hi-v)/(hi-lo||1)*(H-16);
+    const pl=(k,c,w)=>'<polyline fill="none" stroke="'+c+'" stroke-width="'+w+'" vector-effect="non-scaling-stroke" points="'+V.map((v,i)=>X(i).toFixed(1)+','+Y(v[k]).toFixed(1)).join(' ')+'"/>';
+    box.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="Depotwert gegen SPY"><line x1="0" x2="'+W+'" y1="'+Y(P.start)+'" y2="'+Y(P.start)+'" stroke="var(--line)" vector-effect="non-scaling-stroke"/>'+pl('spy','var(--mut)',1.5)+pl('depot','var(--ink)',2.5)+'</svg><div class="leg"><span><i style="border-color:var(--ink)"></i>Papierdepot '+eur(V[V.length-1].depot)+'</span><span><i style="border-color:var(--mut)"></i>SPY '+eur(V[V.length-1].spy)+'</span><span>'+esc(V[0].datum)+' bis '+esc(V[V.length-1].datum)+'</span></div>'}
+  const cur=p=>p.waehrung==='USD'?' $':' €';
+  const op=A.filter(p=>p.status!=='geschlossen').slice().reverse();
+  $('#pp-open').innerHTML='<thead><tr><th>Idee</th><th>Status</th><th class="r">Stück</th><th class="r">Kauf</th><th class="r">Stop / Ziel</th><th class="r">Jetzt</th><th>Warum / Risiken</th></tr></thead><tbody>'+(op.map(p=>'<tr><td><b>'+esc(p.ticker)+'</b> <span class="mut">'+esc(p.name)+'</span><div class="mut" style="font-size:12px">'+esc(p.id)+' · '+esc(p.quelle)+'</div></td><td data-l="Status"><span class="tag '+(p.status==='offen'?'g':String(p.status).startsWith('abgelehnt')?'r':'y')+'">'+esc(PST(p))+'</span></td><td class="r num" data-l="Stück">'+(p.stueck??'–')+'</td><td class="r num" data-l="Kauf">'+(p.entry_px?fmt(p.entry_px)+cur(p)+'<div class="mut" style="font-size:12px">'+esc(p.entry_date)+'</div>':'–')+'</td><td class="r num" data-l="Stop / Ziel">−'+pct(+p.stop_pct)+' / +'+pct(+p.target_pct)+'</td><td class="r num" data-l="Jetzt">'+(p.unreal!=null?sgn(p.unreal)+'<div class="mut" style="font-size:12px">'+fmt(p.unreal_eur)+' € · Tag '+p.tage+'/'+p.max_days+'</div>':'–')+'</td><td data-l="Warum" style="font-size:13px;max-width:44ch">'+esc(p.begruendung)+'<div class="mut">'+esc(p.risiken)+'</div></td></tr>').join('')||'<tr><td class="mut" colspan="7">Nichts offen.</td></tr>')+'</tbody>';
+  const cl=A.filter(p=>p.status==='geschlossen').slice().reverse();
+  $('#pp-cn').textContent=cl.length?cl.length+' Trades · Ø netto '+sgn(K.avg)+' · Profit-Faktor '+(K.pf!=null&&isFinite(K.pf)?fmt(K.pf):'–'):'';
+  $('#pp-closed').innerHTML='<thead><tr><th>Idee</th><th>Kauf</th><th>Verkauf</th><th>Grund</th><th class="r">Netto</th><th class="r">€</th></tr></thead><tbody>'+(cl.map(p=>'<tr><td><b>'+esc(p.ticker)+'</b> <span class="mut" style="font-size:12px">'+esc(p.id)+'</span></td><td class="num" data-l="Kauf">'+esc(p.entry_date)+' · '+fmt(p.entry_px)+'</td><td class="num" data-l="Verkauf">'+esc(p.exit_date)+' · '+fmt(p.exit_px)+'</td><td data-l="Grund">'+esc(p.grund)+'</td><td class="r num '+(p.netto>0?'pos':'neg')+'" data-l="Netto">'+sgn(p.netto)+'</td><td class="r num" data-l="€">'+fmt(p.pnl_eur)+'</td></tr>').join('')||'<tr><td class="mut" colspan="6">Noch kein Trade abgeschlossen. Ein Urteil gibt es frühestens nach 40.</td></tr>')+'</tbody>';
+  linkify($('#v-papier'));
+}
 /* Frag das Team: Claude mit den Desk-Unterlagen als Grundlage */
 const chips=['Wie ist die Marktlage heute?','Was spricht gegen die offenen Ideen?','Wann wird Bitcoin interessant?','Was steht diese Woche an?'];
 $('#chips').innerHTML=chips.map(c=>'<button type="button">'+esc(c)+'</button>').join('');

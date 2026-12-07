@@ -24,7 +24,7 @@ from pathlib import Path
 
 import json
 
-from tools import desk_app, desk_backtest, desk_data, desk_dq, desk_eval, desk_instruments, desk_quant, desk_snapshot, desk_sources, desk_stats
+from tools import desk_app, desk_backtest, desk_paper, desk_data, desk_dq, desk_eval, desk_instruments, desk_quant, desk_snapshot, desk_sources, desk_stats
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -56,6 +56,7 @@ def main(argv=None):
             step("SEC-Quartalszahlen", lambda: len(desk_sources.fetch_fundamentals()))
     if not a.no_radar:
         step("Radar-Protokoll", lambda: desk_quant.radar_snapshot() or "kein neuer Eintrag")
+        step("Papierdepot: Tagesidee (simulierter Kauf, kein Geld)", lambda: desk_paper.propose())
     def regime():
         spy = desk_eval.load_prices(ROOT / "data" / "desk" / "prices" / "SPY.csv")
         r = desk_quant.macro_regime(spy=spy)

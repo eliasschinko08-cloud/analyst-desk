@@ -166,10 +166,20 @@ def main(argv=None) -> int:
         gl = pd.read_csv(gpath)
         if gl["datum"].duplicated().any():
             err.append("regime_log.csv: Tag doppelt")
+    ppath = p.parent / "papier.csv"                                    # Papierdepot (KONZEPT-Nachtrag 07.12.2026)
+    if ppath.exists() and ppath.stat().st_size:
+        pp = pd.read_csv(ppath)
+        if pp["id"].duplicated().any():
+            err.append("papier.csv: doppelte IDs")
+        if pp["id"].str[:10].duplicated().any():
+            err.append("papier.csv: mehr als eine Tagesidee an einem Tag")
+        bad = pp[(pp["stop_pct"] <= 0) | (pp["stop_pct"] > 0.2) | (pp["target_pct"] <= 0) | (pp["direction"] != "long")]
+        if len(bad):
+            err.append(f"papier.csv: ungültige Zeilen {bad['id'].tolist()}")
     vpath = p.parent / "backtest_varianten.csv"                        # Varianten-Zähler Backtests (07.12.2026)
     seen = p.parent.parent / "data" / "desk" / "feed_gesehen.csv"      # erster Abruf je Meldung (07.12.2026)
     if not a.no_git:
-        for f in (p, fpath, spath, rpath, gpath, vpath, seen):
+        for f in (p, fpath, spath, rpath, gpath, vpath, seen, ppath):
             if f.exists():
                 err += check_append_only(f)
     if err:

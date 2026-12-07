@@ -17,6 +17,9 @@ Kennzahl mit Quelle. Kein Handel, keine Konten, keine Zugangsdaten – der Desk 
   offene Fragen · Ordervorschau“ prüfen, ob die Risiken und offenen Datenfragen im Journal beantwortet sind; Meldungen nur
   verwenden, wenn „vom Desk gesehen“ vor der Veröffentlichung der Idee liegt. Ordervorschau = Übergabe an den Nutzer, nie
   Ausführung (`docs/desk/BROKER.md`).
+  **Papierdepot (seit 07.12.2026):** Der Tageslauf legt jeden Handelstag automatisch die Tagesidee in `desk/papier.csv` an
+  (KONZEPT-Nachtrag 07.12.). Die Sitzung prüft sie wie eine Watchlist-Notiz (Begründung, Risiken, Basisrate gegen Break-even)
+  und nennt sie in der Push-Nachricht unter „Idee des Tages (Papierdepot)“ mit Status und Depotwert. Zeilen nie ändern.
    **Daten (seit 06.12.2026 abends):** `python -m tools.desk_sources all` (frei: FRED-Makro, SEC-Insider, SEC-Quartalszahlen),
    `python -m tools.desk_data plan` → Kurse in dieser Reihenfolge abrufen und mit `python -m tools.desk_data ingest TICKER datei`
    einspielen (Protokoll für das AV-Budget). `python -m tools.desk_quant` zeigt Quant-Ampel, Radar, Insider-Käufe, Basisraten.

@@ -1,4 +1,11 @@
 # HANDOFF
+> **07.12.2026 ≈ 14:00 – Papierdepot mit Tagesidee (Nutzer: „ständig Ideen liefern, eine pro Tag mindestens … selbständig
+> simuliert kaufen“):** KONZEPT-Nachtrag 07.12. (eigenes Buch, Annahme-Regel unverändert), `tools/desk_paper.py`,
+> `desk/papier.csv`. Der Tageslauf legt jeden Handelstag `P-JJJJMMTT-1` an; Ausführung und Depotwert werden nachgerechnet.
+> Erste Idee P-20261207-1 **LLY** (Radar 96 Punkte, Basisrate 34 % < Break-even 40 % – als Risiko vermerkt), Kauf
+> simuliert zur US-Eröffnung 07.12. App: „Idee des Tages“ auf Heute, Ansicht „Papierdepot“. 62 Tests grün.
+> **Nächster Schritt:** Die Tagesanalyse nennt die Tagesidee in der Push-Nachricht. Ein Urteil über das Papierdepot gibt es
+> erst nach 40 abgeschlossenen Trades.
 > **07.12.2026 ≈ 11:15 – Trading-Desk-Ausbau mit Ideen aus dem Bot (Nutzerauftrag, QUESTIONS 07.12.):** Backtest-Labor
 > `tools/desk_backtest.py` nach Bot-Regeln (PREREG vor dem Lauf committet, IS/OOS, Placebo, 1,5× Kosten, Varianten-Zähler).
 > **Ergebnis: B1 RSI(2), B2 RSI(2)+HMM, B3 Turn-of-Month, B4 52-W-Hoch – alle nicht bestanden** (`docs/desk/backtests.md`).

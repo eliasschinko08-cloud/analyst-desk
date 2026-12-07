@@ -187,6 +187,12 @@ datiert und vorwärts, nichts was Geld kostet, keine Trades/Konten. Jede Umsetzu
       4. *Meldungs-Feed mit Herkunft* `tools/desk_feed.py`: Quelle, Veröffentlichung, erster Abruf durch den Desk
          (`data/desk/feed_gesehen.csv`, nur anhängen), neu/bekannt, Verzögerung je Quelle. App → Meldungen.
       5. *Heute → Lagebild*: Kacheln Märkte, Instrumente, Ideen, Meldungen, Tests, Datenstatus, jeweils mit Stand.
+- [x] **Papierdepot mit Tagesidee (07.12.2026, Nutzer: „eine Idee pro Tag mindestens … selbständig in der Datenbank kaufen,
+      um es zu simulieren“; KONZEPT-Nachtrag 07.12.):** `tools/desk_paper.py` und `desk/papier.csv` (nur anhängen, desk_check
+      prüft: eine Tagesidee je Tag, gültige Zeilen). Der Tageslauf legt Mo–Fr die Tagesidee an: Desk-Idee des Tages oder
+      sonst der stärkste freie Radar-Kandidat. Kauf, Stop, Ziel, Bargeld und Kosten werden bei jedem Lauf aus den Kursen
+      nachgerechnet. App: Heute → „Idee des Tages“ (vorgeschlagen → simuliert gekauft → geschlossen), Ansicht „Papierdepot“
+      (Depotwert gegen SPY, offen/wartend, abgeschlossen). Erste Tagesidee P-20261207-1 LLY (vor US-Eröffnung gepusht).
 - [ ] Monatsbericht-Vorlage (06.12.: erste Monatsbilanz als Abschnitt im Wochenbericht `docs/desk/wochenberichte/2026-12-06.md`; eigene Vorlage offen)
 
 ## 6. Universum als Trichter (seit 05.12.2026)

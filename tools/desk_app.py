@@ -23,6 +23,7 @@ from tools import desk_backtest as BT
 from tools import desk_instruments as IN
 from tools import desk_order as OR
 from tools import desk_feed as FD
+from tools import desk_paper as PP
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "app" / "desk" / "data.json"
@@ -167,6 +168,7 @@ def quant(pdir: Path) -> dict:
         "orders": lambda: _orders(),
         "broker": lambda: {k: v for k, v in OR.load_cfg().items() if not k.startswith("_")},
         "feed": lambda: FD.feed(30),
+        "papier": lambda: PP.simulate_book(),
         "verzoegerung": lambda: FD.VERZOEGERUNG,
     }
     for k, f in parts.items():
@@ -181,7 +183,7 @@ def quant(pdir: Path) -> dict:
 def _orders() -> dict:
     """Ordervorschau je Idee (signals.csv und shadow.csv) – nur Rechnung und Übergabetext, nie Ausführung."""
     out = {}
-    for book in (ROOT / "desk" / "signals.csv", ROOT / "desk" / "shadow.csv"):
+    for book in (ROOT / "desk" / "signals.csv", ROOT / "desk" / "shadow.csv", ROOT / "desk" / "papier.csv"):
         if not book.exists():
             continue
         for sid in pd.read_csv(book)["id"]:

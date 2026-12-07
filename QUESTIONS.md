@@ -1,5 +1,14 @@
 # QUESTIONS – Nutzer-Entscheidungen und offene Fragen (neueste gehen vor)
 
+## 07.12.2026 – Nutzer-Entscheidung: Europa-Meldungen „was am besten ist, es muss kostenlos sein“
+Geprüft: EQS News (ehem. DGAP) – Nutzungsbedingungen aus der Cloud nicht lesbar (Host gesperrt), daher unklar, ob automatischer
+Abruf erlaubt ist; Unternehmensregister – kostenlos, aber keine dokumentierte Schnittstelle (Automatisierung hieße Sperren
+umgehen); Börse Frankfurt/BaFin-Datenbank – in der Umgebung gesperrt. **Entscheidung des Desks:** keine Host-Freigabe für EQS,
+solange die Bedingungen nicht belegt sind. Stattdessen (kostenlos, klar erlaubt): SEC-6-K-Meldungen der DAX-Werte mit US-Notierung
+(SAP, Fresenius Medical Care, Qiagen), GDELT-Schlagzeilen (läuft) und die IR-Finanzkalender (Aufbau). Ehrliche Grenze: für die
+übrigen DAX-Werte gibt es damit keine automatische Ad-hoc-Erfassung. Falls du die EQS-Bedingungen selbst im Browser liest und sie
+automatische private Nutzung erlauben, kann die Freigabe von ir-api.eqs.com nachgeholt werden.
+
 ## 07.12.2026 – Nutzer-Entscheidung: kein DeepSeek
 Frage: DeepSeek-Schnittstelle einbinden? Kostenpflichtig, bräuchte einen API-Schlüssel. **Antwort Nutzer: „lass deepseek weg“.** Es wird
 kein zweites Sprachmodell angebunden. Der Grundsatz „nichts was Geld kostet“ bleibt unverändert.

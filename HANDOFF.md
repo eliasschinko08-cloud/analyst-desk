@@ -1,4 +1,19 @@
 # HANDOFF
+> **ARBEITSLISTE Di 08.12.2026 (geschrieben 07.12. abends; jeder Lauf hakt seinen Teil im Journal ab)**
+> *Aufbau 10:47:* (1) Ab heute laufen die geplanten Aufgaben über die Läufer-Sitzung – erste Zeile in `desk/laeufe.csv` prüfen
+> (App → Daten → „Läufe“). (2) B6 (GPR-Spitze) als Schattenbuch-Vorwärtstest vorbereiten: Prüfschritt in `desk_daily`, der die
+> Kreuzung des 7-T-Mittels über das 90-%-Quantil (2.520 T) meldet (`quant.geo.gpr`, Stand 07.12.: 61. Perzentil = kein Signal),
+> mit Test. (3) Europa: SEC-6-K-Pressemitteilungen für SAP, Fresenius Medical Care, Qiagen in `desk_8k` (einzige freie und
+> klar erlaubte Quelle, s. QUESTIONS 07.12.). (4) Coverage-Akten LULU, ADBE, AVGO, COST vor ihren Zahlen auffrischen.
+> *Tagesanalyse 13:39:* Papier-Tagesidee vor 15:25 pushen. Offene Desk-Ideen **ULTA** (Einstieg 07.12. 675,00 $, Stop 634,50 $,
+> Ziel 742,50 $) und **S** (32,00 $, Stop 29,12 $, Ziel 36,80 $) – Stand und Nachrichten. Papier P-20261207-1 LLY (Eröffnung
+> 07.12. 1.437,00 $). Schatten LLY/HOOD. Bitcoin x/4 (Bedingung 1 erst nach der Fed 09.12. erfüllbar; 07.12. ≈ 48.056 $, Tief
+> 40.864 $). Vor Fed (09.12., 20:00 Berlin) und CPI (10.12., 14:30 Berlin): neue Ideen nur mit Haltedauer-Risiko im Red Team.
+> *Abendanalyse 22:41:* **LULU Q3** nach US-Schluss (Call 16:30 ET) – Watchlist-Bedingung: Überraschung + Guidance in dieselbe
+> Richtung **und** nachbörsliche Reaktion ≥ 1 ATR **und** zweites Muster; Pressemitteilung über SEC 8-K (`desk_8k`, Leser seit
+> 07.12. korrigiert), Transkript am Folgetag (`python -m tools.desk_av plan`). Vorschau Mi 09.12.: ADBE + AVGO nach Schluss, FOMC.
+> *Budget:* Die Läufer-Sitzung meldete am 07.12. eine Warnung zum 7-Tage-Nutzungslimit (zurückgesetzt 10.12. 00:00 Berlin) – Läufe
+> knapp halten (keine großen Backfills, Backtest-Labor erst wieder Montag).
 > **07.12.2026 ≈ 18:30 – Zusatzquellen (Nutzer: „implementiere die komplette liste“; KONZEPT-Nachtrag 07.12. – nur Information):**
 > Neue Werkzeuge `tools/desk_8k.py` (8-K-Pressemitteilungen lesen: 131 Meldungen, Prognose angehoben 33 / gesenkt 3 / bestätigt 5),
 > `desk_geo.py` (GPR 167,1, 7-T-Mittel 131,2 = 61. Perzentil 10 J; GDELT-Themen + Schlagzeilen; SPY-Prüfung ohne Filterwirkung),

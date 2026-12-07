@@ -63,7 +63,8 @@ Frühestens nach **8 Wochen und ≥ 40 abgeschlossenen Ideen**:
 ## Datenquellen (alle kostenlos)
 Websuche/Webseiten (Pressemitteilungen, SEC-EDGAR, Investor-Relations, Fachpresse, Paper), Alpha Vantage (Gratis-Kontingent,
 sparsam: ≤ 20 Abfragen je Sitzung), vorhandene Repo-Daten. Kursdaten für die Auswertung: Alpha Vantage TIME_SERIES_DAILY
-→ `data/desk/prices/<TICKER>.csv` (date,open,high,low,close).
+→ `data/desk/prices/<TICKER>.csv` (date,open,high,low,close). Zusatzquellen seit 07.12.2026: s. Nachtrag 07.12.2026 –
+Zusatzquellen (nur Information).
 
 ## Abgrenzung zum SwingBot
 Unabhängig: andere Instrumente, anderer Broker, keine gemeinsamen Signale. Der SwingBot bleibt unverändert in der Demo.
@@ -134,3 +135,22 @@ um es zu simulieren, also ohne Geld, nur theoretisch, um zu testen, ob es funkti
   nicht modelliert.
 - **Messung:** Depotwert gegen 10.000 € in SPY und im eigenen Börsen-Maßstab, Trefferquote, Ø netto, MaxDD, Profit-Faktor.
   Eine Aussage über die Auswahl gibt es frühestens nach 40 abgeschlossenen Papier-Trades (wie bei den Desk-Ideen).
+
+## Nachtrag 07.12.2026 – Zusatzquellen (Nutzerauftrag 07.12.2026; nur Information, ändert keine Regel)
+Nutzer: „implementiere die komplette liste“ (Datenquellen: Pressemitteilungen lesen, Geopolitik/Nachrichten, Notenbanken,
+Forschung, Leerverkäufe, Institutionen, Telefonkonferenzen). Alle Quellen sind kostenlos und öffentlich, ohne Konto.
+- **Neue Werkzeuge:** `tools/desk_8k.py` (SEC 8-K Anlage 99 lesen: Umsatz J/J, EPS, Prognose-Signal), `tools/desk_geo.py`
+  (GPR-Index Caldara/Iacoviello, GDELT-Nachrichtenlage und Schlagzeilen), `tools/desk_cb.py` (Fed/EZB-RSS, arXiv q-fin),
+  `tools/desk_finra.py` (FINRA Reg SHO Leerverkaufsvolumen), `tools/desk_13f.py` (SEC 13F Institutionen, monatlich),
+  `tools/desk_av.py` (Alpha-Vantage-Transkripte, nur in Sitzungen mit dem AV-Werkzeug; Nachrichten-Stimmung ist Premium
+  und wird nicht genutzt).
+- **Status:** Diese Daten sind **nur Information** für Akten, Analysen und Forschung. Sie gehen weder in die Annahme-Regel
+  noch in Radar-Punkte, Ampel oder Papierdepot-Auswahl ein. Wer sie als Filter oder Signal nutzen will, braucht zuerst eine
+  Vorab-Registrierung und einen Backtest wie im Backtest-Labor (IS/OOS, Placebo, Kosten) und dann einen datierten Nachtrag.
+- **Erste eigene Prüfung (07.12.):** SPY 20 Tage nach Tagen im obersten Zehntel des GPR-7-Tage-Mittels (2016–2026):
+  +1,27 % gegen +1,03 % an den übrigen Tagen, positiv 65,2 % gegen 68,2 % (überlappende Fenster, beschreibend). Daraus folgt
+  kein Filter.
+- **Grenzen:** 8-K-Auslesung per Textmuster (Stichprobe prüfen, „keines“ = nichts Eindeutiges gefunden); GDELT aus der
+  Cloud oft gedrosselt; FINRA-Anteil ist Tagesvolumen, nicht Short Interest; 13F bis 45 Tage verzögert, mit Meldefehlern der
+  Fonds (bereinigt, s. Werkzeug).
+

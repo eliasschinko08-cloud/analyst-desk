@@ -178,8 +178,10 @@ def main(argv=None) -> int:
             err.append(f"papier.csv: ungültige Zeilen {bad['id'].tolist()}")
     vpath = p.parent / "backtest_varianten.csv"                        # Varianten-Zähler Backtests (07.12.2026)
     seen = p.parent.parent / "data" / "desk" / "feed_gesehen.csv"      # erster Abruf je Meldung (07.12.2026)
+    cbs = p.parent.parent / "data" / "desk" / "notenbank_gesehen.csv"  # Fed/EZB (07.12.2026)
+    axs = p.parent.parent / "data" / "desk" / "arxiv_gesehen.csv"      # arXiv (07.12.2026)
     if not a.no_git:
-        for f in (p, fpath, spath, rpath, gpath, vpath, seen, ppath):
+        for f in (p, fpath, spath, rpath, gpath, vpath, seen, ppath, cbs, axs):
             if f.exists():
                 err += check_append_only(f)
     if err:

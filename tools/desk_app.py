@@ -24,6 +24,12 @@ from tools import desk_instruments as IN
 from tools import desk_order as OR
 from tools import desk_feed as FD
 from tools import desk_paper as PP
+from tools import desk_8k as K8
+from tools import desk_geo as GEO
+from tools import desk_cb as CB
+from tools import desk_finra as FI
+from tools import desk_13f as F13
+from tools import desk_av as AVT
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "app" / "desk" / "data.json"
@@ -170,6 +176,12 @@ def quant(pdir: Path) -> dict:
         "feed": lambda: FD.feed(30),
         "papier": lambda: PP.simulate_book(),
         "verzoegerung": lambda: FD.VERZOEGERUNG,
+        # Zusatzquellen seit 07.12.2026 (nur Information, keine Regeländerung)
+        "geo": lambda: GEO.overview(),
+        "notenbanken": lambda: _notenbanken(),
+        "arxiv": lambda: CB.latest(CB.DATA / "arxiv_gesehen.csv", 30),
+        "pressemitteilungen": lambda: K8.latest(n=40),
+        "transkripte": lambda: AVT.overview().get("transkripte", []),
     }
     for k, f in parts.items():
         try:
@@ -178,6 +190,13 @@ def quant(pdir: Path) -> dict:
             out[k] = None
             out.setdefault("fehler", {})[k] = str(e)[:200]
     return out
+
+
+def _notenbanken(n: int = 7) -> list[dict]:
+    """Je Notenbank die jüngsten n Mitteilungen (die EZB veröffentlicht viel öfter als die Fed)."""
+    rows = CB.latest(CB.DATA / "notenbank_gesehen.csv", 500)
+    out = [r for qn in ("Fed", "EZB") for r in [x for x in rows if x["quelle"] == qn][:n]]
+    return sorted(out, key=lambda r: r["veroeffentlicht_utc"], reverse=True)
 
 
 def _orders() -> dict:
@@ -263,6 +282,18 @@ def _werte(pdir: Path) -> dict:
         x = pd.read_csv(p).sort_values("accepted_utc", ascending=False)
         for t, g in x.groupby("ticker"):
             out.setdefault(t, {})["meldungen"] = _records(g[["accepted_utc", "url"]].head(4))
+    # Zusatzquellen je Wert (07.12.2026): gelesene Pressemitteilung, Leerverkaufsvolumen, 13F, Transkript-Stimmung
+    for t, v in FI.summary().items():
+        out.setdefault(t, {})["short"] = v
+    for t, v in F13.summary().items():
+        out.setdefault(t, {})["inst"] = v
+    for r in K8.latest(n=100000):
+        out.setdefault(r["ticker"], {}).setdefault("pm", [])
+        if len(out[r["ticker"]]["pm"]) < 2:
+            out[r["ticker"]]["pm"].append({k: r.get(k) for k in ("accepted_utc", "ex99_url", "umsatz_yoy", "eps",
+                                                                 "eps_vorjahr", "prognose", "kernsaetze")})
+    for r in AVT.overview().get("transkripte", []):
+        out.setdefault(r["ticker"], {})["transkript"] = r
     return out
 
 

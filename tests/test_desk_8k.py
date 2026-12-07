@@ -1,0 +1,34 @@
+from tools import desk_8k as K
+
+REL = """EX-99.1 ULTA BEAUTY ANNOUNCES THIRD QUARTER FISCAL 2026 RESULTS AND RAISES FISCAL 2026 GUIDANCE
+<p>Net sales increased 7.8% to $2.9 billion compared to $2.7 billion in the third quarter of fiscal 2025.</p>
+<p>Diluted earnings per share was $5.90 compared to $5.14 in the third quarter of fiscal 2025.</p>
+<p>You can identify these forward-looking statements by words such as “outlook,” “expects.”</p>"""
+
+
+def test_parse_headline_and_numbers():
+    p = K.parse_release(K.html_to_text(REL))
+    assert p["umsatz_yoy"] == 7.8 and p["eps"] == 5.9 and p["eps_vorjahr"] == 5.14 and p["prognose"] == "angehoben"
+
+
+def test_decline_and_impact_sentence_ignored():
+    t = ("Revenue decreased 4% to $2.4 billion. Net income and diluted earnings per share were impacted by gains, "
+         "an increase of $207 million and $0.03, respectively. Diluted EPS of $2.92 for the quarter.")
+    p = K.parse_release(t)
+    assert p["umsatz_yoy"] == -4.0 and p["eps"] == 2.92 and p["eps_vorjahr"] is None and p["prognose"] == "keines"
+
+
+def test_table_guidance():
+    t = ("Prior Fiscal 2026 Outlook\nUpdated Fiscal 2026 Outlook\nDiluted earnings per share\n$28.70 to $29.00\n"
+         "$29.05 to $29.25\n")
+    assert K.table_guidance(t) == "angehoben"
+    assert K.table_guidance(t.replace("$29.05 to $29.25", "$27.00 to $27.50")) == "gesenkt"
+
+
+def test_no_guess_without_compare_word():
+    assert K.eps_pair(["Diluted earnings per share was $2.10, up 14 percent, and included $0.05 from refunds."]) == (2.10, None)
+
+
+def test_expense_outlook_not_positive():
+    sig, _ = K.guidance(["We are raising our expense outlook to incorporate the $9.9 billion charge for fiscal 2026."])
+    assert sig != "angehoben"

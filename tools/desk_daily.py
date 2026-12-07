@@ -10,6 +10,9 @@ Schritte (jeder für sich; ein Fehler stoppt die anderen nicht):
    Quant-Ampel → desk/regime_log.csv (einmal je Tag), Daten-Schnappschuss → data/desk/snapshots/, Datenqualität →
    docs/desk/datenqualitaet.md, vertiefte Auswertung → docs/desk/statistik.md (seit 06.12.2026).
 3. Auswertung → docs/desk/auswertung.md, Quant-Bericht → docs/desk/quant.md, App-Daten → app/desk/data.json.
+   Seit 07.12.2026 zusätzlich (nur Information): 8-K-Pressemitteilungen lesen (tools/desk_8k), Geopolitik GPR + GDELT
+   (tools/desk_geo), Fed/EZB-Mitteilungen + arXiv (tools/desk_cb), FINRA-Leerverkaufsvolumen (tools/desk_finra),
+   13F-Institutionen monatlich (tools/desk_13f).
 4. Abrufplan für Alpha-Vantage-Kurse ausgeben (die Sitzung ruft sie über das AV-Werkzeug ab und spielt sie mit
    `python -m tools.desk_data ingest` ein; danach diesen Lauf mit --offline wiederholen).
 Danach: `python -m tools.desk_check`, committen, pushen, App veröffentlichen (FIRMA §2b).
@@ -24,7 +27,7 @@ from pathlib import Path
 
 import json
 
-from tools import desk_app, desk_backtest, desk_paper, desk_data, desk_dq, desk_eval, desk_instruments, desk_quant, desk_snapshot, desk_sources, desk_stats
+from tools import desk_13f, desk_8k, desk_cb, desk_finra, desk_geo, desk_app, desk_backtest, desk_paper, desk_data, desk_dq, desk_eval, desk_instruments, desk_quant, desk_snapshot, desk_sources, desk_stats
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -51,6 +54,16 @@ def main(argv=None):
         step("SEC 8-K Ergebnismeldungen", lambda: sum(v for v in desk_sources.fetch_earnings_8k().values() if isinstance(v, int)))
         step("Insider-Einstufung (Routine/opportunistisch)", lambda: len(desk_sources.classify_insiders()))
         step("Indizes (Yahoo, nur Indikatoren)", lambda: desk_instruments.fetch_indices(rng="1mo"))
+        # Zusatzquellen (07.12.2026, nur Information – keine Regeländerung, KONZEPT-Nachtrag 07.12.2026)
+        step("8-K Pressemitteilungen lesen (Umsatz, EPS, Prognose)", lambda: desk_8k.fetch())
+        step("Geopolitik-Index GPR (Caldara/Iacoviello)", desk_geo.fetch_gpr)
+        step("GDELT Nachrichtenlage (höchstens 3 min)", lambda: desk_geo.fetch_gdelt(budget_s=180))
+        step("Notenbanken Fed/EZB", desk_cb.fetch_notenbanken)
+        step("arXiv-Neuerscheinungen (q-fin)", desk_cb.fetch_arxiv)
+        step("FINRA Leerverkaufsvolumen", lambda: desk_finra.fetch(days=10))
+        ip = ROOT / "data" / "desk" / "inst_13f.csv"
+        if not ip.exists() or time.time() - ip.stat().st_mtime > 30 * 86400:
+            step("SEC 13F Institutionen (monatlich geprüft)", desk_13f.build)
         fp = ROOT / "data" / "desk" / "fundamentals.csv"
         if not fp.exists() or time.time() - fp.stat().st_mtime > 7 * 86400:
             step("SEC-Quartalszahlen", lambda: len(desk_sources.fetch_fundamentals()))

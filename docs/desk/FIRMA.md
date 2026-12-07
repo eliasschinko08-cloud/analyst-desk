@@ -193,6 +193,19 @@ datiert und vorwärts, nichts was Geld kostet, keine Trades/Konten. Jede Umsetzu
       sonst der stärkste freie Radar-Kandidat. Kauf, Stop, Ziel, Bargeld und Kosten werden bei jedem Lauf aus den Kursen
       nachgerechnet. App: Heute → „Idee des Tages“ (vorgeschlagen → simuliert gekauft → geschlossen), Ansicht „Papierdepot“
       (Depotwert gegen SPY, offen/wartend, abgeschlossen). Erste Tagesidee P-20261207-1 LLY (vor US-Eröffnung gepusht).
+- [x] **Zusatzquellen (07.12.2026, Nutzer: „implementiere die komplette liste“; KONZEPT-Nachtrag 07.12. – nur Information):**
+      1. *Pressemitteilungen lesen* `tools/desk_8k.py` → `data/desk/pressemitteilungen.csv` (je Wert die letzten zwei 8-K 2.02,
+         Anlage 99: Umsatz J/J, EPS und Vorjahr, Prognose angehoben/gesenkt/bestätigt/eingeführt/keines, Kernsätze).
+      2. *Geopolitik* `tools/desk_geo.py`: GPR-Tagesindex (`data/desk/geo/gpr_daily.csv`), GDELT-Themen Krieg, Sanktionen,
+         Zölle, Öl (3 Monate) und Konflikt-Schlagzeilen 24 Std.; eigene SPY-Prüfung ohne Filterwirkung.
+      3. *Notenbanken + Forschung* `tools/desk_cb.py`: Fed (Geldpolitik) und EZB (Presse) per RSS, arXiv q-fin.TR/PM/ST/CP
+         (`data/desk/notenbank_gesehen.csv`, `data/desk/arxiv_gesehen.csv`, beide nur anhängen, desk_check prüft).
+      4. *Leerverkaufsvolumen* `tools/desk_finra.py` → `data/desk/finra_short.csv` (≈ 1 Jahr, z-Abweichung 5 T gegen 60 T).
+      5. *Institutionen* `tools/desk_13f.py` → `data/desk/inst_13f.csv`, `cusip_map.csv`, Verdichtungen `data/desk/13f/`
+         (monatlich im Tageslauf, wenn älter als 30 Tage).
+      6. *Telefonkonferenzen* `tools/desk_av.py transkript <json>`: AV-Transkript → Stimmung Firma/Analysten, Unsicherheitswörter.
+      App: Markt & Makro → „Geopolitik & Notenbanken“; Meldungen → „Pressemitteilungen gelesen“; Research → „Neue Forschung
+      (arXiv)“; Wertpapier-Ansicht → „Weitere Quellen“.
 - [ ] Monatsbericht-Vorlage (06.12.: erste Monatsbilanz als Abschnitt im Wochenbericht `docs/desk/wochenberichte/2026-12-06.md`; eigene Vorlage offen)
 
 ## 6. Universum als Trichter (seit 05.12.2026)

@@ -51,6 +51,18 @@ Kennzahl mit Quelle. Kein Handel, keine Konten, keine Zugangsdaten – der Desk 
 2–3 aktuelle Paper/Studien (SSRN, arXiv q-fin, NBER, Journals) zu Nachrichten-, Earnings-, Insider- oder Flow-Effekten
 lesen → `desk/research/JJJJ-MM-TT.md`: Frage, Daten, Ergebnis, Belastbarkeit (Stichprobe, Kosten, OOS), was es für den Desk
 bedeutet. Prozessänderungen nur mit Datum in KONZEPT.md („gilt ab Idee …“), nie rückwirkend.
+Seit 07.12.2026: Kandidaten stehen in `data/desk/arxiv_gesehen.csv` (App → Research → „Neue Forschung“). PDFs lassen sich
+über `https://export.arxiv.org/pdf/<id>` lesen (die Seite arxiv.org selbst ist per Seitenabruf gesperrt).
+
+## Zusatzquellen (seit 07.12.2026, nur Information)
+- Pressemitteilungen: `python -m tools.desk_8k` → `data/desk/pressemitteilungen.csv`. Vor Earnings-Analysen die letzte Zeile
+  des Werts lesen und das Prognose-Signal an der Quelle (ex99_url) prüfen.
+- Geopolitik/Nachrichten: `python -m tools.desk_geo` (GPR + GDELT). Bei Konflikt-Schlagzeilen im Journal nur nennen, nie als
+  Filter verwenden.
+- Notenbanken/arXiv: `python -m tools.desk_cb`. Leerverkaufsvolumen: `python -m tools.desk_finra`. 13F: `python -m tools.desk_13f`.
+- Transkripte (nur mit dem Alpha-Vantage-Werkzeug, zählt aufs Tagesbudget): EARNINGS_CALL_TRANSCRIPT als JSON speichern, dann
+  `python -m tools.desk_av transkript <datei.json>`. Sinnvoll nach Earnings eines Watchlist- oder Ideen-Werts.
+- Alles davon ist Information für Akten und Analysen, keine Regel (KONZEPT-Nachtrag 07.12.2026 – Zusatzquellen).
 
 ## Alpha-Vantage-Budget
 Gratis-Kontingent: höchstens ~20 Abfragen je Sitzung, nacheinander; Kurse nur für offene/neue Ideen und SPY.

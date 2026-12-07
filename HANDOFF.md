@@ -1,4 +1,14 @@
 # HANDOFF
+> **07.12.2026 ≈ 18:30 – Zusatzquellen (Nutzer: „implementiere die komplette liste“; KONZEPT-Nachtrag 07.12. – nur Information):**
+> Neue Werkzeuge `tools/desk_8k.py` (8-K-Pressemitteilungen lesen: 131 Meldungen, Prognose angehoben 33 / gesenkt 3 / bestätigt 5),
+> `desk_geo.py` (GPR 167,1, 7-T-Mittel 131,2 = 61. Perzentil 10 J; GDELT-Themen + Schlagzeilen; SPY-Prüfung ohne Filterwirkung),
+> `desk_cb.py` (Fed/EZB-RSS, arXiv q-fin – beide nur anhängen, desk_check prüft), `desk_finra.py` (Leerverkaufsvolumen 67 Tage),
+> `desk_13f.py` (13F je Universumswert, Stichtag 30.06.2026 vs. 31.03.; Meldefehler der Fonds bereinigt, Split-Hinweis),
+> `desk_av.py` (AV-Transkripte; LLY Q3: Firma 0,38, Analysten 0,11). Alles im Tageslauf (`desk_daily`, GDELT ≤ 3 min, 13F monatlich),
+> in der App (Makro → Geopolitik & Notenbanken, Meldungen → Pressemitteilungen, Research → arXiv, Wert → Weitere Quellen) und in
+> README/FIRMA §5. **Nicht genutzt:** AV-Nachrichtenstimmung (Premium, kostet Geld). **Grenzen:** GDELT aus der Cloud oft 429;
+> 8-K-Auslesung per Muster (Stichprobe; „keines“ ≠ keine Prognose). **Nächster Schritt:** Montags-Forschung 14.12. nutzt die
+> arXiv-Liste; ein Filter aus diesen Quellen nur mit Vorab-Registrierung + Backtest.
 > **07.12.2026 ≈ 16:40 – Geplante Läufe konnten nicht pushen (403):** Den am 06.12. neu angelegten geplanten Aufgaben fehlt der Repo-Zugriff
 > (kein Connector Claude_Code_Remote, kein add_repo in der Sitzung). Aufbau 10:47 und Tagesanalyse 13:39 liefen, ihre Commits blieben im Container.
 > Die interaktive Sitzung hat die Tagesanalyse aus dem Verlauf übernommen (Journal, Forschung, Watchlist +HOOD +Kühlung, Schattenbuch LLY/HOOD mit

@@ -1,6 +1,6 @@
 # Vertiefte Auswertung (Verlauf, Zerlegung, statistische Sicherheit, Marktlage)
 
-Stand: 07.12.2026 18:07 · Ergänzt `docs/desk/auswertung.md`; die Annahme-Regel bleibt allein maßgeblich.
+Stand: 07.12.2026 22:51 · Ergänzt `docs/desk/auswertung.md`; die Annahme-Regel bleibt allein maßgeblich.
 
 ## Desk-Ideen
 
@@ -10,7 +10,7 @@ Stand: 07.12.2026 18:07 · Ergänzt `docs/desk/auswertung.md`; die Annahme-Regel
 
 ## Schattenbuch
 
-- Einträge 2, abgeschlossen 0
+- Einträge 3, abgeschlossen 0
 - Bootstrap ab 3 abgeschlossenen Fällen
 - Für den Nachweis von +0,5 % Ø-Überrendite (95 % Sicherheit, 80 % Trennschärfe) nötig: **≈ 891 Ideen** (Streuung 6.0%, Annahme bis 5 Fälle vorliegen).
 

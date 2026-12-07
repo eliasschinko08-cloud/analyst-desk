@@ -1,6 +1,6 @@
 # Analyst-Desk – Auswertung
 
-Stand: 07.12.2026 18:07
+Stand: 07.12.2026 22:51
 
 - ideen: 2
 - abgeschlossen: 0
@@ -9,17 +9,17 @@ Stand: 07.12.2026 18:07
 
 **Urteil:** Zu früh für ein Urteil (0/40 abgeschlossene Ideen, Mindestdauer 8 Wochen).
 
-| id           | ticker   | markt   | category   |   conviction | status   | entry   | exit   | reason   |   net |   spy |   excess |   cost |
-|:-------------|:---------|:--------|:-----------|-------------:|:---------|:--------|:-------|:---------|------:|------:|---------:|-------:|
-| D-20261205-1 | ULTA     | US      | earnings   |            2 | open     |         |        |          |   nan |   nan |      nan |  0.004 |
-| D-20261205-2 | S        | US      | earnings   |            2 | open     |         |        |          |   nan |   nan |      nan |  0.004 |
+| id           | ticker   | markt   | category   |   conviction | status   | entry      | exit   | reason   |   net |   spy |   excess |   cost |
+|:-------------|:---------|:--------|:-----------|-------------:|:---------|:-----------|:-------|:---------|------:|------:|---------:|-------:|
+| D-20261205-1 | ULTA     | US      | earnings   |            2 | open     | 2026-12-07 |        |          |   nan |   nan |      nan |  0.004 |
+| D-20261205-2 | S        | US      | earnings   |            2 | open     | 2026-12-07 |        |          |   nan |   nan |      nan |  0.004 |
 
 ## Offene Ideen zum letzten Schluss (Anzeige, nicht Teil der Annahme-Regel)
 
-| id           | ticker   | status   | entry      |
-|:-------------|:---------|:---------|:-----------|
-| D-20261205-1 | ULTA     | wartet   | 2026-12-07 |
-| D-20261205-2 | S        | wartet   | 2026-12-07 |
+| id           | ticker   | status   | entry      |   entry_px | last_date   |   last_close |   unreal_net |   stop_px |   ziel_px |   zum_stop |   zum_ziel |   tage |   rest |
+|:-------------|:---------|:---------|:-----------|-----------:|:------------|-------------:|-------------:|----------:|----------:|-----------:|-----------:|-------:|-------:|
+| D-20261205-1 | ULTA     | offen    | 2026-12-07 |   675.0000 | 2026-12-07  |     654.7600 |      -0.0340 |  634.5000 |  742.5000 |     0.0319 |     0.1340 |      1 |     19 |
+| D-20261205-2 | S        | offen    | 2026-12-07 |    32.0900 | 2026-12-07  |      32.2200 |       0.0001 |   29.2019 |   36.9035 |     0.1034 |     0.1454 |      1 |     19 |
 
 ## Kalibrierung (Brier-Score; kleiner = besser, Vergleich: naive Prognose = Zielquote)
 
@@ -27,15 +27,16 @@ Stand: 07.12.2026 18:07
 
 ## Schattenbuch (verworfene Kandidaten – zeigt, ob die Auswahl Wert hat)
 
-- ideen: 2
+- ideen: 3
 - abgeschlossen: 0
-- offen: 2
+- offen: 3
 - ohne_kurse: 0
 
 | id           | ticker   | markt   | category   |   conviction | status   | entry   | exit   | reason   |   net |   spy |   excess |   cost |
 |:-------------|:---------|:--------|:-----------|-------------:|:---------|:--------|:-------|:---------|------:|------:|---------:|-------:|
 | X-20261207-1 | LLY      | US      | other      |            1 | open     |         |        |          |   nan |   nan |      nan |  0.004 |
 | X-20261207-2 | HOOD     | US      | flow       |            1 | open     |         |        |          |   nan |   nan |      nan |  0.004 |
+| X-20261207-3 | ABBV     | US      | other      |            1 | open     |         |        |          |   nan |   nan |      nan |  0.004 |
 
 
 ## Radar-Protokoll (Quant-Vorauswahl ohne Analysten – zählt nicht für die Annahme-Regel)
@@ -45,8 +46,8 @@ Stand: 07.12.2026 18:07
 - offen: 2
 - ohne_kurse: 0
 
-| id           | ticker   | markt   | category   |   conviction | status   | entry   | exit   | reason   |   net |   spy |   excess |   cost |
-|:-------------|:---------|:--------|:-----------|-------------:|:---------|:--------|:-------|:---------|------:|------:|---------:|-------:|
-| R-20261206-1 | S        | US      | other      |            1 | open     |         |        |          |   nan |   nan |      nan |  0.004 |
-| R-20261206-2 | ULTA     | US      | other      |            1 | open     |         |        |          |   nan |   nan |      nan |  0.004 |
+| id           | ticker   | markt   | category   |   conviction | status   | entry      | exit   | reason   |   net |   spy |   excess |   cost |
+|:-------------|:---------|:--------|:-----------|-------------:|:---------|:-----------|:-------|:---------|------:|------:|---------:|-------:|
+| R-20261206-1 | S        | US      | other      |            1 | open     | 2026-12-07 |        |          |   nan |   nan |      nan |  0.004 |
+| R-20261206-2 | ULTA     | US      | other      |            1 | open     | 2026-12-07 |        |          |   nan |   nan |      nan |  0.004 |
 

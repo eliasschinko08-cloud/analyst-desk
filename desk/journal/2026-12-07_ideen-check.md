@@ -81,3 +81,18 @@ Bewertungseffekt aus Anthropic-Finanzierungsrunden, kein reiner Anthropic-Zugang
 0,62 (RS 3M +4 %, −11 % vom Hoch, unter 50-Tage-Linie) – kein Kandidat nach der Annahme-Regel. Nächste Zahlen geschätzt
 ≈ 04.02.2027. Ein möglicher Börsengang von Anthropic gehört in den Kalender, sobald eine Primärquelle (S-1 bei der SEC)
 existiert.
+
+## KORREKTUR 07.12.2026 abends – Anthropic ist börsennotiert
+
+Der Abschnitt „Anthropic“ oben ist **falsch** („nicht börsennotiert, kein Börsengang angekündigt“). Ich hatte nur den Amazon-10-Q
+(Stand 30.09., eingereicht 30.10.) geprüft. Der Nutzer wies darauf hin; Prüfung an der Primärquelle:
+- SEC: Anthropic, PBC, CIK 2130357, Ticker **ANT**, Nasdaq ([Einreichungen](https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002130357)).
+  Prospekt 424B4 vom 18.11.2026 ([anthropicpbc-424b4.htm](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm)):
+  Ausgabepreis **83,00 $**, 956.351.354 Class-A-Aktien neu + 23.648.646 von Altaktionären; Google kauft parallel 120.481.927 Class-N-Aktien
+  (ohne Stimmrecht) zu 83 $. Sperrfristen: Rule-701-Aktien (Mitarbeiter) 90 Tage → ≈ 16.02.2027; Market-Standoff 180 Tage → ≈ 17.05.2027
+  (eigene Rechnung ab 18.11.2026; „subject to certain exceptions“).
+- Kurse (Yahoo, Nasdaq): erster Schluss 19.11. 97,17 $ (Eröffnung 111,50 $), Tief 73,85 $ (25.11.), Schluss 04.12. 126,00 $, 07.12.
+  intraday 116,46 $. Tagesrenditen seit Notiz: Standardabweichung 7,4 %, Ø Tagesspanne 11,2 % (eigene Rechnung, 13 Handelstage).
+- Folge für den Desk: ANT auf die Watchlist (s. dort). Keine Idee: < 20 Handelstage Historie (Radar/ATR/Basisrate nicht berechenbar),
+  Sperrfrist-Termine, KONZEPT „kein Hebel“. Lernpunkt: Bei „nicht börsennotiert“ immer zuerst `sec.gov/files/company_tickers.json`
+  prüfen, nicht aus einem älteren Bericht schließen.

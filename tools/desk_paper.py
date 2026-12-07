@@ -200,6 +200,12 @@ def simulate_book(book_path: Path = BOOK, prices: Path = PRICES, cfg: dict | Non
             if p.get("exit_date") is not None:
                 ev.append((p["exit_date"], 0, k))
     ev.sort(key=lambda e: (e[0], e[1], e[2]))
+    def fxd(p, d):
+        """Wechselkurs am Tag d (seit 07.12.2026 abends: Bewertung und Verkauf zum Tageskurs, nicht mehr zum Einstiegskurs)."""
+        if p["waehrung"] == "EUR":
+            return 1.0
+        return _fx_at(fx, d) or p["fx"]
+
     def equity_on(d):
         v = cash
         for k in open_pos:
@@ -207,7 +213,7 @@ def simulate_book(book_path: Path = BOOK, prices: Path = PRICES, cfg: dict | Non
             px = pxs[p["ticker"]]
             m = px[px["date"] <= d]
             c = float(m["close"].iloc[-1]) if len(m) else p["entry_px"]
-            v += p["stueck"] * c / p["fx"]
+            v += p["stueck"] * c / fxd(p, d)
         return v
     for d, kind, k in ev:
         p = plan[k]
@@ -232,13 +238,16 @@ def simulate_book(book_path: Path = BOOK, prices: Path = PRICES, cfg: dict | Non
             p.update(stueck=n, fx=f, wert_ein=round(val, 2), kosten=c_in, status="offen")
             open_pos[k] = True
         elif k in open_pos:
-            val = p["stueck"] * p["exit_px"] / p["fx"]
+            p["fx_aus"] = fxd(p, d)
+            val = p["stueck"] * p["exit_px"] / p["fx_aus"]
             c_out = _costs(cfg, val, p["turnover"])
             cash += val - c_out
             p["kosten"] += c_out
             p.update(status="geschlossen", wert_aus=round(val, 2),
                      pnl_eur=round(val - p["wert_ein"] - p["kosten"], 2),
-                     netto=(val - p["wert_ein"] - p["kosten"]) / p["wert_ein"])
+                     netto=(val - p["wert_ein"] - p["kosten"]) / p["wert_ein"],
+                     # Anteil des Wechselkurses am Ergebnis (EUR-Sicht): Wert zum Einstiegskurs vs. zum Ausstiegskurs
+                     fx_effekt_eur=round(val - p["stueck"] * p["exit_px"] / p["fx"], 2))
             del open_pos[k]
     # Verlauf (täglich ab erstem Einstieg) und offene Bewertung
     entries = [p["entry_date"] for p in plan if p.get("stueck")]
@@ -268,16 +277,18 @@ def simulate_book(book_path: Path = BOOK, prices: Path = PRICES, cfg: dict | Non
                 p = plan[k]
                 m = pxs[p["ticker"]]
                 m = m[m["date"] <= d]
-                v += p["stueck"] * float(m["close"].iloc[-1]) / p["fx"] if len(m) else p["wert_ein"]
+                v += p["stueck"] * float(m["close"].iloc[-1]) / fxd(p, d) if len(m) else p["wert_ein"]
             sc = float(spy.loc[spy["date"] == d, "close"].iloc[0])
             verlauf.append({"datum": str(d), "depot": round(v, 2), "spy": round(start * sc / s0, 2)})
     for p in plan:
         if p.get("status") == "offen":
             px = pxs[p["ticker"]]
             c = float(px["close"].iloc[-1])
-            p.update(letzter=c, letzter_tag=str(px["date"].iloc[-1]),
-                     unreal_eur=round(p["stueck"] * c / p["fx"] - p["wert_ein"] - p["kosten"], 2),
-                     unreal=(p["stueck"] * c / p["fx"] - p["wert_ein"] - p["kosten"]) / p["wert_ein"],
+            fn = fxd(p, px["date"].iloc[-1])
+            p.update(letzter=c, letzter_tag=str(px["date"].iloc[-1]), fx_jetzt=fn,
+                     unreal_eur=round(p["stueck"] * c / fn - p["wert_ein"] - p["kosten"], 2),
+                     unreal=(p["stueck"] * c / fn - p["wert_ein"] - p["kosten"]) / p["wert_ein"],
+                     fx_effekt_eur=round(p["stueck"] * c / fn - p["stueck"] * c / p["fx"], 2),
                      tage=int(len(px) - p["i"]))
     closed = [p for p in plan if p.get("status") == "geschlossen"]
     x = np.array([p["netto"] for p in closed], float)
@@ -292,11 +303,17 @@ def simulate_book(book_path: Path = BOOK, prices: Path = PRICES, cfg: dict | Non
           "treffer": float((x > 0).mean()) if len(x) else None, "avg": float(x.mean()) if len(x) else None,
           "pf": E.pf(x) if len(x) else None,
           "max_dd": float(((np.maximum.accumulate(eq) - eq) / np.maximum.accumulate(eq)).max()) if len(eq) else 0.0,
-          "bis_urteil": max(0, 40 - len(closed))}
+          "bis_urteil": max(0, 40 - len(closed)),
+          # nach Herkunft der Tagesidee (Desk-Idee übernommen vs. Radar nach fester Regel), seit 07.12.2026
+          "nach_quelle": {q: {"trades": len(g), "treffer": float(np.mean([p["netto"] > 0 for p in g])),
+                              "avg": float(np.mean([p["netto"] for p in g]))}
+                          for q, g in ((q, [p for p in closed if str(p.get("quelle", "")).startswith(q)])
+                                       for q in ("Desk-Idee", "Radar")) if g},
+          "fx_effekt_eur": round(sum(p.get("fx_effekt_eur") or 0 for p in plan if p.get("status") in ("offen", "geschlossen")), 2)}
     keep = ["id", "published_utc", "ticker", "name", "quelle", "score", "p_basis", "breakeven", "begruendung", "risiken",
             "stop_pct", "target_pct", "max_days", "markt", "waehrung", "status", "entry_date", "entry_px", "stueck", "fx",
             "wert_ein", "kosten", "exit_date", "exit_px", "grund", "wert_aus", "pnl_eur", "netto", "letzter", "letzter_tag",
-            "unreal_eur", "unreal", "tage"]
+            "unreal_eur", "unreal", "tage", "fx_aus", "fx_jetzt", "fx_effekt_eur"]
     pos = [{k: (str(p[k]) if k in ("entry_date", "exit_date") and p.get(k) is not None else p.get(k)) for k in keep}
            for p in plan]
     return {"start": start, "positionen": pos, "verlauf": verlauf, "kennzahlen": kz,

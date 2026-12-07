@@ -76,3 +76,20 @@ def test_simulate_waits_before_entry(tmp_path):
                    "score": 0.9, "p_basis": 0.4, "breakeven": 0.42, "begruendung": "x", "risiken": "y"}]).to_csv(b, index=False)
     r = P.simulate_book(b, pdir, CFG, fx=pd.Series(dtype=float))
     assert r["positionen"][0]["status"] == "wartet auf Einstieg" and r["kennzahlen"]["depotwert"] == 10_000
+
+
+def test_simulate_usd_verkauf_zum_tageskurs(tmp_path):
+    pdir = tmp_path / "px"; pdir.mkdir()
+    _prices(pdir, "AAPL", [100, 100, 100, 100, 100], closes=[100, 100, 100, 100, 100])
+    _prices(pdir, "SPY", [10] * 5)
+    b = tmp_path / "p.csv"
+    pd.DataFrame([{"id": "P-20261206-1", "published_utc": "2026-12-06T10:00:00Z", "ticker": "AAPL", "name": "Apple",
+                   "direction": "long", "stop_pct": 0.05, "target_pct": 0.08, "max_days": 3, "quelle": "Radar (feste Regel)",
+                   "score": 0.9, "p_basis": 0.4, "breakeven": 0.42, "begruendung": "x", "risiken": "y"}]).to_csv(b, index=False)
+    d = pd.bdate_range("2026-12-07", periods=5).date
+    fx = pd.Series([1.0, 1.25, 1.25, 1.25, 1.25], index=list(d))     # USD je EUR: Dollar wird schwächer
+    r = P.simulate_book(b, pdir, CFG, fx=fx)
+    p = r["positionen"][0]
+    assert p["status"] == "geschlossen" and p["fx"] == 1.0 and p["fx_aus"] == 1.25
+    assert p["fx_effekt_eur"] == pytest.approx(p["stueck"] * 100 / 1.25 - p["stueck"] * 100)   # reiner Währungsverlust
+    assert r["kennzahlen"]["nach_quelle"]["Radar"]["trades"] == 1

@@ -1067,6 +1067,10 @@ function papier(){
   const P=Q().papier||{},K=P.kennzahlen||{},A=P.positionen||[],V=P.verlauf||[];
   $('#pp-n').textContent=A.length+' Tagesideen seit '+(A.length?String(A[0].published_utc).slice(0,10):'–')+' · Stand '+D.stand;
   $('#pp-figs').innerHTML=[[eur(K.depotwert||P.start||10000),'Depotwert (Start 10.000 €)'],[sgn(K.rendite||0),'Rendite'],[K.spy_rendite!=null?sgn(K.spy_rendite):'–','SPY gleicher Zeitraum'],[(K.offen||0)+' / '+(K.wartet||0),'offen / wartet'],[(K.trades||0)+' / 40','abgeschlossen bis zum Urteil'],[K.treffer!=null?pct(K.treffer):'–','Trefferquote'],[K.max_dd!=null?pct(K.max_dd):'–','größter Rückgang']].map(([n,l])=>'<div class="pan fig1"><div class="n num">'+esc(n)+'</div><div class="l">'+esc(l)+'</div></div>').join('');
+  {const NQ=K.nach_quelle||{},fe=K.fx_effekt_eur;
+   const extra=(fe?'Wechselkurs-Anteil am Ergebnis: '+(fe>0?'+':'')+fmt(fe,0)+' € (USD-Werte zum Tageskurs bewertet). ':'')+
+     (Object.keys(NQ).length?'Nach Herkunft: '+Object.entries(NQ).map(([q,v])=>q+' '+v.trades+' Trades, Treffer '+pct(v.treffer)+', Ø '+sgn(v.avg)).join(' · ')+'.':'');
+   let n=$('#pp-extra');if(!n){n=document.createElement('p');n.id='pp-extra';n.className='dnote';$('#pp-figs').after(n)}n.textContent=extra}
   const box=$('#pp-chart');
   if(V.length<2){box.innerHTML='<p class="mut">Die Kurve erscheint nach dem ersten simulierten Kauf und mindestens zwei Handelstagen.</p>'}
   else{const W=1000,H=240,all=V.flatMap(v=>[v.depot,v.spy]),lo=Math.min(...all),hi=Math.max(...all),X=i=>8+i*(W-16)/(V.length-1),Y=v=>8+(hi-v)/(hi-lo||1)*(H-16);

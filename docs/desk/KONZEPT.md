@@ -154,3 +154,14 @@ Forschung, Leerverkäufe, Institutionen, Telefonkonferenzen). Alle Quellen sind 
   Cloud oft gedrosselt; FINRA-Anteil ist Tagesvolumen, nicht Short Interest; 13F bis 45 Tage verzögert, mit Meldefehlern der
   Fonds (bereinigt, s. Werkzeug).
 
+## Nachtrag 07.12.2026 abends – Messung verbessert (ändert keine Annahme-Regel, keine Auswahlregel)
+- **Zahlentermine:** Die bestehende Sperre „Zahlen in den nächsten 20 Handelstagen“ (Radar, Papierdepot-Auswahl) nutzt ab
+  jetzt als Datenquelle zuerst `desk/kalender.md`, dann den Alpha-Vantage-Ergebniskalender (`data/desk/termine.csv`,
+  `tools/desk_termine.py`), erst danach die Schätzung aus SEC 8-K. Die Regel selbst bleibt gleich; nur das Datum wird genauer.
+  Gilt für Radar-Einträge und Tagesideen ab diesem Commit.
+- **Papierdepot-Wechselkurs:** USD-Positionen werden ab jetzt täglich und beim Verkauf zum FRED-Kurs DEXUSEU des jeweiligen
+  Tages bewertet (vorher nur zum Einstiegskurs). Der Wechselkurs-Anteil wird getrennt ausgewiesen. Bisher ist kein
+  Papier-Trade abgeschlossen; es wird also kein bestehendes Ergebnis verändert.
+- **Auswertung nach Herkunft:** Das Papierdepot zeigt Treffer und Ø netto getrennt für übernommene Desk-Ideen und
+  Radar-Ideen (feste Regel). Ein Urteil gibt es weiterhin erst nach 40 abgeschlossenen Trades je Buch.
+

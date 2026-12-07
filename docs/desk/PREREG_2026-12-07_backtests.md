@@ -43,3 +43,20 @@ Zahlentermine und Erwartungen für 10 Jahre im Desk).
 (gleiche Werte, gleiche Anzahl, gleiche Haltedauern, zufällige Einstiegstage, 200 Ziehungen, fester Seed 7);
 4. kein einzelner Trade > 50 % des Nettogewinns; 5. IS-Ergebnis (Basis-Kosten) mit gleichem Vorzeichen.
 Sonst „nicht bestanden“ – wird genauso berichtet. Mehrfachtest-Hinweis: Zahl aller bisher gezählten Varianten steht im Bericht.
+
+## Nachtrag 07.12.2026 abends – Zusatzquellen testen (vor dem ersten Lauf von B5/B6 committet)
+Anlass: KONZEPT-Nachtrag 07.12. „Zusatzquellen“ – eine Quelle darf erst Filter/Signal werden, wenn sie hier besteht.
+Daten, Ausführung, Kosten, IS/OOS-Grenze (31.12.2021 / 01.01.2022), Placebo und Bestehens-Kriterien **wie oben, unverändert**.
+
+| ID | Quelle | Regel | Universum |
+|---|---|---|---|
+| B5 `prognose_hoch` | SEC 8-K 2.02, Anlage 99, gelesen mit `tools/desk_8k.parse_release` (Stand dieses Commits) | Pressemitteilung mit Prognose-Signal „angehoben“ → Einstieg Eröffnung des ersten Handelstags **nach** der Annahmezeit (SEC acceptance, New York: vor 09:30 → derselbe Tag, sonst nächster Tag), Ausstieg Eröffnung 20 Handelstage später | US-Einzelaktien des Universums |
+| B5v `prognose_alle` (Vergleich) | wie B5 | jede Ergebnis-Pressemitteilung, gleiche Ausführung – nur als Vergleich, ob „angehoben“ mehr bringt als „Zahlen kamen“ (zählt als Variante) | wie B5 |
+| B6 `gpr_spitze` | GPR-Tagesindex (Caldara/Iacoviello), 7-Tage-Mittel | Kreuzung des 7-T-Mittels über das 90-%-Quantil der vorangehenden 2.520 Tage (nur Vergangenheit) am Tag t → Einstieg Eröffnung t + 6 Handelstage (5 Tage Veröffentlichungsverzug angenommen), 20 Handelstage halten; Richtung long („Kauf nach geopolitischer Spitze“) | Index-ETFs wie B3 |
+
+Grenzen, vorab benannt: B5 nutzt einen Textmuster-Leser (Trefferquote siehe docs/desk/pruefung_8k.md), ältere
+Pressemitteilungen haben andere Formate → Signal wird eher verfehlt (weniger Trades), nicht erfunden. Die Ankündigungsreaktion
+selbst (Lücke am Tag nach der Meldung) ist bei B5 nicht Teil des Trades, wenn die Meldung nach Börsenschluss kam.
+B6 hat voraussichtlich wenige Ereignisse (< 40 OOS-Trades möglich → dann „nicht bestanden“, so berichtet).
+**Nicht testbar (offen):** FINRA-Leerverkaufsvolumen (Historie im Desk nur ≈ 1 Jahr), 13F (Quartalsdateien ≈ 100 MB je
+Quartal, 10 Jahre ≈ 4 GB), Telefonkonferenz-Stimmung (Kontingent 25 Abfragen/Tag).

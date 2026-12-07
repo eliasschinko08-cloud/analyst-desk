@@ -44,14 +44,31 @@ def sentences(text: str) -> list[str]:
     return [x.strip() for x in re.split(r"(?<=[.;])\s+(?=[A-Z•\-])", t) if 20 < len(x.strip()) < 600]
 
 
+SEGMENT = re.compile(r"(?i)\b(cloud|aws|azure|segment|division|services revenue|subscription|product revenue|iphone|mac|"
+                     r"data center|gaming|international|organic|constant currency|comparable|same[- ]store|comps?|"
+                     r"backlog|bookings|remaining performance|advertising|search|youtube|card|payments volume)\b")
+
+
 def revenue_yoy(sents: list[str]) -> float | None:
-    for s in sents:
-        if re.search(r"(?i)\b(net sales|net revenue|total revenue|revenue|sales)\b", s):
-            m = re.search(r"(?i)\b(increased|grew|rose|up|decreased|declined|fell|down)\b[^.%]{0,40}?(\d+(?:\.\d+)?)\s?(%|percent)", s)
-            if m:
-                v = float(m.group(2))
-                return -v if m.group(1).lower() in ("decreased", "declined", "fell", "down") else v
-    return None
+    """Umsatzwachstum des Gesamtunternehmens: Sätze mit „total revenue / net sales / revenue of $…“ zuerst, Sätze über
+    Sparten (Cloud, AWS, Segment, vergleichbare Flächen …) nur, wenn es nichts anderes gibt (Vermessung 07.12.2026)."""
+    best = None
+    for i, s in enumerate(sents[:120]):
+        k = re.search(r"(?i)\b(total (?:net )?revenues?|total net sales|net sales|net revenues?|consolidated revenues?|revenues?|sales)\b", s)
+        if not k:
+            continue
+        m = re.search(r"(?i)\b(increased|grew|rose|up|decreased|declined|fell|down)\b[^.%]{0,40}?(\d+(?:\.\d+)?)\s?(%|percent)", s[k.start():k.start() + 220])
+        if not m:
+            continue
+        v = float(m.group(2))
+        v = -v if m.group(1).lower() in ("decreased", "declined", "fell", "down") else v
+        seg = bool(SEGMENT.search(s[max(0, k.start() - 60):k.start() + 160]))
+        score = (0 if seg else 2) + (1 if re.search(r"(?i)total|consolidated|net sales|revenues? of \$|revenue was \$", s) else 0)
+        if best is None or score > best[0]:
+            best = (score, i, v)
+        if score >= 3:
+            break
+    return None if best is None else best[2]
 
 
 def _v(x: str) -> float:
@@ -181,6 +198,68 @@ def latest(out: Path = OUT, n: int = 40) -> list[dict]:
         return []
     d = pd.read_csv(out).sort_values("accepted_utc", ascending=False).head(n)
     return d.astype(object).where(d.notna(), None).to_dict("records")
+
+
+def validate(out: Path = OUT, fund: Path = DATA / "fundamentals.csv") -> dict:
+    """Vergleich mit einer unabhängigen Quelle (SEC XBRL, tools/desk_sources.fetch_fundamentals): für die jüngste
+    Pressemitteilung je Wert, die 5–75 Tage nach dem XBRL-Quartalsende kam, Umsatz J/J (±1,5 Pp.) und verwässertes EPS
+    (±0,02 $ oder ±2 %). Liefert Abdeckung und Trefferquote – ehrliches Maß für den Muster-Leser."""
+    pm, fu = pd.read_csv(out), pd.read_csv(fund)
+    pm["t"] = pd.to_datetime(pm["accepted_utc"], utc=True).dt.tz_localize(None)
+    rows = []
+    for f in fu.to_dict("records"):
+        qe = pd.Timestamp(f["quartal_ende"])
+        g = pm[(pm["ticker"] == f["ticker"]) & (pm["t"] > qe + pd.Timedelta(days=5)) & (pm["t"] < qe + pd.Timedelta(days=75))]
+        if g.empty:
+            continue
+        r = g.sort_values("t").iloc[-1]
+        x_u = None if pd.isna(f["umsatz_yoy"]) else 100 * f["umsatz_yoy"]
+        x_e = None if pd.isna(f.get("eps_verwaessert_q")) else f["eps_verwaessert_q"]
+        p_u = None if pd.isna(r["umsatz_yoy"]) else r["umsatz_yoy"]
+        p_e = None if pd.isna(r["eps"]) else r["eps"]
+        rows.append({"ticker": f["ticker"], "quartal_ende": f["quartal_ende"], "pm_umsatz": p_u, "xbrl_umsatz": x_u,
+                     "umsatz_ok": None if p_u is None or x_u is None else abs(p_u - x_u) <= 1.5,
+                     "pm_eps": p_e, "xbrl_eps": x_e,
+                     "eps_ok": None if p_e is None or x_e is None else abs(p_e - x_e) <= max(0.02, 0.02 * abs(x_e)),
+                     "url": r["ex99_url"]})
+    d = pd.DataFrame(rows)
+    q = lambda c: (int(d[c].notna().sum()), int((d[c] == True).sum())) if len(d) else (0, 0)   # noqa: E712
+    return {"vergleichbar": len(d), "umsatz": q("umsatz_ok"), "eps": q("eps_ok"),
+            "umsatz_fehlt_pm": int((d["pm_umsatz"].isna() & d["xbrl_umsatz"].notna()).sum()) if len(d) else 0,
+            "eps_fehlt_pm": int((d["pm_eps"].isna() & d["xbrl_eps"].notna()).sum()) if len(d) else 0, "tabelle": d}
+
+
+def report(path: Path = ROOT / "docs" / "desk" / "pruefung_8k.md") -> dict:
+    v = validate()
+    d = v.pop("tabelle")
+    pct = lambda a: f"{a[1]} von {a[0]} ({100 * a[1] / a[0]:.0f} %)" if a[0] else "–"
+    bad = d[(d["umsatz_ok"] == False) | (d["eps_ok"] == False)]   # noqa: E712
+    txt = f"""# Prüfung des Pressemitteilungs-Lesers (tools/desk_8k.py)
+
+Stand {pd.Timestamp.now().strftime("%d.%m.%Y")}. Vergleich der jüngsten gelesenen Ergebnis-Pressemitteilung je Wert mit den
+strukturierten SEC-XBRL-Zahlen desselben Quartals (tools/desk_sources, `data/desk/fundamentals.csv`).
+Toleranz: Umsatz J/J ± 1,5 Prozentpunkte, verwässertes EPS ± 0,02 $ bzw. ± 2 %.
+
+| | Ergebnis |
+|---|---|
+| Vergleichbare Werte | {v["vergleichbar"]} |
+| Umsatz J/J übereinstimmend | {pct(v["umsatz"])} |
+| Umsatz nicht gelesen (XBRL hat ihn) | {v["umsatz_fehlt_pm"]} |
+| EPS übereinstimmend | {pct(v["eps"])} |
+| EPS nicht gelesen (XBRL hat ihn) | {v["eps_fehlt_pm"]} |
+
+**Folgerung:** Der Textmuster-Leser trifft beim EPS meist, wenn er einen Wert findet, liest ihn aber oft nicht. Beim Umsatz
+greift er manchmal eine Sparte (Cloud, vergleichbare Flächen) statt des Gesamtumsatzes. Auch XBRL ist nicht fehlerfrei
+(einzelne Quartalswerte werden aus Jahreszahlen abgeleitet). Deshalb zeigt die App Umsatz und EPS **vorrangig aus SEC XBRL**;
+aus der Pressemitteilung kommen das **Prognose-Signal** und die Kernsätze (mit Link zur Quelle). Vor jeder Verwendung im
+Urteil die Quelle öffnen.
+
+## Abweichungen ({len(bad)})
+
+""" + (bad[["ticker", "quartal_ende", "pm_umsatz", "xbrl_umsatz", "pm_eps", "xbrl_eps"]].round(2)
+          .to_markdown(index=False) if len(bad) else "keine") + "\n"
+    path.write_text(txt, encoding="utf-8")
+    return v
 
 
 def main(argv=None):

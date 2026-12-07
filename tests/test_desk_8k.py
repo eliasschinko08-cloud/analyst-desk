@@ -32,3 +32,10 @@ def test_no_guess_without_compare_word():
 def test_expense_outlook_not_positive():
     sig, _ = K.guidance(["We are raising our expense outlook to incorporate the $9.9 billion charge for fiscal 2026."])
     assert sig != "angehoben"
+
+
+def test_revenue_gesamt_vor_sparte():
+    from tools import desk_8k as K
+    ss = ["AWS segment sales increased 39% year-over-year to $33.0 billion.",
+          "Net sales increased 12% to $180.2 billion in the third quarter, compared with $158.9 billion."]
+    assert K.revenue_yoy(ss) == 12.0

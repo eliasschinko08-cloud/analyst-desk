@@ -119,6 +119,7 @@ def main(argv=None):
         with contextlib.redirect_stdout(io.StringIO()):
             return f()
     step("Auswertung", lambda: quiet(lambda: desk_eval.main(["--out", str(ROOT / "docs" / "desk" / "auswertung.md")])))
+    step("8-K-Leser vermessen (gegen SEC XBRL)", lambda: {k: v for k, v in desk_8k.report().items() if k in ("umsatz", "eps")})
     step("Quant-Bericht", lambda: (ROOT / "docs" / "desk" / "quant.md").write_text(desk_quant.report() + "\n",
                                                                                   encoding="utf-8") and None)
     step("Vertiefte Auswertung", lambda: (ROOT / "docs" / "desk" / "statistik.md").write_text(desk_stats.report() + "\n",

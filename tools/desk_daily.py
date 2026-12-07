@@ -15,6 +15,7 @@ Schritte (jeder für sich; ein Fehler stoppt die anderen nicht):
    13F-Institutionen monatlich (tools/desk_13f).
 4. Abrufplan für Alpha-Vantage-Kurse ausgeben (die Sitzung ruft sie über das AV-Werkzeug ab und spielt sie mit
    `python -m tools.desk_data ingest` ein; danach diesen Lauf mit --offline wiederholen).
+Jeder Lauf hängt eine Zeile an data/desk/laeufe.csv an (Gesundheitsprotokoll, seit 07.12.2026; App → Daten/Heute).
 Danach: `python -m tools.desk_check`, committen, pushen, App veröffentlichen (FIRMA §2b).
 """
 from __future__ import annotations
@@ -32,20 +33,56 @@ from tools import desk_13f, desk_8k, desk_cb, desk_finra, desk_geo, desk_app, de
 ROOT = Path(__file__).resolve().parents[1]
 
 
+ERGEBNIS: list[tuple[str, bool, str]] = []          # (Schritt, ok, Fehlertext) des laufenden Tageslaufs
+LAEUFE = ROOT / "data" / "desk" / "laeufe.csv"
+
+
 def step(name, f):
     t = time.time()
     try:
         r = f()
         print(f"✓ {name} ({time.time() - t:.0f} s){': ' + str(r) if r not in (None, '') else ''}")
+        ERGEBNIS.append((name, True, ""))
     except Exception as e:  # nichts blockiert den Rest
         print(f"✗ {name}: {str(e)[:200]}")
+        ERGEBNIS.append((name, False, str(e)[:120]))
+
+
+def lauf_art(now_berlin) -> str:
+    """Welcher geplante Lauf das vermutlich ist (nach Uhrzeit Berlin); nur zur Anzeige."""
+    h = now_berlin.hour
+    return "Aufbau" if h < 12 else "Tagesanalyse" if h < 18 else "Abendanalyse"
+
+
+def log_lauf(start_utc: str, offline: bool, art: str | None = None, path: Path = LAEUFE) -> dict:
+    """Gesundheitsprotokoll (07.12.2026): eine Zeile je Tageslauf, nur anhängen. Die App zeigt daraus, ob die
+    geplanten Läufe pünktlich kommen – fehlt ein Lauf im Repo, ist er entweder ausgefallen oder sein Push misslang."""
+    import csv
+    import pandas as pd
+    now = pd.Timestamp.now("UTC")
+    row = {"start_utc": start_utc, "ende_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+           "art": art or lauf_art(now.tz_convert("Europe/Berlin")), "modus": "offline" if offline else "online",
+           "schritte_ok": sum(1 for _, ok, _ in ERGEBNIS if ok), "schritte_fehler": sum(1 for _, ok, _ in ERGEBNIS if not ok),
+           "fehler": " | ".join(f"{n}: {e}" for n, ok, e in ERGEBNIS if not ok)[:600]}
+    new = not path.exists()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "a", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(row))
+        if new:
+            w.writeheader()
+        w.writerow(row)
+    return row
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--offline", action="store_true")
     ap.add_argument("--no-radar", action="store_true", help="kein Eintrag ins Radar-Protokoll")
+    ap.add_argument("--art", help="Name des Laufs fürs Gesundheitsprotokoll (sonst nach Uhrzeit)")
+    ap.add_argument("--kein-protokoll", action="store_true", help="keinen Eintrag in data/desk/laeufe.csv")
     a = ap.parse_args(argv)
+    ERGEBNIS.clear()
+    start = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     if not a.offline:
         step("FRED-Makro", lambda: sum(1 for v in desk_sources.fetch_macro().values() if v[0] != "fehler"))
         step("Kurse (Yahoo, 1 Monat, nur neue Tage)", lambda: sum(1 for v in desk_sources.fetch_prices(rng="1mo").values()
@@ -96,6 +133,8 @@ def main(argv=None):
         desk_backtest.main([])
         return "neu gerechnet (wöchentlich)"
     step("Backtest-Labor (wöchentlich)", backtests)
+    if not a.kein_protokoll:
+        step("Gesundheitsprotokoll", lambda: log_lauf(start, a.offline, a.art)["schritte_fehler"])
     step("App-Daten", desk_app.main)
     print(f"\nAlpha Vantage heute: {desk_data.calls_today()} Abrufe protokolliert (nur noch Ersatz, wenn Yahoo ausfällt). "
           "Werte ohne aktuelle Kurse:")

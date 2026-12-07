@@ -1,0 +1,26 @@
+# Prüfung bei jedem Push (07.12.2026): Tests und Compliance (Nur-Anhängen über den ganzen Git-Verlauf).
+# Läuft auch für die Commits der geplanten Läufe; ein roter Haken heißt: Regelverstoß oder kaputter Code.
+name: Pruefung
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pruefung:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # desk_check vergleicht alle Versionen der Bücher
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Tests
+        run: python -m pytest -q
+      - name: Compliance (desk_check)
+        run: python -m tools.desk_check

@@ -1,0 +1,81 @@
+"""Gesundheit der geplanten Läufe (07.12.2026): Kommen die Läufe pünktlich im Repo an?
+
+    python -m tools.desk_health          # Übersicht
+
+Grundlage ist data/desk/laeufe.csv (jeder Tageslauf hängt eine Zeile an, tools/desk_daily). Eine Zeile entsteht im
+Container des Laufs; im Repo kommt sie nur an, wenn der Lauf auch committet und gepusht hat. Fehlt sie, ist der Lauf
+ausgefallen ODER sein Push misslang – beides soll auffallen.
+
+Zeitplan wie die geplanten Aufgaben (HANDOFF 07.12.2026, Zeiten Berlin).
+"""
+from __future__ import annotations
+
+from pathlib import Path
+
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[1]
+LAEUFE = ROOT / "data" / "desk" / "laeufe.csv"
+TZ = "Europe/Berlin"
+# Name, Wochentage (0 = Mo), Uhrzeit Berlin
+PLAN = [("Aufbau", range(0, 7), (10, 47)), ("Tagesanalyse", range(0, 5), (13, 39)),
+        ("Abendanalyse", range(0, 5), (22, 41)), ("Wochenbericht", [6], (17, 34))]
+KULANZ = pd.Timedelta(hours=3)          # so lange darf ein Lauf dauern, bis er als ausgeblieben gilt
+
+
+def art_von(ts_berlin: pd.Timestamp) -> str:
+    """Zuordnung eines protokollierten Laufs zum Plan nach seiner Startzeit."""
+    h, wd = ts_berlin.hour, ts_berlin.weekday()
+    if wd == 6 and 15 <= h < 21:
+        return "Wochenbericht"
+    return "Aufbau" if h < 12 else "Tagesanalyse" if h < 18 else "Abendanalyse"
+
+
+def letzte_soll(name: str, tage, hm, now: pd.Timestamp) -> pd.Timestamp | None:
+    """Letzter geplanter Zeitpunkt, der mindestens KULANZ zurückliegt."""
+    for d in range(0, 9):
+        day = (now - pd.Timedelta(days=d)).normalize()
+        if day.weekday() not in tage:
+            continue
+        t = day + pd.Timedelta(hours=hm[0], minutes=hm[1])
+        if t + KULANZ <= now:
+            return t
+    return None
+
+
+def status(laeufe: pd.DataFrame | None = None, now: pd.Timestamp | None = None, start_ab: str | None = None) -> dict:
+    now = (now or pd.Timestamp.now(TZ)).tz_convert(TZ)
+    if laeufe is None:
+        laeufe = pd.read_csv(LAEUFE) if LAEUFE.exists() else pd.DataFrame(columns=["start_utc", "modus", "schritte_fehler"])
+    d = laeufe.copy()
+    d["t"] = pd.to_datetime(d["start_utc"], utc=True).dt.tz_convert(TZ)
+    d["plan"] = d["t"].map(art_von)
+    beginn = pd.to_datetime(start_ab).tz_localize(TZ) if start_ab else (d["t"].min() if len(d) else now)
+    rows = []
+    for name, tage, hm in PLAN:
+        soll = letzte_soll(name, tage, hm, now)
+        mine = d[d["plan"] == name]
+        last = mine["t"].max() if len(mine) else None
+        if soll is None or soll < beginn - pd.Timedelta(hours=1):
+            zustand = "noch nicht fällig"
+        elif last is not None and last >= soll - pd.Timedelta(minutes=30):
+            fehl = int(mine.loc[mine["t"] >= soll - pd.Timedelta(minutes=30), "schritte_fehler"].fillna(0).max())
+            zustand = "ok" if fehl == 0 else f"ok, {fehl} Schritt(e) mit Fehler"
+        else:
+            zustand = "fehlt"
+        rows.append({"lauf": name, "soll": soll.strftime("%d.%m. %H:%M") if soll is not None else None,
+                     "letzter": last.strftime("%d.%m. %H:%M") if last is not None else None, "zustand": zustand})
+    gesamt = "rot" if any(r["zustand"] == "fehlt" for r in rows) else "gelb" if any("Fehler" in r["zustand"] for r in rows) else "grün"
+    return {"gesamt": gesamt, "laeufe": rows, "stand": now.strftime("%d.%m.%Y %H:%M"),
+            "letzte": d.sort_values("t").tail(12).drop(columns=["t"]).astype(object).where(lambda x: x.notna(), None).to_dict("records")}
+
+
+def main(argv=None):
+    s = status()
+    print(f"Gesamt: {s['gesamt']} (Stand {s['stand']})")
+    for r in s["laeufe"]:
+        print(f"- {r['lauf']}: soll {r['soll']}, zuletzt im Repo {r['letzter']} → {r['zustand']}")
+
+
+if __name__ == "__main__":
+    main()

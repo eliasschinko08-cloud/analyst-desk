@@ -314,6 +314,7 @@ table.t td.r,table.t th.r{text-align:right}
 <section class="view" id="v-daten">
   <div class="sech"><h2 style="font-size:34px">Daten</h2><span class="mut">Was der Desk sammelt, woher, und wie aktuell</span></div>
   <div class="figs" id="d-figs" style="margin-bottom:18px"></div>
+  <div class="pan" style="padding:6px 14px;margin-bottom:18px"><div class="sech" style="padding-top:12px"><h2>Geplante Läufe</h2><span class="mut" style="font-size:13px" id="d-gsn"></span></div><div class="scroll"><table class="t stack" id="d-gs"></table></div><p class="dnote" style="padding-bottom:12px">Ein Lauf zählt erst, wenn sein Eintrag (data/desk/laeufe.csv) im Repo angekommen ist. „fehlt“ heißt: ausgefallen oder Push misslungen – dann im HANDOFF nachsehen.</p></div>
   <div class="pan" style="padding:6px 14px"><div class="sech" style="padding-top:12px"><h2>Fundamentaldaten (letztes Quartal)</h2><input id="fsearch" class="kin" style="width:min(260px,100%)" placeholder="Ticker suchen" aria-label="Fundamentaldaten durchsuchen"></div><div class="scroll"><table class="t stack" id="d-fund"></table></div><p class="dnote" style="padding-bottom:12px">Quelle: SEC XBRL (10-Q/10-K, „companyfacts“). Q4 = Geschäftsjahr minus drei Quartale. Werte wie gemeldet (GAAP, nicht bereinigt). FCF* = operativer Cashflow − Investitionen (Sachanlagen). SUE* = Gewinnüberraschung ohne Analystenschätzung: (EPS Quartal − EPS Vorjahresquartal) ÷ Streuung der früheren Vorjahresdifferenzen; über +2 gilt als stark (Foster/Olsen/Shevlin 1984). Aktien J/J* = Änderung der ausstehenden Aktien (Deckblatt der Berichte) über ≈ 1 Jahr; negativ = Rückkäufe, positiv = Verwässerung; bei wahrscheinlichem Split leer.</p></div>
   <div class="grid2 sec">
     <div class="pan" style="padding:6px 14px"><div class="sech" style="padding-top:12px"><h2>Kursbestand</h2><span class="mut" style="font-size:13px">Tageskerzen in data/desk/prices</span></div><div class="scroll"><table class="t" id="d-inv"></table></div></div>
@@ -541,7 +542,7 @@ function render(){
   reader('#jl','#jr',D.journals,'name',j=>j.name.replace('_',' · '));
   reader('#rl','#rr',D.research,'name',r=>r.name==='README'?'Überblick & Checkliste':r.name);
   covers();team();ahist();sparks();perf();wcards();timeline();initDepot();recs();makro();daten();monat();
-  [tidee,papier,lage,idxv,instr,meld,testsv,geov,pmv,arxv].forEach(f=>{try{f()}catch(e){console.error(f.name,e)}});
+  [tidee,papier,lage,idxv,instr,meld,testsv,geov,pmv,arxv,gesundv].forEach(f=>{try{f()}catch(e){console.error(f.name,e)}});
   standbar();linkify(document.querySelector('main'));search();route();
 }
 
@@ -744,10 +745,17 @@ function statv(){
     '<div><b style="font-size:14px">Merkmals-Labor</b><div class="mut" style="font-size:13px">'+(M.length?M.map(m=>esc(m.merkmal)+' IC '+fmt(m.ic_mittel,3)+' ('+m.tage+' Tage)').join(' · '):(q.schnappschuesse||0)+' Tages-Schnappschüsse gespeichert (Kurse, Quartalszahlen, SUE, Insider je Ticker). Ab 20 Handelstagen Zukunft wird gemessen, welches Merkmal spätere Überrendite tatsächlich vorhersagt – frühestens Anfang Januar 2027.')+'</div></div></div>';
 }
 /* Kopfzeile: Datenstand je Quelle + Datenqualität */
+function gesundv(){
+  const G=Q().gesundheit;if(!G){$('#d-gs').innerHTML='';return}
+  const c={ok:'g',fehlt:'r'};
+  $('#d-gsn').textContent='Stand '+G.stand+' · gesamt '+G.gesamt;
+  $('#d-gs').innerHTML='<thead><tr><th>Lauf</th><th>Zuletzt geplant</th><th>Zuletzt im Repo</th><th>Zustand</th></tr></thead><tbody>'+G.laeufe.map(r=>'<tr><td><b>'+esc(r.lauf)+'</b></td><td class="num" data-l="Geplant">'+esc(r.soll||'–')+'</td><td class="num" data-l="Im Repo">'+esc(r.letzter||'–')+'</td><td data-l="Zustand"><span class="tag '+(c[r.zustand]||(r.zustand.startsWith('ok')?'y':''))+'">'+esc(r.zustand)+'</span></td></tr>').join('')+'</tbody>';
+}
 function standbar(){
   const q=Q(),S=q.quellen_stand||[],DQ=q.dq||[],f=DQ.filter(x=>x.stufe==='Fehler').length,w=DQ.filter(x=>x.stufe==='Warnung').length;
   const d=x=>{const p=String(x).slice(0,10).split('-');return p.length===3?p[2]+'.'+p[1]+'.':x};
   $('#stand').innerHTML='Stand '+esc(D.stand)+S.map(x=>' <span class="src">· '+esc(x.quelle)+' <b>'+esc(d(x.stand))+'</b></span>').join('')+
+    (q.gesundheit?' <span class="src" title="'+esc((q.gesundheit.laeufe||[]).map(r=>r.lauf+': '+r.zustand).join(' · '))+'">· Läufe <b style="color:'+({grün:'var(--moss)',gelb:'var(--ochre)',rot:'var(--brick)'}[q.gesundheit.gesamt]||'inherit')+'">'+esc({grün:'ok',gelb:'mit Fehlern',rot:'Lauf fehlt'}[q.gesundheit.gesamt]||'–')+'</b></span>':'')+
     (DQ.length?' <span class="src">· Datenqualität <b style="color:'+(f?'var(--brick)':w?'var(--ochre)':'var(--moss)')+'">'+(f?f+' Fehler':w?w+' Warnungen':'ok')+'</b></span>':'');
 }
 /* Ticker überall anklickbar → Wertpapier-Ansicht */

@@ -30,6 +30,7 @@ from tools import desk_cb as CB
 from tools import desk_finra as FI
 from tools import desk_13f as F13
 from tools import desk_av as AVT
+from tools import desk_health as HE
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "app" / "desk" / "data.json"
@@ -177,6 +178,7 @@ def quant(pdir: Path) -> dict:
         "papier": lambda: PP.simulate_book(),
         "verzoegerung": lambda: FD.VERZOEGERUNG,
         # Zusatzquellen seit 07.12.2026 (nur Information, keine Regeländerung)
+        "gesundheit": lambda: HE.status(),
         "geo": lambda: GEO.overview(),
         "notenbanken": lambda: _notenbanken(),
         "arxiv": lambda: CB.latest(CB.DATA / "arxiv_gesehen.csv", 30),

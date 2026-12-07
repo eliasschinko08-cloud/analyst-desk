@@ -68,3 +68,13 @@ Quelle: Scalable-App oder eigener Aufruf von `sc broker search "<Name>" --json` 
 - Möchtest du später lesend anbinden (z. B. Depotbestand für „Mein Depot“): nur auf deinem eigenen Rechner mit
   `sc login --local-read-only`, Export als JSON und manueller Import. Das wäre ein eigener, datierter Schritt mit deiner
   Zustimmung.
+
+## 7. Scalable-Connector in Claude (Stand 07.12.2026)
+- Im claude.ai-Konto ist ein eigener Connector „scalable“ angelegt, die Anmeldung ist aber nicht abgeschlossen
+  („connect_incomplete“). Deshalb sind seine Werkzeuge in den Desk-Sitzungen nicht geladen. Geplante Aufgaben können
+  ohnehin keine Connectoren nutzen.
+- Erlaubt wäre nur Lesen: Suche (ISIN) und Kurse, um `desk/scalable_handelbarkeit.csv` zu füllen
+  (`python -m tools.desk_scalable liste` bzw. `eintragen <datei.json>`). Gesperrt sind alle Funktionen zum Handeln,
+  Bestätigen, Stornieren und für Sparpläne (`tool_erlaubt`, Test in `tests/test_desk_scalable.py`).
+- Nutzen ist begrenzt: Er ersetzt nur das Nachschlagen von ISIN und Handelbarkeit. Kurse, Ideen und Papierdepot laufen
+  ohne ihn. `desk_scalable eintragen` nimmt auch eine JSON-Datei an, die du selbst mit der App oder `sc` erstellt hast.

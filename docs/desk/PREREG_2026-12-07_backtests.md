@@ -60,3 +60,26 @@ selbst (Lücke am Tag nach der Meldung) ist bei B5 nicht Teil des Trades, wenn d
 B6 hat voraussichtlich wenige Ereignisse (< 40 OOS-Trades möglich → dann „nicht bestanden“, so berichtet).
 **Nicht testbar (offen):** FINRA-Leerverkaufsvolumen (Historie im Desk nur ≈ 1 Jahr), 13F (Quartalsdateien ≈ 100 MB je
 Quartal, 10 Jahre ≈ 4 GB), Telefonkonferenz-Stimmung (Kontingent 25 Abfragen/Tag).
+
+## Ergebnis 07.12.2026 19:41 – B5, B5v, B6 (Lauf nach dem Nachtrag oben, Daten-Hash fa5c4be9b236)
+
+| ID | OOS-Trades | Ø netto | PF | PF 1,5× Kosten | Placebo-95 % | Urteil |
+|---|---|---|---|---|---|---|
+| B5 `prognose_hoch` | 147 | +1,57 % | 1,57 | 1,48 | +2,61 % | nicht bestanden (nicht über Placebo) |
+| B5v `prognose_alle` | 1.148 | +0,56 % | 1,15 | 1,09 | +1,52 % | nicht bestanden |
+| B6 `gpr_spitze` | 182 | +1,56 % | 2,63 | 2,22 | +0,96 % | **bestanden** (nach der Regel) |
+
+Quelle: `docs/desk/backtests.md`, `data/desk/backtests.json`; Pressemitteilungs-Historie `data/desk/pressemitteilungen_historie.csv`
+(2.043 Meldungen, 66 Werte, 2015–2026).
+
+**Einschränkung zu B6 (nachträgliche Prüfung, ändert das Urteil nicht, aber seine Aussagekraft):** Die 182 OOS-Trades
+stammen aus nur **29 Einstiegstagen** (7 eng verbundene Index-ETFs kaufen am selben Tag) bzw. ≈ **24 nicht überlappenden
+Episoden**. Je Einstiegstag: Ø +1,68 % netto, 72 % positiv; zum Vergleich SPY über *alle* 20-Tage-Fenster seit 2022:
+Ø +0,88 % brutto, 62 % positiv (eigene Rechnung, Yahoo-Kurse im Desk). Der Vorsprung (≈ 0,8 Pp.) liegt bei ≈ 24 unabhängigen
+Fällen und ≈ 4 % Streuung je Trade grob bei **einem Standardfehler** – statistisch nicht belastbar. Dazu kommt Mehrfachtesten:
+7 gezählte Varianten, eine besteht.
+
+**Folge (wie vorab festgelegt):** B6 ist nur Kandidat für den **Vorwärtstest im Schattenbuch**. Bei der nächsten Kreuzung
+(7-T-Mittel des GPR über dem 90-%-Quantil der vorangehenden 2.520 Tage; Stand 07.12.: 61. Perzentil, kein Signal) trägt
+die Tagesanalyse einen Schatteneintrag „B6“ auf SPY ein (Einstieg Eröffnung t + 6 Handelstage, 20 Tage halten). Erst nach
+≥ 10 unabhängigen Vorwärts-Episoden wird über eine Annahme geredet. Keine Änderung der Annahme-Regel, kein Echtgeld.

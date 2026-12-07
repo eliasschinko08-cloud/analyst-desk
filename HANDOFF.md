@@ -106,3 +106,9 @@
 > abgefragt (≈ 10 statt max. 4, nicht genau protokolliert) → Regel in FIRMA §5: Unter-Agenten-Aufträge verbieten AV ausdrücklich.
 > **Nächster Schritt (genau einer):** Aufbau-Sitzung: Coverage-Akten der nächsten Welle (JNJ, MS, BA, UNH, V, META, MSFT, …; Termine
 > beim Unternehmen bestätigen und in `desk/kalender.md` übernehmen) – Unter-Agenten ohne Alpha Vantage.
+
+## 07.12.2026 abends – App-Test, Ideen-Check, Backtest B5/B6
+- App-Test: alle neuen Bausteine in `data.json` und allen Ansichten, keine JS-Fehler. 8-K-Leser verwechselte Marge mit Umsatz (ULTA +40,5 % statt +7,8 %) → korrigiert, `python -m tools.desk_8k --neu-lesen`.
+- Ideen-Check (ULTA, S, LLY, HOOD, Bitcoin 0/4, Anthropic nicht börsennotiert – Amazon-Beteiligung laut 10-Q): `desk/journal/2026-12-07_ideen-check.md`.
+- Backtest: B5/B5v nicht bestanden, **B6 GPR-Spitze bestanden, aber nur ≈ 24 unabhängige Episoden** → nur Schattenbuch-Vorwärtstest bei der nächsten Kreuzung (PREREG-Ergebnis-Abschnitt). Tagesanalyse: GPR-Perzentil in `quant.geo.gpr` prüfen.
+- Offen: Europa-Quelle (EQS-RSS braucht Host-Freigabe durch den Nutzer).

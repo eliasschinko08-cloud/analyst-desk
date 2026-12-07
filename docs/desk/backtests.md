@@ -2,7 +2,7 @@
 
 Stand Daten 2026-12-04 · Beginn 2016-12-05 · OOS ab 2022-01-01 · 147 Werte · Daten-Hash `fa5c4be9b236` · Regeln: `docs/desk/PREREG_2026-12-07_backtests.md` · Quelle: Yahoo Finance (Tageskerzen, 10 Jahre, um Splits bereinigt, nicht um Dividenden).
 
-**Bisher gezählte Varianten: 4** (`desk/backtest_varianten.csv`). Je mehr Varianten, desto eher ist ein gutes Ergebnis Zufall.
+**Bisher gezählte Varianten: 7** (`desk/backtest_varianten.csv`). Je mehr Varianten, desto eher ist ein gutes Ergebnis Zufall.
 
 **Verzerrungen:** Survivorship-Bias (heutiges Universum, Pleiten fehlen → zu gute Ergebnisse, v. a. Momentum), Dividenden fehlen (Long leicht unterschätzt), Kosten modelliert, nicht gemessen; Positionen je 10 % des Kapitals, bei mehr als 10 offenen kleiner gewichtet; Gewinn am Ausstiegstag gebucht (Drawdown offener Positionen nicht enthalten).
 
@@ -12,6 +12,9 @@ Stand Daten 2026-12-04 · Beginn 2016-12-05 · OOS ab 2022-01-01 · 147 Werte ·
 | B2 | rsi2_regime | Bot K36 + K61 HMM-Regime | 1648 | -0.15% | 0.87 | 3222 | 57% | -0.16% | 0.88 | 0.73 | -11.90% | 55.1% | -0.12% | **nicht bestanden** |
 | B3 | tom | Bot K21 Turn-of-Month | 420 | -0.08% | 0.90 | 413 | 46% | -0.35% | 0.66 | 0.46 | -3.09% | 19.1% | -0.22% | **nicht bestanden** |
 | B4 | hoch52 | Desk-Radar Momentum / 52-W-Hoch | 1421 | +0.40% | 1.13 | 1536 | 52% | +0.89% | 1.30 | 1.21 | +8.15% | 24.6% | +1.54% | **nicht bestanden** |
+| B5 | prognose_hoch | SEC 8-K Anlage 99 (tools/desk_8k) | 74 | +0.77% | 1.30 | 147 | 59% | +1.57% | 1.57 | 1.47 | +4.30% | 5.9% | +2.61% | **nicht bestanden** |
+| B5v | prognose_alle | SEC 8-K Anlage 99 – Vergleich | 686 | +1.76% | 1.62 | 1148 | 50% | +0.56% | 1.15 | 1.09 | +6.72% | 29.1% | +1.52% | **nicht bestanden** |
+| B6 | gpr_spitze | GPR-Index Caldara/Iacoviello | 136 | +1.50% | 4.28 | 182 | 69% | +1.56% | 2.63 | 2.22 | +5.22% | 6.3% | +0.96% | **bestanden** |
 
 ## B1 rsi2_trend – nicht bestanden
 
@@ -85,5 +88,61 @@ Gründe: Ø OOS +0.89% nicht über Placebo-95 % +1.54%.
 | 2024 | 458 | +1.85% | 58% |
 | 2025 | 354 | +1.23% | 55% |
 | 2026 | 296 | +1.05% | 48% |
+
+## B5 prognose_hoch – nicht bestanden
+
+Regel: Pressemitteilung mit Prognose „angehoben“ → Kauf Eröffnung nach der Meldung, Verkauf Eröffnung 20 Tage später · Universum: US-Einzelaktien (36 Werte mit Trades) · Parameter `{"signal": "angehoben", "hold": 20}`
+
+Gründe: Ø OOS +1.57% nicht über Placebo-95 % +2.61%.
+
+| Jahr | Trades | Ø netto | Treffer |
+|---|---|---|---|
+| 2017 | 10 | +0.56% | 60% |
+| 2018 | 15 | +4.55% | 80% |
+| 2019 | 17 | -0.98% | 59% |
+| 2020 | 4 | +10.71% | 75% |
+| 2021 | 28 | -1.53% | 46% |
+| 2022 | 21 | -0.53% | 52% |
+| 2023 | 27 | +2.51% | 70% |
+| 2024 | 26 | +3.05% | 65% |
+| 2025 | 30 | -0.82% | 47% |
+| 2026 | 44 | +2.75% | 61% |
+
+## B5v prognose_alle – nicht bestanden
+
+Regel: jede Ergebnis-Pressemitteilung, gleiche Ausführung (Vergleich zu B5) · Universum: US-Einzelaktien (66 Werte mit Trades) · Parameter `{"signal": "alle", "hold": 20}`
+
+Gründe: PF OOS bei 1,5× Kosten 1.09 (≤ 1,1); Ø OOS +0.56% nicht über Placebo-95 % +1.52%.
+
+| Jahr | Trades | Ø netto | Treffer |
+|---|---|---|---|
+| 2017 | 83 | +1.33% | 64% |
+| 2018 | 100 | +1.80% | 58% |
+| 2019 | 143 | +1.79% | 59% |
+| 2020 | 165 | +3.15% | 58% |
+| 2021 | 195 | +0.73% | 50% |
+| 2022 | 203 | -2.20% | 40% |
+| 2023 | 226 | +1.91% | 54% |
+| 2024 | 239 | +2.64% | 61% |
+| 2025 | 242 | -0.48% | 47% |
+| 2026 | 249 | +0.27% | 45% |
+
+## B6 gpr_spitze – bestanden
+
+Regel: 7-T-Mittel kreuzt 90-%-Quantil der vorangehenden 2.520 Tage → Kauf t+6 Handelstage, 20 Tage halten · Universum: Index-ETFs (7 Werte mit Trades) · Parameter `{"q": 0.9, "win": 2520, "lag_bd": 6, "hold": 20}`
+
+
+| Jahr | Trades | Ø netto | Treffer |
+|---|---|---|---|
+| 2017 | 59 | +0.66% | 66% |
+| 2018 | 28 | +1.28% | 79% |
+| 2019 | 35 | +2.83% | 94% |
+| 2020 | 7 | +1.77% | 71% |
+| 2021 | 7 | +2.48% | 71% |
+| 2022 | 49 | +0.19% | 45% |
+| 2023 | 14 | +4.50% | 100% |
+| 2024 | 49 | +1.79% | 65% |
+| 2025 | 42 | +1.92% | 79% |
+| 2026 | 35 | +1.23% | 77% |
 
 Ein „bestanden“ bedeutet nur: Kandidat für das Schattenbuch (Vorwärtstest). Kein Handelssignal, keine Änderung der Annahme-Regel, kein Echtgeld.

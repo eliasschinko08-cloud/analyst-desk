@@ -2,3 +2,9 @@ __pycache__/
 .pytest_cache/
 *.pyc
 data/desk/sec/
+# Zugangsdaten nie ins Repo (Nutzerregel 07.12.2026)
+.env
+.env.*
+*.secret
+*.token
+desk/*.local.json

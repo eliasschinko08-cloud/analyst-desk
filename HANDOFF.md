@@ -1,4 +1,17 @@
 # HANDOFF
+> **07.12.2026 ≈ 11:15 – Trading-Desk-Ausbau mit Ideen aus dem Bot (Nutzerauftrag, QUESTIONS 07.12.):** Backtest-Labor
+> `tools/desk_backtest.py` nach Bot-Regeln (PREREG vor dem Lauf committet, IS/OOS, Placebo, 1,5× Kosten, Varianten-Zähler).
+> **Ergebnis: B1 RSI(2), B2 RSI(2)+HMM, B3 Turn-of-Month, B4 52-W-Hoch – alle nicht bestanden** (`docs/desk/backtests.md`).
+> B4 hat zwar OOS-PF 1,30, liegt aber unter dem Placebo derselben Aktien – das ist Survivorship, kein Signal. Dazu:
+> Instrumenten-Stamm + Indizes (`tools/desk_instruments.py`), Ordervorschau und manuelle Übergabe ohne jede Ausführung
+> (`tools/desk_order.py`, `desk/broker.json`, `docs/desk/BROKER.md`), Meldungs-Feed mit Herkunft und neu/bekannt
+> (`tools/desk_feed.py`, `data/desk/feed_gesehen.csv`, nur anhängen). App: neue Ansichten Instrumente, Meldungen, Tests; Lagebild
+> auf Heute; Idee → „Warum hier · Risiken · offene Fragen · Ordervorschau“. desk_check prüft auch `desk/backtest_varianten.csv`
+> und `feed_gesehen.csv` auf Nur-Anhängen. 58 Tests grün. Keine Regeländerung.
+> Korrigiert: Die Depotkurve im Backtest hatte das Engagement nicht gedeckelt (MaxDD überzeichnet); NaN machte data.json
+> ungültig. Beides behoben, mit Tests.
+> **Nächster Schritt:** Tagesanalyse wie gewohnt. Neue Varianten nur nach einem PREREG-Nachtrag. Nutzerantworten zu
+> broker.json und Handelbarkeit abwarten (QUESTIONS 07.12.).
 > **06.12.2026 ≈ 22:00 – Kurse aus Yahoo (Nutzer: „nutze auch andere Quellen als Alpha Vantage“, Wahl „Nasdaq + Yahoo“):**
 > 147/150 Werte mit 2 Jahren Tageskerzen (`python -m tools.desk_sources prices`, im Tageslauf täglich 1 Monat). AV-Bestand
 > unverändert (Abgleich 0,0 %). Radar jetzt 131 Werte, Stärke gegen Börsen-Maßstab, Nicht-US ohne Zahlentermin gesperrt,

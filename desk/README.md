@@ -12,6 +12,11 @@ Kennzahl mit Quelle. Kein Handel, keine Konten, keine Zugangsdaten – der Desk 
    Abrufplan, seit 06.12. spät auch Marktlage-Protokoll, Daten-Schnappschuss, Datenqualität `docs/desk/datenqualitaet.md` und
   vertiefte Auswertung `docs/desk/statistik.md`); nach dem Einspielen neuer Kurse `python -m tools.desk_daily --offline --no-radar`.
   Warnungen der Datenqualität vor Verwendung der betroffenen Zahl prüfen; „Fehler“ = Zahl nicht verwenden.
+  **Seit 07.12.2026:** Der Tageslauf lädt auch Indizes (nur Indikatoren), baut den Meldungs-Feed mit Herkunft (neu/bekannt)
+  und rechnet einmal pro Woche das Backtest-Labor (`docs/desk/backtests.md`). Neue Idee: In der App unter „Warum hier · Risiken ·
+  offene Fragen · Ordervorschau“ prüfen, ob die Risiken und offenen Datenfragen im Journal beantwortet sind; Meldungen nur
+  verwenden, wenn „vom Desk gesehen“ vor der Veröffentlichung der Idee liegt. Ordervorschau = Übergabe an den Nutzer, nie
+  Ausführung (`docs/desk/BROKER.md`).
    **Daten (seit 06.12.2026 abends):** `python -m tools.desk_sources all` (frei: FRED-Makro, SEC-Insider, SEC-Quartalszahlen),
    `python -m tools.desk_data plan` → Kurse in dieser Reihenfolge abrufen und mit `python -m tools.desk_data ingest TICKER datei`
    einspielen (Protokoll für das AV-Budget). `python -m tools.desk_quant` zeigt Quant-Ampel, Radar, Insider-Käufe, Basisraten.

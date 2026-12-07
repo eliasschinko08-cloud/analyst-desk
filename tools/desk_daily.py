@@ -22,7 +22,9 @@ import io
 import time
 from pathlib import Path
 
-from tools import desk_app, desk_data, desk_dq, desk_eval, desk_quant, desk_snapshot, desk_sources, desk_stats
+import json
+
+from tools import desk_app, desk_backtest, desk_data, desk_dq, desk_eval, desk_instruments, desk_quant, desk_snapshot, desk_sources, desk_stats
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -48,6 +50,7 @@ def main(argv=None):
         step("SEC Form 4", lambda: {k: v for k, v in desk_sources.fetch_insider().items() if k != "je_ticker"})
         step("SEC 8-K Ergebnismeldungen", lambda: sum(v for v in desk_sources.fetch_earnings_8k().values() if isinstance(v, int)))
         step("Insider-Einstufung (Routine/opportunistisch)", lambda: len(desk_sources.classify_insiders()))
+        step("Indizes (Yahoo, nur Indikatoren)", lambda: desk_instruments.fetch_indices(rng="1mo"))
         fp = ROOT / "data" / "desk" / "fundamentals.csv"
         if not fp.exists() or time.time() - fp.stat().st_mtime > 7 * 86400:
             step("SEC-Quartalszahlen", lambda: len(desk_sources.fetch_fundamentals()))
@@ -69,6 +72,16 @@ def main(argv=None):
                                                                                   encoding="utf-8") and None)
     step("Vertiefte Auswertung", lambda: (ROOT / "docs" / "desk" / "statistik.md").write_text(desk_stats.report() + "\n",
                                                                                            encoding="utf-8") and None)
+    def backtests():
+        bj = desk_backtest.OUT_JSON
+        alt = json.loads(bj.read_text()).get("erstellt", "") if bj.exists() else ""
+        if alt and time.time() - time.mktime(time.strptime(alt[:10], "%Y-%m-%d")) < 7 * 86400:
+            return f"aktuell (Lauf {alt})"
+        if not a.offline:
+            desk_backtest.fetch_history(rng="3mo")       # nur neue Tage anhängen
+        desk_backtest.main([])
+        return "neu gerechnet (wöchentlich)"
+    step("Backtest-Labor (wöchentlich)", backtests)
     step("App-Daten", desk_app.main)
     print(f"\nAlpha Vantage heute: {desk_data.calls_today()} Abrufe protokolliert (nur noch Ersatz, wenn Yahoo ausfällt). "
           "Werte ohne aktuelle Kurse:")

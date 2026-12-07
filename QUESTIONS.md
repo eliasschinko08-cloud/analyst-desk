@@ -1,5 +1,19 @@
 # QUESTIONS – Nutzer-Entscheidungen und offene Fragen (neueste gehen vor)
 
+## 07.12.2026 – Nutzer-Auftrag Trading-Desk (Scalable), umgesetzt mit Grenzen
+- Auftrag: Ideen aus dem Bot nutzen und das Projekt zum Trading-Desk ausbauen. Umfang: Marktbeobachtung, Instrumente,
+  Research mit Quellen und Zeitstempeln, Ideen mit Risiken, Strategietests, Ordervorschau bei Scalable. Wörtlich: „Die App darf keine
+  echten Orders eigenständig auslösen. Eine Live-Order muss vor der Übermittlung von mir ausdrücklich geprüft und bestätigt
+  werden.“ und „Speichere oder protokolliere keine Zugangsdaten im Klartext.“
+- Umgesetzt (FIRMA §5, `docs/desk/BROKER.md`): Ordervorschau und Übergabetext je Idee, dazu der *Vorschau*-Befehl der offiziellen
+  Scalable-CLI. Keine Ausführung, kein Login, keine Zugangsdaten. KONZEPT/CLAUDE.md („nie handeln“) und die Annahme-Regel
+  sind unverändert; die Ideen bleiben ein Vorwärtstest.
+- ❓ **Bitte prüfen (keine Eile):** (1) Gebühren in `desk/broker.json` mit dem aktuellen Preis-Leistungs-Verzeichnis abgleichen und
+  `"bestaetigt": true` setzen (der Desk kann scalable.capital nicht erreichen). (2) Für Werte, die dich interessieren, ISIN und
+  Handelbarkeit in `desk/scalable_handelbarkeit.csv` eintragen (Scalable-App oder eigenes `sc broker search`). (3) Soll der Desk
+  später deinen Depotbestand lesen? Nur als manueller JSON-Export von deinem Rechner (`sc login --local-read-only`) – bitte
+  ausdrücklich zustimmen, sonst bleibt es aus.
+
 ## 05.12.2026 – Nutzer-Entscheidungen
 - 09:31: Analyst-Desk (Nachrichten-/Marktanalyse → Signale, Ausführung durch den Nutzer bei Scalable) und SwingBot parallel;
   „keine halbherzige Research, sondern wirklich wie ein Team aus Analysten (Markt, Paper, Quartalszahlen)“.

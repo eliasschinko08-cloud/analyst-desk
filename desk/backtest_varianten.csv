@@ -1,0 +1,5 @@
+zeit,id,strategie,params,daten,n_is,pf_is,n_oos,pf_oos,pf_oos_15,urteil
+2026-12-07 11:03,B1,rsi2_trend,"{""exit_sma"": 5, ""max_days"": 10, ""rsi_th"": 10, ""sma"": 200}",fa5c4be9b236,3644,0.886,4109,0.941,0.781,nicht bestanden
+2026-12-07 11:04,B2,rsi2_regime,"{""exit_sma"": 5, ""hmm_p"": 0.5, ""max_days"": 10, ""rsi_th"": 10, ""sma"": 200}",fa5c4be9b236,1648,0.87,3222,0.884,0.729,nicht bestanden
+2026-12-07 11:04,B3,tom,"{""first_n"": 3, ""last_n"": 1}",fa5c4be9b236,420,0.9,413,0.658,0.465,nicht bestanden
+2026-12-07 11:04,B4,hoch52,"{""hold"": 20, ""lookback"": 252, ""rs"": 126}",fa5c4be9b236,1421,1.135,1536,1.304,1.214,nicht bestanden

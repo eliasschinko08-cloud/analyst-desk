@@ -1,0 +1,21 @@
+{
+ "_hinweis": "Nur öffentliche Konditionen. KEINE Zugangsdaten, Tokens oder Kontonummern in diese Datei oder ins Repo. Die offizielle Scalable-CLI speichert ihre Sitzung selbst im Schlüsselbund des Rechners.",
+ "broker": "Scalable Capital",
+ "tarif": "FREE Broker (Annahme laut KONZEPT 05.12.2026)",
+ "stand": "2026-12-07",
+ "bestaetigt": false,
+ "gebuehr_je_order_eur": {"gettex": 0.99, "EIX": 0.99, "Xetra": 1.99},
+ "spread_je_seite": {"hoch": 0.0005, "mittel": 0.0010, "niedrig": 0.0020},
+ "handelsplatz_standard": "gettex",
+ "risiko_je_idee": 0.0075,
+ "max_position": 0.15,
+ "kapital_eur": 10000,
+ "limit_puffer": 0.005,
+ "quellen": [
+  {"titel": "Scalable Capital – Agentic Investing (offiziell)", "url": "https://de.scalable.capital/en/agentic-investing"},
+  {"titel": "Scalable Capital CLI (offiziell, Apache-2.0)", "url": "https://github.com/ScalableCapital/scalable-cli"},
+  {"titel": "Scalable Factsheet 09/2026 (Primärquelle für Gebühren – vom Nutzer zu prüfen)", "url": "https://de.scalable.capital/assets/kcbf79ije7q7/4MLozomWin1KDsZ505S01v/4da5f643fe8d82585b917b49879d3539/202609_Scalable_Capital_Factsheet_DE.pdf"},
+  {"titel": "Finanztip – Scalable Capital (sekundär)", "url": "https://www.finanztip.de/wertpapierdepot/scalable-capital/"},
+  {"titel": "biallo – Scalable im Test (sekundär)", "url": "https://www.biallo.de/depot/test/scalable/"}
+ ]
+}

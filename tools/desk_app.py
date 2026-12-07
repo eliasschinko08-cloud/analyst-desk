@@ -19,6 +19,10 @@ from tools import desk_data as DD
 from tools import desk_quant as Q
 from tools import desk_dq as DQ
 from tools import desk_stats as ST
+from tools import desk_backtest as BT
+from tools import desk_instruments as IN
+from tools import desk_order as OR
+from tools import desk_feed as FD
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "app" / "desk" / "data.json"
@@ -156,6 +160,14 @@ def quant(pdir: Path) -> dict:
         "quellen_stand": lambda: _quellen_stand(pdir),
         "kaeufer": lambda: _records(pd.read_csv(ROOT / "data" / "desk" / "insider" / "kaeufer.csv"))
         if (ROOT / "data" / "desk" / "insider" / "kaeufer.csv").exists() else [],
+        "instrumente": lambda: _records(IN.build()),
+        "abdeckung": lambda: IN.coverage(IN.build()),
+        "indizes": lambda: IN.index_overview(),
+        "backtests": lambda: json.loads(BT.OUT_JSON.read_text()) if BT.OUT_JSON.exists() else None,
+        "orders": lambda: _orders(),
+        "broker": lambda: {k: v for k, v in OR.load_cfg().items() if not k.startswith("_")},
+        "feed": lambda: FD.feed(30),
+        "verzoegerung": lambda: FD.VERZOEGERUNG,
     }
     for k, f in parts.items():
         try:
@@ -163,6 +175,20 @@ def quant(pdir: Path) -> dict:
         except Exception as e:  # ein fehlender Teil blockiert die App nicht
             out[k] = None
             out.setdefault("fehler", {})[k] = str(e)[:200]
+    return out
+
+
+def _orders() -> dict:
+    """Ordervorschau je Idee (signals.csv und shadow.csv) – nur Rechnung und Übergabetext, nie Ausführung."""
+    out = {}
+    for book in (ROOT / "desk" / "signals.csv", ROOT / "desk" / "shadow.csv"):
+        if not book.exists():
+            continue
+        for sid in pd.read_csv(book)["id"]:
+            try:
+                out[sid] = OR.preview_for_signal(sid, signals=book)
+            except Exception as e:
+                out[sid] = {"fehler": str(e)[:160]}
     return out
 
 
@@ -270,7 +296,7 @@ def _buys(days: int = 90) -> pd.DataFrame:
 def main():
     OUT.parent.mkdir(parents=True, exist_ok=True)
     data = build()
-    OUT.write_text(json.dumps(data, ensure_ascii=False, default=str), encoding="utf-8")
+    OUT.write_text(json.dumps(BT.clean(data), ensure_ascii=False, default=str, allow_nan=False), encoding="utf-8")
     print(f"{OUT.relative_to(ROOT)}: {OUT.stat().st_size/1024:.0f} KB · Ampel {data['ampel']!r} · BTC {data['btc']} · "
           f"{len(data['signals'])} Ideen · {len(data['journals'])} Journale · {len(data['coverage'])} Akten")
 

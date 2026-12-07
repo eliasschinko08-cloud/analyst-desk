@@ -168,6 +168,25 @@ datiert und vorwärts, nichts was Geld kostet, keine Trades/Konten. Jede Umsetzu
       Nicht-US-Werte ohne bekannten künftigen Zahlentermin sind im Radar gesperrt; Basisrate höchstens 50 % Empirie (sonst trägt
       sie mit 2 Jahren Kursen den Trend dieses einen Abschnitts); Datenqualität prüft Lücken gegen den Kalender der eigenen Börse.
       App: Kursreihen je Wert in `app/desk/kurse/<TICKER>.json` (lädt beim Öffnen), data.json bleibt ≈ 0,6 MB.
+- [x] **Trading-Desk-Ausbau mit Ideen aus dem Bot (07.12.2026, Nutzerauftrag „Trading-Desk … Scalable“, s. QUESTIONS):**
+      1. *Backtest-Labor* `tools/desk_backtest.py`. Bot-Regeln übernommen: Vorab-Registrierung
+         `docs/desk/PREREG_2026-12-07_backtests.md` (vor dem Lauf committet), IS bis 2021 / OOS ab 2022, Placebo (200 Ziehungen),
+         Kosten aus Scalable-Gebühr + Spread nach Liquidität + Slippage, Prüfung mit 1,5× Kosten, Varianten-Zähler
+         `desk/backtest_varianten.csv` (nur anhängen). Strategien: B1 RSI(2)+SMA200 (Bot K4/K36), B2 dazu HMM-Regime (K61),
+         B3 Turn-of-Month (K21), B4 52-W-Hoch/Momentum. Daten: 10 Jahre Yahoo in `data/desk/history/` (getrennt von den
+         Auswertungskursen). **Ergebnis 07.12.: keine der vier besteht** (Bericht `docs/desk/backtests.md`, App → Tests). Wird
+         wöchentlich im Tageslauf neu gerechnet; die Annahme-Regel bleibt unberührt.
+      2. *Instrumenten-Stamm* `tools/desk_instruments.py`: Anlageklasse, Region, Branche, Währung, Liquidität (Umsatz 60 Tage),
+         Zeithorizont, Datenabdeckung, Scalable-Status (Pflege `desk/scalable_handelbarkeit.csv`, keine offizielle Gesamtliste).
+         Indizes als Indikatoren (^GSPC, ^NDX, ^RUT, ^VIX, ^GDAXI, ^MDAXI, ^STOXX50E, ^N225; `data/desk/indizes/`). App → Instrumente
+         mit Filtern und Abdeckung/Lücken; Markt & Makro → Indizes.
+      3. *Ordervorschau + manuelle Übergabe* `tools/desk_order.py`, `desk/broker.json` (öffentliche Konditionen, unbestätigt),
+         `docs/desk/BROKER.md`. Scalable bietet offiziell MCP und CLI. Der Desk erzeugt nur die Vorschau und nie die Bestätigung,
+         speichert keine Zugangsdaten und macht keine Verbindung zu Scalable. App: Idee → „Warum hier · Risiken · offene Fragen ·
+         Ordervorschau“.
+      4. *Meldungs-Feed mit Herkunft* `tools/desk_feed.py`: Quelle, Veröffentlichung, erster Abruf durch den Desk
+         (`data/desk/feed_gesehen.csv`, nur anhängen), neu/bekannt, Verzögerung je Quelle. App → Meldungen.
+      5. *Heute → Lagebild*: Kacheln Märkte, Instrumente, Ideen, Meldungen, Tests, Datenstatus, jeweils mit Stand.
 - [ ] Monatsbericht-Vorlage (06.12.: erste Monatsbilanz als Abschnitt im Wochenbericht `docs/desk/wochenberichte/2026-12-06.md`; eigene Vorlage offen)
 
 ## 6. Universum als Trichter (seit 05.12.2026)

@@ -166,8 +166,10 @@ def main(argv=None) -> int:
         gl = pd.read_csv(gpath)
         if gl["datum"].duplicated().any():
             err.append("regime_log.csv: Tag doppelt")
+    vpath = p.parent / "backtest_varianten.csv"                        # Varianten-Zähler Backtests (07.12.2026)
+    seen = p.parent.parent / "data" / "desk" / "feed_gesehen.csv"      # erster Abruf je Meldung (07.12.2026)
     if not a.no_git:
-        for f in (p, fpath, spath, rpath, gpath):
+        for f in (p, fpath, spath, rpath, gpath, vpath, seen):
             if f.exists():
                 err += check_append_only(f)
     if err:

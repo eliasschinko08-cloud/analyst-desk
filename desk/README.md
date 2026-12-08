@@ -39,6 +39,11 @@ Kennzahl mit Quelle. Kein Handel, keine Konten, keine Zugangsdaten – der Desk 
    6. Risiko-Freigabe nach KONZEPT (≥ 2 Säulen, Katalysator, Invalidierung, keine Zahlen in der Haltedauer,
       ≤ 10 offen, ≤ 3 je Sektor, Marktkapitalisierung ≥ 2 Mrd. USD, Tagesumsatz ≥ 20 Mio. USD).
    7. **Red Team** je Kandidat: stärkster Gegenfall (3–5 Sätze), die Freigabe antwortet darauf.
+      **Ab Do 10.12.2026 durch den eigenen Agenten:** Agent-Werkzeug, `subagent_type` „red-team“ (ist der Name unbekannt:
+      „general-purpose“ mit dem Inhalt von `.claude/agents/red-team.md` als Anweisung). Übergib NUR Ticker, Richtung, Einstieg,
+      Stop %, Ziel %, max. Tage, Kategorie – nicht die eigene These. Urteil wörtlich ins Journal. „Einwand schwer“ → nicht
+      veröffentlichen (Schattenbuch mit Grund); „Einwand mittel“ → Überzeugung höchstens 2. Höchstens 3 Aufrufe je Lauf; bei
+      Nutzungslimit ohne Agenten weiter und das vermerken (FIRMA §1, Mitarbeiter-Agenten).
    Für jede verworfene Kandidatin einen Satz, warum; die 1–3 besten verworfenen kommen ins Schattenbuch `desk/shadow.csv` (ID `X-…`).
 4. **Veröffentlichen:** Ticker muss in `desk/universe.csv` stehen (sonst erst aufnehmen). Europa-Ideen (markt XETRA/EU, KONZEPT-Nachtrag 05.12. 10:57): Commit vor 08:55 Berlin für Einstieg am selben Tag, sonst nächster Handelstag; vorher Kursabruf für Wert und Maßstab (EXS1.DE/EXW1.DE) prüfen. 0–3 Ideen als neue Zeilen in `desk/signals.csv` (id = D-JJJJMMTT-n, published_utc = aktuelle UTC-Zeit,
    ISO-Format) plus je Idee `desk/forecasts.csv` (`id,p_target`, Wahrscheinlichkeit Ziel vor Stop/Zeit), `python -m tools.desk_check` muss „ok“ melden, dann sofort committen und pushen (Commit-Zeit = Beleg). Niemals bestehende Zeilen ändern oder löschen.
@@ -46,6 +51,11 @@ Kennzahl mit Quelle. Kein Handel, keine Konten, keine Zugangsdaten – der Desk 
 6. `python -m tools.desk_eval --out docs/desk/auswertung.md`, committen, pushen.
 7. Antwort/Push-Text (immer mit Abschnitt „Neu auf der Watchlist“: je Fund 1 Satz + Bedingung; „keine“ wenn leer): Markt-Ampel in einem Satz, je Idee Ticker, Einstieg (US-Eröffnung heute/morgen), Stop %, Ziel %,
    Haltedauer, These in einem Satz – plus Hinweis „Vorwärtstest, kein Handelsrat; Ausführung nur nach Nutzer-Entscheidung“.
+
+## Abendanalyse: Earnings-Analyst (ab Do 10.12.2026)
+Für jeden Universumswert mit Zahlen heute nach US-Schluss den Agenten `earnings` starten (sonst „general-purpose“ mit
+`.claude/agents/earnings.md`), höchstens 2 je Abend; Vorrang: offene Idee oder Watchlist-Bedingung. Ergebnis ins Journal
+(Abschnitt „Abend“), Kandidaten danach wie oben durch Red Team und Risiko-Freigabe.
 
 ## Montags zusätzlich: Forschung
 2–3 aktuelle Paper/Studien (SSRN, arXiv q-fin, NBER, Journals) zu Nachrichten-, Earnings-, Insider- oder Flow-Effekten

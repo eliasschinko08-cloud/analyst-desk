@@ -1,11 +1,12 @@
 # Datenqualität
 
-Stand: 07.12.2026 22:51 · Prüfregeln: `tools/desk_dq.py`
+Stand: 08.12.2026 10:58 · Prüfregeln: `tools/desk_dq.py`
 
-**0 Fehler · 4 Warnungen · 25 Hinweise**
+**0 Fehler · 5 Warnungen · 25 Hinweise**
 
 | stufe   | bereich        | datei                        | text                                                                             |
 |:--------|:---------------|:-----------------------------|:---------------------------------------------------------------------------------|
+| Warnung | Makro          | data/desk/macro/DEXUSEU.csv  | letzter Wert 2026-11-23 (15 Tage, Grenze 14)                                     |
 | Warnung | Quartalszahlen | data/desk/fundamentals.csv   | CRWD: keine Umsatzreihe in XBRL (andere Tags?)                                   |
 | Warnung | Quartalszahlen | data/desk/fundamentals.csv   | NVO: keine Umsatzreihe in XBRL (andere Tags?)                                    |
 | Warnung | Quartalszahlen | data/desk/fundamentals.csv   | SPOT: keine Umsatzreihe in XBRL (andere Tags?)                                   |

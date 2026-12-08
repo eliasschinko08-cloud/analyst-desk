@@ -475,11 +475,13 @@ def next_earnings_estimate(path: Path = ROOT / "data" / "desk" / "earnings_8k.cs
     if not path.exists():
         return {}
     ev = pd.read_csv(path)
-    ev = ev[ev["form"] == "8-K"]
+    ev = ev[ev["form"].isin(["8-K", "6-K"])].copy()   # 6-K seit 08.12.2026: SAP/FME/Qiagen (Europa über SEC)
+    rd = ev.get("items", pd.Series("", index=ev.index)).astype(str).str.extract(r"veröffentlicht (\d{4}-\d{2}-\d{2})")[0]
+    ev["accepted_utc"] = rd.where(rd.notna(), ev["accepted_utc"])          # echtes Veröffentlichungsdatum, wenn bekannt
     today = pd.Timestamp(today) if today is not None else pd.Timestamp.now()
     out = {}
     for tk, g in ev.groupby("ticker"):
-        t = pd.to_datetime(g["accepted_utc"]).dt.tz_localize(None).sort_values().reset_index(drop=True)
+        t = pd.to_datetime(g["accepted_utc"], utc=True, format="mixed").dt.tz_localize(None).sort_values().reset_index(drop=True)
         last = t.iloc[-1]
         # 1. Wahl: Termin desselben Quartals im Vorjahr + 52 Wochen (Q4-Berichte kommen später als der Quartalsabstand)
         prev = t[(t > last - pd.Timedelta(days=365) + pd.Timedelta(days=45)) & (t < last - pd.Timedelta(days=365) + pd.Timedelta(days=140))]

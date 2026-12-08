@@ -1,4 +1,4 @@
-# LULU – Lululemon (Zyklischer Konsum · Sportbekleidung) · zuletzt aktualisiert: 2026-12-06
+# LULU – Lululemon (Zyklischer Konsum · Sportbekleidung) · zuletzt aktualisiert: 2026-12-08
 
 ## These (Arbeitsthese)
 Schrumpfendes Amerika-Geschäft (Q2 Comps Amerika −12 %) und drei Kürzungen des Jahresausblicks in Folge ([Earnings Whispers via Finviz 01.12.](https://finviz.com/news/428721/lululemons-first-report-under-heidi-oneill-tests-whether-three-guidance-cuts-were-enough), Sekundärquelle);
@@ -35,3 +35,12 @@ Aufwärtsrisiko für Short-Thesen: einmalige Zollerstattungen, Rückkäufe, hohe
 
 ## Desk-Historie
 keine
+
+## Vorschau 08.12.2026 (Aufbau, vor den Zahlen heute nach US-Schluss, Call 16:30 ET)
+- Kurs 07.12.: Schluss 96,89 $ (−5,5 % am Tag), unter 50T (102,2 $) und 200T (124,3 $), −57 % vom 52-W-Hoch 226,0 $ (Yahoo-Kurse, eigene Rechnung).
+- Konsens laut Akte (06.12.): EPS 0,98 $ = oberes Ende der eigenen Q3-Spanne; Bärenstimmung hoch (Earnings Whispers via Finviz, [S]).
+  Eine aktuelle Vorschau für GJ26-Q3 ließ sich per Websuche heute nicht finden (Treffer betrafen das Vorjahr) – Konsens vor der Analyse
+  heute Abend erneut prüfen.
+- Prüfpunkte für die Abendanalyse: Q3-Umsatz/EPS gegen Spanne, Q4-/GJ-Prognose (vierte Kürzung oder Stabilisierung?), USA-Vergleichsumsatz,
+  Bruttomarge (Zölle), Lagerbestand, erster Ausblick unter CEO O'Neill. Watchlist-Bedingung unverändert (Überraschung + Guidance gleichgerichtet,
+  Reaktion ≥ 1 ATR, zweites Muster).

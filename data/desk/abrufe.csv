@@ -287,3 +287,44 @@ zeit_berlin,ticker,funktion,quelle,zeilen
 2026-12-07 13:42,QDVH.DE,yahoo chart 1mo,Yahoo Finance,0
 2026-12-07 13:42,VVSM.DE,yahoo chart 1mo,Yahoo Finance,0
 2026-12-07 13:42,XDWT.DE,yahoo chart 1mo,Yahoo Finance,0
+2026-12-07 22:41,MSFT,yahoo chart 1mo,Yahoo Finance,1
+2026-12-07 22:41,ADBE,yahoo chart 1mo,Yahoo Finance,1
+2026-12-07 22:41,CRWD,yahoo chart 1mo,Yahoo Finance,1
+2026-12-07 22:41,PANW,yahoo chart 1mo,Yahoo Finance,1
+2026-12-07 22:42,ZS,yahoo chart 1mo,Yahoo Finance,1
+2026-12-07 22:42,SNOW,yahoo chart 1mo,Yahoo Finance,1
+2026-12-07 22:42,INTU,yahoo chart 1mo,Yahoo Finance,1
+2026-12-07 22:42,WMT,yahoo chart 1mo,Yahoo Finance,1
+2026-12-07 22:42,TGT,yahoo chart 1mo,Yahoo Finance,1
+2026-12-07 22:42,NKE,yahoo chart 1mo,Yahoo Finance,1
+2026-12-07 22:42,TJX,yahoo chart 1mo,Yahoo Finance,1
+2026-12-07 22:42,MCD,yahoo chart 1mo,Yahoo Finance,1
+2026-12-07 22:42,ABBV,yahoo chart 1mo,Yahoo Finance,1
+2026-12-07 22:42,VRTX,yahoo chart 1mo,Yahoo Finance,1
+2026-12-07 22:42,CVX,yahoo chart 1mo,Yahoo Finance,1
+2026-12-07 22:42,JPM,yahoo chart 1mo,Yahoo Finance,1
+2026-12-07 22:42,V,yahoo chart 1mo,Yahoo Finance,1
+2026-12-07 22:42,META,yahoo chart 1mo,Yahoo Finance,1
+2026-12-07 22:42,NFLX,yahoo chart 1mo,Yahoo Finance,1
+2026-12-07 22:42,SPOT,yahoo chart 1mo,Yahoo Finance,1
+2026-12-07 22:42,DB1.DE,yahoo chart 1mo,Yahoo Finance,1
+2026-12-07 22:42,EOAN.DE,yahoo chart 1mo,Yahoo Finance,1
+2026-12-07 22:42,DTE.DE,yahoo chart 1mo,Yahoo Finance,1
+2026-12-07 22:42,MTX.DE,yahoo chart 1mo,Yahoo Finance,1
+2026-12-07 22:42,RWE.DE,yahoo chart 1mo,Yahoo Finance,1
+2026-12-07 22:42,ALV.DE,yahoo chart 1mo,Yahoo Finance,1
+2026-12-07 22:42,AIR.DE,yahoo chart 1mo,Yahoo Finance,1
+2026-12-07 22:42,ENR.DE,yahoo chart 1mo,Yahoo Finance,1
+2026-12-07 22:42,OR.PA,yahoo chart 1mo,Yahoo Finance,1
+2026-12-07 22:42,SU.PA,yahoo chart 1mo,Yahoo Finance,1
+2026-12-07 22:42,AI.PA,yahoo chart 1mo,Yahoo Finance,1
+2026-12-07 22:42,UCG.MI,yahoo chart 1mo,Yahoo Finance,1
+2026-12-07 22:42,ADYEN.AS,yahoo chart 1mo,Yahoo Finance,1
+2026-12-07 22:42,EUNL.DE,yahoo chart 1mo,Yahoo Finance,1
+2026-12-07 22:42,SXR8.DE,yahoo chart 1mo,Yahoo Finance,1
+2026-12-07 22:42,QDVH.DE,yahoo chart 1mo,Yahoo Finance,1
+2026-12-07 22:49,ULTA,yahoo chart 5d,Yahoo Finance,1
+2026-12-07 22:49,SPY,TIME_SERIES_DAILY,Alpha Vantage,2
+2026-12-07 22:49,ULTA,TIME_SERIES_DAILY,Alpha Vantage,2
+2026-12-07 22:49,S,TIME_SERIES_DAILY,Alpha Vantage,2
+2026-12-07 22:49,LLY,TIME_SERIES_DAILY,Alpha Vantage,2

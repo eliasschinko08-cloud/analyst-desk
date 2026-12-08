@@ -1,6 +1,6 @@
 # Analyst-Desk – Auswertung
 
-Stand: 08.12.2026 10:58
+Stand: 08.12.2026 13:51
 
 - ideen: 2
 - abgeschlossen: 0
@@ -27,9 +27,9 @@ Stand: 08.12.2026 10:58
 
 ## Schattenbuch (verworfene Kandidaten – zeigt, ob die Auswahl Wert hat)
 
-- ideen: 3
+- ideen: 4
 - abgeschlossen: 0
-- offen: 3
+- offen: 4
 - ohne_kurse: 0
 
 | id           | ticker   | markt   | category   |   conviction | status   | entry   | exit   | reason   |   net |   spy |   excess |   cost |
@@ -37,17 +37,23 @@ Stand: 08.12.2026 10:58
 | X-20261207-1 | LLY      | US      | other      |            1 | open     |         |        |          |   nan |   nan |      nan |  0.004 |
 | X-20261207-2 | HOOD     | US      | flow       |            1 | open     |         |        |          |   nan |   nan |      nan |  0.004 |
 | X-20261207-3 | ABBV     | US      | other      |            1 | open     |         |        |          |   nan |   nan |      nan |  0.004 |
+| X-20261208-1 | TGT      | US      | other      |            1 | open     |         |        |          |   nan |   nan |      nan |  0.004 |
 
 
 ## Radar-Protokoll (Quant-Vorauswahl ohne Analysten – zählt nicht für die Annahme-Regel)
 
-- ideen: 2
+- ideen: 7
 - abgeschlossen: 0
-- offen: 2
+- offen: 7
 - ohne_kurse: 0
 
 | id           | ticker   | markt   | category   |   conviction | status   | entry      | exit   | reason   |   net |   spy |   excess |   cost |
 |:-------------|:---------|:--------|:-----------|-------------:|:---------|:-----------|:-------|:---------|------:|------:|---------:|-------:|
 | R-20261206-1 | S        | US      | other      |            1 | open     | 2026-12-07 |        |          |   nan |   nan |      nan |  0.004 |
 | R-20261206-2 | ULTA     | US      | other      |            1 | open     | 2026-12-07 |        |          |   nan |   nan |      nan |  0.004 |
+| R-20261208-1 | LLY      | US      | other      |            1 | open     |            |        |          |   nan |   nan |      nan |  0.004 |
+| R-20261208-2 | ABBV     | US      | other      |            1 | open     |            |        |          |   nan |   nan |      nan |  0.004 |
+| R-20261208-3 | TGT      | US      | other      |            1 | open     |            |        |          |   nan |   nan |      nan |  0.004 |
+| R-20261208-4 | DIS      | US      | other      |            1 | open     |            |        |          |   nan |   nan |      nan |  0.004 |
+| R-20261208-5 | SPOT     | US      | other      |            1 | open     |            |        |          |   nan |   nan |      nan |  0.004 |
 

@@ -1,4 +1,5 @@
 # HANDOFF
+> **08.12.2026 – Terminal-Richtung (Nutzer):** Befehlszeile in der App (Suchfeld: TOP, ECO, WEI, Ticker, „?“). Ausbauplan „Terminal-Richtung“ in FIRMA §5 – **Aufbau arbeitet ihn ab 08.12. von oben ab** (nach den Punkten der Arbeitsliste 08.12.).
 > **ARBEITSLISTE Di 08.12.2026 (geschrieben 07.12. abends; jeder Lauf hakt seinen Teil im Journal ab)**
 > *Aufbau 10:47:* (1) Ab heute laufen die geplanten Aufgaben über die Läufer-Sitzung – erste Zeile in `desk/laeufe.csv` prüfen
 > (App → Daten → „Läufe“). (2) B6 (GPR-Spitze) als Schattenbuch-Vorwärtstest vorbereiten: Prüfschritt in `desk_daily`, der die

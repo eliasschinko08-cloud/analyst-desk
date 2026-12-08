@@ -52,7 +52,8 @@ nav a.n2[aria-current=page]{color:var(--bg)}
 .qres{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:20;max-height:60vh;overflow:auto;padding:4px;box-shadow:0 8px 24px rgb(0 0 0/.15)}
 .qres a{display:flex;gap:10px;align-items:baseline;padding:8px 10px;border-radius:4px;text-decoration:none}
 .qres a[aria-selected=true],.qres a:hover{background:var(--bg)}
-.qres .s{margin-inline-start:auto;font-size:12px;color:var(--mut)}
+.qres .s{margin-inline-start:auto;font-size:12px;color:var(--mut);flex:none}
+.qres a b{min-width:4.2em;flex:none}
 a.stand{text-decoration:none;flex:1 1 300px;text-align:right;font-size:12px;line-height:1.5}
 a.stand:hover{color:var(--ink)}
 .stand .src{white-space:nowrap}
@@ -63,7 +64,7 @@ a.tk:hover{border-bottom-color:var(--ink)}
 </style>
 <header class="top"><div class="wrap">
   <div class="bar"><a class="brand" href="#heute" style="text-decoration:none"><i id="dot"></i>Analyst-Desk</a>
-    <div class="srch"><input id="q" type="search" placeholder="Wert suchen … ( / )" aria-label="Wertpapier suchen (Ticker oder Name)" autocomplete="off"><div id="qres" class="qres pan" role="listbox" hidden></div></div>
+    <div class="srch"><input id="q" type="search" placeholder="Wert oder Befehl … ( / , ? = Hilfe)" aria-label="Wertpapier suchen (Ticker oder Name)" autocomplete="off"><div id="qres" class="qres pan" role="listbox" hidden></div></div>
     <a class="stand" id="stand" href="#daten" title="Datenstand je Quelle – Details unter Daten">Lade Daten …</a><button class="btn ghost" id="inst" hidden>Als App installieren</button></div>
   <div class="navrow"><nav id="nav">
     <a href="#heute">Heute</a><a href="#empfehlungen">Empfehlungen</a><a href="#ideen">Ideen</a><a href="#papier">Papierdepot</a><a href="#depot">Mein Depot</a><a href="#watchlist">Watchlist</a><a href="#instrumente">Instrumente</a><a href="#makro">Markt &amp; Makro</a><a href="#meldungen">Meldungen</a><a href="#kalender">Kalender</a>
@@ -773,15 +774,25 @@ function linkify(root){
   root.querySelectorAll('td b, .lad .t b, .lad b, .tw td strong').forEach(b=>{const t=b.textContent.trim();
     if(TK.has(t)&&!b.closest('a')){const a=document.createElement('a');a.className='tk';a.href='#wert/'+encodeURIComponent(t);a.title=t+' – alle Daten zum Wert';b.replaceWith(a);a.appendChild(b)}});
 }
+/* Befehlszeile im Stil eines Terminals: Kürzel + Enter (z. B. TOP, ECO, WEI, ULTA). „?“ zeigt alle Befehle. */
+const CMD={TOP:{v:'meldungen',t:'Meldungen – SEC, Pressemitteilungen, Insider'},ECO:{v:'kalender',t:'Termine – Zahlen, Fed, CPI'},WEI:{v:'makro',t:'Markt & Makro – Indizes, Zinsen, Geopolitik'},
+  IDEE:{v:'ideen',t:'Desk-Ideen und Schattenbuch'},EMP:{v:'empfehlungen',t:'Empfehlungen und Radar'},PORT:{v:'papier',t:'Papierdepot (simuliert)'},DEPOT:{v:'depot',t:'Mein Depot'},
+  WL:{v:'watchlist',t:'Watchlist inkl. Bitcoin-Bedingungen'},RES:{v:'research',t:'Research und neue Studien'},BT:{v:'tests',t:'Strategietests (Backtest-Labor)'},
+  AKT:{v:'akten',t:'Coverage-Akten'},ANA:{v:'analysen',t:'Journale und Analysen'},DQ:{v:'daten',t:'Daten, Quellen, Läufe'},REG:{v:'team',t:'Regeln und Team'},HOME:{v:'heute',t:'Heute'},
+  N:{v:'meldungen',t:'Meldungen',alias:1},NEWS:{v:'meldungen',t:'Meldungen',alias:1},KAL:{v:'kalender',t:'Termine',alias:1},MAKRO:{v:'makro',t:'Markt & Makro',alias:1},BTC:{v:'watchlist',t:'Bitcoin auf der Watchlist',alias:1},RADAR:{v:'empfehlungen',t:'Radar',alias:1}};
 /* Suche: Ticker oder Name, Pfeiltasten + Enter, „/“ fokussiert */
 function search(){
   const inp=$('#q'),box=$('#qres');let hits=[],sel=0;
   const U=(D.universe||[]).filter(u=>u.status!=='inaktiv');
-  const show=()=>{box.hidden=!hits.length;box.innerHTML=hits.map((u,i)=>'<a role="option" href="#wert/'+encodeURIComponent(u.ticker)+'" aria-selected="'+(i===sel)+'"><b>'+esc(u.ticker)+'</b><span>'+esc(u.name)+'</span><span class="s">'+esc(u.sector||'')+' · '+esc(u.markt||'')+'</span></a>').join('')};
-  inp.oninput=()=>{const v=inp.value.trim().toLowerCase();sel=0;
-    hits=!v?[]:U.map(u=>[u,u.ticker.toLowerCase()===v?0:u.ticker.toLowerCase().startsWith(v)?1:String(u.name).toLowerCase().startsWith(v)?2:(u.ticker+' '+u.name).toLowerCase().includes(v)?3:9]).filter(x=>x[1]<9).sort((a,b)=>a[1]-b[1]).slice(0,8).map(x=>x[0]);show()};
+  const go=h=>h.cmd?h.v:'wert/'+h.ticker;
+  const show=()=>{box.hidden=!hits.length;box.innerHTML=hits.map((u,i)=>u.cmd?'<a role="option" href="#'+esc(u.v)+'" aria-selected="'+(i===sel)+'"><b class="num">'+esc(u.cmd)+'</b><span>'+esc(u.t)+'</span><span class="s">Befehl · Enter</span></a>':'<a role="option" href="#wert/'+encodeURIComponent(u.ticker)+'" aria-selected="'+(i===sel)+'"><b>'+esc(u.ticker)+'</b><span>'+esc(u.name)+'</span><span class="s">'+esc(u.sector||'')+' · '+esc(u.markt||'')+'</span></a>').join('')};
+  inp.oninput=()=>{const raw=inp.value.trim(),v=raw.split(/\s+/)[0].toLowerCase(),c=CMD[raw.toUpperCase()]||(raw.includes(' ')?null:CMD[v.toUpperCase()]);sel=0;
+    const th=!v?[]:U.map(u=>[u,u.ticker.toLowerCase()===v?0:u.ticker.toLowerCase().startsWith(v)?1:String(u.name).toLowerCase().startsWith(v)?2:(u.ticker+' '+u.name).toLowerCase().includes(v)?3:9]).filter(x=>x[1]<9).sort((a,b)=>a[1]-b[1]).slice(0,8).map(x=>x[0]);
+    const exact=th[0]&&th[0].ticker.toLowerCase()===v;
+    hits=(c&&!exact?[{cmd:raw.toUpperCase(),...c}]:[]).concat(th).slice(0,8);
+    if(raw==='?'||raw.toUpperCase()==='HELP')hits=Object.entries(CMD).filter(([k,x])=>!x.alias).map(([k,x])=>({cmd:k,...x}));show()};
   inp.onkeydown=e=>{if(e.key==='ArrowDown'){sel=Math.min(sel+1,hits.length-1);show();e.preventDefault()}else if(e.key==='ArrowUp'){sel=Math.max(sel-1,0);show();e.preventDefault()}
-    else if(e.key==='Enter'&&hits[sel]){location.hash='wert/'+hits[sel].ticker;inp.value='';hits=[];show();inp.blur()}else if(e.key==='Escape'){inp.value='';hits=[];show();inp.blur()}};
+    else if(e.key==='Enter'&&hits[sel]){location.hash=go(hits[sel]);inp.value='';hits=[];show();inp.blur()}else if(e.key==='Escape'){inp.value='';hits=[];show();inp.blur()}};
   box.onclick=()=>{inp.value='';hits=[];show()};
   inp.onblur=()=>setTimeout(()=>{box.hidden=true},150);
   document.addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();inp.focus()}});

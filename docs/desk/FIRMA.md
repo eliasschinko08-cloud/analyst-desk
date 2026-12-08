@@ -83,6 +83,29 @@ datiert und vorwärts, nichts was Geld kostet, keine Trades/Konten. Jede Umsetzu
 - [x] **Desk-Cockpit** als Web-App (06.12., siehe 2b); Ausbau 06.12. abends: Mein Depot (Datenbank), Mini-Charts, Ampel-Verlauf
 - [x] Web-App 06.12.: Performance-Chart (Ideen kumuliert gegen SPY und Schattenbuch), Suche in Akten, „Desk-Idee gegen deinen Trade“
 - [ ] Web-App nächste Stufe: Watchlist als Karten mit Ablaufdatum/Bedingungs-Fortschritt, Bitcoin-Bedingungen als Ampel-Checkliste, Kalender als Zeitleiste, Monatsbilanz-Ansicht
+- [ ] **Terminal-Richtung (Nutzer 08.12.2026: „der Desk soll perfekt werden, ähnlich wie ein Bloomberg-Terminal – in diese
+      Richtung“).** Nur freie, erlaubte Quellen; kein Nachbau fremder Marken/Oberflächen, nur die Arbeitsweise. Reihenfolge
+      (jeder Punkt einzeln fertig, getestet, in der App):
+  - [x] Befehlszeile: Kürzel + Enter (TOP, ECO, WEI, IDEE, EMP, PORT, WL, RES, BT, AKT, DQ, Ticker; „?“ = Hilfe) (08.12.)
+  - [ ] Wert-Ansicht als Wertpapier-Seite mit Unterseiten per Befehl (`ULTA DES` Beschreibung/Kennzahlen, `ULTA GP` Chart mit
+        Zeitraum-Wahl und Vergleich gegen SPY/Sektor, `ULTA CN` Meldungen, `ULTA FA` Quartalszahlen-Tabelle aus SEC XBRL,
+        `ULTA HDS` 13F/Insider, `ULTA ERN` Zahlenhistorie + Kursreaktion je Quartal).
+  - [ ] Markt-Übersicht auf einen Blick („Monitor“): Indizes, Sektoren-ETFs, Zinsen (FRED), Dollar, Öl/Gold, Bitcoin – Tages-,
+        Wochen-, Monatsveränderung als Farbtabelle (Heatmap), Stand und Quelle je Zeile.
+  - [ ] Neue Börsengänge im Universum aufnehmen, sobald ≥ 20 Handelstage vorliegen (Lehre 08.12.: ANT/Anthropic seit 19.11.
+        notiert, war nicht im Universum); wöchentlich SEC `company_tickers.json` gegen das Universum abgleichen und große
+        Neuzugänge (S-1/424B4) auf die Watchlist.
+  - [ ] Nachrichten-Leiste: neueste Meldungen aller Quellen als laufende Liste mit Zeitstempel und Ticker-Link (SEC 8-K/Form 4,
+        Fed/EZB, GDELT-Schlagzeilen); Filter je Wert/Sektor.
+  - [ ] Screener mit Befehl `EQS`-ähnlich, aber eigener Name `FILTER`: Universum nach Kennzahlen filtern (Radar-Score, RS, Abstand
+        zum Hoch, KGV/Umsatzwachstum aus XBRL, Leerverkaufsanteil, Insider), Ergebnis als sortierbare Tabelle.
+  - [ ] Wirtschaftskalender mit Erwartung/Ist (BLS/BEA/Fed-Termine, FRED-Werte nach Veröffentlichung) und Marktreaktion.
+  - [ ] Korrelation/Risiko je Depot: Beta, Klumpenrisiko nach Sektor, Szenario „SPY −5 %“ für Papier- und eigenes Depot.
+  - [ ] Tastatur zuerst: Tastenkürzel für alle Ansichten, dichte Darstellung (Kompakt-Modus), dunkles Farbschema als Option.
+  - [ ] Alarme (nur Hinweise, keine Orders): Watchlist-Bedingung erfüllt, Stop/Ziel einer Idee erreicht, neue 8-K zu offenem Wert
+        → Zeile in „Neu seit gestern“ und in der Push-Nachricht der Läufe.
+      Grenze ehrlich: keine Echtzeitkurse (frei nur Tagesdaten/verzögert), keine Analystenschätzungen in der Breite, keine
+      Chat-/Handelsfunktionen. Jede Zahl bleibt mit Quelle und Stand.
 - [ ] ~~Desk-Cockpit~~ als Artifact (05.12.: zurückgestellt, bis erste Kurse in data/desk/prices/ liegen – ohne Kurse zeigt es nur
       leere Felder; Reihenfolge begründet geändert, Coverage/Kalender zuerst) (Dashboard-Typ, kostenlos, auf dem Handy nutzbar): Markt-Ampel, offene Ideen mit Stop/Ziel,
       Performance gegen SPY/Placebo, letzte Journale – von Tages-/Abendsitzung nach jedem Lauf neu veröffentlicht.

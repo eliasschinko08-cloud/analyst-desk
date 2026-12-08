@@ -29,3 +29,24 @@ def test_spy_check_splits_top_decile(tmp_path):
     sp = tmp_path / "SPY.csv.gz"; spy.to_csv(sp, index=False, compression="gzip")
     c = G.spy_check(tmp_path / "gpr_daily.csv", sp, years=20)
     assert c and c["hoch_n"] > 0 and c["hoch_rendite"] > 0 and c["rest_rendite"] > 0
+
+
+def test_b6_status_kreuzung(tmp_path):
+    import numpy as np
+    import pandas as pd
+    from tools import desk_geo
+    n = 1400
+    d = pd.bdate_range("2021-01-01", periods=n)
+    rng = np.random.default_rng(1)
+    ma7 = 100 + rng.normal(0, 5, n)
+    ma7[-3:] = 300                       # Spitze vor 3 Tagen → frische Kreuzung
+    p = tmp_path / "gpr_daily.csv"
+    pd.DataFrame({"datum": d.strftime("%Y-%m-%d"), "gpr_ma7": ma7}).to_csv(p, index=False)
+    b = desk_geo.b6_status(p)
+    assert b["signal"] is True and b["ueber_schwelle"] is True
+    assert b["letzte_kreuzung"] == d[-3].date().isoformat()
+    assert b["einstieg_ab"] == (d[-3] + pd.offsets.BDay(6)).date().isoformat()
+    ma7[-3:] = 90                        # keine Spitze → kein frisches Signal
+    pd.DataFrame({"datum": d.strftime("%Y-%m-%d"), "gpr_ma7": ma7}).to_csv(p, index=False)
+    b = desk_geo.b6_status(p)
+    assert b["signal"] is False and b["ueber_schwelle"] is False

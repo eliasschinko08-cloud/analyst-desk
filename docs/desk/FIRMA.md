@@ -92,6 +92,12 @@ datiert und vorwärts, nichts was Geld kostet, keine Trades/Konten. Jede Umsetzu
 - [x] **Desk-Cockpit** als Web-App (06.12., siehe 2b); Ausbau 06.12. abends: Mein Depot (Datenbank), Mini-Charts, Ampel-Verlauf
 - [x] Web-App 06.12.: Performance-Chart (Ideen kumuliert gegen SPY und Schattenbuch), Suche in Akten, „Desk-Idee gegen deinen Trade“
 - [ ] Web-App nächste Stufe: Watchlist als Karten mit Ablaufdatum/Bedingungs-Fortschritt, Bitcoin-Bedingungen als Ampel-Checkliste, Kalender als Zeitleiste, Monatsbilanz-Ansicht
+- [x] **Arbeitsliste 08.12.2026 (Aufbau):** (1) Läufe-Protokoll geprüft – erster Läufer-Eintrag 07.12. 21:41 (Abendanalyse,
+      19 ok / 1 Fehler: `xlrd` fehlte, nachinstalliert). (2) *B6-Prüfung* `desk_geo.b6_status` + Schritt im Tageslauf + Test
+      (Stand 07.12.: 7-T-Mittel 131,2 < Schwelle 185,6, letzte Kreuzung 24.07.2026 → kein Signal). (3) *Europa über SEC 6-K*:
+      `desk_sources.fetch_earnings_6k` (SAP 16, FME 6, Qiagen 19 Ergebnis-Meldungen; SAP-Datum aus dem Text, da die 6-K bis
+      zu 5 Tage später kommt) → Terminschätzung SAP ≈ 29.01.2027, FME ≈ 23.02.2027, Qiagen ≈ 05.02.2027 (nur Sperre, KONZEPT-
+      Nachtrag 08.12.). (4) Akten LULU, ADBE, AVGO, COST mit „Vorschau 08.12.“ (Kurs, Konsens [S], Prüfpunkte).
 - [ ] **Terminal-Richtung (Nutzer 08.12.2026: „der Desk soll perfekt werden, ähnlich wie ein Bloomberg-Terminal – in diese
       Richtung“).** Nur freie, erlaubte Quellen; kein Nachbau fremder Marken/Oberflächen, nur die Arbeitsweise. Reihenfolge
       (jeder Punkt einzeln fertig, getestet, in der App):

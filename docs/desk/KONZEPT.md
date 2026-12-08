@@ -165,3 +165,12 @@ Forschung, Leerverkäufe, Institutionen, Telefonkonferenzen). Alle Quellen sind 
 - **Auswertung nach Herkunft:** Das Papierdepot zeigt Treffer und Ø netto getrennt für übernommene Desk-Ideen und
   Radar-Ideen (feste Regel). Ein Urteil gibt es weiterhin erst nach 40 abgeschlossenen Trades je Buch.
 
+
+## Nachtrag 08.12.2026 – Europa-Zahlentermine über SEC 6-K, B6-Prüfung (ändert keine Annahme-Regel, keine Auswahlregel)
+- **Datenquelle Zahlentermine:** Für SAP, Fresenius Medical Care und Qiagen liest der Tageslauf ab jetzt die Ergebnis-Mitteilungen
+  aus SEC 6-K (`desk_sources.fetch_earnings_6k`, frei, ohne Konto). Bei SAP gilt das im Text genannte Veröffentlichungsdatum,
+  nicht das spätere SEC-Datum. Die Schätzung des nächsten Termins (`next_earnings_estimate`) nutzt diese Daten **nur als
+  zusätzliche Sperre**. Ein Nicht-US-Wert bleibt im Radar gesperrt, bis ein bestätigter Termin in `desk/kalender.md` steht
+  (Regel vom 06.12. unverändert). Gilt für Radar-Einträge und Tagesideen ab diesem Commit.
+- **B6 (GPR-Spitze):** Der Tageslauf prüft täglich die vorab registrierte Kreuzung (`desk_geo.b6_status`). Ein Signal führt nur
+  zu einem Schatteneintrag auf SPY (desk/README.md), nie zu einer Desk-Idee.

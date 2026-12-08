@@ -2,3 +2,5 @@ start_utc,ende_utc,art,modus,schritte_ok,schritte_fehler,fehler
 2026-12-07T21:41:45Z,2026-12-07T21:49:00Z,Abendanalyse,online,19,1,Geopolitik-Index GPR (Caldara/Iacoviello): `Import xlrd` failed. Install xlrd >= 2.0.1 for xls Excel support Use pip or conda to install the xlrd package.
 2026-12-07T21:49:59Z,2026-12-07T21:50:06Z,Abendanalyse,offline,8,0,
 2026-12-07T21:51:31Z,2026-12-07T21:51:38Z,Abendanalyse,offline,8,0,
+2026-12-08T09:47:53Z,2026-12-08T09:57:43Z,Aufbau,online,20,0,
+2026-12-08T09:58:43Z,2026-12-08T09:58:50Z,Aufbau,offline,8,0,

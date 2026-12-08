@@ -1,6 +1,6 @@
 # Vertiefte Auswertung (Verlauf, Zerlegung, statistische Sicherheit, Marktlage)
 
-Stand: 07.12.2026 22:51 · Ergänzt `docs/desk/auswertung.md`; die Annahme-Regel bleibt allein maßgeblich.
+Stand: 08.12.2026 10:58 · Ergänzt `docs/desk/auswertung.md`; die Annahme-Regel bleibt allein maßgeblich.
 
 ## Desk-Ideen
 
@@ -22,5 +22,5 @@ Stand: 07.12.2026 22:51 · Ergänzt `docs/desk/auswertung.md`; die Annahme-Regel
 
 ## Merkmals-Labor (Schnappschüsse → Überrendite 20 Handelstage)
 
-2 Schnappschuss-Tage gespeichert, noch keiner reif (braucht 20 Handelstage Zukunft und Kurse für ≥ 8 Ticker). Erste Auswertung frühestens Anfang Januar 2027.
+3 Schnappschuss-Tage gespeichert, noch keiner reif (braucht 20 Handelstage Zukunft und Kurse für ≥ 8 Ticker). Erste Auswertung frühestens Anfang Januar 2027.
 

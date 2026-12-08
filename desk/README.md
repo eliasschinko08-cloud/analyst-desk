@@ -89,3 +89,7 @@ Seit 07.12.2026: Kandidaten stehen in `data/desk/arxiv_gesehen.csv` (App → Res
 
 ## Alpha-Vantage-Budget
 Gratis-Kontingent: höchstens ~20 Abfragen je Sitzung, nacheinander; Kurse nur für offene/neue Ideen und SPY.
+- **B6-Prüfung (seit 08.12.2026):** Der Tageslauf meldet „B6-Prüfung (GPR-Spitze)“ (`desk_geo.b6_status`). Steht dort
+  `signal: True`, trägt die Tagesanalyse **einen** Schatteneintrag `X-…` auf SPY ein (Kategorie macro, Einstieg Eröffnung am
+  angegebenen `einstieg_ab`-Tag bzw. danach, 20 Handelstage, Stop/Ziel aus dem Radar-Vorschlag für SPY). Nur Schattenbuch,
+  keine Desk-Idee, keine Regel (PREREG-Nachtrag 07.12.2026, `docs/desk/backtests.md`).

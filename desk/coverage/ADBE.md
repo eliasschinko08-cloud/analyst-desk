@@ -1,4 +1,4 @@
-# ADBE – Adobe (Technologie · Anwendungssoftware/Kreativ & Marketing) · zuletzt aktualisiert: 2026-12-06
+# ADBE – Adobe (Technologie · Anwendungssoftware/Kreativ & Marketing) · zuletzt aktualisiert: 2026-12-08
 
 ## These (Arbeitsthese)
 Operativ intakt (Q3 +13 % Umsatz, non-GAAP-op. Marge ≈ 44 %, FY-Ziele dreimal angehoben), aber Aktie ≈ −24 % seit Anfang September und ≈ 8,0× Konsens-EPS GJ27
@@ -36,3 +36,12 @@ Invalidierung der Unterbewertungs-These: GJ27-Ziele unter Konsens oder RPO-Wachs
 
 ## Desk-Historie
 keine
+
+## Vorschau 08.12.2026 (Aufbau, Zahlen Mi 09.12. nach US-Schluss)
+- Kurs 07.12.: 214,91 $ (−1,7 %), unter 50T (239,1 $) und 200T (244,5 $), −41 % vom 52-W-Hoch 362,7 $ (Yahoo-Kurse, eigene Rechnung).
+- Eigene Q4-Prognose (Sept. 2026): Umsatz 6,80–6,85 Mrd. $, EPS non-GAAP 6,30–6,35 $; GJ26 angehoben auf 26,576–26,626 Mrd. $ / EPS 24,45–24,50 $
+  (laut Suchauszügen, u. a. [Constellation Research](https://www.constellationr.com/blog-news/insights/adobe-ups-outlook-fiscal-2026), [S]; Primärquelle
+  8-K Q3 vor der Analyse lesen). Whisper-EPS 6,36 $ ([Earnings Whispers](https://www.earningswhispers.com/article/ADBE/23367), [S]); Konsensangaben
+  widersprüchlich (6,09–6,3x $) → nicht verwendet.
+- Neuer CEO Chakravarthy seit 01.12.; erster GJ27-Ausblick ist der eigentliche Katalysator. Am selben Tag FOMC-Entscheid (14:00 ET) → Reaktion
+  vermischt sich mit dem Zinsentscheid.

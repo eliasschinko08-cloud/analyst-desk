@@ -113,6 +113,32 @@ def spy_check(gpr_path: Path = GEO / "gpr_daily.csv", spy_path: Path = ROOT / "d
             "hinweis": "überlappende 20-Tage-Fenster, beschreibend; keine Regel"}
 
 
+def b6_status(gpr_path: Path = GEO / "gpr_daily.csv", q: float = 0.9, win: int = 2520, lag_bd: int = 6,
+              frisch_tage: int = 10) -> dict | None:
+    """B6-Vorwärtstest (PREREG-Nachtrag 07.12.2026, gleiche Rechnung wie desk_backtest.gpr_signals): Kreuzt das
+    GPR-7-Tage-Mittel das 90-%-Quantil der vorangehenden `win` Tage nach oben? Meldet die letzte Kreuzung und den
+    Einstieg (t + `lag_bd` Handelstage). `signal` = Kreuzung in den letzten `frisch_tage` Kalendertagen des Datenstands →
+    die Tagesanalyse trägt einen Schatteneintrag „B6“ auf SPY ein. Nur Messung, keine Regel."""
+    if not gpr_path.exists():
+        return None
+    g = pd.read_csv(gpr_path, parse_dates=["datum"]).set_index("datum")["gpr_ma7"].dropna()
+    if len(g) < win // 2 + 2:
+        return None
+    thr = g.shift(1).rolling(win, min_periods=win // 2).quantile(q)
+    cross = ((g >= thr) & (g.shift(1) < thr.shift(1))).fillna(False)
+    kreuz = g.index[cross.to_numpy()]
+    stand = g.index[-1]
+    letzte = kreuz[-1] if len(kreuz) else None
+    signal = bool(letzte is not None and (stand - letzte).days <= frisch_tage)
+    return {"stand": stand.date().isoformat(), "ma7": round(float(g.iloc[-1]), 1),
+            "schwelle": round(float(thr.iloc[-1]), 1) if pd.notna(thr.iloc[-1]) else None,
+            "ueber_schwelle": bool(pd.notna(thr.iloc[-1]) and g.iloc[-1] >= thr.iloc[-1]),
+            "letzte_kreuzung": letzte.date().isoformat() if letzte is not None else None,
+            "einstieg_ab": (letzte + pd.offsets.BDay(lag_bd)).date().isoformat() if letzte is not None else None,
+            "signal": signal,
+            "hinweis": "B6 nur Schattenbuch-Vorwärtstest (PREREG 07.12.2026); SPY, Einstieg Eröffnung t+6 HT, 20 HT halten"}
+
+
 def overview(base: Path = GEO) -> dict:
     out: dict = {}
     p = base / "gpr_daily.csv"
@@ -148,6 +174,9 @@ def overview(base: Path = GEO) -> dict:
     c = spy_check()
     if c:
         out["spy_check"] = c
+    b6 = b6_status(base / "gpr_daily.csv")
+    if b6:
+        out["b6"] = b6
     return out
 
 

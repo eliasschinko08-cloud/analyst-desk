@@ -756,6 +756,12 @@ DOCU,2026-03-17T20:07:27Z,8-K,"2.02,9.01",https://www.sec.gov/Archives/edgar/dat
 DOCU,2026-06-04T20:07:25Z,8-K,"2.02,9.01",https://www.sec.gov/Archives/edgar/data/1261333/000126133326000072/docu-20260604.htm
 DOCU,2026-09-03T20:09:53Z,8-K,"2.02,9.01",https://www.sec.gov/Archives/edgar/data/1261333/000126133326000088/docu-20260903.htm
 DOCU,2026-12-03T21:06:45Z,8-K,"2.02,9.01",https://www.sec.gov/Archives/edgar/data/1261333/000126133326000108/docu-20261203.htm
+FME.DE,2025-08-05T10:00:31Z,6-K,6-K Ergebnis (veröffentlicht 2025-08-05),https://www.sec.gov/Archives/edgar/data/1333141/000110465925073820/tm2518667d2_6k.htm
+FME.DE,2025-11-04T11:00:55Z,6-K,6-K Ergebnis (veröffentlicht 2025-11-04),https://www.sec.gov/Archives/edgar/data/1333141/000110465925105811/tm2528516d2_6k.htm
+FME.DE,2026-02-24T11:00:36Z,6-K,6-K Ergebnis (veröffentlicht 2026-02-24),https://www.sec.gov/Archives/edgar/data/1333141/000110465926018761/tm261139d5_6k.htm
+FME.DE,2026-05-05T10:01:34Z,6-K,6-K Ergebnis (veröffentlicht 2026-05-05),https://www.sec.gov/Archives/edgar/data/1333141/000110465926055140/tm2613503d1_6k.htm
+FME.DE,2026-08-03T18:28:18Z,6-K,6-K Ergebnis (veröffentlicht 2026-08-03),https://www.sec.gov/Archives/edgar/data/1333141/000110465926089726/tm2620437d2_6k.htm
+FME.DE,2026-11-03T13:04:43Z,6-K,6-K Ergebnis (veröffentlicht 2026-11-03),https://www.sec.gov/Archives/edgar/data/1333141/000110465926121625/tm2628784d1_6k.htm
 GE,2019-01-31T12:42:10Z,8-K,"2.02,9.01",https://www.sec.gov/Archives/edgar/data/40545/000004054519000006/ge4q20188-k.htm
 GE,2019-03-14T11:36:27Z,8-K,"2.02,9.01",https://www.sec.gov/Archives/edgar/data/40545/000004054519000019/a8-kx31419.htm
 GE,2019-04-30T10:39:39Z,8-K,"2.02,9.01",https://www.sec.gov/Archives/edgar/data/40545/000004054519000026/ge1q20198-k.htm
@@ -1620,6 +1626,25 @@ QCOM,2026-02-04T21:00:59Z,8-K,"2.02,9.01",https://www.sec.gov/Archives/edgar/dat
 QCOM,2026-04-29T20:02:20Z,8-K,"2.02,9.01",https://www.sec.gov/Archives/edgar/data/804328/000080432826000060/qcom-20260429.htm
 QCOM,2026-07-29T20:01:35Z,8-K,"2.02,9.01",https://www.sec.gov/Archives/edgar/data/804328/000080432826000085/qcom-20260729.htm
 QCOM,2026-11-04T21:03:36Z,8-K,"2.02,9.01",https://www.sec.gov/Archives/edgar/data/804328/000080432826000127/qcom-20261104.htm
+QIA.DE,2024-08-02T01:24:48Z,6-K,6-K Ergebnis,https://www.sec.gov/Archives/edgar/data/1015820/000101582024000074/a2024q2form6-k.htm
+QIA.DE,2024-11-07T23:20:56Z,6-K,6-K Ergebnis,https://www.sec.gov/Archives/edgar/data/1015820/000101582024000093/a2024q3prform6-k.htm
+QIA.DE,2024-11-07T23:28:25Z,6-K,6-K Ergebnis,https://www.sec.gov/Archives/edgar/data/1015820/000101582024000095/a2024q3form6-k.htm
+QIA.DE,2025-02-06T23:35:23Z,6-K,6-K Ergebnis,https://www.sec.gov/Archives/edgar/data/1015820/000101582025000015/a2024q4prform6-k.htm
+QIA.DE,2025-04-08T23:15:09Z,6-K,6-K Ergebnis,https://www.sec.gov/Archives/edgar/data/1015820/000101582025000030/a04062025q1adhoc6-k.htm
+QIA.DE,2025-05-08T22:07:40Z,6-K,6-K Ergebnis,https://www.sec.gov/Archives/edgar/data/1015820/000101582025000034/a2025q1prform6-k.htm
+QIA.DE,2025-05-12T22:59:35Z,6-K,6-K Ergebnis,https://www.sec.gov/Archives/edgar/data/1015820/000101582025000037/a2025q1form6-k.htm
+QIA.DE,2025-08-07T01:50:23Z,6-K,6-K Ergebnis,https://www.sec.gov/Archives/edgar/data/1015820/000101582025000049/a2025q2prform6-k.htm
+QIA.DE,2025-08-21T21:20:49Z,6-K,6-K Ergebnis,https://www.sec.gov/Archives/edgar/data/1015820/000101582025000057/a2025q2form6-k.htm
+QIA.DE,2025-11-06T01:39:17Z,6-K,6-K Ergebnis,https://www.sec.gov/Archives/edgar/data/1015820/000101582025000072/a2025q3prform6-k.htm
+QIA.DE,2025-11-06T01:59:24Z,6-K,6-K Ergebnis,https://www.sec.gov/Archives/edgar/data/1015820/000101582025000074/a2025q3form6-k.htm
+QIA.DE,2026-02-06T02:18:59Z,6-K,6-K Ergebnis,https://www.sec.gov/Archives/edgar/data/1015820/000101582026000003/a2025q4prform6-k.htm
+QIA.DE,2026-04-30T22:34:40Z,6-K,6-K Ergebnis,https://www.sec.gov/Archives/edgar/data/1015820/000101582026000024/a04272026q1preliminaryresu.htm
+QIA.DE,2026-05-07T23:51:27Z,6-K,6-K Ergebnis,https://www.sec.gov/Archives/edgar/data/1015820/000101582026000029/a2026q1prform6-k.htm
+QIA.DE,2026-05-08T00:04:45Z,6-K,6-K Ergebnis,https://www.sec.gov/Archives/edgar/data/1015820/000101582026000031/a2026q1form6-k.htm
+QIA.DE,2026-08-06T21:51:49Z,6-K,6-K Ergebnis,https://www.sec.gov/Archives/edgar/data/1015820/000101582026000049/a2026q2prform6-k.htm
+QIA.DE,2026-08-06T22:37:56Z,6-K,6-K Ergebnis,https://www.sec.gov/Archives/edgar/data/1015820/000101582026000053/a2026q2form6-k.htm
+QIA.DE,2026-11-05T22:53:32Z,6-K,6-K Ergebnis,https://www.sec.gov/Archives/edgar/data/1015820/000101582026000061/a2026q3prform6-k.htm
+QIA.DE,2026-11-05T23:02:28Z,6-K,6-K Ergebnis,https://www.sec.gov/Archives/edgar/data/1015820/000101582026000063/a2026q3form6-k.htm
 S,2021-09-08T20:05:44Z,8-K,"2.02,7.01,9.01",https://www.sec.gov/Archives/edgar/data/1583708/000158370821000012/s-20210908.htm
 S,2021-12-07T21:37:10Z,8-K,"2.02,7.01,8.01,9.01",https://www.sec.gov/Archives/edgar/data/1583708/000158370821000018/s-20211207.htm
 S,2022-03-15T20:11:29Z,8-K,"2.02,7.01,9.01",https://www.sec.gov/Archives/edgar/data/1583708/000158370822000007/s-20220315.htm
@@ -1642,6 +1667,22 @@ S,2026-03-12T20:20:47Z,8-K,"2.02,7.01,9.01",https://www.sec.gov/Archives/edgar/d
 S,2026-05-28T20:13:42Z,8-K,"2.02,2.05,7.01,9.01",https://www.sec.gov/Archives/edgar/data/1583708/000158370826000039/s-20260528.htm
 S,2026-08-27T20:08:35Z,8-K,"2.02,7.01,9.01",https://www.sec.gov/Archives/edgar/data/1583708/000158370826000052/s-20260827.htm
 S,2026-12-03T21:12:01Z,8-K,"2.02,7.01,9.01",https://www.sec.gov/Archives/edgar/data/1583708/000158370826000062/s-20261203.htm
+SAP.DE,2023-01-27T11:00:23Z,6-K,6-K Ergebnis (veröffentlicht 2023-01-26),https://www.sec.gov/Archives/edgar/data/1000184/000110465923007144/tm234497d1_6k.htm
+SAP.DE,2023-04-24T10:01:10Z,6-K,6-K Ergebnis (veröffentlicht 2023-04-24),https://www.sec.gov/Archives/edgar/data/1000184/000110465923048563/tm2313409d1_6k.htm
+SAP.DE,2023-07-25T10:05:27Z,6-K,6-K Ergebnis (veröffentlicht 2023-07-20),https://www.sec.gov/Archives/edgar/data/1000184/000110465923083597/tm2321795d1_6k.htm
+SAP.DE,2023-10-20T10:01:07Z,6-K,6-K Ergebnis (veröffentlicht 2023-10-19),https://www.sec.gov/Archives/edgar/data/1000184/000110465923110264/tm2328766d1_6k.htm
+SAP.DE,2024-01-25T13:45:43Z,6-K,6-K Ergebnis (veröffentlicht 2024-01-23),https://www.sec.gov/Archives/edgar/data/1000184/000110465924006500/tm244006d1_6k.htm
+SAP.DE,2024-04-24T10:01:06Z,6-K,6-K Ergebnis (veröffentlicht 2024-04-23),https://www.sec.gov/Archives/edgar/data/1000184/000110465924050758/tm2412483d1_6k.htm
+SAP.DE,2024-07-24T11:38:16Z,6-K,6-K Ergebnis (veröffentlicht 2024-07-22),https://www.sec.gov/Archives/edgar/data/1000184/000110465924082105/tm2419988d1_6k.htm
+SAP.DE,2024-10-23T11:01:56Z,6-K,6-K Ergebnis (veröffentlicht 2024-10-22),https://www.sec.gov/Archives/edgar/data/1000184/000110465924110719/tm2426630d1_6k.htm
+SAP.DE,2025-01-29T11:01:19Z,6-K,6-K Ergebnis (veröffentlicht 2025-01-28),https://www.sec.gov/Archives/edgar/data/1000184/000110465925006886/tm254685d1_6k.htm
+SAP.DE,2025-04-25T10:00:39Z,6-K,6-K Ergebnis (veröffentlicht 2025-04-22),https://www.sec.gov/Archives/edgar/data/1000184/000110465925038859/tm2512979d1_6k.htm
+SAP.DE,2025-07-25T10:01:01Z,6-K,6-K Ergebnis (veröffentlicht 2025-07-23),https://www.sec.gov/Archives/edgar/data/1000184/000110465925070485/tm2521516d1_6k.htm
+SAP.DE,2025-10-27T11:00:09Z,6-K,6-K Ergebnis (veröffentlicht 2025-10-24),https://www.sec.gov/Archives/edgar/data/1000184/000110465925102307/tm2529346d1_6k.htm
+SAP.DE,2026-02-03T11:02:05Z,6-K,6-K Ergebnis (veröffentlicht 2026-01-30),https://www.sec.gov/Archives/edgar/data/1000184/000110465926009465/tm264433d1_6k.htm
+SAP.DE,2026-04-28T10:00:20Z,6-K,6-K Ergebnis (veröffentlicht 2026-04-27),https://www.sec.gov/Archives/edgar/data/1000184/000110465926049650/tm2612672d1_6k.htm
+SAP.DE,2026-07-28T10:00:18Z,6-K,6-K Ergebnis (veröffentlicht 2026-07-24),https://www.sec.gov/Archives/edgar/data/1000184/000110465926087251/tm2621275d1_6k.htm
+SAP.DE,2026-10-26T12:00:25Z,6-K,6-K Ergebnis (veröffentlicht 2026-10-23),https://www.sec.gov/Archives/edgar/data/1000184/000110465926118617/tm2628113d1_6k.htm
 SBUX,2016-04-21T20:06:00Z,8-K,"2.02,9.01",https://www.sec.gov/Archives/edgar/data/829224/000082922416000059/sbux-3272016x8xk.htm
 SBUX,2016-07-21T20:06:03Z,8-K,"2.02,9.01",https://www.sec.gov/Archives/edgar/data/829224/000082922416000070/sbux-6262016x8xk.htm
 SBUX,2016-11-03T20:06:58Z,8-K,"2.02,9.01",https://www.sec.gov/Archives/edgar/data/829224/000082922416000078/sbux-1022016x8xk.htm

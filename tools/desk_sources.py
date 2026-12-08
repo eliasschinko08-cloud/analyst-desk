@@ -243,6 +243,79 @@ def fetch_earnings_8k(out: Path = DATA / "earnings_8k.csv", tickers: list[str] |
     return stat
 
 
+# Europa über SEC 6-K (seit 08.12.2026): DAX-Werte mit US-Notierung melden Quartalszahlen als 6-K. Universum-Ticker → US-Kürzel.
+SEC_6K = {"SAP.DE": "SAP", "FME.DE": "FMS", "QIA.DE": "QGEN"}
+_RES_6K = re.compile(r"(?i)(first|second|third|fourth|q[1-4]|half[- ]year|full[- ]year|quarter|nine[- ]months?|interim)"
+                     r"[^.]{0,120}?(results|financial results|figures|earnings|report|statement)")
+_RES_6K_B = re.compile(r"(?i)(results|figures|earnings)[^.]{0,80}?(quarter|q[1-4]|nine[- ]months?|half[- ]year|full[- ]year)")
+_DATUM_6K = re.compile(r"On (January|February|March|April|May|June|July|August|September|October|November|December) "
+                       r"(\d{1,2}), (\d{4}),? [^.]{0,80}?(filed|published|announced|released|issued)")
+_MONATE = {m: i for i, m in enumerate(["January", "February", "March", "April", "May", "June", "July", "August",
+                                       "September", "October", "November", "December"], 1)}
+
+
+def release_date_6k(text: str) -> str | None:
+    """Tatsächliches Veröffentlichungsdatum, wenn der 6-K-Text es nennt („On October 23, 2026, SAP SE … filed …“).
+    SAP reicht die Quartalsmitteilung erst Tage später bei der SEC ein – das SEC-Datum ist dann nur obere Grenze."""
+    m = _DATUM_6K.search(re.sub(r"\s+", " ", text)[:4000])
+    return f"{m.group(3)}-{_MONATE[m.group(1)]:02d}-{int(m.group(2)):02d}" if m else None
+
+
+_NICHT_6K = re.compile(r"(?i)annual general meeting|share buyback|voting rights|director.? dealing|appointment|"
+                       r"capital markets day|notification of major holdings")
+
+
+def is_results_6k(text: str) -> bool:
+    """Ist eine 6-K-Meldung eine Ergebnis-Mitteilung? Nur Kopf (≈ 3.000 Zeichen) prüfen; Hauptversammlung, Rückkauf,
+    Stimmrechte, Personalien zählen nicht."""
+    head = re.sub(r"\s+", " ", text)[:3000]
+    return bool(_RES_6K.search(head) or _RES_6K_B.search(head)) and not _NICHT_6K.search(head[:600])
+
+
+def fetch_earnings_6k(out: Path = DATA / "earnings_8k.csv", pairs: dict | None = None, limit: int = 30,
+                      pause: float = 0.15) -> dict:
+    """Ergebnis-Mitteilungen der DAX-Werte mit US-Notierung aus SEC 6-K → dieselbe Datei wie 8-K 2.02 (form „6-K“,
+    ticker = Universum-Ticker). Bereits erfasste Meldungen werden nicht erneut gelesen. Nur die letzten `limit` 6-K je Wert."""
+    from tools.desk_8k import html_to_text
+    cmap = cik_map()
+    old = pd.read_csv(out) if out.exists() else pd.DataFrame(columns=["ticker", "accepted_utc", "form", "items", "url"])
+    known = set(old["url"])
+    rows, stat = [], {}
+    for tk, us in (pairs or SEC_6K).items():
+        cik = cmap.get(us)
+        if not cik:
+            stat[tk] = "kein CIK"
+            continue
+        try:
+            rec = _get(f"https://data.sec.gov/submissions/CIK{cik:010d}.json").json()["filings"]["recent"]
+        except Exception as e:
+            stat[tk] = f"fehler {str(e)[:40]}"
+            continue
+        n = 0
+        six = [(a, t, d) for f, a, t, d in zip(rec["form"], rec["accessionNumber"], rec["acceptanceDateTime"],
+                                                rec["primaryDocument"]) if f == "6-K"][:limit]
+        for acc, acc_t, doc in six:
+            url = f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc.replace('-', '')}/{doc}"
+            if url in known:
+                continue
+            try:
+                txt = html_to_text(_get(url).text)
+            except Exception:
+                continue
+            time.sleep(pause)
+            if is_results_6k(txt):
+                rd = release_date_6k(txt)
+                rows.append({"ticker": tk, "accepted_utc": acc_t[:19] + "Z", "form": "6-K",
+                             "items": "6-K Ergebnis" + (f" (veröffentlicht {rd})" if rd else ""),
+                             "url": url})
+                n += 1
+        stat[tk] = n
+    if rows:
+        new = pd.concat([old, pd.DataFrame(rows)]).drop_duplicates("url", keep="last")
+        new.sort_values(["ticker", "accepted_utc"]).to_csv(out, index=False)
+    return stat
+
+
 def classify_insiders(path: Path = DATA / "insider" / "form4.csv", out: Path = DATA / "insider" / "kaeufer.csv",
                       years: int = 3) -> pd.DataFrame:
     """Opportunistisch vs. Routine (Cohen, Malloy & Pomorski 2012): Ein Insider ist „Routine“, wenn er in jedem der

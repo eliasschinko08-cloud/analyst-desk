@@ -1,4 +1,5 @@
 # HANDOFF
+> **08.12.2026 – App-Veröffentlichung automatisch:** Geplante Aufgabe „App veröffentlichen“ (täglich 11:53, 14:53, 18:53, 23:53 Berlin, Entwickler-Sitzung) holt `main` und veröffentlicht nur geänderte Dateien aus `app/desk/` (`tools/app_diff.py`). Läufe müssen also nur `app/desk/` aktualisieren und auf `main` pushen. Neues Design: dunkles Terminal, Kurszeile, Kürzel-Menü.
 > **08.12.2026 – Mitarbeiter-Agenten angelegt** (`.claude/agents/`: red-team, earnings, makro, flow, risiko; FIRMA §1). Ab Do 10.12. in Tages-/Abendanalyse: Red Team vor jeder Idee, Earnings-Analyst abends (≤ 2). Prompts der geplanten Aufgaben sind entsprechend ergänzt.
 > **08.12.2026 – Terminal-Richtung (Nutzer):** Befehlszeile in der App (Suchfeld: TOP, ECO, WEI, Ticker, „?“). Ausbauplan „Terminal-Richtung“ in FIRMA §5 – **Aufbau arbeitet ihn ab 08.12. von oben ab** (nach den Punkten der Arbeitsliste 08.12.).
 > **ARBEITSLISTE Di 08.12.2026 (geschrieben 07.12. abends; jeder Lauf hakt seinen Teil im Journal ab)**

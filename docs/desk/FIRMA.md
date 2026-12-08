@@ -18,6 +18,15 @@ Verbindliche Regeln für Ideen und Auswertung: `docs/desk/KONZEPT.md`. Dieses Ha
 | **Performance-Controlling** | `tools.desk_eval`, Post-Mortems geschlossener Ideen, Monatsbericht, Lernpunkte | `docs/desk/auswertung.md`, `desk/postmortem/` |
 | **Research-Bibliothek** | Wöchentlich 2–3 aktuelle Studien (SSRN, arXiv q-fin, NBER, Journals), Einordnung | `desk/research/` |
 
+**Mitarbeiter-Agenten (Nutzer 08.12.2026: „ja so machen wir es“).** Seit 08.12. gibt es für fünf Rollen eigene Agenten mit eigener
+Anweisung in `.claude/agents/`: `red-team` (prüft eine Idee **ohne** die Begründung des Erstellers), `earnings`, `makro`, `flow`,
+`risiko`. Der Lauf selbst ist die Research-Leitung: er verteilt, sammelt, entscheidet. Aufruf über das Agent-Werkzeug
+(`subagent_type` = Name; falls der Name in der Sitzung nicht bekannt ist: `general-purpose` mit dem Inhalt der Datei als Anweisung).
+Einführung stufenweise wegen Nutzungslimit: **ab Do 10.12.2026** Red Team vor jeder neuen Desk-Idee (Tages- und Abendanalyse) und
+Earnings-Analyst in der Abendanalyse für jeden Universumswert mit Zahlen am Tag (höchstens 2 je Abend). Makro, Flow, Risiko
+folgen, wenn die Läufe eine Woche ohne Limit-Ausfall laufen (Entscheidung im Wochenbericht). Agenten schreiben nichts in die
+Nur-Anhängen-Dateien und veröffentlichen nichts; das bleibt beim Lauf.
+
 ## 2. Produkte und Takt (Zeiten Berlin)
 | Produkt | Wann | Sitzung |
 |---|---|---|

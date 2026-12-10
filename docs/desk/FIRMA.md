@@ -98,7 +98,7 @@ datiert und vorwärts, nichts was Geld kostet, keine Trades/Konten. Jede Umsetzu
       `desk_sources.fetch_earnings_6k` (SAP 16, FME 6, Qiagen 19 Ergebnis-Meldungen; SAP-Datum aus dem Text, da die 6-K bis
       zu 5 Tage später kommt) → Terminschätzung SAP ≈ 29.01.2027, FME ≈ 23.02.2027, Qiagen ≈ 05.02.2027 (nur Sperre, KONZEPT-
       Nachtrag 08.12.). (4) Akten LULU, ADBE, AVGO, COST mit „Vorschau 08.12.“ (Kurs, Konsens [S], Prüfpunkte).
-- [ ] **Verbesserungsliste 10.12.2026 (Nutzer: „du schreibst wieder eine Liste, welche du dann selbständig abarbeitest“)** – Anlass:
+- [x] **Verbesserungsliste 10.12.2026 (Nutzer: „du schreibst wieder eine Liste, welche du dann selbständig abarbeitest“)** – Anlass:
       Ausfall der Läufe am 09.12., Yahoo-Drosselung, fehlerhafte AV-Spanne SPY, 8-K-Leser-Fehler bei LULU:
   - [x] 1. Ausfallsicherheit: Arbeitsanweisung „Zwischenstände sofort committen“, Nachhol-Läufe mit `--art … (nachgeholt …)`, keine
         rückwirkenden Ideen; `desk_health` nutzt die angegebene Art und meldet verspätete Läufe als „verspätet (nachgeholt …)“ (gelb), Test (10.12.).
@@ -109,7 +109,8 @@ datiert und vorwärts, nichts was Geld kostet, keine Trades/Konten. Jede Umsetzu
         Prognose bezieht. Neu gelesen 130 Meldungen: LULU bestätigt → **gesenkt**, DECK/MRVL (ältere Meldung) bestätigt → eingeführt; Tests (10.12.).
   - [x] 5. Earnings-Werkzeug `tools/desk_earnings.py`: je Universumswert mit 8-K/6-K der letzten Tage eine Vorlage (gelesene Kennzahlen,
         Prognose-Signal, Reaktion in ATR, Trend 50T/200T, Basisrate/Break-even, Watchlist-Bezug); am Ende jedes Tageslaufs gedruckt, Test (10.12.).
-  - [ ] 6. Watchlist-Alarme: mechanische Kursbedingungen automatisch prüfen → „Neu seit gestern“ und Push-Nachricht.
+  - [x] 6. Watchlist-Alarme `tools/desk_alarme.py` + `desk/watchlist_alarme.csv` (Schluss über/unter, über/unter 50T, mit Ablauf) und offene
+        Ideen ≤ 1 ATR an Stop/Ziel → App „Neu seit gestern“ (Art „Alarm“), Tageslauf, Push; Test. Erster Treffer: NFLX B1 (10.12.).
 - [ ] **Terminal-Richtung (Nutzer 08.12.2026: „der Desk soll perfekt werden, ähnlich wie ein Bloomberg-Terminal – in diese
       Richtung“).** Nur freie, erlaubte Quellen; kein Nachbau fremder Marken/Oberflächen, nur die Arbeitsweise. Reihenfolge
       (jeder Punkt einzeln fertig, getestet, in der App):
@@ -129,8 +130,8 @@ datiert und vorwärts, nichts was Geld kostet, keine Trades/Konten. Jede Umsetzu
   - [ ] Wirtschaftskalender mit Erwartung/Ist (BLS/BEA/Fed-Termine, FRED-Werte nach Veröffentlichung) und Marktreaktion.
   - [ ] Korrelation/Risiko je Depot: Beta, Klumpenrisiko nach Sektor, Szenario „SPY −5 %“ für Papier- und eigenes Depot.
   - [ ] Tastatur zuerst: Tastenkürzel für alle Ansichten, dichte Darstellung (Kompakt-Modus), dunkles Farbschema als Option.
-  - [ ] Alarme (nur Hinweise, keine Orders): Watchlist-Bedingung erfüllt, Stop/Ziel einer Idee erreicht, neue 8-K zu offenem Wert
-        → Zeile in „Neu seit gestern“ und in der Push-Nachricht der Läufe.
+  - [x] Alarme (nur Hinweise, keine Orders): Watchlist-Bedingung erfüllt, Stop/Ziel einer Idee nahe → „Neu seit gestern“ und Push
+        (10.12., `tools/desk_alarme.py`; neue 8-K zu offenen Werten zeigt „Neu seit gestern“ schon als „Zahlen“).
       Grenze ehrlich: keine Echtzeitkurse (frei nur Tagesdaten/verzögert), keine Analystenschätzungen in der Breite, keine
       Chat-/Handelsfunktionen. Jede Zahl bleibt mit Quelle und Stand.
 - [ ] ~~Desk-Cockpit~~ als Artifact (05.12.: zurückgestellt, bis erste Kurse in data/desk/prices/ liegen – ohne Kurse zeigt es nur

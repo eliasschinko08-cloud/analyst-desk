@@ -1,6 +1,6 @@
 # Datenqualität
 
-Stand: 10.12.2026 06:13 · Prüfregeln: `tools/desk_dq.py`
+Stand: 10.12.2026 06:18 · Prüfregeln: `tools/desk_dq.py`
 
 **1 Fehler · 4 Warnungen · 25 Hinweise**
 

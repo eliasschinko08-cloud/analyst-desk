@@ -242,6 +242,11 @@ def _neu(stunden: int = 36, now=None) -> list[dict]:
         if v.get("z5") is not None and abs(v["z5"]) >= 2:
             out.append({"art": "Leerverkäufe", "ticker": tk, "zeit": v["stand"], "url": f"#wert/{tk}",
                         "text": f"Leerverkaufsanteil 5 T weicht {v['z5']:+.1f} σ ab ({100 * v['anteil']:.0f} % zuletzt)"})
+    try:                                     # Alarme (10.12.2026): Watchlist-Kursbedingungen, offene Ideen nahe Stop/Ziel
+        from tools import desk_alarme
+        out += desk_alarme.alle()
+    except Exception:
+        pass
     bis = (now.tz_localize(None) + pd.offsets.BDay(2)).strftime("%Y-%m-%d")
     for tk, v in Q.next_earnings().items():
         if now.strftime("%Y-%m-%d") <= v["datum"] <= bis and not v["quelle"].startswith("geschätzt"):

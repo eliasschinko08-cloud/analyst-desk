@@ -154,6 +154,13 @@ def main(argv=None):
             print(f"- {t} quarter={q}: {why}")
     except Exception as e:
         print(f"- Plan nicht verfügbar: {str(e)[:100]}")
+    print("\nAlarme (Watchlist-Kursbedingungen, offene Ideen nahe Stop/Ziel; `python -m tools.desk_alarme`):")
+    try:
+        from tools import desk_alarme
+        al = desk_alarme.alle()
+        print("\n".join(f"- {x['ticker']}: {x['text']} ({x['zeit']})" for x in al) or "- keine")
+    except Exception as e:
+        print(f"- nicht verfügbar: {str(e)[:100]}")
     print("\nErgebnis-Meldungen der letzten 3 Tage (Vorlage für die Earnings-Analyse, `python -m tools.desk_earnings`):")
     try:
         from tools import desk_earnings

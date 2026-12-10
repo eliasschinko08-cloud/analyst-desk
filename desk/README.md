@@ -105,3 +105,6 @@ Gratis-Kontingent: höchstens ~20 Abfragen je Sitzung, nacheinander; Kurse nur f
   beim Neustart der Sitzung fast verloren). (2) Nachgeholte Läufe rufen den Tageslauf mit `--art "<Lauf> (nachgeholt TT.MM.)"` auf; `desk_health`
   zeigt sie dann als „verspätet“ statt sie einem anderen Lauf zuzuordnen. (3) Ein verspätet ankommender Tagesauftrag wird nicht rückwirkend
   ausgeführt: keine Papier-Tagesidee und keine Desk-Idee nach der Stichzeit; nur Teile, deren Einstieg noch in der Zukunft liegt, werden nachgeholt.
+- **Alarme (seit 10.12.2026):** Wer eine Watchlist-Zeile mit Kursbedingung anlegt, übersetzt sie zusätzlich in `desk/watchlist_alarme.csv`
+  (`schluss_ueber`/`schluss_unter` mit Wert, `ueber_sma50`/`unter_sma50`, Ablauf `bis`). Der Tageslauf druckt die erfüllten Alarme; sie erscheinen in der
+  App unter „Neu seit gestern“ und gehören in die Push-Nachricht. Ein Alarm ist nur ein Hinweis – die Watchlist-Zeile bleibt maßgeblich.

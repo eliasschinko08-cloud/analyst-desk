@@ -83,3 +83,35 @@ Fällen und ≈ 4 % Streuung je Trade grob bei **einem Standardfehler** – stat
 (7-T-Mittel des GPR über dem 90-%-Quantil der vorangehenden 2.520 Tage; Stand 07.12.: 61. Perzentil, kein Signal) trägt
 die Tagesanalyse einen Schatteneintrag „B6“ auf SPY ein (Einstieg Eröffnung t + 6 Handelstage, 20 Tage halten). Erst nach
 ≥ 10 unabhängigen Vorwärts-Episoden wird über eine Annahme geredet. Keine Änderung der Annahme-Regel, kein Echtgeld.
+
+## Nachtrag 10.12.2026 abends – B7 Insider-Cluster marktweit (vor dem ersten Lauf committet)
+Anlass: Scout (FIRMA §5, 10.12.) gewichtet Insider-Cluster am höchsten, gestützt nur auf Literatur (`desk/research/insider.md`).
+Eigener Test, ob das Signal nach Veröffentlichung, nach Kosten und gegen Zufall etwas bringt. Ausführung, Kosten, IS/OOS-Grenze
+(31.12.2021 / 01.01.2022), Placebo (200 Ziehungen, Seed 7) und Bestehens-Kriterien **wie oben, unverändert**.
+
+**Daten:** SEC „Insider Transactions Data Sets“ (Quartals-ZIP, frei; Tabellen SUBMISSION, REPORTINGOWNER, NONDERIV_TRANS),
+Quartale 2016Q4 bis zum letzten veröffentlichten. Kurse Yahoo 10 Jahre (`data/desk/history/`, wie B1–B6).
+
+**Ereignis (Cluster):** Form 4, Transaktionscode P (Kauf am offenen Markt), Kurs ≥ 5 $, je Insider Summe ≥ 10.000 $ im Fenster;
+≥ 2 verschiedene meldende Personen desselben Emittenten mit Handelstag innerhalb von 10 Kalendertagen. 10b5-1-gekennzeichnete
+Meldungen (Feld AFF10B5ONE, erst seit 2023 befüllt) werden ausgeschlossen. Nur Personen, die nicht ausschließlich
+„TenPercentOwner“ sind. **Ereignistag = Meldedatum (FILING_DATE) der Meldung, mit der das Cluster vollständig wird**
+(Uhrzeit fehlt im Datensatz → Einstieg Eröffnung des **nächsten** Handelstags nach dem Meldedatum, konservativ).
+Nach einem Ereignis zählt für denselben Emittenten erst wieder ein neues Cluster nach Ablauf der Haltedauer (keine Überlappung).
+
+**Handel:** Kauf Eröffnung erster Handelstag nach dem Meldedatum, Verkauf Eröffnung 20 Handelstage später. Handelbarkeit vor
+dem Einstieg aus Kursen bis zum Vortag: Schluss ≥ 5 $ und Median-Umsatz 60 Tage ≥ 5 Mio. $; sonst Ereignis verworfen.
+
+**Stichprobe (wegen Kursabruf):** aus allen Emittenten mit ≥ 1 Ereignis eine Zufallsauswahl von höchstens 500 Kürzeln
+(numpy default_rng, Seed 7, alphabetisch sortierte Liste) – alle Ereignisse dieser Kürzel zählen.
+
+**Varianten:** B7 `insider_cluster` (Regel oben); B7c `insider_cluster_chef` (wie B7, mindestens eine Person mit Titel
+CEO/CFO/President/Chief Executive/Chief Financial). Beide zählen im Varianten-Zähler.
+
+**Zusätzlich berichtet (kein Bestehens-Kriterium):** Überrendite gegen SPY im selben Fenster; Ergebnis nach Firmengröße
+(Median-Umsatz 60 T unter/über 50 Mio. $).
+
+**Grenzen, vorab benannt:** Survivorship – Yahoo kennt viele inzwischen gestrichene Kürzel nicht; solche Ereignisse fallen weg
+(Anteil wird berichtet; Richtung: eher zu gutes Ergebnis). Kürzel im Datensatz = Kürzel zur Meldezeit; spätere Umbenennungen
+fehlen ebenso. Kurse nicht dividendenbereinigt. Wachstums-Signal des Scouts (XBRL Frames) ist hier **nicht** testbar
+(Frames tragen kein Meldedatum je Wert → Look-ahead-Gefahr).

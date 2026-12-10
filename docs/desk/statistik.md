@@ -1,24 +1,68 @@
 # Vertiefte Auswertung (Verlauf, Zerlegung, statistische Sicherheit, Marktlage)
 
-Stand: 10.12.2026 13:56 · Ergänzt `docs/desk/auswertung.md`; die Annahme-Regel bleibt allein maßgeblich.
+Stand: 10.12.2026 23:09 · Ergänzt `docs/desk/auswertung.md`; die Annahme-Regel bleibt allein maßgeblich.
 
 ## Desk-Ideen
 
-- Einträge 2, abgeschlossen 0
+- Einträge 2, abgeschlossen 1
 - Bootstrap ab 3 abgeschlossenen Fällen
 - Für den Nachweis von +0,5 % Ø-Überrendite (95 % Sicherheit, 80 % Trennschärfe) nötig: **≈ 891 Ideen** (Streuung 6.0%, Annahme bis 5 Fälle vorliegen).
 
+Verlauf (MAE/MFE):
+
+| id           | ticker   | grund   |    net |    mae |   mfe |   stop_verbraucht |   ziel_erreicht_anteil |   tage |
+|:-------------|:---------|:--------|-------:|-------:|------:|------------------:|-----------------------:|-------:|
+| D-20261205-1 | ULTA     | stop    | -0.064 | -0.065 | 0.019 |             1.090 |                  0.185 |      4 |
+
+Ø verbrauchter Stop-Abstand 109%; Ø erreichter Ziel-Anteil 19%.
+
+Zerlegung Markt/Alpha:
+
+| id           | ticker   |   beta |    spy |   markt_anteil |    net |   alpha |
+|:-------------|:---------|-------:|-------:|---------------:|-------:|--------:|
+| D-20261205-1 | ULTA     |  0.400 | -0.029 |         -0.012 | -0.064 |  -0.052 |
+
+Ø Alpha -5.22% · Ø Marktanteil -1.18%
+
+Nach Quant-Ampel am Einstiegstag:
+
+| ampel   |   count |    mean |
+|:--------|--------:|--------:|
+| gelb    |       1 | -0.0640 |
+
 ## Schattenbuch
 
-- Einträge 6, abgeschlossen 0
+- Einträge 7, abgeschlossen 0
 - Bootstrap ab 3 abgeschlossenen Fällen
 - Für den Nachweis von +0,5 % Ø-Überrendite (95 % Sicherheit, 80 % Trennschärfe) nötig: **≈ 891 Ideen** (Streuung 6.0%, Annahme bis 5 Fälle vorliegen).
 
 ## Radar-Protokoll
 
-- Einträge 12, abgeschlossen 0
+- Einträge 12, abgeschlossen 1
 - Bootstrap ab 3 abgeschlossenen Fällen
 - Für den Nachweis von +0,5 % Ø-Überrendite (95 % Sicherheit, 80 % Trennschärfe) nötig: **≈ 891 Ideen** (Streuung 6.0%, Annahme bis 5 Fälle vorliegen).
+
+Verlauf (MAE/MFE):
+
+| id           | ticker   | grund   |    net |    mae |   mfe |   stop_verbraucht |   ziel_erreicht_anteil |   tage |
+|:-------------|:---------|:--------|-------:|-------:|------:|------------------:|-----------------------:|-------:|
+| R-20261206-2 | ULTA     | stop    | -0.065 | -0.065 | 0.019 |             1.072 |                  0.182 |      4 |
+
+Ø verbrauchter Stop-Abstand 107%; Ø erreichter Ziel-Anteil 18%.
+
+Zerlegung Markt/Alpha:
+
+| id           | ticker   |   beta |    spy |   markt_anteil |    net |   alpha |
+|:-------------|:---------|-------:|-------:|---------------:|-------:|--------:|
+| R-20261206-2 | ULTA     |  0.400 | -0.029 |         -0.012 | -0.065 |  -0.053 |
+
+Ø Alpha -5.32% · Ø Marktanteil -1.18%
+
+Nach Quant-Ampel am Einstiegstag:
+
+| ampel   |   count |    mean |
+|:--------|--------:|--------:|
+| gelb    |       1 | -0.0650 |
 
 ## Merkmals-Labor (Schnappschüsse → Überrendite 20 Handelstage)
 

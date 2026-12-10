@@ -15,3 +15,4 @@ start_utc,ende_utc,art,modus,schritte_ok,schritte_fehler,fehler
 2026-12-10T09:56:42Z,2026-12-10T09:56:49Z,Aufbau,offline,8,0,
 2026-12-10T12:39:30Z,2026-12-10T12:54:54Z,Tagesanalyse,online,24,1,arXiv-Neuerscheinungen (q-fin): 429 Client Error: Too Many Requests for url: https://export.arxiv.org/api/query?search_query=cat:q-fin.TR+OR+cat:q-fin.P
 2026-12-10T12:56:00Z,2026-12-10T12:56:08Z,Tagesanalyse,offline,8,0,
+2026-12-10T22:08:10Z,2026-12-10T22:08:18Z,Abendanalyse,offline,8,0,

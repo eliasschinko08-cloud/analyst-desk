@@ -1,4 +1,4 @@
-# COST – Costco (Konsum · Handel/Mitgliedermodell) · zuletzt aktualisiert: 2026-12-08
+# COST – Costco (Konsum · Handel/Mitgliedermodell) · zuletzt aktualisiert: 2026-12-10
 
 ## These (Arbeitsthese)
 Qualitäts-Compounder mit beschleunigten Comps (Oktober US ohne Benzin/FX +8,1 %) und stabiler Verlängerungsquote, aber hohe Bewertung
@@ -45,3 +45,8 @@ keine
   ([Hudson Labs](https://www.hudson-labs.com/research/costco-q1-2027-earnings-cost-preview-for-2026), [Finviz](https://finviz.com/news/429303/costcos-21-rally-faces-first-quarter-without-the-membership-fee-hike-tailwind), [S]);
   kein belastbarer EPS-Konsens in den Auszügen → vor der Analyse an der Quelle prüfen. Quartalsende (22.11. vs. 30.11.) widersprüchlich → 10-Q abwarten.
 - Am Vortag CPI (10.12. 08:30 ET).
+
+## Ergebnis Q1 GJ27 (10.12.2026, [SEC 8-K Ex. 99.1](https://www.sec.gov/Archives/edgar/data/909832/000090983226000181/costex9918-k121026.htm))
+- Umsatz 74,36 Mrd. $ (+12,7 %), Vergleichsumsatz 11,0 % (ohne Benzin/Währung 7,7 %), Digital +19,6 %; EPS 5,66 $ inkl. 0,73 $ Einmaleffekte (Steuer 0,13 + 0,34 $,
+  Zollrückerstattung netto 0,26 $) → bereinigt ≈ 4,93 $ (eigene Rechnung) ≈ Konsens 4,94 $ ([S]). Keine Prognose (wie üblich).
+- Reaktion nachbörslich ≈ +0,9 % (0,5 ATR, [S]). Desk-Urteil: keine Idee, Schatten X-20261210-2 (`desk/journal/2026-12-10.md`, Abend).

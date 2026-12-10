@@ -81,3 +81,23 @@ def test_protokoll_einmal_je_tag(tmp_path):
     assert S.protokoll(path=log, src=src, jetzt="2026-12-10 18:00Z") == ["S-20261210-AA"]
     assert S.protokoll(path=log, src=src, jetzt="2026-12-10 20:00Z") == []
     assert list(pd.read_csv(log).columns) == S.LOG_COLS
+
+
+def test_auswertung_einstieg_nach_protokolltag(tmp_path):
+    base = tmp_path / "kurse"
+    base.mkdir()
+    tage = pd.bdate_range("2026-12-01", periods=30).strftime("%Y-%m-%d")
+    pd.DataFrame({"date": tage, "open": [10.0 + i for i in range(30)], "high": 1, "low": 1, "close": 1, "volume": 1}).to_csv(base / "AA.csv", index=False)
+    pd.DataFrame({"date": tage, "open": 100.0, "high": 1, "low": 1, "close": 1, "volume": 1}).to_csv(base / "SPY.csv", index=False)
+    log = tmp_path / "log.csv"
+    pd.DataFrame([{"id": "S-20261201-AA", "zeit_utc": "2026-12-01 19:00", "ticker": "AA", "firma": "X", "signale": "s",
+                   "punkte": 5, "schluss": 10, "umsatz_usd_20d": 1e7, "im_universum": False}]).to_csv(log, index=False)
+    d, s = S.auswertung(log, base)
+    r = d.iloc[0]
+    assert r["einstieg"] == "2026-12-02" and r["kurs_ein"] == 11.0          # erster Handelstag NACH dem Protokolltag
+    assert r["status"] == "fertig" and abs(r["rendite"] - (31 / 11 - 1)) < 1e-9 and abs(r["ueber_spy"] - r["rendite"]) < 1e-9
+    assert s["fertig"] == 1
+
+
+def test_tsd_deutsch():
+    assert S.tsd(1_189_000) == "1.189" and S.tsd(55_000) == "55"

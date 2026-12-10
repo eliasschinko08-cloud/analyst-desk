@@ -522,6 +522,7 @@ details.why ul{margin:0;padding-inline-start:18px;font-size:14px}
   <p class="mut" style="max-width:900px;margin:-6px 0 14px">Marktweite Vorauswahl aus SEC-Primärquellen: alle börsennotierten US-Firmen statt nur des Universums.
   <b>Kandidaten sind keine Ideen.</b> Ein Wert muss erst ins Universum aufgenommen und vom Team geprüft werden (Coverage-Akte, Red Team, Annahme-Regel unverändert).</p>
   <div class="pan sec" style="padding:6px 14px" id="sc-kand"></div>
+  <div class="pan sec" style="padding:6px 14px" id="sc-steck"></div>
   <div class="grid2">
     <div class="pan sec" style="padding:6px 14px" id="sc-ins"></div>
     <div class="pan sec" style="padding:6px 14px" id="sc-akt"></div>
@@ -1347,7 +1348,7 @@ function scoutv(){
   if(!S){box.innerHTML='<p class="mut">Noch keine Scout-Daten. Der Tageslauf füllt sie (python -m tools.desk_scout all).</p>';return}
   const U=new Set((D.universe||[]).map(r=>r.ticker));
   const tk=(t,url)=>U.has(t)?'<a href="#wert/'+encodeURIComponent(t)+'"><b>'+esc(t)+'</b></a>':(url?'<a href="'+esc(url)+'" target="_blank" rel="noopener"><b>'+esc(t)+'</b></a>':'<b>'+esc(t)+'</b>');
-  const usd=x=>x==null||isNaN(x)?'–':x>=1e9?fmt(x/1e9,1)+' Mrd. $':x>=1e6?fmt(x/1e6,1)+' Mio. $':Math.round(x/1e3).toLocaleString('de-DE')+' T$';
+  const usd=x=>x==null||isNaN(x)?'–':x<0?'−'+usd(-x):x>=1e9?fmt(x/1e9,1)+' Mrd. $':x>=1e6?fmt(x/1e6,1)+' Mio. $':Math.round(x/1e3).toLocaleString('de-DE')+' T$';
   const h=(t,sub)=>'<div class="sech" style="padding-top:12px"><h2>'+t+'</h2><span class="mut" style="font-size:13px">'+(sub||'')+'</span></div>';
   const st=S.stand||{};
   $('#sc-n').textContent=(S.universum_n?S.universum_n.toLocaleString('de-DE')+' US-Firmen durchsucht · ':'')+'Stand Kandidaten '+(st.kandidaten||'–');
@@ -1355,6 +1356,20 @@ function scoutv(){
   box.innerHTML=h('Kandidaten','Punkte: Insider-Cluster 3–5 · 13D 2 · Umsatz beschleunigt 1,5 (+0,5 Gewinnwende) · Trend ±1 · nur Kurs ≥ 5 $ und Ø-Umsatz ≥ 5 Mio. $/Tag gelten als handelbar')+
     (K.length?'<div class="scroll"><table class="t"><thead><tr><th>Wert</th><th class="r">Punkte</th><th>Signale</th><th class="r">Kurs</th><th class="r">3 M</th><th class="r">zum Hoch</th><th>Trend</th><th class="r">Ø-Umsatz</th><th></th></tr></thead><tbody>'+
     K.map(r=>'<tr'+(r.handelbar===false?' style="opacity:.55"':'')+'><td>'+tk(r.ticker)+' <span class="mut">'+esc((r.firma||'').slice(0,28))+'</span></td><td class="r num"><b>'+fmt(r.punkte_gesamt??r.punkte,1)+'</b></td><td style="font-size:13px">'+esc(r.signale||'')+'</td><td class="r num">'+(r.schluss==null?'–':fmt(r.schluss,2))+'</td><td class="r num '+((r.r_3m||0)>=0?'up':'dn')+'">'+(r.r_3m==null?'–':pct(r.r_3m))+'</td><td class="r num">'+(r.abst_hoch==null?'–':pct(r.abst_hoch))+'</td><td style="font-size:13px">'+esc(r.trend||r.hinweis||'')+'</td><td class="r num">'+usd(r.umsatz_usd_20d)+'</td><td>'+(r.im_universum?'<span class="tag">Universum</span>':(r.handelbar===false?'<span class="mut" style="font-size:12px">nicht handelbar</span>':'<span class="mut" style="font-size:12px">neu</span>'))+'</td></tr>').join('')+'</tbody></table></div>':'<p class="mut">Keine Kandidaten.</p>');
+  const SB=(S.steckbriefe||{}).steckbriefe||[];
+  const ITM={'1.01':'Vertrag','1.02':'Vertragsende','2.01':'Kauf/Verkauf Firma','2.02':'Zahlen','2.03':'Schulden','3.02':'Aktienausgabe','5.02':'Vorstand/Aufsicht','5.07':'Hauptversammlung','7.01':'Mitteilung','8.01':'Sonstiges','9.01':'Anlagen','1.05':'Cyber-Vorfall','2.05':'Restrukturierung','2.06':'Abschreibung','4.02':'Bilanzkorrektur'};
+  const itm=s=>String(s||'').split(',').filter(x=>x&&x!=='9.01').map(x=>ITM[x]||x).join(', ');
+  $('#sc-steck').innerHTML=h('Steckbriefe','Material für die Tagesanalyse · nur Fakten mit Quelle, keine Empfehlung · Stand '+esc((S.steckbriefe||{}).erstellt||'–'))+
+    (SB.length?'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px;margin-bottom:12px">'+SB.map(b=>{
+      const u=b.umsatz;const I=b.insider||[];const M=b.meldungen||[];
+      return '<div style="border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--pan2)">'+
+      '<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><div><b style="font-size:17px">'+tk(b.ticker)+'</b> <span class="mut">'+esc(b.firma||'')+'</span><div class="mut" style="font-size:12.5px">'+esc(b.sic||'')+'</div></div><div class="num" style="text-align:right">'+fmt(b.schluss,2)+' $<div class="mut" style="font-size:12px">'+esc(b.datum||'')+' · 3 M '+pct(b.r_3m)+'</div></div></div>'+
+      '<div style="font-size:13px;margin:6px 0">'+esc(b.signale||'')+'</div>'+
+      (I.length?'<div class="mut" style="font-size:12.5px;margin-top:8px">Insiderkäufe (Form 4)'+(b.kaufkurs_mittel?' · Ø-Kaufkurs '+fmt(b.kaufkurs_mittel,2)+' $, Kurs seitdem <b class="'+(b.seit_kauf>=0?'up':'dn')+'">'+pct(b.seit_kauf)+'</b>':'')+'</div><table class="t" style="font-size:12.5px"><tbody>'+I.map(x=>'<tr><td class="num">'+esc(x.datum)+'</td><td><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(String(x.insider).slice(0,26))+'</a> <span class="mut">'+esc(String(x.rolle||'').slice(0,30))+'</span></td><td class="r num">'+fmt(x.kurs,2)+'</td><td class="r num">'+usd(x.betrag)+'</td></tr>').join('')+'</tbody></table>':'')+
+      ((b.aktivisten||[]).length?'<div class="mut" style="font-size:12.5px;margin-top:8px">13D-Beteiligung</div>'+b.aktivisten.map(a=>'<div style="font-size:12.5px"><span class="num">'+esc(a.datum)+'</span> <a href="'+esc(a.url)+'" target="_blank" rel="noopener">'+esc(String(a.melder).slice(0,60))+'</a></div>').join(''):'')+
+      (u?'<div style="font-size:12.5px;margin-top:8px"><span class="mut">Umsatz '+esc(String(u.quartal).replace('CY',''))+':</span> '+usd(u.umsatz)+' ('+pct(u.wachstum)+' zum Vorjahr, Vorquartal '+pct(u.wachstum_vq)+') · Ergebnis '+usd(u.ergebnis)+' (Vorjahr '+usd(u.ergebnis_vj)+')</div>':'')+
+      (M.length?'<div class="mut" style="font-size:12.5px;margin-top:8px">Letzte Pflichtmeldungen (SEC)</div>'+M.slice(0,6).map(m=>'<div style="font-size:12.5px"><span class="num">'+esc(m.datum)+'</span> <a href="'+esc(m.url)+'" target="_blank" rel="noopener">'+esc(m.form)+'</a> '+(itm(m.items)?'<span class="mut">'+esc(itm(m.items))+'</span>':'')+'</div>').join(''):'')+
+      '</div>'}).join('')+'</div>':'<p class="mut">Noch keine Steckbriefe.</p>');
   const C=S.cluster||[];
   $('#sc-ins').innerHTML=h('Insider-Käufe am offenen Markt','30 Tage · ohne 10b5-1-Pläne · Form 4 · Stand '+(st.insider||'–'))+
     (C.length?'<div class="scroll"><table class="t"><thead><tr><th>Wert</th><th class="r">Käufer</th><th class="r">Summe</th><th>zuletzt</th></tr></thead><tbody>'+
@@ -1367,10 +1382,12 @@ function scoutv(){
   $('#sc-wachs').innerHTML=h('Umsatz beschleunigt sich','SEC XBRL Frames, '+(S.wachstum_n||0).toLocaleString('de-DE')+' Firmen · Quartalsumsatz ≥ 50 Mio. $, Wachstum 20–300 % zum Vorjahr, Vorquartal ≥ 10 % · enthält Zukäufe – prüfen')+
     (W.length?'<div class="scroll"><table class="t"><thead><tr><th>Wert</th><th>Quartal</th><th class="r">Umsatz</th><th class="r">Wachstum</th><th class="r">Vorquartal</th><th class="r">Beschleunigung</th><th></th></tr></thead><tbody>'+
     W.slice(0,30).map(r=>'<tr><td>'+tk(r.ticker)+' <span class="mut">'+esc((r.firma||'').slice(0,26))+'</span></td><td class="num">'+esc((r.quartal||'').replace('CY',''))+'</td><td class="r num">'+usd(r.umsatz)+'</td><td class="r num up">'+pct(r.wachstum)+'</td><td class="r num">'+pct(r.wachstum_vq)+'</td><td class="r num">'+(r.beschleunigung==null?'–':(r.beschleunigung>=0?'+':'')+fmt(r.beschleunigung*100,1)+' Pp.')+'</td><td>'+(r.gewinnwende?'<span class="tag">Gewinnwende</span>':'')+'</td></tr>').join('')+'</tbody></table></div>':'<p class="mut">Keine Daten.</p>');
+  const AW=(S.auswertung||{}),AZ=AW.zusammenfassung||{},AE={};(AW.eintraege||[]).forEach(e=>AE[e.id]=e);
   const L=(S.log||[]).slice().reverse();
   $('#sc-log').innerHTML=h('Scout-Protokoll','täglich bis 10 handelbare Kandidaten mit Zeitstempel (desk/scout_log.csv, nur anhängen) – wird später wie das Radar ausgewertet, zählt nicht für die Annahme-Regel')+
-    (L.length?'<div class="scroll"><table class="t"><thead><tr><th>Zeit (UTC)</th><th>Wert</th><th class="r">Punkte</th><th class="r">Kurs</th><th>Signale</th></tr></thead><tbody>'+
-    L.slice(0,30).map(r=>'<tr><td class="num">'+esc(r.zeit_utc)+'</td><td>'+tk(r.ticker)+'</td><td class="r num">'+fmt(r.punkte,1)+'</td><td class="r num">'+fmt(r.schluss,2)+'</td><td style="font-size:13px">'+esc(r.signale)+'</td></tr>').join('')+'</tbody></table></div>':'<p class="mut">Noch kein Eintrag.</p>');
+    '<p style="margin:4px 0 10px;font-size:14px">'+(AZ.fertig?('<b>'+AZ.fertig+' abgeschlossen</b> (20 Handelstage): Ø '+pct(AZ.rendite_mittel)+' brutto, Treffer '+pct(AZ.treffer)+', Ø über SPY <b class="'+((AZ.ueber_spy_mittel||0)>=0?'up':'dn')+'">'+pct(AZ.ueber_spy_mittel)+'</b>'+(AZ.bootstrap_ueber_spy&&AZ.bootstrap_ueber_spy.ci90_unten!=null?' (90-%-Band '+pct(AZ.bootstrap_ueber_spy.ci90_unten)+' bis '+pct(AZ.bootstrap_ueber_spy.ci90_oben)+')':'')+' · Kosten je Runde ≈ 0,4 % nicht abgezogen'):'Noch kein Eintrag abgeschlossen ('+(AZ.eintraege||0)+' protokolliert, '+(AZ.offen||0)+' laufen) – erste Ergebnisse 20 Handelstage nach dem Protokolltag.')+'</p>'+
+    (L.length?'<div class="scroll"><table class="t"><thead><tr><th>Zeit (UTC)</th><th>Wert</th><th class="r">Punkte</th><th class="r">Kurs</th><th>Stand</th><th class="r">seit Einstieg</th><th class="r">über SPY</th><th>Signale</th></tr></thead><tbody>'+
+    L.slice(0,30).map(r=>{const e=AE[r.id]||{};return '<tr><td class="num">'+esc(r.zeit_utc)+'</td><td>'+tk(r.ticker)+'</td><td class="r num">'+fmt(r.punkte,1)+'</td><td class="r num">'+fmt(r.schluss,2)+'</td><td style="font-size:13px">'+esc(e.status||'–')+(e.tage!=null&&e.status==='offen'?' ('+e.tage+'/20)':'')+'</td><td class="r num '+((e.rendite||0)>=0?'up':'dn')+'">'+(e.rendite==null?'–':pct(e.rendite))+'</td><td class="r num">'+(e.ueber_spy==null?'–':pct(e.ueber_spy))+'</td><td style="font-size:13px">'+esc(r.signale)+'</td></tr>'}).join('')+'</tbody></table></div>':'<p class="mut">Noch kein Eintrag.</p>');
 }
 /* Screener (FILTER): Universum nach Kennzahlen filtern – nur vorhandene Desk-Daten */
 function filterv(){

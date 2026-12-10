@@ -107,6 +107,8 @@ def main(argv=None):
         step("Scout: neue 13D-Beteiligungen", desk_scout.aktivisten)
         step("Scout: Umsatzwachstum aller US-Firmen (XBRL Frames)", desk_scout.wachstum)
         step("Scout: Kandidaten mit Kurslage", desk_scout.kandidaten)
+        step("Scout: Kurse der protokollierten Werte (Vorwärtstest)", desk_scout.kurse_nachfuehren)
+        step("Scout: Steckbriefe der ersten 5 Kandidaten", desk_scout.steckbriefe)
         ip = ROOT / "data" / "desk" / "inst_13f.csv"
         if not ip.exists() or time.time() - ip.stat().st_mtime > 30 * 86400:
             step("SEC 13F Institutionen (monatlich geprüft)", desk_13f.build)

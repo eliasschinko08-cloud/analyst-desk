@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import time
 from pathlib import Path
@@ -294,6 +295,11 @@ def _uni() -> set[str]:
     return set(u["ticker"])
 
 
+def tsd(usd: float) -> str:
+    """Tausend Dollar mit deutschem Tausenderpunkt (1189000 → „1.189“)."""
+    return f"{usd / 1e3:,.0f}".replace(",", ".")
+
+
 def signale(heute=None) -> pd.DataFrame:
     """Rohsignale je Ticker mit Punkten. Gewichte begründet in `desk/research/` (Insider-Cluster vorn), nicht optimiert:
     Insider-Cluster ≥ 2 Käufer 3 P. (+1 mit CEO/CFO, +1 ab 1 Mio. $), einzelner Kauf ab 250 T$ 1 P.; neue 13D 2 P.;
@@ -313,11 +319,11 @@ def signale(heute=None) -> pd.DataFrame:
             continue                       # nur Fonds/10-%-Eigner: anderes Motiv als Management-Käufe
         if r["kaeufer"] >= 2:
             p = 3 + (1 if r["chef"] else 0) + (1 if r["summe_usd"] >= 1e6 else 0)
-            add(r["ticker"], r["firma"], p, f"Insider-Cluster {r['kaeufer']} Käufer, {r['summe_usd']/1e3:,.0f} T$".replace(",", ".")
+            add(r["ticker"], r["firma"], p, f"Insider-Cluster {r['kaeufer']} Käufer, {tsd(r['summe_usd'])} T$"
                 + (" (inkl. CEO/CFO)" if r["chef"] else ""))
         elif r["summe_usd"] >= 250_000:
             add(r["ticker"], r["firma"], 1 + (0.5 if r["chef"] else 0),
-                f"Insider-Kauf {r['summe_usd']/1e3:,.0f} T$".replace(",", ".") + (" (CEO/CFO)" if r["chef"] else ""))
+                f"Insider-Kauf {tsd(r['summe_usd'])} T$" + (" (CEO/CFO)" if r["chef"] else ""))
     ap = OUT / "aktivisten.csv"
     if ap.exists():
         a = pd.read_csv(ap)
@@ -352,8 +358,13 @@ def kurs(t: str, base: Path = OUT / "kurse", get=None, max_alter_s: float = 20 *
     if r.status_code != 200:
         return pd.read_csv(p) if p.exists() else None
     d = parse_yahoo(r.json())
+    if p.exists():                       # bekannte Tage nie überschreiben (Auswertung des Protokolls hängt daran)
+        old = pd.read_csv(p)
+        old["date"] = old["date"].astype(str)
+        d = pd.concat([old, d[~d["date"].isin(old["date"])]]).sort_values("date")
     if len(d):
         d.to_csv(p, index=False)
+    os.utime(p) if p.exists() else None
     return d
 
 
@@ -426,6 +437,122 @@ def protokoll(n: int = 10, path: Path = LOG, src: Path = OUT / "kandidaten.csv",
     return [x["id"] for x in neu]
 
 
+def kurse_nachfuehren(path: Path = LOG, get=None, pause: float = 0.5) -> dict:
+    """Kurse aller protokollierten Werte, deren 20-Tage-Fenster noch nicht abgeschlossen ist, und SPY (nur neue Tage)."""
+    if not path.exists():
+        return {"werte": 0}
+    lg = pd.read_csv(path)
+    jung = lg[pd.to_datetime(lg["zeit_utc"]) >= pd.Timestamp.now() - pd.Timedelta(days=45)]
+    stat = {}
+    for t in sorted(set(jung["ticker"])) + ["SPY"]:
+        px = kurs(t, get=get)
+        stat[t] = 0 if px is None else len(px)
+        time.sleep(pause)
+    return {"werte": len(stat), "ohne_kurse": [t for t, n in stat.items() if not n]}
+
+
+def auswertung(path: Path = LOG, base: Path = OUT / "kurse", hold: int = 20) -> tuple[pd.DataFrame, dict]:
+    """Vorwärtstest des Scouts wie beim Radar: Einstieg Eröffnung des ersten Handelstags **nach** dem Protokolltag,
+    Ausstieg Eröffnung `hold` Handelstage später; Vergleich SPY im selben Fenster. Brutto, ohne Kosten (Kosten je Runde
+    ≈ 0,4 % stehen im Bericht). Zählt nicht für die Annahme-Regel."""
+    if not path.exists():
+        return pd.DataFrame(), {"eintraege": 0}
+    lg = pd.read_csv(path)
+    spy_p = base / "SPY.csv"
+    spy = pd.read_csv(spy_p).set_index("date") if spy_p.exists() else None
+    rows = []
+    for _, r in lg.iterrows():
+        p = base / f"{r['ticker']}.csv"
+        e = {"id": r["id"], "ticker": r["ticker"], "zeit_utc": r["zeit_utc"], "punkte": r["punkte"], "status": "keine Kurse"}
+        if p.exists():
+            px = pd.read_csv(p)
+            d = px["date"].astype(str).tolist()
+            j = next((i for i, x in enumerate(d) if x > str(r["zeit_utc"])[:10]), None)
+            if j is None:
+                e["status"] = "wartet auf Einstieg"
+            else:
+                e["einstieg"], e["kurs_ein"] = d[j], float(px["open"].iloc[j])
+                k = min(j + hold, len(d) - 1)
+                e["tage"] = k - j
+                e["rendite"] = float(px["open"].iloc[k] / px["open"].iloc[j] - 1) if k > j else 0.0
+                e["status"] = "fertig" if k == j + hold else "offen"
+                if spy is not None and d[j] in spy.index and d[k] in spy.index:
+                    e["spy"] = float(spy.loc[d[k], "open"] / spy.loc[d[j], "open"] - 1)
+                    e["ueber_spy"] = e["rendite"] - e["spy"]
+        rows.append(e)
+    d = pd.DataFrame(rows)
+    f = d[d["status"] == "fertig"] if len(d) else d
+    from tools.desk_stats import bootstrap
+    s = {"eintraege": len(d), "fertig": len(f), "offen": int((d["status"] == "offen").sum()) if len(d) else 0}
+    if len(f):
+        s.update({"rendite_mittel": float(f["rendite"].mean()), "treffer": float((f["rendite"] > 0).mean()),
+                  "ueber_spy_mittel": float(f["ueber_spy"].mean()) if "ueber_spy" in f else None,
+                  "bootstrap_ueber_spy": bootstrap(f["ueber_spy"].to_numpy()) if "ueber_spy" in f else None})
+    return d, s
+
+
+def steckbriefe(n: int = 5, out: Path = OUT / "steckbriefe.json", pause: float = PAUSE, get=None) -> dict:
+    """Material für die Tagesanalyse zu den `n` besten handelbaren Kandidaten: Insiderkäufe einzeln (wer, wann, Kurs, Betrag;
+    Ø-Kaufkurs gegen letzten Schluss), 13D-Melder, Umsatz der letzten Quartale (Frames) und die letzten Pflichtmeldungen
+    (SEC submissions: 8-K mit Item-Nummern, 10-Q/10-K, 13D, S-1/S-3 …) mit Link. Nur Fakten mit Quelle, keine Bewertung."""
+    get = get or (lambda u: _get(u))
+    kp = OUT / "kandidaten.csv"
+    if not kp.exists():
+        return {"steckbriefe": 0}
+    k = pd.read_csv(kp)
+    k = k[k["handelbar"].astype(str).str.lower().eq("true")].head(n)
+    bw = boersenwerte().set_index("ticker")
+    ins = pd.read_csv(OUT / "insider_kaeufe.csv") if (OUT / "insider_kaeufe.csv").exists() else pd.DataFrame(columns=["ticker"])
+    akt = pd.read_csv(OUT / "aktivisten.csv") if (OUT / "aktivisten.csv").exists() else pd.DataFrame(columns=["ticker"])
+    wa = pd.read_csv(OUT / "wachstum.csv") if (OUT / "wachstum.csv").exists() else pd.DataFrame(columns=["ticker"])
+    res = []
+    for _, r in k.iterrows():
+        t = r["ticker"]
+        b = {"ticker": t, "firma": r["firma"], "signale": r["signale"], "punkte": r["punkte_gesamt"], "schluss": r["schluss"],
+             "datum": r.get("datum"), "trend": r.get("trend"), "r_3m": r.get("r_3m"), "abst_hoch": r.get("abst_hoch"),
+             "umsatz_usd_20d": r.get("umsatz_usd_20d")}
+        i = ins[ins["ticker"] == t]
+        if len(i):
+            i = i[~i["plan_10b5_1"].astype(str).str.lower().eq("true")].sort_values("trade_date")
+            b["insider"] = [{"datum": x["trade_date"], "insider": x["insider"], "rolle": x["role"], "stueck": x["shares"],
+                             "kurs": x["price"], "betrag": x["value_usd"], "url": x["url"]} for _, x in i.tail(12).iterrows()]
+            sh = i["shares"].sum()
+            if sh > 0:
+                b["kaufkurs_mittel"] = float(i["value_usd"].sum() / sh)
+                b["seit_kauf"] = float(r["schluss"] / b["kaufkurs_mittel"] - 1)
+        a = akt[akt["ticker"] == t]
+        if len(a):
+            b["aktivisten"] = a[["datum", "melder", "url"]].to_dict("records")
+        w = wa[wa["ticker"] == t]
+        if len(w):
+            x = w.iloc[0]
+            b["umsatz"] = {"quartal": x["quartal"], "umsatz": x["umsatz"], "wachstum": x["wachstum"],
+                           "wachstum_vq": x["wachstum_vq"], "ergebnis": x["ergebnis"], "ergebnis_vj": x["ergebnis_vj"]}
+        if t in bw.index:
+            cik = int(bw.loc[t, "cik"]) if not isinstance(bw.loc[t, "cik"], pd.Series) else int(bw.loc[t, "cik"].iloc[0])
+            try:
+                sub = get(f"https://data.sec.gov/submissions/CIK{cik:010d}.json").json()
+                rc = sub.get("filings", {}).get("recent", {})
+                b["sic"] = sub.get("sicDescription")
+                mel = []
+                for f, d, acc, doc, it in zip(rc.get("form", []), rc.get("filingDate", []), rc.get("accessionNumber", []),
+                                              rc.get("primaryDocument", []), rc.get("items", [""] * 10**6)):
+                    if f in ("4", "3", "144", "4/A", "SC 13G", "SC 13G/A", "SCHEDULE 13G", "SCHEDULE 13G/A"):
+                        continue
+                    mel.append({"form": f, "datum": d, "items": it,
+                                "url": f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc.replace('-', '')}/{doc}"})
+                    if len(mel) >= 8:
+                        break
+                b["meldungen"] = mel
+            except Exception as e:
+                b["meldungen_fehler"] = str(e)[:80]
+            time.sleep(pause)
+        res.append(b)
+    out.write_text(json.dumps({"erstellt": pd.Timestamp.now(tz="Europe/Berlin").strftime("%d.%m.%Y %H:%M"),
+                               "steckbriefe": res}, ensure_ascii=False, default=str, indent=1), encoding="utf-8")
+    return {"steckbriefe": len(res)}
+
+
 def app_daten(n: int = 40) -> dict:
     """Für die App: Kandidaten, Insider-Cluster, 13D, Wachstums-Spitze, Protokoll – alles mit Quelle/Link."""
     def rec(d):
@@ -448,6 +575,13 @@ def app_daten(n: int = 40) -> dict:
                                "gewinnwende", "konzept"]].head(n))
         o["wachstum_n"] = int(len(pd.read_csv(wp)))
     o["log"] = rec(pd.read_csv(LOG).tail(60)) if LOG.exists() else []
+    sp = OUT / "steckbriefe.json"
+    o["steckbriefe"] = json.loads(sp.read_text(encoding="utf-8")) if sp.exists() else None
+    try:
+        ev, sm = auswertung()
+        o["auswertung"] = {"zusammenfassung": sm, "eintraege": rec(ev.tail(60))}
+    except Exception as e:
+        o["auswertung"] = {"fehler": str(e)[:120]}
     o["universum_n"] = int(len(boersenwerte())) if (CACHE / "company_tickers_exchange.json").exists() else None
     return o
 
@@ -467,6 +601,7 @@ def main(argv=None):
     if a.was in ("kandidaten", "all"):
         print("kandidaten", kandidaten())
         print("protokoll", protokoll())
+        print("steckbriefe", steckbriefe())
 
 
 if __name__ == "__main__":

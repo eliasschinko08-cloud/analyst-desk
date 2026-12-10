@@ -6,3 +6,5 @@ zeit,id,strategie,params,daten,n_is,pf_is,n_oos,pf_oos,pf_oos_15,urteil
 2026-12-07 19:40,B5,prognose_hoch,"{""hold"": 20, ""signal"": ""angehoben""}",fa5c4be9b236,74,1.3,147,1.567,1.475,nicht bestanden
 2026-12-07 19:40,B5v,prognose_alle,"{""hold"": 20, ""signal"": ""alle""}",fa5c4be9b236,686,1.625,1148,1.151,1.092,nicht bestanden
 2026-12-07 19:41,B6,gpr_spitze,"{""hold"": 20, ""lag_bd"": 6, ""q"": 0.9, ""win"": 2520}",fa5c4be9b236,136,4.278,182,2.634,2.216,bestanden
+2026-12-10 21:54,B7,insider_cluster,"{""chef"": false, ""fenster"": 10, ""hold"": 20, ""min_kaeufer"": 2, ""min_usd"": 10000}",50c444210773,232,1.147,273,0.964,0.889,nicht bestanden
+2026-12-10 21:55,B7c,insider_cluster_chef,"{""chef"": true, ""fenster"": 10, ""hold"": 20, ""min_kaeufer"": 2, ""min_usd"": 10000}",50c444210773,122,1.189,147,0.913,0.845,nicht bestanden

@@ -101,3 +101,14 @@ def test_auswertung_einstieg_nach_protokolltag(tmp_path):
 
 def test_tsd_deutsch():
     assert S.tsd(1_189_000) == "1.189" and S.tsd(55_000) == "55"
+
+
+def test_protokoll_hoechstens_n_je_tag(tmp_path):
+    src = tmp_path / "k.csv"
+    rows = [{"ticker": f"T{i}", "firma": "X", "signale": "s", "punkte_gesamt": 5, "schluss": 10.0, "umsatz_usd_20d": 1e7,
+             "im_universum": False, "handelbar": True} for i in range(5)]
+    pd.DataFrame(rows).to_csv(src, index=False)
+    log = tmp_path / "log.csv"
+    assert len(S.protokoll(n=3, path=log, src=src, jetzt="2026-12-10 18:00Z")) == 3
+    pd.DataFrame(rows[::-1]).to_csv(src, index=False)                 # andere Reihenfolge nach neuer Gewichtung
+    assert S.protokoll(n=3, path=log, src=src, jetzt="2026-12-10 21:00Z") == []

@@ -129,6 +129,12 @@ datiert und vorwärts, nichts was Geld kostet, keine Trades/Konten. Jede Umsetzu
          `desk/research/` gesetzt, **nicht** optimiert. Protokoll `desk/scout_log.csv` (bis 10/Tag, nur anhängen, desk_check) →
          Auswertung wie Radar ab 40 Fällen. Keine Ideen: Aufnahme ins Universum und Prüfung bleiben Sache des Teams.
       5. Datenqualität (`desk_dq.check_scout`): Alter, unplausible Käufe, Ausreißer > 300 %, Gegenprobe Frames ↔ companyfacts.
+      6. *(10.12. spät)* Zusatzmerkmale Rückkauf/Verwässerung (Aktienzahl zum Vorjahr) und operative Marge; Scout-Vorwärtstest
+         (`desk_scout.auswertung`, 20 Handelstage gegen SPY); Steckbriefe Top 5 (Insider einzeln, 8-K-Liste, Umsatz). Abruf nur in
+         Aufbau/Abend (Frist 15:25 der Tagesanalyse).
+      7. *(10.12. spät)* **Historischer Test B7** (PREREG-Nachtrag 10.12., `tools/desk_insider_test.py`): Insider-Cluster marktweit
+         2016–2026 **nicht bestanden** (OOS Ø −0,14 % netto, unter Placebo und SPY; IS positiv → Zerfall). **Nachtrag (datiert,
+         vorwärts):** Scout-Gewicht Insider-Cluster 3–5 → 1,5–2,5, 13D 2 → 1,5; kein Scout-Signal gilt als belegt.
 - [ ] **Terminal-Richtung (Nutzer 08.12.2026: „der Desk soll perfekt werden, ähnlich wie ein Bloomberg-Terminal – in diese
       Richtung“).** Nur freie, erlaubte Quellen; kein Nachbau fremder Marken/Oberflächen, nur die Arbeitsweise. Reihenfolge
       (jeder Punkt einzeln fertig, getestet, in der App):

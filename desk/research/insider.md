@@ -28,3 +28,8 @@ Stand 06.12.2026 · Legende: **[P]** im Paper belegt · **[S]** Sekundärquelle 
 4. Einstieg frühestens am Handelstag **nach** Veröffentlichung; Gap am Meldetag > 3 % → Einstieg nur nach Pullback.
 5. Ausschluss: Käufe kurz vor bekannten Katalysatoren mit Blackout-Logik prüfen; keine Signale aus Penny-/Microcaps (Spread).
 6. Zeitstopp 20 Handelstage; Verkäufe von Insidern **nicht** als Short-Signal nutzen.
+
+## Eigener Test (10.12.2026)
+- **[H→geprüft]** B7 (docs/desk/backtest_b7.md): Cluster ≥ 2 Insider, Kauf am offenen Markt, ab 2016, Einstieg nach Meldedatum,
+  20 Tage, Kosten wie KONZEPT. IS 2016–2021 Ø +0,73 % je Trade, **OOS 2022–2026 Ø −0,14 %** (273 Trades), unter Placebo und SPY →
+  nicht bestanden. Mit CEO/CFO (B7c) nicht besser. Der Literatur-Vorteil ist für Nachahmer nach Veröffentlichung derzeit nicht messbar.

@@ -32,7 +32,7 @@ mit Scout-Abruf (Aufbau, Abend) bis ≈ 35 min.
 ### Wochenbericht – So 17:34
 Zusätzlich zu den bisherigen Teilen:
 - **Scout-Protokoll:** Einträge, abgeschlossene (20 Handelstage), Ø gegen SPY mit 90-%-Band (App → SCOUT, `desk_scout.auswertung`).
-- **B7-Ergebnis** (historischer Insider-Test, `docs/desk/backtest_b7.md`) einordnen, sobald vorhanden.
+- B7 ist nicht bestanden (10.12.): Scout-Protokoll ist der einzige Beleg, der zählen kann – Stand nennen.
 - Datenqualität „Scout“ der Woche (Gegenprobe Frames ↔ Quartalszahlen).
 
 ## Termine der nächsten Wochen (aus `desk/kalender.md`, dort Status prüfen)
@@ -50,8 +50,8 @@ Zusätzlich zu den bisherigen Teilen:
 
 ## Aufbau-Reihenfolge (ab 11.12., je Lauf so weit es geht; Haken in FIRMA §5)
 1. **Terminal Punkt 5: Nachrichten-Leiste** (bereits geplant, HANDOFF 10.12.).
-2. **B7 auswerten** (Ergebnis liegt dann in `docs/desk/backtest_b7.md`): Besteht B7 nicht, Scout-Gewicht für Insider-Cluster *datiert*
-   senken (FIRMA-Nachtrag, vorwärts); besteht er, bleibt es – Scout-Protokoll zählt weiter getrennt.
+2. ~~B7 auswerten~~ erledigt 10.12. spät: **nicht bestanden**, Scout-Gewichte datiert gesenkt (FIRMA §5 Scout Punkt 7). Nächster Test:
+   B8 13D-Ereignisse (vorher PREREG-Nachtrag committen), dann B9 Rückkauf/Verwässerung mit Meldedatum aus dem Index.
 3. **Scout-Kandidaten → Coverage:** 3–5 Akten je Lauf für die stärksten Scout-Werte (Primärquellen).
 4. **Wirtschaftskalender mit Erwartung/Ist** (Terminal-Punkt, offen).
 5. Coverage-Akten für Universumswerte ohne Akte (bisher 14 Akten bei 150 Werten).

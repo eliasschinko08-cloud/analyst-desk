@@ -1,0 +1,182 @@
+{
+ "erstellt": "2026-12-10 21:53",
+ "prereg": "docs/desk/PREREG_2026-12-07_backtests.md",
+ "daten": "50c444210773",
+ "beginn": "2016-12-05",
+ "stand": "2026-12-09",
+ "oos_ab": "2022-01-01",
+ "kaeufe": 276068,
+ "stichprobe": 500,
+ "mit_kursen": 340,
+ "strategien": [
+  {
+   "id": "B7",
+   "name": "insider_cluster",
+   "ereignisse": {
+    "ereignisse": 1409,
+    "ohne_kurse": 360,
+    "nicht_handelbar": 531
+   },
+   "is": {
+    "trades": 232,
+    "treffer": 0.5862068965517241,
+    "avg": 0.007286063916459014,
+    "median": 0.018656253290666322,
+    "pf": 1.1469096167173027,
+    "rendite": 0.1449331394931832,
+    "rendite_pa": 0.02703753179409052,
+    "vol_trade": 0.15354539758373428,
+    "max_dd": 0.4387617905100145,
+    "groesster_anteil": 0.2575596759373561,
+    "haltetage": 20.0,
+    "kosten_runde": 0.0061825862068965514,
+    "jahre": 5.07,
+    "vol_pa": 0.11930317889166016
+   },
+   "oos": {
+    "trades": 273,
+    "treffer": 0.5054945054945055,
+    "avg": -0.0013802840869514448,
+    "median": 0.0015130842028634323,
+    "pf": 0.9641579782766324,
+    "rendite": -0.035644098638350385,
+    "rendite_pa": -0.00732561368298934,
+    "vol_trade": 0.10152570173504467,
+    "max_dd": 0.16786881049705527,
+    "groesster_anteil": null,
+    "haltetage": 20.0,
+    "kosten_runde": 0.006152161172161171,
+    "jahre": 4.94,
+    "vol_pa": 0.08044975144510376
+   },
+   "oos_15": {
+    "trades": 273,
+    "treffer": 0.4981684981684982,
+    "avg": -0.004456364673032035,
+    "median": -0.001976915797136568,
+    "pf": 0.8887673626598204,
+    "rendite": -0.11812937007034985,
+    "rendite_pa": -0.025144664285295604,
+    "vol_trade": 0.10154754988270485,
+    "max_dd": 0.19947396576247564,
+    "groesster_anteil": null,
+    "haltetage": 20.0,
+    "kosten_runde": 0.009228241758241757,
+    "jahre": 4.94,
+    "vol_pa": 0.08040967442416291
+   },
+   "placebo": {
+    "mittel": -0.002452286754882252,
+    "p95": 0.009875273548070194,
+    "n": 200,
+    "seed": 7
+   },
+   "ueber_spy_is": -0.001758188172155192,
+   "ueber_spy_oos": -0.005017863051481722,
+   "nach_groesse_oos": {
+    "klein (< 50 Mio. $/Tag)": {
+     "trades": 166,
+     "avg": -0.004344199847535805,
+     "ueber_spy": -0.006338191805470829
+    },
+    "groß (≥ 50 Mio. $/Tag)": {
+     "trades": 107,
+     "avg": 0.0032179403640485945,
+     "ueber_spy": -0.0029695025546388034
+    }
+   },
+   "urteil": "nicht bestanden",
+   "gruende": [
+    "PF OOS bei 1,5× Kosten 0.89 (≤ 1,1)",
+    "Ø OOS -0.14% nicht über Placebo-95 % +0.99%",
+    "Nettogewinn ≤ 0 oder ein Trade > 50 % davon",
+    "IS und OOS mit unterschiedlichem Vorzeichen"
+   ]
+  },
+  {
+   "id": "B7c",
+   "name": "insider_cluster_chef",
+   "ereignisse": {
+    "ereignisse": 799,
+    "ohne_kurse": 212,
+    "nicht_handelbar": 308
+   },
+   "is": {
+    "trades": 122,
+    "treffer": 0.5983606557377049,
+    "avg": 0.009679558748929243,
+    "median": 0.019395636622540555,
+    "pf": 1.188623678726743,
+    "rendite": 0.04442594516747911,
+    "rendite_pa": 0.008604790632712245,
+    "vol_trade": 0.17354243402712194,
+    "max_dd": 0.2878914731715223,
+    "groesster_anteil": 0.7981605451176877,
+    "haltetage": 20.0,
+    "kosten_runde": 0.006070163934426228,
+    "jahre": 5.07,
+    "vol_pa": 0.07966344485866311
+   },
+   "oos": {
+    "trades": 147,
+    "treffer": 0.47619047619047616,
+    "avg": -0.003581009666989796,
+    "median": -0.0014863707357171286,
+    "pf": 0.9133003075933741,
+    "rendite": -0.05264084210475006,
+    "rendite_pa": -0.010895080256721257,
+    "vol_trade": 0.1060480078852625,
+    "max_dd": 0.12467851742931893,
+    "groesster_anteil": null,
+    "haltetage": 20.0,
+    "kosten_runde": 0.006109251700680271,
+    "jahre": 4.94,
+    "vol_pa": 0.0650680986534992
+   },
+   "oos_15": {
+    "trades": 147,
+    "treffer": 0.47619047619047616,
+    "avg": -0.006635635517329935,
+    "median": -0.004493904382470125,
+    "pf": 0.8453001131121969,
+    "rendite": -0.09754384210475009,
+    "rendite_pa": -0.02057707556692212,
+    "vol_trade": 0.10602893053405,
+    "max_dd": 0.14844272711013234,
+    "groesster_anteil": null,
+    "haltetage": 20.0,
+    "kosten_runde": 0.009163877551020407,
+    "jahre": 4.94,
+    "vol_pa": 0.06494124516199606
+   },
+   "placebo": {
+    "mittel": -0.004964487479911395,
+    "p95": 0.011960842457274723,
+    "n": 200,
+    "seed": 7
+   },
+   "ueber_spy_is": -0.00802187489077767,
+   "ueber_spy_oos": -0.004687221546785244,
+   "nach_groesse_oos": {
+    "klein (< 50 Mio. $/Tag)": {
+     "trades": 88,
+     "avg": -1.2690192697077536e-06,
+     "ueber_spy": -0.002276067776897726
+    },
+    "groß (≥ 50 Mio. $/Tag)": {
+     "trades": 59,
+     "avg": -0.00892028385341976,
+     "ueber_spy": -0.00828351869509205
+    }
+   },
+   "urteil": "nicht bestanden",
+   "gruende": [
+    "PF OOS bei 1,5× Kosten 0.85 (≤ 1,1)",
+    "Ø OOS -0.36% nicht über Placebo-95 % +1.20%",
+    "Nettogewinn ≤ 0 oder ein Trade > 50 % davon",
+    "IS und OOS mit unterschiedlichem Vorzeichen"
+   ]
+  }
+ ],
+ "varianten_gesamt": 9
+}

@@ -115,3 +115,14 @@ CEO/CFO/President/Chief Executive/Chief Financial). Beide zählen im Varianten-Z
 (Anteil wird berichtet; Richtung: eher zu gutes Ergebnis). Kürzel im Datensatz = Kürzel zur Meldezeit; spätere Umbenennungen
 fehlen ebenso. Kurse nicht dividendenbereinigt. Wachstums-Signal des Scouts (XBRL Frames) ist hier **nicht** testbar
 (Frames tragen kein Meldedatum je Wert → Look-ahead-Gefahr).
+
+## Ergebnis 10.12.2026 21:55 – B7, B7c (Lauf nach dem Nachtrag oben, Daten-Hash 50c444210773)
+| ID | Ereignisse (Stichprobe) | ohne Kurse | nicht handelbar | OOS-Trades | Ø netto | PF 1,5× | Placebo-95 % | Ø über SPY | Urteil |
+|---|---|---|---|---|---|---|---|---|---|
+| B7 `insider_cluster` | 1.409 | 360 | 531 | 273 | −0,14 % | 0,89 | +0,99 % | −0,50 % | nicht bestanden |
+| B7c `insider_cluster_chef` | 799 | 212 | 308 | 147 | −0,36 % | 0,85 | +1,20 % | −0,47 % | nicht bestanden |
+
+IS (2016–2021) war positiv (B7 +0,73 %, B7c +0,97 % netto je Trade), OOS (ab 2022) nicht – passt zum Zerfall nach Veröffentlichung
+(desk/research/insider.md). Survivorship: 160 der 500 Kürzel ohne Yahoo-Kurse (meist gestrichen) → wahres Ergebnis eher schlechter.
+Bericht `docs/desk/backtest_b7.md`. **Folge (datiert, vorwärts):** Scout-Gewicht für Insider-Cluster von 3–5 auf 1,5–2,5 gesenkt
+(tools/desk_scout.signale); Scout bleibt Vorauswahl zum Lesen. 9 gezählte Varianten, eine (B6) besteht.

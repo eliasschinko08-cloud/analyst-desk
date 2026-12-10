@@ -1,4 +1,8 @@
 # HANDOFF
+> **10.12.2026 ≈ 23:00 Berlin – B7 nicht bestanden:** Insider-Cluster marktweit 2016–2026, OOS Ø −0,14 % netto je Trade (273 Trades), unter
+> Placebo und SPY (`docs/desk/backtest_b7.md`). Scout-Gewichte datiert gesenkt (Cluster 1,5–2,5, 13D 1,5). Transparenz: Ein Neulauf der
+> Kandidaten nach der Gewichtsänderung hatte 7 weitere Protokollzeilen für den 10.12. angehängt (über der Grenze 10/Tag); sie waren noch
+> nicht committet und wurden verworfen, `protokoll()` begrenzt jetzt auf 10 je Tag (Test).
 > **10.12.2026 ≈ 22:30 Berlin – Entwickler-Sitzung:** **Plan für alle automatischen Sitzungen: `docs/desk/PLAN_SITZUNGEN.md` (ab 11.12. lesen
 > und befolgen).** Neu: Scout-Vorwärtstest (Kurse nachführen, 20-T-Auswertung gegen SPY), Steckbriefe Top 5, Zusatzmerkmale Rückkauf/
 > Verwässerung/Marge; Scout-Abruf nur in Aufbau und Abend (Tagesanalyse liest, Frist 15:25). B7 (Insider-Cluster historisch, PREREG-Nachtrag

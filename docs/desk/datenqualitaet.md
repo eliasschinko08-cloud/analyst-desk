@@ -1,17 +1,17 @@
 # Datenqualität
 
-Stand: 08.12.2026 13:51 · Prüfregeln: `tools/desk_dq.py`
+Stand: 08.12.2026 22:50 · Prüfregeln: `tools/desk_dq.py`
 
-**0 Fehler · 5 Warnungen · 25 Hinweise**
+**1 Fehler · 4 Warnungen · 25 Hinweise**
 
 | stufe   | bereich        | datei                        | text                                                                             |
 |:--------|:---------------|:-----------------------------|:---------------------------------------------------------------------------------|
-| Warnung | Makro          | data/desk/macro/DEXUSEU.csv  | letzter Wert 2026-11-23 (15 Tage, Grenze 14)                                     |
+| Fehler  | Kurse          | data/desk/prices/AI.PA.csv   | 1 Kerzen mit OHLC-Widerspruch, z. B. 2026-12-08                                  |
 | Warnung | Quartalszahlen | data/desk/fundamentals.csv   | CRWD: keine Umsatzreihe in XBRL (andere Tags?)                                   |
 | Warnung | Quartalszahlen | data/desk/fundamentals.csv   | NVO: keine Umsatzreihe in XBRL (andere Tags?)                                    |
 | Warnung | Quartalszahlen | data/desk/fundamentals.csv   | SPOT: keine Umsatzreihe in XBRL (andere Tags?)                                   |
 | Warnung | Quartalszahlen | data/desk/fundamentals.csv   | TJX: keine Umsatzreihe in XBRL (andere Tags?)                                    |
-| Hinweis | Insider        | data/desk/insider/form4.csv  | 189 gleichlautende Zeilen (oft echte Mehrfach-Teilgeschäfte, prüfen)             |
+| Hinweis | Insider        | data/desk/insider/form4.csv  | 193 gleichlautende Zeilen (oft echte Mehrfach-Teilgeschäfte, prüfen)             |
 | Hinweis | Kurse          | data/desk/prices/DDOG.csv    | Tagesbewegung 31% am 2026-05-07 (Zahlentag/Split? prüfen)                        |
 | Hinweis | Kurse          | data/desk/prices/DOCU.csv    | Tagesbewegung 28% am 2024-12-06 (Zahlentag/Split? prüfen)                        |
 | Hinweis | Kurse          | data/desk/prices/EUNL.DE.csv | 2 Handelstage der Börse fehlen, z. B. 2025-10-24 (andere Börse/Feiertag möglich) |

@@ -1,4 +1,4 @@
-# LULU – Lululemon (Zyklischer Konsum · Sportbekleidung) · zuletzt aktualisiert: 2026-12-08
+# LULU – Lululemon (Zyklischer Konsum · Sportbekleidung) · zuletzt aktualisiert: 2026-12-08 (abends)
 
 ## These (Arbeitsthese)
 Schrumpfendes Amerika-Geschäft (Q2 Comps Amerika −12 %) und drei Kürzungen des Jahresausblicks in Folge ([Earnings Whispers via Finviz 01.12.](https://finviz.com/news/428721/lululemons-first-report-under-heidi-oneill-tests-whether-three-guidance-cuts-were-enough), Sekundärquelle);
@@ -44,3 +44,11 @@ keine
 - Prüfpunkte für die Abendanalyse: Q3-Umsatz/EPS gegen Spanne, Q4-/GJ-Prognose (vierte Kürzung oder Stabilisierung?), USA-Vergleichsumsatz,
   Bruttomarge (Zölle), Lagerbestand, erster Ausblick unter CEO O'Neill. Watchlist-Bedingung unverändert (Überraschung + Guidance gleichgerichtet,
   Reaktion ≥ 1 ATR, zweites Muster).
+
+## Ergebnis Q3 GJ26 (08.12.2026, [SEC 8-K Ex. 99.1](https://www.sec.gov/Archives/edgar/data/1397187/000139718726000149/lulu-20261101xex991.htm))
+- Umsatz 2,3 Mrd. $ (−9 %), Vergleichsumsatz −13 % (Amerika −19 %, International 0 %); Bruttomarge 57,1 % inkl. +360 bp Zollrückerstattung;
+  op. Marge 11,4 %; EPS 1,74 $ (davon 0,56 $ Rückerstattung + Zinsen) vs. 2,59 $ Vorjahr.
+- Prognose: Q4-Umsatz 3,03–3,13 Mrd. $ (−14 bis −17 %), GJ26-Umsatz **gesenkt** auf 10,26–10,36 Mrd. $; GJ26-EPS 9,34–9,59 $ inkl. 1,43 $ Rückerstattungen.
+  Ausstieg aus Schuhen bis H1 2027 (Q4-Kosten 30–35 Mio. $). Rückkaufprogramm +1,0 Mrd. $.
+- Reaktion nachbörslich ≈ −4 bis −7 % (Reuters/mlq.ai, [S]) = 0,8–1,4 ATR. Desk-Urteil: Watchlist-Bedingung nicht erfüllt, keine Long-Idee
+  (`desk/journal/2026-12-08.md`, Abend). These: Turnaround noch nicht belegt; nächster Prüfstein Q4-Bericht (≈ März 2027).

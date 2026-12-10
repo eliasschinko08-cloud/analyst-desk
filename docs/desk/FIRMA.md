@@ -111,6 +111,24 @@ datiert und vorwärts, nichts was Geld kostet, keine Trades/Konten. Jede Umsetzu
         Prognose-Signal, Reaktion in ATR, Trend 50T/200T, Basisrate/Break-even, Watchlist-Bezug); am Ende jedes Tageslaufs gedruckt, Test (10.12.).
   - [x] 6. Watchlist-Alarme `tools/desk_alarme.py` + `desk/watchlist_alarme.csv` (Schluss über/unter, über/unter 50T, mit Ablauf) und offene
         Ideen ≤ 1 ATR an Stop/Ziel → App „Neu seit gestern“ (Art „Alarm“), Tageslauf, Push; Test. Erster Treffer: NFLX B1 (10.12.).
+- [x] **Scout: Datenquellen in die Breite (10.12.2026 abends, Nutzer: „vor allem am Inhaltlichen arbeiten, Datenquellen, Qualität
+      und Umfang, um Ideen zu scouten“).** `tools/desk_scout.py`, Tageslauf, App-Reiter SCOUT. Bisher sah der Desk nur 150 Werte;
+      jetzt alle US-Firmen mit Kürzel an Nasdaq/NYSE/CBOE (SEC `company_tickers_exchange.json`). Nur freie SEC-Primärquellen:
+      1. *Insider-Käufe marktweit:* SEC-Quartalsindex (`full-index/…/form.idx`, nachts aktualisiert; die Tagesindizes antworten
+         aus der Cloud mit 403) → jede Form-4-Meldung börsennotierter Firmen (4 Fäden ≈ 7 Anfragen/s, SEC-Grenze 10/s), Käufe am
+         offenen Markt (Code P) → `data/desk/scout/insider_kaeufe.csv`. Cluster ohne 10b5-1-Pläne, Kurs ≥ 1 $, je Insider ≥ 10 T$
+         (TSM: 30 Kleinstkäufe gleicher Kurs/Tag = Mitarbeiterprogramm → zählt nicht).
+      2. *Neue 13D-Beteiligungen* (über 5 % mit möglicher Einflussabsicht) → `aktivisten.csv`; erster Lauf 88 in 30 Tagen.
+      3. *Umsatzwachstum marktweit* aus SEC XBRL Frames (ein Abruf je Kennzahl und Quartal für alle Firmen): Wachstum zum
+         Vorjahresquartal, Beschleunigung, Gewinnwende → `wachstum.csv` (4.400 Firmen, 2.994 mit Wachstum, CY2026Q3). Qualität:
+         Vorjahreswert immer aus **demselben** Umsatz-Konzept (sonst Scheinwachstum durch Konzeptwechsel); Gegenprobe gegen die
+         Universums-Quartalszahlen 49 gleiche Quartale, 0 Abweichungen > 2 Pp. Grenzen: Firmen, deren Geschäftsjahr im Quartal
+         endet, fehlen (10-K ohne Quartalswert, z. B. AAPL); Zukäufe erscheinen als Wachstum.
+      4. *Kandidaten* = Punkte (Insider-Cluster 3–5, 13D 2, Umsatz beschleunigt 2, Gewinnwende 1) + Kurslage aus Yahoo für die besten
+         60 (über 200T +1, unter −1, nahe Hoch +0,5, Stärke 3 M +0,5); handelbar nur ab 5 $ und 5 Mio. $ Ø-Tagesumsatz. Gewichte aus
+         `desk/research/` gesetzt, **nicht** optimiert. Protokoll `desk/scout_log.csv` (bis 10/Tag, nur anhängen, desk_check) →
+         Auswertung wie Radar ab 40 Fällen. Keine Ideen: Aufnahme ins Universum und Prüfung bleiben Sache des Teams.
+      5. Datenqualität (`desk_dq.check_scout`): Alter, unplausible Käufe, Ausreißer > 300 %, Gegenprobe Frames ↔ companyfacts.
 - [ ] **Terminal-Richtung (Nutzer 08.12.2026: „der Desk soll perfekt werden, ähnlich wie ein Bloomberg-Terminal – in diese
       Richtung“).** Nur freie, erlaubte Quellen; kein Nachbau fremder Marken/Oberflächen, nur die Arbeitsweise. Reihenfolge
       (jeder Punkt einzeln fertig, getestet, in der App):

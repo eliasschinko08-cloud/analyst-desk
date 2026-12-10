@@ -1,0 +1,471 @@
+"""Scout: marktweite Ideensuche aus freien SEC-Primärquellen (eingeführt 10.12.2026, Nutzer: „vor allem am Inhaltlichen arbeiten,
+Datenquellen, Qualität und Umfang, um Ideen zu scouten“).
+
+Bisher sah der Desk nur die 150 Werte des Universums. Der Scout durchsucht den ganzen US-Markt (alle Firmen mit Börsenkürzel
+in `company_tickers_exchange.json` der SEC) und liefert Kandidaten – **keine Ideen**. Ein Kandidat wird wie bisher erst ins
+Universum aufgenommen (eigene Zeile, Commit), bevor daraus eine Idee werden darf (FIRMA §6). Annahme-Regel unverändert.
+
+    python -m tools.desk_scout insider [--tage 10]   # Form-4-Kaufmeldungen aller US-Firmen (SEC-Quartalsindex)
+    python -m tools.desk_scout aktivisten            # neue Schedule-13D-Meldungen (Beteiligung > 5 % mit Einflussabsicht)
+    python -m tools.desk_scout wachstum              # Umsatz/Gewinn aller Firmen aus SEC XBRL Frames (1 Abruf je Kennzahl)
+    python -m tools.desk_scout kandidaten            # Signale zusammenführen, Kurse (Yahoo) für die besten, Liste + Protokoll
+    python -m tools.desk_scout all
+
+Quellen: www.sec.gov/Archives/edgar/full-index (Quartalsindex, nachts aktualisiert), Form-4-Einreichungen (.txt),
+data.sec.gov/api/xbrl/frames, Yahoo-Chart (Kurse, inoffiziell). SEC-Regel ≤ 10 Anfragen/s: der Scout bleibt bei ≈ 7/s.
+
+Ausgaben: `data/desk/scout/insider_kaeufe.csv`, `aktivisten.csv`, `wachstum.csv`, `kandidaten.csv`, Kurse unter
+`data/desk/scout/kurse/`, Protokoll `desk/scout_log.csv` (nur anhängen, Zeitstempel → spätere Auswertung wie beim Radar).
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import time
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from tools.desk_sources import DATA, ROOT, _get, parse_form4, parse_yahoo, yahoo_get
+
+OUT = DATA / "scout"
+CACHE = OUT / "cache"                 # Index-Dateien (groß, nicht im Repo)
+LOG = ROOT / "desk" / "scout_log.csv"
+LOG_COLS = ["id", "zeit_utc", "ticker", "firma", "signale", "punkte", "schluss", "umsatz_usd_20d", "im_universum"]
+PAUSE = 0.14
+
+
+# ---------------------------------------------------------------- Stammdaten
+def boersenwerte(cache: Path = CACHE / "company_tickers_exchange.json") -> pd.DataFrame:
+    """Alle US-Firmen mit Kürzel und Börse (SEC). Ein Tag Zwischenspeicher. Nur Nasdaq/NYSE/CBOE – OTC fällt weg
+    (bei Scalable meist nicht handelbar, dünn gehandelt)."""
+    cache.parent.mkdir(parents=True, exist_ok=True)
+    if not cache.exists() or time.time() - cache.stat().st_mtime > 86400:
+        cache.write_text(_get("https://www.sec.gov/files/company_tickers_exchange.json").text, encoding="utf-8")
+    j = json.loads(cache.read_text(encoding="utf-8"))
+    d = pd.DataFrame(j["data"], columns=j["fields"])
+    d = d[d["exchange"].isin(["Nasdaq", "NYSE", "CBOE"])].copy()
+    d["cik"] = d["cik"].astype(int)
+    # je CIK das erste Kürzel (Stammaktie steht bei der SEC vorn; Vorzugs-/Klassen-Kürzel mit „-“ nachrangig)
+    d["neben"] = d["ticker"].str.contains("-")
+    return d.sort_values(["cik", "neben"]).drop_duplicates("cik").drop(columns="neben").reset_index(drop=True)
+
+
+def quartalsindex(jahr: int, q: int, cache: Path = CACHE, max_alter_s: float = 6 * 3600) -> pd.DataFrame:
+    """SEC-Quartalsindex nach Formular (form.idx). Spalten form, firma, cik, datum, pfad."""
+    cache.mkdir(parents=True, exist_ok=True)
+    p = cache / f"form_{jahr}q{q}.idx"
+    if not p.exists() or time.time() - p.stat().st_mtime > max_alter_s:
+        p.write_text(_get(f"https://www.sec.gov/Archives/edgar/full-index/{jahr}/QTR{q}/form.idx", timeout=180).text,
+                     encoding="latin-1")
+    return parse_index(p.read_text(encoding="latin-1"))
+
+
+def parse_index(text: str) -> pd.DataFrame:
+    rows = []
+    for line in text.splitlines():
+        m = re.match(r"^(\S.*?)\s{2,}(.+?)\s{2,}(\d+)\s+(\d{4}-\d\d-\d\d)\s+(edgar/\S+)", line)
+        if m:
+            rows.append(m.groups())
+    d = pd.DataFrame(rows, columns=["form", "firma", "cik", "datum", "pfad"])
+    d["cik"] = d["cik"].astype(int)
+    return d
+
+
+def _quartale(tage: int, heute: pd.Timestamp | None = None) -> list[tuple[int, int]]:
+    heute = heute or pd.Timestamp.now()
+    out = []
+    for t in (heute - pd.Timedelta(days=tage), heute):
+        k = (t.year, (t.month - 1) // 3 + 1)
+        if k not in out:
+            out.append(k)
+    return out
+
+
+def index_fenster(formen: tuple[str, ...], tage: int) -> pd.DataFrame:
+    seit = (pd.Timestamp.now() - pd.Timedelta(days=tage)).strftime("%Y-%m-%d")
+    parts = []
+    for j, q in _quartale(tage):
+        try:
+            parts.append(quartalsindex(j, q))
+        except Exception as e:          # Quartal noch ohne Index (erster Tag) → überspringen
+            print(f"Index {j}Q{q}: {str(e)[:60]}")
+    d = pd.concat(parts, ignore_index=True) if parts else pd.DataFrame(columns=["form", "firma", "cik", "datum", "pfad"])
+    return d[d["form"].isin(formen) & (d["datum"] >= seit)]
+
+
+# ---------------------------------------------------------------- 1. Insider-Käufe marktweit
+def xml_aus_txt(txt: str) -> str | None:
+    """Form-4-XML aus der vollständigen Einreichung (.txt) schneiden."""
+    m = re.search(r"<XML>\s*(.*?)\s*</XML>", txt, re.S)
+    return m.group(1) if m else None
+
+
+def insider(tage: int = 10, out: Path = OUT / "insider_kaeufe.csv", budget_s: float = 2400.0, get=None,
+            threads: int = 4) -> dict:
+    """Alle Form-4-Meldungen börsennotierter US-Firmen der letzten `tage` lesen und **Käufe am offenen Markt** (Code P)
+    speichern. Bereits gelesene Meldungen (auch ohne Kauf) werden gemerkt und nie zweimal geladen."""
+    get = get or (lambda u: _get(u))
+    out.parent.mkdir(parents=True, exist_ok=True)
+    gelesen_p = out.parent / "form4_gelesen.txt"
+    gelesen = set(gelesen_p.read_text().split()) if gelesen_p.exists() else set()
+    bw = boersenwerte().set_index("cik")
+    idx = index_fenster(("4",), tage)
+    idx = idx[idx["cik"].isin(bw.index)]                       # Zeile des Emittenten (Firma mit Kürzel)
+    idx["acc"] = idx["pfad"].str.extract(r"/([\d-]+)\.txt$")[0]
+    idx = idx.drop_duplicates("acc").sort_values("datum", ascending=False)
+    todo = idx[~idx["acc"].isin(gelesen)]
+    rows, neu, t_end, fehler = [], [], time.time() + budget_s, 0
+
+    def sichern():
+        nonlocal rows, neu
+        new = pd.DataFrame(rows)
+        old = pd.read_csv(out) if out.exists() else pd.DataFrame()
+        allr = pd.concat([old, new], ignore_index=True) if len(old) else new
+        if len(allr):
+            allr = allr.drop_duplicates(["accession", "trade_date", "shares", "price", "insider"]).sort_values(["filed", "ticker"])
+            allr.to_csv(out, index=False)
+        with gelesen_p.open("a") as f:
+            f.writelines(a + "\n" for a in neu)
+        stat["neue_kaeufe"] += len(new)
+        stat["gelesen"] += len(neu)
+        stat["kaeufe_gesamt"] = len(allr)
+        rows, neu = [], []
+
+    stat = {"neue_kaeufe": 0, "gelesen": 0, "kaeufe_gesamt": 0}
+
+    def lies(pfad):
+        try:
+            x = xml_aus_txt(get("https://www.sec.gov/Archives/" + pfad).text)
+            tx = parse_form4(x) if x else []
+        except Exception:
+            tx = None
+        time.sleep(PAUSE)
+        return tx
+
+    from concurrent.futures import ThreadPoolExecutor
+    recs = todo.to_dict("records")
+    with ThreadPoolExecutor(max_workers=threads) as pool:   # 4 Fäden ≈ 7 Anfragen/s (SEC-Grenze 10/s)
+        for k in range(0, len(recs), 200):
+            if time.time() > t_end:
+                break
+            chunk = recs[k:k + 200]
+            for r, tx in zip(chunk, pool.map(lambda r: lies(r["pfad"]), chunk)):
+                if tx is None:
+                    fehler += 1
+                    continue
+                neu.append(r["acc"])
+                for t in tx:
+                    if t["code"] != "P" or t.pop("issuer_cik") != str(r["cik"]):
+                        continue
+                    rows.append({"ticker": bw.loc[r["cik"], "ticker"], "firma": bw.loc[r["cik"], "name"], "cik": r["cik"],
+                                 "filed": r["datum"], "accession": r["acc"], **t,
+                                 "url": "https://www.sec.gov/Archives/" + r["pfad"]})
+            sichern()
+    sichern()
+    return {"im_fenster": len(idx), "offen_vorher": len(todo), "fehler": fehler,
+            "offen_danach": len(todo) - stat["gelesen"] - fehler, **stat}
+
+
+def insider_cluster(path: Path = OUT / "insider_kaeufe.csv", tage: int = 30, heute=None) -> pd.DataFrame:
+    """Je Firma: Käufe am offenen Markt der letzten `tage` (Handelsdatum). Ausgeschlossen: 10b5-1-Pläne (vorab geplant),
+    Käufe unter 1 $ Kurs, Insider mit zusammen < 10 T$. Cluster = ≥ 2 verschiedene Insider (Forschungsstand `desk/research/insider.md`)."""
+    if not path.exists():
+        return pd.DataFrame()
+    d = pd.read_csv(path)
+    heute = pd.Timestamp(heute or pd.Timestamp.now().normalize())
+    d = d[(pd.to_datetime(d["trade_date"], errors="coerce") >= heute - pd.Timedelta(days=tage))
+          & (~d["plan_10b5_1"].astype(str).str.lower().eq("true")) & (d["price"] >= 1)]
+    if not len(d):
+        return pd.DataFrame()
+    # Kleinstkäufe (< 10 T$ je Insider) zählen nicht: oft Mitarbeiter-Kaufprogramme mit gleichem Kurs am gleichen Tag
+    je = d.groupby(["ticker", "insider"])["value_usd"].transform("sum")
+    d = d[je >= 10_000]
+    if not len(d):
+        return pd.DataFrame()
+    d["chef"] = d["role"].fillna("").str.contains(r"CEO|Chief Executive|CFO|Chief Financial|President|Chair", case=False)
+    d["nur_10pct"] = d["role"].fillna("").eq("10%-Eigner")
+    g = d.groupby("ticker").agg(firma=("firma", "first"), kaeufer=("insider", "nunique"), summe_usd=("value_usd", "sum"),
+                                chef=("chef", "any"), nur_grossaktionaer=("nur_10pct", "all"), letzter=("trade_date", "max"),
+                                meldungen=("accession", "nunique"), url=("url", "last")).reset_index()
+    return g.sort_values(["kaeufer", "summe_usd"], ascending=False).reset_index(drop=True)
+
+
+# ---------------------------------------------------------------- 2. Aktivisten (Schedule 13D)
+def aktivisten(tage: int = 30, out: Path = OUT / "aktivisten.csv") -> dict:
+    """Neue Schedule-13D-Meldungen (Erstmeldung, keine Änderung /A) zu börsennotierten US-Firmen. Im Index steht jede
+    Meldung zweimal: unter der Zielfirma und unter dem Melder – beide Namen werden zusammengeführt."""
+    bw = boersenwerte().set_index("cik")
+    idx = index_fenster(("SCHEDULE 13D", "SC 13D"), tage)
+    idx["acc"] = idx["pfad"].str.extract(r"/([\d-]+)\.txt$")[0]
+    rows = []
+    for acc, g in idx.groupby("acc"):
+        ziel = g[g["cik"].isin(bw.index)]
+        if not len(ziel):
+            continue
+        z = ziel.iloc[0]
+        melder = "; ".join(sorted(set(g.loc[~g["cik"].isin([z["cik"]]), "firma"]))) or "(unbekannt)"
+        rows.append({"datum": z["datum"], "ticker": bw.loc[z["cik"], "ticker"], "firma": bw.loc[z["cik"], "name"],
+                     "melder": melder, "accession": acc, "url": "https://www.sec.gov/Archives/" + z["pfad"]})
+    d = pd.DataFrame(rows, columns=["datum", "ticker", "firma", "melder", "accession", "url"])
+    old = pd.read_csv(out) if out.exists() else pd.DataFrame(columns=d.columns)
+    allr = pd.concat([old, d], ignore_index=True).drop_duplicates("accession").sort_values("datum")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    allr.to_csv(out, index=False)
+    return {"neu_13d_fenster": len(d), "gesamt": len(allr)}
+
+
+# ---------------------------------------------------------------- 3. Wachstum marktweit (XBRL Frames)
+UMSATZ = ["RevenueFromContractWithCustomerExcludingAssessedTax", "Revenues", "SalesRevenueNet",
+          "RevenueFromContractWithCustomerIncludingAssessedTax"]
+
+
+def frame(konzept: str, periode: str, einheit: str = "USD", cache: Path = CACHE / "frames") -> pd.DataFrame:
+    """Ein XBRL-Frame: ein Wert je Firma für eine Kalenderperiode (SEC ordnet Geschäftsquartale ±30 Tage zu).
+    Abgeschlossene Perioden ändern sich kaum → 7 Tage Zwischenspeicher, laufende 1 Tag."""
+    cache.mkdir(parents=True, exist_ok=True)
+    p = cache / f"{konzept}_{periode}.json"
+    if not p.exists() or time.time() - p.stat().st_mtime > 86400:
+        try:
+            p.write_text(_get(f"https://data.sec.gov/api/xbrl/frames/us-gaap/{konzept}/{einheit}/{periode}.json").text)
+        except Exception:
+            p.write_text('{"data": []}')
+        time.sleep(PAUSE)
+    d = pd.DataFrame(json.loads(p.read_text()).get("data", []))
+    return d[["cik", "val", "end"]] if len(d) else pd.DataFrame(columns=["cik", "val", "end"])
+
+
+def umsatz_paar(p0: str, p1: str) -> pd.DataFrame:
+    """Umsatz je CIK für zwei Perioden **aus demselben Konzept** (erstes in UMSATZ, das beide Perioden hat) – sonst
+    vergleicht man z. B. „Revenues“ (inkl. Verbrauchsteuern) mit „RevenueFromContract…“ und erhält Scheinwachstum."""
+    out = pd.DataFrame(columns=["a", "b", "konzept"])
+    for k in UMSATZ:
+        a = frame(k, p0).drop_duplicates("cik").set_index("cik")["val"]
+        b = frame(k, p1).drop_duplicates("cik").set_index("cik")["val"]
+        both = a.index.intersection(b.index).difference(out.index)
+        if len(both):
+            out = pd.concat([out, pd.DataFrame({"a": a[both], "b": b[both], "konzept": k})])
+    return out
+
+
+def letzte_quartale(heute=None, n: int = 6) -> list[str]:
+    """Kalenderquartale, jüngstes zuerst, ab dem letzten abgeschlossenen, dessen Meldefrist (10-Q: 40–45 Tage) läuft."""
+    t = pd.Timestamp(heute or pd.Timestamp.now()) - pd.Timedelta(days=40)
+    q = pd.Period(t, "Q") - 1
+    return [f"CY{(q - i).year}Q{(q - i).quarter}" for i in range(n)]
+
+
+def wachstum(out: Path = OUT / "wachstum.csv", heute=None) -> dict:
+    """Umsatzwachstum zum Vorjahresquartal (jüngstes und vorheriges Quartal → Beschleunigung) und Gewinnwende
+    (Nettoergebnis vom Verlust in den Gewinn) für alle Firmen mit Kürzel. Nur Quartale (CYjjjjQn), keine Jahre."""
+    qs = letzte_quartale(heute)
+    q0, q1, q4, q5 = qs[0], qs[1], f"CY{int(qs[0][2:6]) - 1}{qs[0][6:]}", f"CY{int(qs[1][2:6]) - 1}{qs[1][6:]}"
+    j0, j1 = umsatz_paar(q0, q4), umsatz_paar(q1, q5)
+    ni0 = frame("NetIncomeLoss", q0).drop_duplicates("cik").set_index("cik")["val"]
+    ni4 = frame("NetIncomeLoss", q4).drop_duplicates("cik").set_index("cik")["val"]
+    bw = boersenwerte().set_index("cik")
+    d = pd.DataFrame({"umsatz": j0["a"], "umsatz_vj": j0["b"], "konzept": j0["konzept"], "umsatz_vq": j1["a"],
+                      "umsatz_vq_vj": j1["b"], "ergebnis": ni0, "ergebnis_vj": ni4})
+    for c in ("umsatz", "umsatz_vj", "umsatz_vq", "umsatz_vq_vj"):
+        d[c] = pd.to_numeric(d[c])
+    d = d[d.index.isin(bw.index)]
+    d["wachstum"] = d["umsatz"] / d["umsatz_vj"] - 1
+    d["wachstum_vq"] = d["umsatz_vq"] / d["umsatz_vq_vj"] - 1
+    d["beschleunigung"] = d["wachstum"] - d["wachstum_vq"]
+    d["gewinnwende"] = (d["ergebnis"] > 0) & (d["ergebnis_vj"] < 0)
+    d.loc[(d["umsatz_vj"] <= 0) | d["umsatz_vj"].isna(), ["wachstum", "beschleunigung"]] = np.nan
+    d.loc[(d["umsatz_vq_vj"] <= 0) | d["umsatz_vq_vj"].isna(), ["wachstum_vq", "beschleunigung"]] = np.nan
+    d.insert(0, "ticker", bw.loc[d.index, "ticker"])
+    d.insert(1, "firma", bw.loc[d.index, "name"])
+    d["quartal"] = q0
+    d.index.name = "cik"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    d.reset_index().to_csv(out, index=False)
+    ok = d["wachstum"].notna()
+    return {"quartal": q0, "firmen": len(d), "mit_wachstum": int(ok.sum()),
+            "mit_beschleunigung": int(d["beschleunigung"].notna().sum()), "gewinnwenden": int(d["gewinnwende"].sum())}
+
+
+# ---------------------------------------------------------------- 4. Kandidaten
+def _uni() -> set[str]:
+    u = pd.read_csv(ROOT / "desk" / "universe.csv")
+    return set(u["ticker"])
+
+
+def signale(heute=None) -> pd.DataFrame:
+    """Rohsignale je Ticker mit Punkten. Gewichte begründet in `desk/research/` (Insider-Cluster vorn), nicht optimiert:
+    Insider-Cluster ≥ 2 Käufer 3 P. (+1 mit CEO/CFO, +1 ab 1 Mio. $), einzelner Kauf ab 250 T$ 1 P.; neue 13D 2 P.;
+    Umsatzwachstum ≥ 20 % und beschleunigt ≥ 5 Pp. 2 P. (≥ 20 % allein 1 P.); Gewinnwende 1 P."""
+    rows = {}
+
+    def add(t, firma, p, text):
+        r = rows.setdefault(t, {"ticker": t, "firma": firma, "punkte": 0.0, "signale": []})
+        r["punkte"] += p
+        r["signale"].append(text)
+
+    ic = insider_cluster(heute=heute)
+    for _, r in ic.iterrows():
+        if r["nur_grossaktionaer"]:
+            continue                       # nur Fonds/10-%-Eigner: anderes Motiv als Management-Käufe
+        if r["kaeufer"] >= 2:
+            p = 3 + (1 if r["chef"] else 0) + (1 if r["summe_usd"] >= 1e6 else 0)
+            add(r["ticker"], r["firma"], p, f"Insider-Cluster {r['kaeufer']} Käufer, {r['summe_usd']/1e3:,.0f} T$"
+                + (" (inkl. CEO/CFO)" if r["chef"] else ""))
+        elif r["summe_usd"] >= 250_000:
+            add(r["ticker"], r["firma"], 1 + (0.5 if r["chef"] else 0),
+                f"Insider-Kauf {r['summe_usd']/1e3:,.0f} T$" + (" (CEO/CFO)" if r["chef"] else ""))
+    ap = OUT / "aktivisten.csv"
+    if ap.exists():
+        a = pd.read_csv(ap)
+        seit = (pd.Timestamp(heute or pd.Timestamp.now()) - pd.Timedelta(days=30)).strftime("%Y-%m-%d")
+        for _, r in a[a["datum"] >= seit].iterrows():
+            add(r["ticker"], r["firma"], 2, f"13D neu {r['datum']}: {str(r['melder'])[:50]}")
+    wp = OUT / "wachstum.csv"
+    if wp.exists():
+        w = pd.read_csv(wp)
+        w = w[w["umsatz"] >= 50e6]                          # Mini-Firmen raus (Quartalsumsatz < 50 Mio. $)
+        for _, r in w.iterrows():
+            if r["wachstum"] >= 0.2 and r["beschleunigung"] >= 0.05:
+                add(r["ticker"], r["firma"], 2, f"Umsatz +{r['wachstum']:.0%} (Vq. +{r['wachstum_vq']:.0%}) {r['quartal']}")
+            elif r["wachstum"] >= 0.2:
+                add(r["ticker"], r["firma"], 1, f"Umsatz +{r['wachstum']:.0%} {r['quartal']}")
+            if r["gewinnwende"]:
+                add(r["ticker"], r["firma"], 1, "Gewinnwende (Vorjahresquartal Verlust)")
+    d = pd.DataFrame(rows.values())
+    if not len(d):
+        return d
+    d["signale"] = d["signale"].map(" · ".join)
+    return d.sort_values("punkte", ascending=False).reset_index(drop=True)
+
+
+def kurs(t: str, base: Path = OUT / "kurse", get=None, max_alter_s: float = 20 * 3600) -> pd.DataFrame | None:
+    """1 Jahr Tageskerzen für einen Scout-Wert (Yahoo). Getrennt von `data/desk/prices/` (dort nur das Universum)."""
+    base.mkdir(parents=True, exist_ok=True)
+    p = base / f"{t}.csv"
+    if p.exists() and time.time() - p.stat().st_mtime < max_alter_s:
+        return pd.read_csv(p)
+    r = yahoo_get(t.replace(".", "-"), "1y", get=get)
+    if r.status_code != 200:
+        return pd.read_csv(p) if p.exists() else None
+    d = parse_yahoo(r.json())
+    if len(d):
+        d.to_csv(p, index=False)
+    return d
+
+
+def kandidaten(n_kurse: int = 60, out: Path = OUT / "kandidaten.csv", heute=None, get=None, pause: float = 0.5) -> dict:
+    """Signale + Kurslage. Für die `n_kurse` besten Rohsignale werden Kurse geholt; dann Filter Handelbarkeit
+    (Kurs ≥ 5 $, Ø-Umsatz 20 T ≥ 5 Mio. $) und Trend-Punkte: über 200-Tage-Linie +1, Abstand 52-W-Hoch ≤ 10 % +0,5,
+    Stärke 3 M gegen SPY > 0 +0,5; unter 200-Tage-Linie −1 (fallende Messer meiden)."""
+    from tools.desk_quant import features
+    s = signale(heute)
+    if not len(s):
+        return {"kandidaten": 0}
+    spy = pd.read_csv(DATA / "prices" / "SPY.csv")
+    uni = _uni()
+    rows = []
+    for _, r in s.head(n_kurse).iterrows():
+        px = kurs(r["ticker"], get=get)
+        time.sleep(pause)
+        if px is None or len(px) < 30:
+            rows.append({**r, "hinweis": "keine Kurse"})
+            continue
+        f = features(px, spy)
+        tp, h = 0.0, []
+        if f.get("ueber_sma200") is True:
+            tp += 1
+            h.append("über 200T")
+        elif f.get("ueber_sma200") is False:
+            tp -= 1
+            h.append("unter 200T")
+        if f["abst_hoch"] >= -0.10:
+            tp += 0.5
+            h.append("nahe Hoch")
+        if f.get("rs_3m", float("nan")) > 0:
+            tp += 0.5
+        ok = f["schluss"] >= 5 and f["umsatz_usd_20d"] >= 5e6
+        rows.append({**r, "punkte_gesamt": r["punkte"] + tp, "schluss": round(f["schluss"], 2), "datum": f["datum"],
+                     "r_1m": f["r_1m"], "r_3m": f["r_3m"], "rs_3m": f.get("rs_3m"), "abst_hoch": f["abst_hoch"],
+                     "ueber_sma200": f.get("ueber_sma200"), "umsatz_usd_20d": f["umsatz_usd_20d"],
+                     "handelbar": ok, "trend": ", ".join(h), "im_universum": r["ticker"] in uni})
+    d = pd.DataFrame(rows)
+    if "punkte_gesamt" in d:
+        d = d.sort_values(["handelbar", "punkte_gesamt"], ascending=[False, False])
+    out.parent.mkdir(parents=True, exist_ok=True)
+    d.to_csv(out, index=False)
+    return {"rohsignale": len(s), "mit_kursen": int(d.get("schluss", pd.Series()).notna().sum()),
+            "handelbar": int(d.get("handelbar", pd.Series(dtype=bool)).fillna(False).astype(bool).sum())}
+
+
+def protokoll(n: int = 10, path: Path = LOG, src: Path = OUT / "kandidaten.csv", jetzt=None) -> list[str]:
+    """Die `n` besten handelbaren Kandidaten des Tages mit Zeitstempel anhängen (einmal je Tag und Ticker) – für die
+    spätere Messung, ob Scout-Kandidaten den Markt schlagen. Zählt nicht für die Annahme-Regel."""
+    if not src.exists():
+        return []
+    d = pd.read_csv(src)
+    if "handelbar" not in d:
+        return []
+    d = d[d["handelbar"].astype(str).str.lower().eq("true")].head(n)
+    jetzt = pd.Timestamp(jetzt or pd.Timestamp.now(tz="UTC"))
+    tag = jetzt.strftime("%Y%m%d")
+    old = pd.read_csv(path) if path.exists() else pd.DataFrame(columns=LOG_COLS)
+    neu = []
+    for _, r in d.iterrows():
+        i = f"S-{tag}-{r['ticker']}"
+        if i in set(old["id"]):
+            continue
+        neu.append({"id": i, "zeit_utc": jetzt.strftime("%Y-%m-%d %H:%M"), "ticker": r["ticker"], "firma": r["firma"],
+                    "signale": r["signale"], "punkte": r["punkte_gesamt"], "schluss": r["schluss"],
+                    "umsatz_usd_20d": round(r["umsatz_usd_20d"]), "im_universum": r["im_universum"]})
+    if neu:
+        pd.DataFrame(neu, columns=LOG_COLS).to_csv(path, mode="a", header=not path.exists(), index=False)
+    return [x["id"] for x in neu]
+
+
+def app_daten(n: int = 40) -> dict:
+    """Für die App: Kandidaten, Insider-Cluster, 13D, Wachstums-Spitze, Protokoll – alles mit Quelle/Link."""
+    def rec(d):
+        return json.loads(d.to_json(orient="records", force_ascii=False)) if d is not None and len(d) else []
+    o = {"stand": {}}
+    for k, f in (("kandidaten", "kandidaten.csv"), ("aktivisten", "aktivisten.csv"), ("wachstum", "wachstum.csv"),
+                 ("insider", "insider_kaeufe.csv")):
+        p = OUT / f
+        o["stand"][k] = pd.Timestamp(p.stat().st_mtime, unit="s", tz="UTC").tz_convert("Europe/Berlin").strftime("%d.%m. %H:%M") if p.exists() else None
+    kp = OUT / "kandidaten.csv"
+    o["kandidaten"] = rec(pd.read_csv(kp).head(n)) if kp.exists() else []
+    o["cluster"] = rec(insider_cluster().head(n))
+    ap = OUT / "aktivisten.csv"
+    o["aktivisten"] = rec(pd.read_csv(ap).sort_values("datum", ascending=False).head(n)) if ap.exists() else []
+    wp = OUT / "wachstum.csv"
+    if wp.exists():
+        w = pd.read_csv(wp)
+        w = w[(w["umsatz"] >= 50e6) & (w["wachstum"] >= 0.2)].sort_values("beschleunigung", ascending=False)
+        o["wachstum"] = rec(w[["ticker", "firma", "quartal", "umsatz", "wachstum", "wachstum_vq", "beschleunigung",
+                               "gewinnwende", "konzept"]].head(n))
+        o["wachstum_n"] = int(len(pd.read_csv(wp)))
+    o["log"] = rec(pd.read_csv(LOG).tail(60)) if LOG.exists() else []
+    o["universum_n"] = int(len(boersenwerte())) if (CACHE / "company_tickers_exchange.json").exists() else None
+    return o
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("was", choices=["insider", "aktivisten", "wachstum", "kandidaten", "all"])
+    ap.add_argument("--tage", type=int, default=10)
+    ap.add_argument("--budget", type=float, default=2400.0)
+    a = ap.parse_args(argv)
+    if a.was in ("insider", "all"):
+        print("insider", insider(a.tage, budget_s=a.budget))
+    if a.was in ("aktivisten", "all"):
+        print("aktivisten", aktivisten())
+    if a.was in ("wachstum", "all"):
+        print("wachstum", wachstum())
+    if a.was in ("kandidaten", "all"):
+        print("kandidaten", kandidaten())
+        print("protokoll", protokoll())
+
+
+if __name__ == "__main__":
+    main()

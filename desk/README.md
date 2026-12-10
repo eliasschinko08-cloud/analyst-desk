@@ -23,6 +23,11 @@ Kennzahl mit Quelle. Kein Handel, keine Konten, keine Zugangsdaten – der Desk 
    **Daten (seit 06.12.2026 abends):** `python -m tools.desk_sources all` (frei: FRED-Makro, SEC-Insider, SEC-Quartalszahlen),
    `python -m tools.desk_data plan` → Kurse in dieser Reihenfolge abrufen und mit `python -m tools.desk_data ingest TICKER datei`
    einspielen (Protokoll für das AV-Budget). `python -m tools.desk_quant` zeigt Quant-Ampel, Radar, Insider-Käufe, Basisraten.
+   **Scout (seit 10.12.2026):** Der Tageslauf durchsucht den ganzen US-Markt (≈ 4.000 Firmen mit Kürzel an Nasdaq/NYSE) nach
+   Insider-Käufen am offenen Markt (Form 4), neuen 13D-Beteiligungen und beschleunigtem Umsatz (SEC XBRL Frames) →
+   `data/desk/scout/kandidaten.csv`, App-Reiter SCOUT. Die Tagesanalyse sieht sich die ersten 5 handelbaren Kandidaten an
+   (8-K/Pressemitteilung, Grund des Insiderkaufs, Zukauf statt eigenem Wachstum?). Ein guter Kandidat kommt zuerst als eigene Zeile ins
+   Universum (Commit), dann in die Watchlist – **nie direkt als Idee**. `desk/scout_log.csv` nur anhängen (desk_check prüft).
    **Prognose (06.12., gilt vorwärts, keine Regeländerung):** Vor dem Eintrag in `desk/forecasts.csv` im Journal die Basisrate und die
    Break-even-Trefferquote der Idee nennen (`desk_quant.base_rate` / Radar) und begründen, warum die eigene Prognose davon abweicht.
    **Offene Ideen prüfen:** Kurs-Update nur für offene Ideen und SPY (Alpha Vantage TIME_SERIES_DAILY compact →

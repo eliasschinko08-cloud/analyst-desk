@@ -190,7 +190,7 @@ html[data-dense] .why{font-size:14px}
 <div class="shell"><aside class="side" aria-label="Bereiche"><nav id="nav">
   <div class="grp"><h4>Überblick</h4><a href="#heute"><kbd>HOME</kbd>Start</a><a href="#makro"><kbd>WEI</kbd>Markt &amp; Makro</a><a href="#meldungen"><kbd>TOP</kbd>Meldungen</a><a href="#kalender"><kbd>ECO</kbd>Termine</a></div>
   <div class="grp"><h4>Ideen</h4><a href="#ideen"><kbd>IDEE</kbd>Desk-Ideen</a><a href="#papier"><kbd>PORT</kbd>Papierdepot</a><a href="#empfehlungen"><kbd>EMP</kbd>Radar</a><a href="#watchlist"><kbd>WL</kbd>Watchlist</a><a href="#depot"><kbd>DEPOT</kbd>Mein Depot</a></div>
-  <div class="grp"><h4>Recherche</h4><a href="#analysen"><kbd>ANA</kbd>Analysen</a><a href="#akten"><kbd>AKT</kbd>Akten</a><a href="#research"><kbd>RES</kbd>Research</a><a href="#filter"><kbd>FILTER</kbd>Screener</a><a href="#instrumente"><kbd>INST</kbd>Instrumente</a></div>
+  <div class="grp"><h4>Recherche</h4><a href="#analysen"><kbd>ANA</kbd>Analysen</a><a href="#akten"><kbd>AKT</kbd>Akten</a><a href="#research"><kbd>RES</kbd>Research</a><a href="#scout"><kbd>SCOUT</kbd>Scout (ganzer US-Markt)</a><a href="#filter"><kbd>FILTER</kbd>Screener</a><a href="#instrumente"><kbd>INST</kbd>Instrumente</a></div>
   <div class="grp"><h4>Firma</h4><a href="#tests"><kbd>BT</kbd>Strategietests</a><a href="#daten"><kbd>DQ</kbd>Daten &amp; Läufe</a><a href="#team"><kbd>REG</kbd>Regeln &amp; Team</a></div>
 <div class="keys"><b>Tasten</b><br><kbd>/</kbd> Befehl · <kbd>?</kbd> Hilfe<br><kbd>1</kbd>–<kbd>9</kbd> Bereiche oben<br><kbd>T</kbd> Hell/Dunkel · <kbd>K</kbd> Kompakt</div><button type="button" class="thm" id="dense" style="margin:10px 10px 0">▤ Kompakt</button></nav></aside>
 <main class="wrap">
@@ -517,6 +517,18 @@ details.why ul{margin:0;padding-inline-start:18px;font-size:14px}
 <div class="pan sec" style="padding:6px 14px" id="pp-risk"></div>
   <div class="pan sec" style="padding:6px 14px"><div class="sech" style="padding-top:12px"><h2>Abgeschlossen</h2><span class="mut" style="font-size:13px" id="pp-cn"></span></div><div class="scroll"><table class="t stack" id="pp-closed"></table></div><div style="height:8px"></div></div>
 </section>
+<section class="view" id="v-scout">
+  <div class="sech"><h2 style="font-size:30px">Scout</h2><span class="mut" style="font-size:13px" id="sc-n"></span></div>
+  <p class="mut" style="max-width:900px;margin:-6px 0 14px">Marktweite Vorauswahl aus SEC-Primärquellen: alle börsennotierten US-Firmen statt nur des Universums.
+  <b>Kandidaten sind keine Ideen.</b> Ein Wert muss erst ins Universum aufgenommen und vom Team geprüft werden (Coverage-Akte, Red Team, Annahme-Regel unverändert).</p>
+  <div class="pan sec" style="padding:6px 14px" id="sc-kand"></div>
+  <div class="grid2">
+    <div class="pan sec" style="padding:6px 14px" id="sc-ins"></div>
+    <div class="pan sec" style="padding:6px 14px" id="sc-akt"></div>
+  </div>
+  <div class="pan sec" style="padding:6px 14px" id="sc-wachs"></div>
+  <div class="pan sec" style="padding:6px 14px" id="sc-log"></div>
+</section>
 <section class="view" id="v-filter">
   <div class="sech"><h2 style="font-size:30px">Screener</h2><span class="mut" style="font-size:13px" id="fl-n"></span></div>
   <div class="pan" style="padding:14px 16px">
@@ -728,7 +740,7 @@ function team(){
   $('#team').innerHTML=md('# Das Team hinter dem Desk\n\n'+part(f,'## 1.','## 3.')+'\n'+part(k,'## Annahme-Regel','## Datenquellen')+'\n'+part(k,'## Nachtrag 05.12.2026 10:40')+'\n\n'+part(f,'## 5.'));
 }
 
-const views=['heute','filter','empfehlungen','ideen','papier','depot','watchlist','instrumente','meldungen','tests','analysen','akten','research','makro','kalender','daten','team'];
+const views=['heute','scout','filter','empfehlungen','ideen','papier','depot','watchlist','instrumente','meldungen','tests','analysen','akten','research','makro','kalender','daten','team'];
 function route(){
   const h=decodeURIComponent(location.hash.slice(1));
   const isW=h.startsWith('wert/')&&D;
@@ -769,7 +781,7 @@ function render(){
   reader('#jl','#jr',D.journals,'name',j=>j.name.replace('_',' · '));
   reader('#rl','#rr',D.research,'name',r=>r.name==='README'?'Überblick & Checkliste':r.name);
   covers();team();ahist();sparks();perf();wcards();timeline();initDepot();recs();makro();daten();monat();
-  [filterv,risikoPapier,tidee,papier,lage,idxv,instr,meld,testsv,geov,pmv,arxv,gesundv,neuv].forEach(f=>{try{f()}catch(e){console.error(f.name,e)}});
+  [scoutv,filterv,risikoPapier,tidee,papier,lage,idxv,instr,meld,testsv,geov,pmv,arxv,gesundv,neuv].forEach(f=>{try{f()}catch(e){console.error(f.name,e)}});
   standbar();linkify(document.querySelector('main'));search();route();
 }
 
@@ -1003,7 +1015,7 @@ function linkify(root){
 const CMD={TOP:{v:'meldungen',t:'Meldungen – SEC, Pressemitteilungen, Insider'},ECO:{v:'kalender',t:'Termine – Zahlen, Fed, CPI'},WEI:{v:'makro',t:'Markt & Makro – Indizes, Zinsen, Geopolitik'},MON:{v:'makro',t:'Monitor – alle Märkte 1T/1W/1M'},
   IDEE:{v:'ideen',t:'Desk-Ideen und Schattenbuch'},EMP:{v:'empfehlungen',t:'Empfehlungen und Radar'},PORT:{v:'papier',t:'Papierdepot (simuliert)'},DEPOT:{v:'depot',t:'Mein Depot'},
   WL:{v:'watchlist',t:'Watchlist inkl. Bitcoin-Bedingungen'},RES:{v:'research',t:'Research und neue Studien'},BT:{v:'tests',t:'Strategietests (Backtest-Labor)'},
-  AKT:{v:'akten',t:'Coverage-Akten'},INST:{v:'instrumente',t:'Instrumente und Ordervorschau'},ANA:{v:'analysen',t:'Journale und Analysen'},DQ:{v:'daten',t:'Daten, Quellen, Läufe'},REG:{v:'team',t:'Regeln und Team'},HOME:{v:'heute',t:'Heute'},FILTER:{v:'filter',t:'Screener – Universum nach Kennzahlen filtern'},SCR:{v:'filter',t:'Screener (= FILTER)'},
+  AKT:{v:'akten',t:'Coverage-Akten'},INST:{v:'instrumente',t:'Instrumente und Ordervorschau'},ANA:{v:'analysen',t:'Journale und Analysen'},DQ:{v:'daten',t:'Daten, Quellen, Läufe'},REG:{v:'team',t:'Regeln und Team'},HOME:{v:'heute',t:'Heute'},SCOUT:{v:'scout',t:'Scout – Kandidaten aus dem ganzen US-Markt (SEC)'},FILTER:{v:'filter',t:'Screener – Universum nach Kennzahlen filtern'},SCR:{v:'filter',t:'Screener (= FILTER)'},
   N:{v:'meldungen',t:'Meldungen',alias:1},NEWS:{v:'meldungen',t:'Meldungen',alias:1},KAL:{v:'kalender',t:'Termine',alias:1},MAKRO:{v:'makro',t:'Markt & Makro',alias:1},BTC:{v:'watchlist',t:'Bitcoin auf der Watchlist',alias:1},RADAR:{v:'empfehlungen',t:'Radar',alias:1}};
 /* Unterseiten der Wertpapier-Seite (Terminal-Richtung Punkt 2, 10.12.2026): „ULTA GP“ + Enter */
 const WSUB={DES:'Überblick (alles)',GP:'Chart mit Zeitraum und Vergleich gegen SPY',FA:'Quartalszahlen (SEC XBRL, Pressemitteilung)',ERN:'Zahlen-Historie und Kursreaktion',HDS:'Insider, Institutionen (13F), Leerverkäufe',CN:'Meldungen (SEC 8-K, Pressemitteilungen)'};
@@ -1329,6 +1341,37 @@ document.addEventListener('click',e=>{const b=e.target.closest('.cpy');if(!b)ret
 
 /* Papierdepot: Tagesidee + simulierte Käufe (ohne Geld) */
 const PST=p=>p.status==='offen'?'simuliert gekauft':p.status;
+/* Scout (10.12.2026): marktweite Kandidaten aus SEC-Daten – tools/desk_scout.py */
+function scoutv(){
+  const S=Q().scout;const box=$('#sc-kand');if(!box)return;
+  if(!S){box.innerHTML='<p class="mut">Noch keine Scout-Daten. Der Tageslauf füllt sie (python -m tools.desk_scout all).</p>';return}
+  const U=new Set((D.universe||[]).map(r=>r.ticker));
+  const tk=(t,url)=>U.has(t)?'<a href="#wert/'+encodeURIComponent(t)+'"><b>'+esc(t)+'</b></a>':(url?'<a href="'+esc(url)+'" target="_blank" rel="noopener"><b>'+esc(t)+'</b></a>':'<b>'+esc(t)+'</b>');
+  const usd=x=>x==null||isNaN(x)?'–':x>=1e9?fmt(x/1e9,1)+' Mrd. $':x>=1e6?fmt(x/1e6,1)+' Mio. $':Math.round(x/1e3).toLocaleString('de-DE')+' T$';
+  const h=(t,sub)=>'<div class="sech" style="padding-top:12px"><h2>'+t+'</h2><span class="mut" style="font-size:13px">'+(sub||'')+'</span></div>';
+  const st=S.stand||{};
+  $('#sc-n').textContent=(S.universum_n?S.universum_n.toLocaleString('de-DE')+' US-Firmen durchsucht · ':'')+'Stand Kandidaten '+(st.kandidaten||'–');
+  const K=S.kandidaten||[];
+  box.innerHTML=h('Kandidaten','Punkte: Insider-Cluster 3–5 · 13D 2 · Umsatz beschleunigt 2 · Trend ±1 · nur Kurs ≥ 5 $ und Ø-Umsatz ≥ 5 Mio. $/Tag gelten als handelbar')+
+    (K.length?'<div class="scroll"><table class="t"><thead><tr><th>Wert</th><th class="r">Punkte</th><th>Signale</th><th class="r">Kurs</th><th class="r">3 M</th><th class="r">zum Hoch</th><th>Trend</th><th class="r">Ø-Umsatz</th><th></th></tr></thead><tbody>'+
+    K.map(r=>'<tr'+(r.handelbar===false?' style="opacity:.55"':'')+'><td>'+tk(r.ticker)+' <span class="mut">'+esc((r.firma||'').slice(0,28))+'</span></td><td class="r num"><b>'+fmt(r.punkte_gesamt??r.punkte,1)+'</b></td><td style="font-size:13px">'+esc(r.signale||'')+'</td><td class="r num">'+(r.schluss==null?'–':fmt(r.schluss,2))+'</td><td class="r num '+((r.r_3m||0)>=0?'up':'dn')+'">'+(r.r_3m==null?'–':pct(r.r_3m))+'</td><td class="r num">'+(r.abst_hoch==null?'–':pct(r.abst_hoch))+'</td><td style="font-size:13px">'+esc(r.trend||r.hinweis||'')+'</td><td class="r num">'+usd(r.umsatz_usd_20d)+'</td><td>'+(r.im_universum?'<span class="tag">Universum</span>':(r.handelbar===false?'<span class="mut" style="font-size:12px">nicht handelbar</span>':'<span class="mut" style="font-size:12px">neu</span>'))+'</td></tr>').join('')+'</tbody></table></div>':'<p class="mut">Keine Kandidaten.</p>');
+  const C=S.cluster||[];
+  $('#sc-ins').innerHTML=h('Insider-Käufe am offenen Markt','30 Tage · ohne 10b5-1-Pläne · Form 4 · Stand '+(st.insider||'–'))+
+    (C.length?'<div class="scroll"><table class="t"><thead><tr><th>Wert</th><th class="r">Käufer</th><th class="r">Summe</th><th>zuletzt</th></tr></thead><tbody>'+
+    C.slice(0,25).map(r=>'<tr><td>'+tk(r.ticker,r.url)+' <span class="mut">'+esc((r.firma||'').slice(0,22))+'</span>'+(r.chef?' <span class="tag">CEO/CFO</span>':'')+(r.nur_grossaktionaer?' <span class="mut" style="font-size:12px">nur Großaktionär</span>':'')+'</td><td class="r num">'+r.kaeufer+'</td><td class="r num">'+usd(r.summe_usd)+'</td><td class="num">'+esc(r.letzter)+'</td></tr>').join('')+'</tbody></table></div>':'<p class="mut">Noch keine Käufe gelesen.</p>');
+  const A=S.aktivisten||[];
+  $('#sc-akt').innerHTML=h('Neue Großbeteiligungen (Schedule 13D)','über 5 % mit möglicher Einflussabsicht · Stand '+(st.aktivisten||'–'))+
+    (A.length?'<div class="scroll"><table class="t"><thead><tr><th>Datum</th><th>Ziel</th><th>Melder</th></tr></thead><tbody>'+
+    A.slice(0,25).map(r=>'<tr><td class="num">'+esc(r.datum)+'</td><td>'+tk(r.ticker,r.url)+' <span class="mut">'+esc((r.firma||'').slice(0,22))+'</span></td><td style="font-size:13px">'+esc((r.melder||'').slice(0,60))+'</td></tr>').join('')+'</tbody></table></div>':'<p class="mut">Keine.</p>');
+  const W=S.wachstum||[];
+  $('#sc-wachs').innerHTML=h('Umsatz beschleunigt sich','SEC XBRL Frames, '+(S.wachstum_n||0).toLocaleString('de-DE')+' Firmen · Quartalsumsatz ≥ 50 Mio. $, Wachstum ≥ 20 % zum Vorjahr · enthält Zukäufe – prüfen')+
+    (W.length?'<div class="scroll"><table class="t"><thead><tr><th>Wert</th><th>Quartal</th><th class="r">Umsatz</th><th class="r">Wachstum</th><th class="r">Vorquartal</th><th class="r">Beschleunigung</th><th></th></tr></thead><tbody>'+
+    W.slice(0,30).map(r=>'<tr><td>'+tk(r.ticker)+' <span class="mut">'+esc((r.firma||'').slice(0,26))+'</span></td><td class="num">'+esc((r.quartal||'').replace('CY',''))+'</td><td class="r num">'+usd(r.umsatz)+'</td><td class="r num up">'+pct(r.wachstum)+'</td><td class="r num">'+pct(r.wachstum_vq)+'</td><td class="r num">'+(r.beschleunigung==null?'–':(r.beschleunigung>=0?'+':'')+fmt(r.beschleunigung*100,1)+' Pp.')+'</td><td>'+(r.gewinnwende?'<span class="tag">Gewinnwende</span>':'')+'</td></tr>').join('')+'</tbody></table></div>':'<p class="mut">Keine Daten.</p>');
+  const L=(S.log||[]).slice().reverse();
+  $('#sc-log').innerHTML=h('Scout-Protokoll','täglich bis 10 handelbare Kandidaten mit Zeitstempel (desk/scout_log.csv, nur anhängen) – wird später wie das Radar ausgewertet, zählt nicht für die Annahme-Regel')+
+    (L.length?'<div class="scroll"><table class="t"><thead><tr><th>Zeit (UTC)</th><th>Wert</th><th class="r">Punkte</th><th class="r">Kurs</th><th>Signale</th></tr></thead><tbody>'+
+    L.slice(0,30).map(r=>'<tr><td class="num">'+esc(r.zeit_utc)+'</td><td>'+tk(r.ticker)+'</td><td class="r num">'+fmt(r.punkte,1)+'</td><td class="r num">'+fmt(r.schluss,2)+'</td><td style="font-size:13px">'+esc(r.signale)+'</td></tr>').join('')+'</tbody></table></div>':'<p class="mut">Noch kein Eintrag.</p>');
+}
 /* Screener (FILTER): Universum nach Kennzahlen filtern – nur vorhandene Desk-Daten */
 function filterv(){
   const q=Q(),F={},I={},N={},T=q.termine||{};

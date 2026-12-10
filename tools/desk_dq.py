@@ -143,8 +143,42 @@ def check_insider(path: Path = DATA / "insider" / "form4.csv", today: pd.Timesta
     return out
 
 
+def check_scout(base: Path = DATA / "scout", fund: Path = DATA / "fundamentals.csv", now: float | None = None) -> list[dict]:
+    """Scout-Daten (10.12.2026): Alter der Dateien, unplausible Käufe, Wachstums-Ausreißer und Gegenprobe des
+    marktweiten Umsatzwachstums (XBRL Frames) mit den Quartalszahlen des Universums (SEC companyfacts)."""
+    import time as _t
+    out, now = [], now or _t.time()
+    for f in ("insider_kaeufe.csv", "aktivisten.csv", "wachstum.csv", "kandidaten.csv"):
+        p = base / f
+        if p.exists() and now - p.stat().st_mtime > 4 * 86400:
+            out.append(_f("Warnung", "Scout", str(p.relative_to(ROOT)), f"älter als 4 Tage ({(now - p.stat().st_mtime) / 86400:.0f} T)"))
+    ip = base / "insider_kaeufe.csv"
+    if ip.exists():
+        d = pd.read_csv(ip)
+        for _, r in d[d["value_usd"] > 5e8].iterrows():
+            out.append(_f("Hinweis", "Scout", str(ip.relative_to(ROOT)), f"{r['ticker']}: Kauf {r['value_usd'] / 1e6:,.0f} Mio. $ – Tippfehler in der Meldung? ({r['accession']})"))
+        bad = d[pd.to_datetime(d["trade_date"], errors="coerce") > pd.to_datetime(d["filed"], errors="coerce")]
+        if len(bad):
+            out.append(_f("Warnung", "Scout", str(ip.relative_to(ROOT)), f"{len(bad)} Käufe mit Handelstag nach Meldetag"))
+    wp = base / "wachstum.csv"
+    if wp.exists():
+        w = pd.read_csv(wp)
+        x = w[(w["umsatz"] >= 50e6) & (w["wachstum"].abs() > 3)]
+        if len(x):
+            out.append(_f("Hinweis", "Scout", str(wp.relative_to(ROOT)), f"{len(x)} Firmen mit Umsatzänderung über 300 % (Zukauf, Abspaltung, Konzeptwechsel? z. B. {', '.join(x['ticker'].head(5))})"))
+        if fund.exists():
+            f = pd.read_csv(fund)[["ticker", "umsatz_q", "umsatz_yoy"]].dropna()
+            j = f.merge(w[["ticker", "umsatz", "wachstum"]].dropna(), on="ticker")
+            j = j[(j["umsatz"] / j["umsatz_q"] - 1).abs() < 0.005]           # gleiches Quartal
+            diff = j[(j["wachstum"] - j["umsatz_yoy"]).abs() > 0.02]
+            stufe = "Warnung" if len(diff) else "Hinweis"
+            out.append(_f(stufe, "Scout", str(wp.relative_to(ROOT)), f"Gegenprobe mit Universums-Quartalszahlen: {len(j)} gleiche Quartale, "
+                          f"{len(diff)} Abweichungen > 2 Pp." + (f" ({', '.join(diff['ticker'].head(6))})" if len(diff) else "")))
+    return out
+
+
 def run() -> pd.DataFrame:
-    rows = check_prices() + check_macro() + check_fundamentals() + check_insider()
+    rows = check_prices() + check_macro() + check_fundamentals() + check_insider() + check_scout()
     order = {"Fehler": 0, "Warnung": 1, "Hinweis": 2}
     d = pd.DataFrame(rows, columns=["stufe", "bereich", "datei", "text"])
     return d.sort_values(["stufe", "bereich"], key=lambda s: s.map(order) if s.name == "stufe" else s).reset_index(drop=True)

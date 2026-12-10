@@ -181,6 +181,7 @@ def quant(pdir: Path) -> dict:
         # Zusatzquellen seit 07.12.2026 (nur Information, keine Regeländerung)
         "gesundheit": lambda: HE.status(),
         "neu": lambda: _neu(),
+        "scout": lambda: __import__("tools.desk_scout", fromlist=["app_daten"]).app_daten(),       # 10.12.2026
         "monitor": lambda: __import__("tools.desk_monitor", fromlist=["monitor"]).monitor(),   # 10.12.2026
         "geo": lambda: GEO.overview(),
         "notenbanken": lambda: _notenbanken(),

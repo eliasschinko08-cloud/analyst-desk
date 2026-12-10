@@ -101,6 +101,12 @@ def main(argv=None):
         step("Notenbanken Fed/EZB", desk_cb.fetch_notenbanken)
         step("arXiv-Neuerscheinungen (q-fin)", desk_cb.fetch_arxiv)
         step("FINRA Leerverkaufsvolumen", lambda: desk_finra.fetch(days=10))
+        # Scout (10.12.2026): marktweite Kandidaten aus SEC-Primärquellen – keine Ideen, nur Vorauswahl fürs Team
+        from tools import desk_scout
+        step("Scout: Insider-Käufe aller US-Firmen (höchstens 15 min)", lambda: desk_scout.insider(tage=5, budget_s=900))
+        step("Scout: neue 13D-Beteiligungen", desk_scout.aktivisten)
+        step("Scout: Umsatzwachstum aller US-Firmen (XBRL Frames)", desk_scout.wachstum)
+        step("Scout: Kandidaten mit Kurslage", desk_scout.kandidaten)
         ip = ROOT / "data" / "desk" / "inst_13f.csv"
         if not ip.exists() or time.time() - ip.stat().st_mtime > 30 * 86400:
             step("SEC 13F Institutionen (monatlich geprüft)", desk_13f.build)
@@ -109,6 +115,7 @@ def main(argv=None):
             step("SEC-Quartalszahlen", lambda: len(desk_sources.fetch_fundamentals()))
     if not a.no_radar:
         step("Radar-Protokoll", lambda: desk_quant.radar_snapshot() or "kein neuer Eintrag")
+        step("Scout-Protokoll", lambda: __import__("tools.desk_scout", fromlist=["protokoll"]).protokoll() or "kein neuer Eintrag")
         step("Papierdepot: Tagesidee (simulierter Kauf, kein Geld)", lambda: desk_paper.propose())
     def regime():
         spy = desk_eval.load_prices(ROOT / "data" / "desk" / "prices" / "SPY.csv")

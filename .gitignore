@@ -8,3 +8,5 @@ data/desk/sec/
 *.secret
 *.token
 desk/*.local.json
+data/desk/scout/cache/
+data/desk/scout/form4_gelesen.txt

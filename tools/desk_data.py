@@ -46,7 +46,71 @@ def parse_av(text: str) -> pd.DataFrame:
     return d.dropna(subset=["open", "high", "low", "close"]).sort_values("date")
 
 
-def merge(ticker: str, new: pd.DataFrame, base: Path = PRICES) -> tuple[int, int]:
+ABGELEHNT = ROOT / "data" / "desk" / "kurs_abgelehnt.csv"
+
+
+def plausible(ticker: str, old: pd.DataFrame, add: pd.DataFrame, k_atr: float = 4.0,
+              path: Path | None = None) -> pd.DataFrame:
+    """Plausibilität neuer Tageskerzen (seit 10.12.2026, Anlass: AV-Kerze SPY 07.12. mit Tief −4,7 % bei Schluss −0,5 %).
+    Abgewiesen wird eine Kerze, wenn Hoch/Tief Eröffnung oder Schluss nicht einschließen oder die Spanne größer ist als
+    `k_atr` × ATR(14) des Bestands. Nur für Ersatzkurse (Alpha Vantage, `ingest`) – Yahoo-Kurse werden über den Abgleich
+    an gemeinsamen Tagen geprüft, echte Ausreißer-Tage (Zahlen) sollen dort nicht verloren gehen.
+    Abgewiesene Kerzen landen mit Grund in data/desk/kurs_abgelehnt.csv (nichts wird stillschweigend verworfen)."""
+    if not len(add) or not {"open", "high", "low", "close"} <= set(add.columns):
+        return add
+    path = path or ABGELEHNT
+    o = old.sort_values("date").tail(30)
+    if len(o) >= 15:
+        h, l, c = o["high"].astype(float), o["low"].astype(float), o["close"].astype(float)
+        tr = pd.concat([h - l, (h - c.shift()).abs(), (l - c.shift()).abs()], axis=1).max(axis=1)
+        atr = float(tr.tail(14).mean())
+    else:
+        atr = None
+    keep, bad = [], []
+    for _, r in add.iterrows():
+        o_, h_, l_, c_ = (float(r[x]) for x in ("open", "high", "low", "close"))
+        grund = ""
+        if not (l_ <= min(o_, c_) + 1e-9 and h_ >= max(o_, c_) - 1e-9):
+            grund = "Hoch/Tief schließen Eröffnung/Schluss nicht ein"
+        elif atr and (h_ - l_) > k_atr * atr:
+            grund = f"Spanne {h_ - l_:.2f} > {k_atr:g} × ATR {atr:.2f}"
+        (bad if grund else keep).append((r, grund))
+    if bad:
+        rows = pd.DataFrame([{**r.to_dict(), "ticker": ticker, "grund": g,
+                              "geprueft": pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%dT%H:%M:%SZ")} for r, g in bad])
+        rows.to_csv(path, mode="a", header=not path.exists(), index=False)
+    return pd.DataFrame([r for r, _ in keep], columns=add.columns) if keep else add.iloc[0:0]
+
+
+KORREKTUREN = ROOT / "data" / "desk" / "kurs_korrekturen.csv"
+
+
+def correct_day(ticker: str, date: str, row: dict, grund: str, quelle: str, base: Path = PRICES,
+                log_path: Path | None = None) -> dict:
+    """Kontrollierte Korrektur einer einzelnen Tageskerze (Ausnahme vom Nicht-Überschreiben, seit 10.12.2026). Nur wenn der
+    Schlusskurs übereinstimmt (< 0,1 %) – sonst Abbruch. Alter und neuer Wert stehen mit Grund und Quelle in
+    data/desk/kurs_korrekturen.csv (nur anhängen)."""
+    log_path = log_path or KORREKTUREN
+    p = base / f"{ticker}.csv"
+    d = pd.read_csv(p)
+    d["date"] = d["date"].astype(str)
+    i = d.index[d["date"] == date]
+    if len(i) != 1:
+        raise ValueError(f"{ticker} {date}: Tag nicht (eindeutig) vorhanden")
+    alt = d.loc[i[0], ["open", "high", "low", "close"]].astype(float).to_dict()
+    if abs(float(row["close"]) / alt["close"] - 1) > 0.001:
+        raise ValueError(f"{ticker} {date}: Schluss weicht ab ({alt['close']} vs {row['close']}) – keine Korrektur")
+    for k in ("open", "high", "low", "close"):
+        d.loc[i[0], k] = float(row[k])
+    d.to_csv(p, index=False)
+    e = {"zeit_utc": pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%dT%H:%M:%SZ"), "ticker": ticker, "datum": date,
+         **{f"alt_{k}": v for k, v in alt.items()}, **{f"neu_{k}": float(row[k]) for k in ("open", "high", "low", "close")},
+         "grund": grund, "quelle": quelle}
+    pd.DataFrame([e]).to_csv(log_path, mode="a", header=not log_path.exists(), index=False)
+    return e
+
+
+def merge(ticker: str, new: pd.DataFrame, base: Path = PRICES, check: bool = False) -> tuple[int, int]:
     """Hängt neue Tage an die Kursdatei an. Gibt (neu, gesamt) zurück. Volumen wird für bekannte Tage nachgetragen."""
     base.mkdir(parents=True, exist_ok=True)
     p = base / f"{ticker}.csv"
@@ -60,6 +124,8 @@ def merge(ticker: str, new: pd.DataFrame, base: Path = PRICES) -> tuple[int, int
             miss = old["volume"].isna() & old["date"].isin(vol.index)
             old.loc[miss, "volume"] = old.loc[miss, "date"].map(vol)
         add = new[~new["date"].isin(old["date"])]
+        if check:
+            add = plausible(ticker, old, add)
         out = pd.concat([old, add], ignore_index=True).sort_values("date")
     else:
         add, out = new, new
@@ -155,7 +221,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if a.cmd == "ingest":
         d = parse_av(Path(a.file).read_text(encoding="utf-8"))
-        n, tot = merge(a.ticker, d)
+        n, tot = merge(a.ticker, d, check=True)
         log(a.ticker, a.func, len(d))
         print(f"{a.ticker}: {n} neue Tage, gesamt {tot} ({d['date'].min()} … {d['date'].max()}); AV-Abrufe heute: {calls_today()}")
     elif a.cmd == "plan":

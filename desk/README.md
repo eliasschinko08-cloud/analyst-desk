@@ -93,3 +93,8 @@ Gratis-Kontingent: höchstens ~20 Abfragen je Sitzung, nacheinander; Kurse nur f
   `signal: True`, trägt die Tagesanalyse **einen** Schatteneintrag `X-…` auf SPY ein (Kategorie macro, Einstieg Eröffnung am
   angegebenen `einstieg_ab`-Tag bzw. danach, 20 Handelstage, Stop/Ziel aus dem Radar-Vorschlag für SPY). Nur Schattenbuch,
   keine Desk-Idee, keine Regel (PREREG-Nachtrag 07.12.2026, `docs/desk/backtests.md`).
+- **Ersatzkurse (seit 10.12.2026):** Kerzen aus Alpha Vantage (`desk_data ingest`) werden beim Einspielen auf Plausibilität geprüft
+  (Hoch/Tief schließen Eröffnung/Schluss ein, Spanne ≤ 4 × ATR; Abweisungen in `data/desk/kurs_abgelehnt.csv`). Sobald Yahoo wieder
+  liefert, stellt die nächste Sitzung diese Tage mit `desk_data.correct_day` auf Yahoo um (nur bei gleichem Schluss; Protokoll
+  `data/desk/kurs_korrekturen.csv`, nur anhängen). Am 10.12. so geschehen: SPY 07.12. (fehlerhafte AV-Spanne), S/LLY/ULTA 07.–08.12.
+  (Einstieg S damit 32,00 $ statt 32,09 $; kein Stop/Ziel berührt).

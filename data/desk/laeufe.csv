@@ -10,3 +10,4 @@ start_utc,ende_utc,art,modus,schritte_ok,schritte_fehler,fehler
 2026-12-08T21:50:00Z,2026-12-08T21:50:07Z,Abendanalyse,offline,8,0,
 2026-12-10T05:00:09Z,2026-12-10T05:08:48Z,Aufbau,online,22,0,
 2026-12-10T05:10:07Z,2026-12-10T05:10:14Z,Aufbau,offline,8,0,
+2026-12-10T05:13:35Z,2026-12-10T05:13:42Z,Aufbau,offline,8,0,

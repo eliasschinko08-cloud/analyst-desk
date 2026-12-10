@@ -515,12 +515,12 @@ def fetch_fundamentals(out: Path = DATA / "fundamentals.csv", tickers: list[str]
 
 
 YAHOO = "https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range={rng}&interval=1d&includeAdjustedClose=true"
-YAHOO_HOSTS = ("query1", "query2")
+YAHOO_HOSTS = ("query1",)   # query2 ist in der Cloud-Umgebung nicht freigegeben (Proxy 403, 10.12.2026) – nur query1 mit Wartezeit
 
 
 def yahoo_get(sym: str, rng: str, tries: int = 3, wait: float = 8.0, sleep=time.sleep, get=None):
     """Yahoo-Abruf mit Ausweichen bei Drosselung (seit 10.12.2026): bei HTTP 429 (oder 5xx) wartend erneut versuchen,
-    abwechselnd über query1/query2, Wartezeit wächst (8 s, 16 s …). Gibt die letzte Antwort zurück."""
+    über query1 (query2 ist in der Umgebung gesperrt), Wartezeit wächst (8 s, 16 s …). Gibt die letzte Antwort zurück."""
     get = get or (lambda u: requests.get(u, headers=UA, timeout=30))
     r = None
     for i in range(tries):

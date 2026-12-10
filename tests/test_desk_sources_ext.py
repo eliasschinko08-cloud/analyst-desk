@@ -39,7 +39,7 @@ class _R:
         self.status_code = code
 
 
-def test_yahoo_get_retries_on_429_and_switches_host():
+def test_yahoo_get_retries_on_429():
     from tools import desk_sources as S
     seen, waits = [], []
     codes = iter([429, 429, 200])
@@ -49,7 +49,7 @@ def test_yahoo_get_retries_on_429_and_switches_host():
         return _R(next(codes))
     r = S.yahoo_get("SPY", "5d", tries=3, wait=1, sleep=waits.append, get=get)
     assert r.status_code == 200
-    assert "query1" in seen[0] and "query2" in seen[1] and "query1" in seen[2]
+    assert all("query1" in u for u in seen) and len(seen) == 3
     assert waits == [1, 2]
 
 

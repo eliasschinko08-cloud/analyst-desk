@@ -47,3 +47,17 @@ def test_revenue_marge_ist_kein_wachstum():
     ss = ["● Net sales increased 7.8% ● Comparable sales increased 5.8% ● Operating income increased 11.7%",
           "As a percentage of net sales, gross profit increased to 40.5% compared to 40.4%, primarily due to mix."]
     assert K.revenue_yoy(ss) == 7.8
+
+
+def test_guidance_updating_to_reflect_softer_is_lowered():
+    from tools import desk_8k as K
+    s = ["Meghan Frank, Chief Financial Officer, stated: \"In the third quarter, we delivered revenue and EPS results ahead of our "
+         "expectations. We are updating our full-year outlook to reflect softer sales trends during the Cyber Five period and "
+         "maintaining a disciplined approach to cost management.\""]
+    assert K.guidance(s)[0] == "gesenkt"
+
+
+def test_guidance_maintain_only_for_outlook():
+    from tools import desk_8k as K
+    assert K.guidance(["We expect revenue growth and are maintaining a disciplined approach to costs."])[0] != "bestätigt"
+    assert K.guidance(["We are maintaining our full-year 2026 outlook."])[0] == "bestätigt"

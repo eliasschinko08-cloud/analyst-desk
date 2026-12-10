@@ -104,7 +104,8 @@ datiert und vorwärts, nichts was Geld kostet, keine Trades/Konten. Jede Umsetzu
   - [x] 2. Yahoo-Drosselung: `yahoo_get` mit Wiederholung (8 s, 16 s), Wechsel query1/query2, zweite Runde für gedrosselte Werte (10.12.).
   - [x] 3. Plausibilität der Ersatzkurse: `desk_data.plausible` beim AV-Einspielen (Protokoll `kurs_abgelehnt.csv`), `correct_day` für
         protokollierte Umstellung auf Yahoo (`kurs_korrekturen.csv`, desk_check: nur anhängen). Korrigiert 10.12.: SPY 07.12., S/LLY/ULTA 07.–08.12.
-  - [ ] 4. 8-K-Leser: gesenkte Prognose als „gesenkt“ erkennen („updating our full-year outlook“ + niedrigere Spanne), mit Test (Fall LULU).
+  - [x] 4. 8-K-Leser: „updating … outlook to reflect softer …“ → gesenkt (stärker → angehoben); „maintain“ zählt nur, wenn es sich auf die
+        Prognose bezieht. Neu gelesen 130 Meldungen: LULU bestätigt → **gesenkt**, DECK/MRVL (ältere Meldung) bestätigt → eingeführt; Tests (10.12.).
   - [ ] 5. Earnings-Werkzeug `tools/desk_earnings.py`: je Wert mit Zahlen eine Vorlage (8-K-Kennzahlen, Reaktion in ATR, Basisrate/Break-even, Trend).
   - [ ] 6. Watchlist-Alarme: mechanische Kursbedingungen automatisch prüfen → „Neu seit gestern“ und Push-Nachricht.
 - [ ] **Terminal-Richtung (Nutzer 08.12.2026: „der Desk soll perfekt werden, ähnlich wie ein Bloomberg-Terminal – in diese

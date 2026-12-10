@@ -129,7 +129,15 @@ def guidance(sents: list[str]) -> tuple[str, list[str]]:
             sig = "angehoben"; break
         if re.search(r"\b(lower|reduc|cut|withdr[ae]w|trim)\w*\s+(?:[\w\-’'$.,%]+\s+){0,6}?(outlook|guidance|forecast)", l):
             sig = "gesenkt"; break
-        if re.search(r"\b(reaffirm|reiterat|maintain|confirm)", l):
+        # „updating our full-year outlook to reflect softer sales trends“ (LULU 08.12.2026) – Richtung aus dem Grund
+        u = re.search(r"\b(updat|revis|adjust)\w*\s+(?:[\w\-’'$.,%]+\s+){0,6}?(outlook|guidance|forecast)[^.]{0,80}", l)
+        if u and re.search(r"soft|weak|lower|slow|challeng|pressure|declin|headwind", u.group(0)):
+            sig = "gesenkt"; break
+        if u and re.search(r"strong|higher|better|outperform|momentum|ahead", u.group(0)):
+            sig = "angehoben"; break
+        # „maintain“ nur, wenn es sich auf die Prognose bezieht (nicht „maintaining a disciplined approach“)
+        if re.search(r"\b(reaffirm|reiterat|confirm)", l) or re.search(
+                r"\bmaintain\w*\s+(?:[\w\-’'$.,%]+\s+){0,4}?(outlook|guidance|forecast)", l):
             sig = "bestätigt"
         elif sig == "keines" and re.search(r"\b(initiat|introduc|provid|issu)\w*\b.*(outlook|guidance)", l):
             sig = "eingeführt"

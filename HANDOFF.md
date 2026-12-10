@@ -1,4 +1,8 @@
 # HANDOFF
+> **10.12.2026 ≈ 05:10 UTC – Ausfall 09.12. (Läufer-Sitzung neu gestartet):** Aufbau, Tagesanalyse und Abendanalyse vom 09.12. kamen erst am
+> 10.12. ≈ 05:00 UTC an. Nachgeholt: Commit der Abendanalyse 08.12. (LULU, keine Idee) und Abendanalyse 09.12. (Fed +25 bp; AVGO → Schatten
+> X-20261209-1 + Watchlist; ADBE archiviert). **Nicht nachgeholt:** Tagesanalyse und Papier-Tagesidee 09.12. (wären verspätet), Aufbau 09.12.
+> Vermerk in `desk/journal/2026-12-09.md`. **Nächster Schritt:** Aufbau 10.12. wie geplant (Terminal-Richtung Punkt 2); Tagesanalyse 10.12. (CPI, COST abends).
 > **08.12.2026 ≈ 11:00 – Aufbau (Läufer-Sitzung):** Arbeitsliste 08.12. Punkte 1–4 erledigt (FIRMA §5): Läufe-Protokoll ok (erster
 > Läufer-Eintrag 07.12. 21:41); **B6-Prüfung** im Tageslauf (`desk_geo.b6_status`, heute kein Signal: 131,2 < 185,6); **Europa über SEC 6-K**
 > (SAP/FME/Qiagen, 41 Ergebnis-Meldungen, SAP mit echtem Veröffentlichungsdatum) → Terminschätzungen nur als zusätzliche Sperre

@@ -183,8 +183,9 @@ def main(argv=None) -> int:
     lfs = p.parent.parent / "data" / "desk" / "laeufe.csv"             # Gesundheitsprotokoll der Läufe (07.12.2026)
     kor = p.parent.parent / "data" / "desk" / "kurs_korrekturen.csv"   # Kurskorrekturen (10.12.2026)
     abg = p.parent.parent / "data" / "desk" / "kurs_abgelehnt.csv"     # abgewiesene Ersatzkerzen (10.12.2026)
+    ipo = p.parent.parent / "data" / "desk" / "boersengaenge.csv"      # Börsengänge (10.12.2026)
     if not a.no_git:
-        for f in (p, fpath, spath, rpath, gpath, vpath, seen, ppath, cbs, axs, lfs, kor, abg):
+        for f in (p, fpath, spath, rpath, gpath, vpath, seen, ppath, cbs, axs, lfs, kor, abg, ipo):
             if f.exists():
                 err += check_append_only(f)
     if err:

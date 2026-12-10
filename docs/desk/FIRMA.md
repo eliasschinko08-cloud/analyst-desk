@@ -121,9 +121,10 @@ datiert und vorwärts, nichts was Geld kostet, keine Trades/Konten. Jede Umsetzu
         Offen: Vergleich gegen Sektor-ETF, FA als Mehrquartals-Tabelle (XBRL-Historie liegt im Desk nur als letztes Quartal vor).
   - [x] Monitor (10.12., Befehl MON, `tools/desk_monitor.py`): 8 Indizes, 9 Sektor-/Themen-ETFs, 7 Zins-/Kreditreihen, Dollar, USD/EUR,
         Öl – 1T/1W/1M als Farbtabelle mit Datum und Quelle je Zeile. Gold und Bitcoin ohne freie Tagesreihe → als Lücke ausgewiesen.
-  - [ ] Neue Börsengänge im Universum aufnehmen, sobald ≥ 20 Handelstage vorliegen (Lehre 08.12.: ANT/Anthropic seit 19.11.
-        notiert, war nicht im Universum); wöchentlich SEC `company_tickers.json` gegen das Universum abgleichen und große
-        Neuzugänge (S-1/424B4) auf die Watchlist.
+  - [x] Börsengänge (10.12., `tools/desk_ipo.py`): täglich SEC-Liste aktueller 424B4-Prospekte; IPO = S-1/F-1 ohne 10-K/20-F
+        (Folgeemissionen übergangen); Ticker/Börse aus SEC `company_tickers_exchange.json`; `data/desk/boersengaenge.csv` (nur anhängen).
+        Handelstage ab Prospekt aus Yahoo (`data/desk/ipo_kurse/`); ab 20 Tagen „Aufnahme ins Universum prüfen“ in „Neu seit gestern“.
+        Aufnahme selbst bleibt Handarbeit der Sitzung (FIRMA §6). Start: ARXS (09.12.), ANT (19.11., 14 Tage – frühestens ≈ 18.12.).
   - [ ] Nachrichten-Leiste: neueste Meldungen aller Quellen als laufende Liste mit Zeitstempel und Ticker-Link (SEC 8-K/Form 4,
         Fed/EZB, GDELT-Schlagzeilen); Filter je Wert/Sektor.
   - [ ] Screener mit Befehl `EQS`-ähnlich, aber eigener Name `FILTER`: Universum nach Kennzahlen filtern (Radar-Score, RS, Abstand

@@ -883,7 +883,7 @@ function statv(){
 }
 /* Kopfzeile: Datenstand je Quelle + Datenqualität */
 function neuv(){
-  const N=Q().neu||[],ord=['Alarm','Termin','Zahlen','Insider-Kauf','Notenbank','Geopolitik','Leerverkäufe','Forschung'],cl={Alarm:'r',Termin:'y','Insider-Kauf':'g',Zahlen:'',Geopolitik:'r'};
+  const N=Q().neu||[],ord=['Alarm','Termin','Zahlen','Insider-Kauf','Börsengang','Notenbank','Geopolitik','Leerverkäufe','Forschung'],cl={Alarm:'r','Börsengang':'y',Termin:'y','Insider-Kauf':'g',Zahlen:'',Geopolitik:'r'};
   const by={};N.forEach(x=>(by[x.art]=by[x.art]||[]).push(x));
   const rows=ord.filter(k=>by[k]).map(k=>'<div class="nw"><div class="nwh"><span class="tag '+(cl[k]||'')+'">'+esc(k)+'</span><span class="mut num">'+by[k].length+'</span></div>'+by[k].slice(0,5).map(x=>'<div class="nwi"><b>'+esc(x.ticker)+'</b><a href="'+esc(x.url)+'"'+(String(x.url).startsWith('#')?'':' target="_blank" rel="noopener"')+'>'+esc(x.text)+'</a></div>').join('')+(by[k].length>5?'<div class="mut nwi">+ '+(by[k].length-5)+' weitere</div>':'')+'</div>');
   $('#neu').innerHTML='<div class="sech" style="padding-top:12px"><h2>Neu seit gestern</h2><span class="mut" style="font-size:13px">letzte 36 Std. aus allen Quellen · Termine der nächsten 2 Handelstage · nur Daten, keine Bewertung</span></div>'+

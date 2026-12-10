@@ -243,6 +243,20 @@ def _neu(stunden: int = 36, now=None) -> list[dict]:
         if v.get("z5") is not None and abs(v["z5"]) >= 2:
             out.append({"art": "Leerverkäufe", "ticker": tk, "zeit": v["stand"], "url": f"#wert/{tk}",
                         "text": f"Leerverkaufsanteil 5 T weicht {v['z5']:+.1f} σ ab ({100 * v['anteil']:.0f} % zuletzt)"})
+    try:                                     # Börsengänge (10.12.2026): neu erkannt bzw. ≥ 20 Kurstage → Aufnahme prüfen
+        from tools import desk_ipo
+        bg = ROOT / "data" / "desk" / "boersengaenge.csv"
+        if bg.exists():
+            d = pd.read_csv(bg)
+            for r in d[t(d["erkannt_utc"]) >= ab].to_dict("records"):
+                out.append({"art": "Börsengang", "ticker": str(r["ticker"]) if pd.notna(r["ticker"]) else r["name"], "zeit": r["prospekt_utc"],
+                            "url": r["prospekt_url"], "text": f"{r['name']} – Prospekt 424B4 ({r['erstregistrierung']}), {r['boerse'] if pd.notna(r['boerse']) else 'Börse offen'}"})
+        for k in desk_ipo.kandidaten():
+            if (k["kurstage"] or 0) >= 20:
+                out.append({"art": "Börsengang", "ticker": k["ticker"], "zeit": k["prospekt"], "url": k["url"],
+                            "text": f"{k['name']}: {k['kurstage']} Kurstage – Aufnahme ins Universum prüfen"})
+    except Exception:
+        pass
     try:                                     # Alarme (10.12.2026): Watchlist-Kursbedingungen, offene Ideen nahe Stop/Ziel
         from tools import desk_alarme
         out += desk_alarme.alle()

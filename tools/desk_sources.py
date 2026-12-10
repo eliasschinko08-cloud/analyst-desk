@@ -515,6 +515,22 @@ def fetch_fundamentals(out: Path = DATA / "fundamentals.csv", tickers: list[str]
 
 
 YAHOO = "https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range={rng}&interval=1d&includeAdjustedClose=true"
+YAHOO_HOSTS = ("query1", "query2")
+
+
+def yahoo_get(sym: str, rng: str, tries: int = 3, wait: float = 8.0, sleep=time.sleep, get=None):
+    """Yahoo-Abruf mit Ausweichen bei Drosselung (seit 10.12.2026): bei HTTP 429 (oder 5xx) wartend erneut versuchen,
+    abwechselnd über query1/query2, Wartezeit wächst (8 s, 16 s …). Gibt die letzte Antwort zurück."""
+    get = get or (lambda u: requests.get(u, headers=UA, timeout=30))
+    r = None
+    for i in range(tries):
+        url = YAHOO.format(sym=sym, rng=rng).replace("query1", YAHOO_HOSTS[i % len(YAHOO_HOSTS)])
+        r = get(url)
+        if r.status_code == 200 or not (r.status_code == 429 or r.status_code >= 500):
+            return r
+        if i < tries - 1:
+            sleep(wait * (2 ** i))
+    return r
 KURSQUELLEN = DATA / "kursquellen.csv"
 
 
@@ -544,46 +560,63 @@ def _agree(old: pd.DataFrame, new: pd.DataFrame) -> float | None:
     return float((j["close_b"] / j["close_a"] - 1).abs().median()) if len(j) else None
 
 
-def fetch_prices(tickers: list[str] | None = None, rng: str = "2y", base: Path = DATA / "prices", pause: float = 0.4) -> dict:
+def fetch_prices(tickers: list[str] | None = None, rng: str = "2y", base: Path = DATA / "prices", pause: float = 0.4,
+                 budget_s: float = 600.0, runde2_wait: float = 60.0, get=None) -> dict:
     """Tageskerzen aus Yahoo für das Universum (US, XETRA, EU, ETF). Bestehende Tage werden nie überschrieben – Ideen sind
     mit diesen Kursen ausgewertet. Neue Tage kommen nur dazu, wenn Yahoo an gemeinsamen Tagen mit dem Bestand übereinstimmt
-    (Median-Abweichung < 0,5 %); sonst bleibt die Datei unverändert und die Abweichung wird gemeldet (Split? falsche Quelle?)."""
+    (Median-Abweichung < 0,5 %); sonst bleibt die Datei unverändert und die Abweichung wird gemeldet (Split? falsche Quelle?).
+    Seit 10.12.2026: bei Drosselung (HTTP 429) Wiederholung mit Wartezeit (`yahoo_get`) und eine zweite Runde für die
+    gedrosselten Werte nach `runde2_wait` Sekunden, alles innerhalb von `budget_s`."""
     from tools import desk_data as DD
     uni = pd.read_csv(ROOT / "desk" / "universe.csv")
     if tickers is None:
         tickers = uni[uni["markt"].isin(["US", "US-ETF", "XETRA", "EU", "ETF"])]["ticker"].tolist()
     stat, src = {}, []
     prev = pd.read_csv(KURSQUELLEN).set_index("ticker")["quelle"].to_dict() if KURSQUELLEN.exists() else {}
-    for t in tickers:
-        try:
-            r = requests.get(YAHOO.format(sym=t, rng=rng), headers=UA, timeout=30)
-            if r.status_code != 200:
-                stat[t] = f"HTTP {r.status_code}"
+    t_end = time.time() + budget_s
+
+    def one(t: str) -> int | None:
+        """Einen Wert holen und einspielen; gibt den HTTP-Status zurück (None bei Fehler)."""
+        r = yahoo_get(t, rng, get=get)
+        if r.status_code != 200:
+            stat[t] = f"HTTP {r.status_code}"
+            return r.status_code
+        new = parse_yahoo(r.json())
+        if not len(new):
+            stat[t] = "leer"
+            return 200
+        p = base / f"{t}.csv"
+        dev = None
+        if p.exists():
+            dev = _agree(pd.read_csv(p), new)
+            if dev is not None and dev > 0.005:
+                stat[t] = f"abweichend {dev:.1%} – nicht übernommen"
+                src.append({"ticker": t, "quelle": "Yahoo abgelehnt", "abweichung": round(dev, 5)})
+                return 200
+        n, tot = DD.merge(t, new, base)
+        DD.log(t, f"yahoo chart {rng}", n, quelle="Yahoo Finance")
+        q = "Yahoo Finance" if dev is None or prev.get(t) == "Yahoo Finance" else "Alpha Vantage + Yahoo Finance"
+        src.append({"ticker": t, "quelle": q, "abweichung": None if dev is None else round(dev, 5)})
+        stat[t] = f"+{n} ({tot})"
+        return 200
+
+    queue = list(tickers)
+    for runde in (1, 2):
+        gedrosselt = []
+        for t in queue:
+            if time.time() > t_end:
+                stat.setdefault(t, "Zeitbudget erschöpft")
                 continue
-            new = parse_yahoo(r.json())
-            if not len(new):
-                stat[t] = "leer"
-                continue
-            p = base / f"{t}.csv"
-            if p.exists():
-                old = pd.read_csv(p)
-                dev = _agree(old, new)
-                if dev is not None and dev > 0.005:
-                    stat[t] = f"abweichend {dev:.1%} – nicht übernommen"
-                    src.append({"ticker": t, "quelle": "Yahoo abgelehnt", "abweichung": round(dev, 5)})
-                    continue
-                n, tot = DD.merge(t, new, base)
-            else:
-                n, tot = DD.merge(t, new, base)
-                dev = None
-            DD.log(t, f"yahoo chart {rng}", n, quelle="Yahoo Finance")
-            q = "Yahoo Finance" if dev is None or prev.get(t) == "Yahoo Finance" else "Alpha Vantage + Yahoo Finance"
-            src.append({"ticker": t, "quelle": q,
-                        "abweichung": None if dev is None else round(dev, 5)})
-            stat[t] = f"+{n} ({tot})"
-        except Exception as e:
-            stat[t] = f"fehler {str(e)[:40]}"
-        time.sleep(pause)
+            try:
+                if one(t) == 429:
+                    gedrosselt.append(t)
+            except Exception as e:
+                stat[t] = f"fehler {str(e)[:40]}"
+            time.sleep(pause)
+        if not gedrosselt or runde == 2:
+            break
+        time.sleep(min(runde2_wait, max(0.0, t_end - time.time())))
+        queue = gedrosselt
     if src:
         d = pd.DataFrame(src).assign(abruf=pd.Timestamp.now(tz="Europe/Berlin").strftime("%Y-%m-%d"))
         if KURSQUELLEN.exists():

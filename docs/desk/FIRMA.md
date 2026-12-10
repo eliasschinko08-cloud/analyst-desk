@@ -98,6 +98,15 @@ datiert und vorwärts, nichts was Geld kostet, keine Trades/Konten. Jede Umsetzu
       `desk_sources.fetch_earnings_6k` (SAP 16, FME 6, Qiagen 19 Ergebnis-Meldungen; SAP-Datum aus dem Text, da die 6-K bis
       zu 5 Tage später kommt) → Terminschätzung SAP ≈ 29.01.2027, FME ≈ 23.02.2027, Qiagen ≈ 05.02.2027 (nur Sperre, KONZEPT-
       Nachtrag 08.12.). (4) Akten LULU, ADBE, AVGO, COST mit „Vorschau 08.12.“ (Kurs, Konsens [S], Prüfpunkte).
+- [ ] **Verbesserungsliste 10.12.2026 (Nutzer: „du schreibst wieder eine Liste, welche du dann selbständig abarbeitest“)** – Anlass:
+      Ausfall der Läufe am 09.12., Yahoo-Drosselung, fehlerhafte AV-Spanne SPY, 8-K-Leser-Fehler bei LULU:
+  - [ ] 1. Ausfallsicherheit: Läufe committen Zwischenstände sofort; `desk_health` meldet fehlende Läufe je Tag und erkennt Nachhol-Läufe.
+  - [x] 2. Yahoo-Drosselung: `yahoo_get` mit Wiederholung (8 s, 16 s), Wechsel query1/query2, zweite Runde für gedrosselte Werte (10.12.).
+  - [ ] 3. Plausibilität der Ersatzkurse: unplausible Kerzen (Spanne ≫ ATR, Hoch/Tief außerhalb) beim Einspielen abweisen; SPY 07.12. prüfen und
+        ggf. protokolliert korrigieren.
+  - [ ] 4. 8-K-Leser: gesenkte Prognose als „gesenkt“ erkennen („updating our full-year outlook“ + niedrigere Spanne), mit Test (Fall LULU).
+  - [ ] 5. Earnings-Werkzeug `tools/desk_earnings.py`: je Wert mit Zahlen eine Vorlage (8-K-Kennzahlen, Reaktion in ATR, Basisrate/Break-even, Trend).
+  - [ ] 6. Watchlist-Alarme: mechanische Kursbedingungen automatisch prüfen → „Neu seit gestern“ und Push-Nachricht.
 - [ ] **Terminal-Richtung (Nutzer 08.12.2026: „der Desk soll perfekt werden, ähnlich wie ein Bloomberg-Terminal – in diese
       Richtung“).** Nur freie, erlaubte Quellen; kein Nachbau fremder Marken/Oberflächen, nur die Arbeitsweise. Reihenfolge
       (jeder Punkt einzeln fertig, getestet, in der App):

@@ -32,3 +32,29 @@ def test_estimate_uses_6k_release_date(tmp_path):
     ]).to_csv(p, index=False)
     # Vorjahresquartal (30.01.2026) + 364 Tage → 29.01.2027 (nicht das spätere SEC-Datum 03.02.)
     assert Q.next_earnings_estimate(p, today="2026-12-08")["SAP.DE"] == "2027-01-29"
+
+
+class _R:
+    def __init__(self, code):
+        self.status_code = code
+
+
+def test_yahoo_get_retries_on_429_and_switches_host():
+    from tools import desk_sources as S
+    seen, waits = [], []
+    codes = iter([429, 429, 200])
+
+    def get(url):
+        seen.append(url)
+        return _R(next(codes))
+    r = S.yahoo_get("SPY", "5d", tries=3, wait=1, sleep=waits.append, get=get)
+    assert r.status_code == 200
+    assert "query1" in seen[0] and "query2" in seen[1] and "query1" in seen[2]
+    assert waits == [1, 2]
+
+
+def test_yahoo_get_no_retry_on_404():
+    from tools import desk_sources as S
+    n = []
+    r = S.yahoo_get("XX", "5d", get=lambda u: (n.append(u), _R(404))[1], sleep=lambda s: None)
+    assert r.status_code == 404 and len(n) == 1

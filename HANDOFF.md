@@ -1,4 +1,10 @@
 # HANDOFF
+> **10.12.2026 ≈ 12:00 Berlin – Aufbau (Terminal-Richtung Punkte 2–4, FIRMA §5):** (2) Wertpapier-Unterseiten per Befehl `TICKER DES/GP/FA/ERN/HDS/CN`
+> (GP: Kurs gegen SPY, 1M–1J), Reiter auf der Seite; (3) Monitor `MON` (Indizes, Sektor-ETFs, Zinsen, Dollar, Öl – 1T/1W/1M als Farbtabelle;
+> Gold/Bitcoin ohne freie Reihe → Lücke); (4) Börsengänge `tools/desk_ipo.py` (SEC 424B4 + S-1, Handelstage ab Prospekt; ARXS, ANT 14 Tage).
+> Datenqualität: AI.PA 08.12. OHLC-Widerspruch der Quelle protokolliert korrigiert → 0 Fehler, 4 Warnungen. Ampel-Zeile im Journal 09.12. ergänzt
+> (App las sonst „leer“). Geprüft im Browser (Playwright, Dateien direkt geladen). 109 Tests grün.
+> **Nächster Schritt (Aufbau 11.12.):** Terminal Punkt 5 – Nachrichten-Leiste (laufende Liste aller Quellen mit Zeitstempel, Filter je Wert/Sektor).
 > **10.12.2026 ≈ 06:30 Berlin – Verbesserungsliste 10.12. abgearbeitet (Nutzer: „Liste schreiben und selbständig abarbeiten“, FIRMA §5):**
 > (1) Ausfallsicherheit: Zwischen-Commits Pflicht, Nachhol-Läufe `--art "… (nachgeholt …)"`, `desk_health` zeigt „verspätet“. (2) Yahoo-Drosselung:
 > Wiederholung mit Wartezeit, query1/query2, zweite Runde. (3) AV-Ersatzkerzen: Plausibilitätsprüfung + protokollierte Umstellung auf Yahoo

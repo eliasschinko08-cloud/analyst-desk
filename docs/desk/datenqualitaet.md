@@ -1,12 +1,11 @@
 # Datenqualität
 
-Stand: 10.12.2026 06:18 · Prüfregeln: `tools/desk_dq.py`
+Stand: 10.12.2026 10:56 · Prüfregeln: `tools/desk_dq.py`
 
-**1 Fehler · 4 Warnungen · 25 Hinweise**
+**0 Fehler · 4 Warnungen · 25 Hinweise**
 
 | stufe   | bereich        | datei                        | text                                                                             |
 |:--------|:---------------|:-----------------------------|:---------------------------------------------------------------------------------|
-| Fehler  | Kurse          | data/desk/prices/AI.PA.csv   | 1 Kerzen mit OHLC-Widerspruch, z. B. 2026-12-08                                  |
 | Warnung | Quartalszahlen | data/desk/fundamentals.csv   | CRWD: keine Umsatzreihe in XBRL (andere Tags?)                                   |
 | Warnung | Quartalszahlen | data/desk/fundamentals.csv   | NVO: keine Umsatzreihe in XBRL (andere Tags?)                                    |
 | Warnung | Quartalszahlen | data/desk/fundamentals.csv   | SPOT: keine Umsatzreihe in XBRL (andere Tags?)                                   |

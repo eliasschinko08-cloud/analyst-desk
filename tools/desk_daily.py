@@ -80,6 +80,8 @@ def main(argv=None):
     ap.add_argument("--no-radar", action="store_true", help="kein Eintrag ins Radar-Protokoll")
     ap.add_argument("--art", help="Name des Laufs fürs Gesundheitsprotokoll (sonst nach Uhrzeit)")
     ap.add_argument("--kein-protokoll", action="store_true", help="keinen Eintrag in data/desk/laeufe.csv")
+    ap.add_argument("--scout", action="store_true", help="Scout-Daten auch in der Tagesanalyse holen")
+    ap.add_argument("--ohne-scout", action="store_true", help="Scout-Daten nicht holen")
     a = ap.parse_args(argv)
     ERGEBNIS.clear()
     start = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
@@ -101,7 +103,18 @@ def main(argv=None):
         step("Notenbanken Fed/EZB", desk_cb.fetch_notenbanken)
         step("arXiv-Neuerscheinungen (q-fin)", desk_cb.fetch_arxiv)
         step("FINRA Leerverkaufsvolumen", lambda: desk_finra.fetch(days=10))
-        # Scout (10.12.2026): marktweite Kandidaten aus SEC-Primärquellen – keine Ideen, nur Vorauswahl fürs Team
+        ip = ROOT / "data" / "desk" / "inst_13f.csv"
+        if not ip.exists() or time.time() - ip.stat().st_mtime > 30 * 86400:
+            step("SEC 13F Institutionen (monatlich geprüft)", desk_13f.build)
+        fp = ROOT / "data" / "desk" / "fundamentals.csv"
+        if not fp.exists() or time.time() - fp.stat().st_mtime > 7 * 86400:
+            step("SEC-Quartalszahlen", lambda: len(desk_sources.fetch_fundamentals()))
+        # Scout (10.12.2026): marktweite Kandidaten aus SEC-Primärquellen – keine Ideen, nur Vorauswahl fürs Team.
+        # Dauert bis ≈ 20 min → nicht in der Tagesanalyse (Papierdepot-Idee muss vor 15:25 gepusht sein); Aufbau (10:47)
+        # und Abendanalyse holen die Daten, die Tagesanalyse liest sie.
+    import pandas as _pd
+    scout = a.scout or (not a.ohne_scout and lauf_art(_pd.Timestamp.now(tz="Europe/Berlin")) != "Tagesanalyse")
+    if not a.offline and scout:
         from tools import desk_scout
         step("Scout: Insider-Käufe aller US-Firmen (höchstens 15 min)", lambda: desk_scout.insider(tage=5, budget_s=900))
         step("Scout: neue 13D-Beteiligungen", desk_scout.aktivisten)
@@ -109,12 +122,6 @@ def main(argv=None):
         step("Scout: Kandidaten mit Kurslage", desk_scout.kandidaten)
         step("Scout: Kurse der protokollierten Werte (Vorwärtstest)", desk_scout.kurse_nachfuehren)
         step("Scout: Steckbriefe der ersten 5 Kandidaten", desk_scout.steckbriefe)
-        ip = ROOT / "data" / "desk" / "inst_13f.csv"
-        if not ip.exists() or time.time() - ip.stat().st_mtime > 30 * 86400:
-            step("SEC 13F Institutionen (monatlich geprüft)", desk_13f.build)
-        fp = ROOT / "data" / "desk" / "fundamentals.csv"
-        if not fp.exists() or time.time() - fp.stat().st_mtime > 7 * 86400:
-            step("SEC-Quartalszahlen", lambda: len(desk_sources.fetch_fundamentals()))
     if not a.no_radar:
         step("Radar-Protokoll", lambda: desk_quant.radar_snapshot() or "kein neuer Eintrag")
         step("Scout-Protokoll", lambda: __import__("tools.desk_scout", fromlist=["protokoll"]).protokoll() or "kein neuer Eintrag")

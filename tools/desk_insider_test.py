@@ -102,7 +102,10 @@ def ereignisse(k: pd.DataFrame, chef: bool = False, fenster: int = 10, hold_tage
     k = k[~k["rel"].fillna("").str.fullmatch(r"(TenPercentOwner\|?)+")]
     k["wert"] = k["shares"] * k["price"]
     k["chef"] = k["titel"].fillna("").str.contains(CHEF)
-    k["filed"], k["trade"] = pd.to_datetime(k["filed"]), pd.to_datetime(k["trade"])
+    k["filed"] = pd.to_datetime(k["filed"], format="%Y-%m-%d", errors="coerce")
+    k["trade"] = pd.to_datetime(k["trade"], format="%Y-%m-%d", errors="coerce")
+    k = k.dropna(subset=["filed", "trade"])
+    k = k[(k["trade"] <= k["filed"]) & (k["trade"] >= k["filed"] - pd.Timedelta(days=60))]   # Tippfehler/Spätmeldungen raus
     out = []
     for (cik, tk), g in k.sort_values("filed").groupby(["cik", "ticker"]):
         frei_ab = pd.Timestamp.min

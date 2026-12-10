@@ -276,6 +276,17 @@ def wachstum(out: Path = OUT / "wachstum.csv", heute=None) -> dict:
     d["wachstum_vq"] = d["umsatz_vq"] / d["umsatz_vq_vj"] - 1
     d["beschleunigung"] = d["wachstum"] - d["wachstum_vq"]
     d["gewinnwende"] = (d["ergebnis"] > 0) & (d["ergebnis_vj"] < 0)
+    # Zusatzmerkmale (10.12.2026 spät): operative Marge gegen Vorjahresquartal, Aktienzahl zum Vorjahr (Rückkauf/Verwässerung)
+    op0 = frame("OperatingIncomeLoss", q0).drop_duplicates("cik").set_index("cik")["val"]
+    op4 = frame("OperatingIncomeLoss", q4).drop_duplicates("cik").set_index("cik")["val"]
+    d["op_marge"] = op0.reindex(d.index) / d["umsatz"]
+    d["op_marge_vj"] = op4.reindex(d.index) / d["umsatz_vj"]
+    d["marge_delta"] = d["op_marge"] - d["op_marge_vj"]
+    d[["op_marge", "op_marge_vj", "marge_delta"]] = d[["op_marge", "op_marge_vj", "marge_delta"]].replace([np.inf, -np.inf], np.nan)
+    sh0 = frame("CommonStockSharesOutstanding", q0 + "I", "shares").drop_duplicates("cik").set_index("cik")["val"]
+    sh4 = frame("CommonStockSharesOutstanding", q4 + "I", "shares").drop_duplicates("cik").set_index("cik")["val"]
+    d["aktien_yoy"] = sh0.reindex(d.index) / sh4.reindex(d.index) - 1
+    d.loc[(d["aktien_yoy"] < -0.33) | (d["aktien_yoy"] > 0.5), "aktien_yoy"] = np.nan    # Split/Zusammenlegung → verwerfen
     d.loc[(d["umsatz_vj"] <= 0) | d["umsatz_vj"].isna(), ["wachstum", "beschleunigung"]] = np.nan
     d.loc[(d["umsatz_vq_vj"] <= 0) | d["umsatz_vq_vj"].isna(), ["wachstum_vq", "beschleunigung"]] = np.nan
     d.insert(0, "ticker", bw.loc[d.index, "ticker"])
@@ -303,6 +314,7 @@ def tsd(usd: float) -> str:
 def signale(heute=None) -> pd.DataFrame:
     """Rohsignale je Ticker mit Punkten. Gewichte begründet in `desk/research/` (Insider-Cluster vorn), nicht optimiert:
     Insider-Cluster ≥ 2 Käufer 3 P. (+1 mit CEO/CFO, +1 ab 1 Mio. $), einzelner Kauf ab 250 T$ 1 P.; neue 13D 2 P.;
+    Zusatzmerkmale nur für Werte mit Hauptsignal: Aktienzahl ≤ −3 % zum Vorjahr +0,5, ≥ +10 % −1; operative Marge ≥ +3 Pp. +0,5.
     Umsatzwachstum ≥ 20 %, beschleunigt ≥ 5 Pp. und schon im Vorquartal ≥ 10 % 1,5 P. (dazu Gewinnwende 0,5 P.), ≥ 20 % allein 0,5 P.;
     über 300 % zählt nicht (Einmaleffekt). Wachstum wiegt bewusst weniger als Insider-Cluster (desk/research/: Umsatz-
     überraschungen bei Großwerten nach Kosten kaum belegt; Insider-Cluster am besten belegt)."""
@@ -341,6 +353,20 @@ def signale(heute=None) -> pd.DataFrame:
                     add(r["ticker"], r["firma"], 0.5, "Gewinnwende (Vorjahresquartal Verlust)")
             elif r["wachstum"] >= 0.2:
                 add(r["ticker"], r["firma"], 0.5, f"Umsatz +{r['wachstum']:.0%} {r['quartal']}")
+    # Zusatzmerkmale ändern nur Werte, die schon ein Hauptsignal haben (allein sind sie zu häufig für eine Vorauswahl)
+    if wp.exists():
+        z = pd.read_csv(wp).drop_duplicates("ticker").set_index("ticker")
+        for t, r in rows.items():
+            if t not in z.index:
+                continue
+            x = z.loc[t]
+            ay, md = x.get("aktien_yoy"), x.get("marge_delta")
+            if pd.notna(ay) and ay <= -0.03:
+                add(t, r["firma"], 0.5, f"Rückkauf: Aktienzahl {ay:+.0%} zum Vorjahr")
+            elif pd.notna(ay) and ay >= 0.10:
+                add(t, r["firma"], -1, f"Verwässerung: Aktienzahl {ay:+.0%} zum Vorjahr")
+            if pd.notna(md) and 0.03 <= md <= 0.3 and abs(x.get("op_marge", 0)) < 1:   # > 30 Pp. meist Sondereffekt im Vorjahr
+                add(t, r["firma"], 0.5, f"operative Marge {md * 100:+.0f} Pp. zum Vorjahresquartal")
     d = pd.DataFrame(rows.values())
     if not len(d):
         return d

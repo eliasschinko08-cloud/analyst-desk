@@ -28,6 +28,9 @@ Kennzahl mit Quelle. Kein Handel, keine Konten, keine Zugangsdaten – der Desk 
    `data/desk/scout/kandidaten.csv`, App-Reiter SCOUT. Die Tagesanalyse sieht sich die ersten 5 handelbaren Kandidaten an
    (8-K/Pressemitteilung, Grund des Insiderkaufs, Zukauf statt eigenem Wachstum?). Ein guter Kandidat kommt zuerst als eigene Zeile ins
    Universum (Commit), dann in die Watchlist – **nie direkt als Idee**. `desk/scout_log.csv` nur anhängen (desk_check prüft).
+   Die Scout-**Daten** holen Aufbau (10:47) und Abendanalyse (je ≈ 20 min); die Tagesanalyse liest sie nur (Frist 15:25), schreibt
+   aber das Scout-Protokoll. Steckbriefe der ersten 5 Kandidaten: `data/desk/scout/steckbriefe.json` bzw. App → SCOUT.
+   Seit 10.12. spät zusätzlich je Kandidat: Rückkauf/Verwässerung (Aktienzahl zum Vorjahr) und operative Marge zum Vorjahresquartal.
    **Prognose (06.12., gilt vorwärts, keine Regeländerung):** Vor dem Eintrag in `desk/forecasts.csv` im Journal die Basisrate und die
    Break-even-Trefferquote der Idee nennen (`desk_quant.base_rate` / Radar) und begründen, warum die eigene Prognose davon abweicht.
    **Offene Ideen prüfen:** Kurs-Update nur für offene Ideen und SPY (Alpha Vantage TIME_SERIES_DAILY compact →

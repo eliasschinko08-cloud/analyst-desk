@@ -15,6 +15,9 @@
    TYPE Inter Tight for words, JetBrains Mono for every figure
    LAYOUT laptop: tape, then light + news left, figures + ideas right; phone: tape scrolls, light, figures, ideas */
 :root{color-scheme:light;--bg:#f3f5f9;--ink:#152033;--mut:#5f6b7d;--pan:#ffffff;--pan2:#f6f8fb;--line:#e3e8ef;--brick:#d63c3c;--ochre:#e0930f;--moss:#16a34a;--acc:#2563eb;--tape:#101a2b;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+html[data-theme=dark]{color-scheme:dark;--bg:#0d1117;--ink:#e6e9ee;--mut:#8b95a3;--pan:#151b23;--pan2:#1b222c;--line:#262f3a;--brick:#f0605d;--ochre:#f2a93b;--moss:#34c472;--acc:#5b8cff;--tape:#090d13}
+html[data-theme=dark] .pan,html[data-theme=dark] .signal{box-shadow:none}
+.thm{border:1px solid var(--line);background:var(--pan);color:var(--ink);border-radius:999px;min-height:30px;padding:0 10px;font-size:13px}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:15.5px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
@@ -86,7 +89,7 @@ a.tk{text-decoration:none;border-bottom:1px dotted var(--mut)}
 a.tk:hover{border-bottom-color:var(--ink)}
 </style>
 <header class="top"><div class="wrap">
-  <div class="bar"><a class="brand" href="#heute" style="text-decoration:none"><i id="dot"></i>Analyst-Desk</a><span class="ver" title="Version der App-Oberfläche">App 08.12. · hell</span>
+  <div class="bar"><a class="brand" href="#heute" style="text-decoration:none"><i id="dot"></i>Analyst-Desk</a><span class="ver" title="Version der App-Oberfläche">App 10.12.</span><button type="button" class="thm" id="thm" title="Hell/Dunkel umschalten (Taste T)">◐ Dunkel</button>
     <div class="srch"><input id="q" type="search" placeholder="Wert oder Befehl … ( / , ? = Hilfe)" aria-label="Wertpapier suchen (Ticker oder Name)" autocomplete="off"><div id="qres" class="qres pan" role="listbox" hidden></div></div>
     <a class="stand" id="stand" href="#daten" title="Datenstand je Quelle – Details unter Daten">Lade Daten …</a><button class="btn ghost" id="inst" hidden>Als App installieren</button></div>
 </div><div class="tape" id="tape" aria-label="Marktzeile"></div></header>
@@ -94,6 +97,16 @@ a.tk:hover{border-bottom-color:var(--ink)}
 <style>
 main{padding-block:0 64px}
 .pghead{padding-top:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;font-size:14px}
+.flt input.kin,.flt select{min-height:38px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--pan);color:var(--ink);font:inherit}
+.flt input[type=number]{min-height:32px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--pan);color:var(--ink);font:inherit}
+.flt label{display:flex;gap:6px;align-items:center;white-space:nowrap}
+.flt-t th{cursor:pointer;user-select:none;white-space:nowrap}
+.flt-t th[aria-sort]::after{content:' ▾';color:var(--acc)}.flt-t th[aria-sort=ascending]::after{content:' ▴'}
+.flt-t td{white-space:nowrap;font-size:13.5px;padding:7px 8px}
+.flt-t tr:hover td{background:var(--pan2)}
+.chips button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+
 .mkt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .mk{padding:10px 12px 8px;display:grid;gap:2px;text-decoration:none}
 .mk:hover{border-color:var(--acc)}
@@ -164,7 +177,7 @@ main{padding-block:0 64px}
 <div class="shell"><aside class="side" aria-label="Bereiche"><nav id="nav">
   <div class="grp"><h4>Überblick</h4><a href="#heute"><kbd>HOME</kbd>Start</a><a href="#makro"><kbd>WEI</kbd>Markt &amp; Makro</a><a href="#meldungen"><kbd>TOP</kbd>Meldungen</a><a href="#kalender"><kbd>ECO</kbd>Termine</a></div>
   <div class="grp"><h4>Ideen</h4><a href="#ideen"><kbd>IDEE</kbd>Desk-Ideen</a><a href="#papier"><kbd>PORT</kbd>Papierdepot</a><a href="#empfehlungen"><kbd>EMP</kbd>Radar</a><a href="#watchlist"><kbd>WL</kbd>Watchlist</a><a href="#depot"><kbd>DEPOT</kbd>Mein Depot</a></div>
-  <div class="grp"><h4>Recherche</h4><a href="#analysen"><kbd>ANA</kbd>Analysen</a><a href="#akten"><kbd>AKT</kbd>Akten</a><a href="#research"><kbd>RES</kbd>Research</a><a href="#instrumente"><kbd>INST</kbd>Instrumente</a></div>
+  <div class="grp"><h4>Recherche</h4><a href="#analysen"><kbd>ANA</kbd>Analysen</a><a href="#akten"><kbd>AKT</kbd>Akten</a><a href="#research"><kbd>RES</kbd>Research</a><a href="#filter"><kbd>FILTER</kbd>Screener</a><a href="#instrumente"><kbd>INST</kbd>Instrumente</a></div>
   <div class="grp"><h4>Firma</h4><a href="#tests"><kbd>BT</kbd>Strategietests</a><a href="#daten"><kbd>DQ</kbd>Daten &amp; Läufe</a><a href="#team"><kbd>REG</kbd>Regeln &amp; Team</a></div>
 </nav></aside>
 <main class="wrap">
@@ -489,6 +502,24 @@ details.why ul{margin:0;padding-inline-start:18px;font-size:14px}
   <div class="pan" style="padding:6px 14px;margin-bottom:18px"><div class="sech" style="padding-top:12px"><h2>Offen und wartend</h2></div><div class="scroll"><table class="t stack" id="pp-open"></table></div><div style="height:8px"></div></div>
   <div class="pan" style="padding:6px 14px"><div class="sech" style="padding-top:12px"><h2>Abgeschlossen</h2><span class="mut" style="font-size:13px" id="pp-cn"></span></div><div class="scroll"><table class="t stack" id="pp-closed"></table></div><div style="height:8px"></div></div>
 </section>
+<section class="view" id="v-filter">
+  <div class="sech"><h2 style="font-size:30px">Screener</h2><span class="mut" style="font-size:13px" id="fl-n"></span></div>
+  <div class="pan" style="padding:14px 16px">
+    <div class="flt">
+      <input id="fl-q" class="kin" placeholder="Ticker oder Name" aria-label="Suche">
+      <select id="fl-sek" aria-label="Sektor"><option value="">alle Sektoren</option></select>
+      <select id="fl-reg" aria-label="Region"><option value="">alle Regionen</option></select>
+      <label><input type="checkbox" id="fl-200"> über 200-Tage-Linie</label>
+      <label><input type="checkbox" id="fl-frei"> ohne Sperre</label>
+      <label><input type="checkbox" id="fl-ins"> Insider-Käufe</label>
+      <label>RS 3 M ≥ <input type="number" id="fl-rs" step="5" style="width:5em"> %</label>
+      <label>Umsatz ≥ <input type="number" id="fl-ums" step="5" style="width:5em"> %</label>
+    </div>
+    <div class="chips" id="fl-pre"></div>
+  </div>
+  <div class="pan sec scroll" style="padding:4px 10px"><table class="t flt-t" id="fl-tab"></table></div>
+  <p class="mut" style="font-size:13px">Kurs- und Radarwerte: Tagesschluss (Yahoo Finance), Stand siehe Spalte; Quartalszahlen: SEC XBRL, nur US-Werte mit Meldungen; Insider: SEC Form 4. Kein KGV, weil der Desk nur das letzte Quartal je Wert hat. Ergebnis ist eine Arbeitsliste, keine Empfehlung.</p>
+</section>
 <section class="view" id="v-wert"><div id="wert"></div></section>
 <section class="view" id="v-team"><div class="pan reader md" id="team"></div></section>
 </main></div>
@@ -598,7 +629,7 @@ function mkt(){
   if(S)L.push(['S&amp;P 500 '+(S.ueber_sma200?'über':'<b class="dn">unter</b>')+' der 200-Tage-Linie, '+sgn(S.hoch52_abstand)+' vom 52-W-Hoch'+(X?' · DAX '+(X.ueber_sma200?'über':'unter')+' 200T, '+sgn(X.hoch52_abstand)+' vom Hoch':''),'Yahoo '+dmy(S.stand)]);
   const v=P('VIX'),y=P('10J-Rendite');if(v||y)L.push([(v?esc(v.text):'')+(y?' · '+esc(y.text):''),'FRED '+dmy((v||y).datum)]);
   if(G)L.push(['Geopolitik-Index (GPR) '+fmt(G.wert,0)+' · 7-T-Schnitt '+fmt(G.ma7,0)+' · höher als '+Math.round(G.perzentil_10j*100)+' % der Tage seit 10 J.','Caldara/Iacoviello '+dmy(G.datum)]);
-  const today=D.stand.slice(0,10),K=(D.kalender||'').split('\n').map(l=>l.match(/^\| \w\w (\d\d)\.(\d\d)\.(\d{4}) \| ([^|]*)\| ([^|]*)\|/)).filter(Boolean).map(m=>[m[3]+'-'+m[2]+'-'+m[1],m[4].trim(),m[5].trim()]).filter(r=>r[0]>=today).sort().slice(0,3);
+  const today=(m=>m?m[3]+'-'+m[2]+'-'+m[1]:new Date().toISOString().slice(0,10))(String(D.stand).match(/(\d\d)\.(\d\d)\.(\d{4})/)),K=(D.kalender||'').split('\n').map(l=>l.match(/^\| \w\w (\d\d)\.(\d\d)\.(\d{4}) \| ([^|]*)\| ([^|]*)\|/)).filter(Boolean).map(m=>[m[3]+'-'+m[2]+'-'+m[1],m[4].trim(),m[5].trim()]).filter(r=>r[0]>=today).sort().slice(0,3);
   const E=(q.neu||[]).filter(x=>x.art==='Termin').map(x=>x.ticker);
   if(K.length||E.length)L.push(['Nächste Termine: '+K.map(r=>'<b>'+dmy(r[0])+'</b> '+esc(r[2].replace(/\[|\]\(.*?\)/g,''))+' '+esc(r[1])).join(' · ')+(E.length?' · Zahlen: '+esc(E.join(', ')):''),'Desk-Kalender']);
   L.push(['Bitcoin: '+esc(D.btc||'–')+' Kaufbedingungen erfüllt','Watchlist']);
@@ -652,7 +683,7 @@ function team(){
   $('#team').innerHTML=md('# Das Team hinter dem Desk\n\n'+part(f,'## 1.','## 3.')+'\n'+part(k,'## Annahme-Regel','## Datenquellen')+'\n'+part(k,'## Nachtrag 05.12.2026 10:40')+'\n\n'+part(f,'## 5.'));
 }
 
-const views=['heute','empfehlungen','ideen','papier','depot','watchlist','instrumente','meldungen','tests','analysen','akten','research','makro','kalender','daten','team'];
+const views=['heute','filter','empfehlungen','ideen','papier','depot','watchlist','instrumente','meldungen','tests','analysen','akten','research','makro','kalender','daten','team'];
 function route(){
   const h=decodeURIComponent(location.hash.slice(1));
   const isW=h.startsWith('wert/')&&D;
@@ -664,6 +695,12 @@ function route(){
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
+/* Hell/Dunkel: Wahl bleibt im Browser gespeichert */
+(function(){const set=t=>{document.documentElement.dataset.theme=t;const b=document.getElementById('thm');if(b)b.textContent=t==='dark'?'◐ Hell':'◐ Dunkel';try{localStorage.setItem('desk-theme',t)}catch(e){}};
+  let t='light';try{t=localStorage.getItem('desk-theme')||'light'}catch(e){}set(t);
+  document.getElementById('thm').addEventListener('click',()=>set(document.documentElement.dataset.theme==='dark'?'light':'dark'));
+  addEventListener('keydown',e=>{if(e.key==='t'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&!e.metaKey&&!e.ctrlKey)set(document.documentElement.dataset.theme==='dark'?'light':'dark')});})();
+
 const hh=()=>document.documentElement.style.setProperty('--hh',(document.querySelector('header.top')||{}).offsetHeight+'px');addEventListener('resize',hh);addEventListener('load',hh);setTimeout(hh,300);
 
 function tape(){
@@ -679,7 +716,7 @@ function render(){
   reader('#jl','#jr',D.journals,'name',j=>j.name.replace('_',' · '));
   reader('#rl','#rr',D.research,'name',r=>r.name==='README'?'Überblick & Checkliste':r.name);
   covers();team();ahist();sparks();perf();wcards();timeline();initDepot();recs();makro();daten();monat();
-  [tidee,papier,lage,idxv,instr,meld,testsv,geov,pmv,arxv,gesundv,neuv].forEach(f=>{try{f()}catch(e){console.error(f.name,e)}});
+  [filterv,tidee,papier,lage,idxv,instr,meld,testsv,geov,pmv,arxv,gesundv,neuv].forEach(f=>{try{f()}catch(e){console.error(f.name,e)}});
   standbar();linkify(document.querySelector('main'));search();route();
 }
 
@@ -913,7 +950,7 @@ function linkify(root){
 const CMD={TOP:{v:'meldungen',t:'Meldungen – SEC, Pressemitteilungen, Insider'},ECO:{v:'kalender',t:'Termine – Zahlen, Fed, CPI'},WEI:{v:'makro',t:'Markt & Makro – Indizes, Zinsen, Geopolitik'},MON:{v:'makro',t:'Monitor – alle Märkte 1T/1W/1M'},
   IDEE:{v:'ideen',t:'Desk-Ideen und Schattenbuch'},EMP:{v:'empfehlungen',t:'Empfehlungen und Radar'},PORT:{v:'papier',t:'Papierdepot (simuliert)'},DEPOT:{v:'depot',t:'Mein Depot'},
   WL:{v:'watchlist',t:'Watchlist inkl. Bitcoin-Bedingungen'},RES:{v:'research',t:'Research und neue Studien'},BT:{v:'tests',t:'Strategietests (Backtest-Labor)'},
-  AKT:{v:'akten',t:'Coverage-Akten'},INST:{v:'instrumente',t:'Instrumente und Ordervorschau'},ANA:{v:'analysen',t:'Journale und Analysen'},DQ:{v:'daten',t:'Daten, Quellen, Läufe'},REG:{v:'team',t:'Regeln und Team'},HOME:{v:'heute',t:'Heute'},
+  AKT:{v:'akten',t:'Coverage-Akten'},INST:{v:'instrumente',t:'Instrumente und Ordervorschau'},ANA:{v:'analysen',t:'Journale und Analysen'},DQ:{v:'daten',t:'Daten, Quellen, Läufe'},REG:{v:'team',t:'Regeln und Team'},HOME:{v:'heute',t:'Heute'},FILTER:{v:'filter',t:'Screener – Universum nach Kennzahlen filtern'},SCR:{v:'filter',t:'Screener (= FILTER)'},
   N:{v:'meldungen',t:'Meldungen',alias:1},NEWS:{v:'meldungen',t:'Meldungen',alias:1},KAL:{v:'kalender',t:'Termine',alias:1},MAKRO:{v:'makro',t:'Markt & Makro',alias:1},BTC:{v:'watchlist',t:'Bitcoin auf der Watchlist',alias:1},RADAR:{v:'empfehlungen',t:'Radar',alias:1}};
 /* Unterseiten der Wertpapier-Seite (Terminal-Richtung Punkt 2, 10.12.2026): „ULTA GP“ + Enter */
 const WSUB={DES:'Überblick (alles)',GP:'Chart mit Zeitraum und Vergleich gegen SPY',FA:'Quartalszahlen (SEC XBRL, Pressemitteilung)',ERN:'Zahlen-Historie und Kursreaktion',HDS:'Insider, Institutionen (13F), Leerverkäufe',CN:'Meldungen (SEC 8-K, Pressemitteilungen)'};
@@ -1239,6 +1276,41 @@ document.addEventListener('click',e=>{const b=e.target.closest('.cpy');if(!b)ret
 
 /* Papierdepot: Tagesidee + simulierte Käufe (ohne Geld) */
 const PST=p=>p.status==='offen'?'simuliert gekauft':p.status;
+/* Screener (FILTER): Universum nach Kennzahlen filtern – nur vorhandene Desk-Daten */
+function filterv(){
+  const q=Q(),F={},I={},N={},T=q.termine||{};
+  (q.fundamentals||[]).forEach(x=>F[x.ticker]=x);(q.insider||[]).forEach(x=>N[x.ticker]=x);(q.instrumente||[]).forEach(x=>I[x.ticker]=x);
+  const rows=(q.radar||[]).map(r=>({t:r.ticker,n:r.name,sek:r.sektor||'–',reg:(I[r.ticker]||{}).region||r.markt||'–',kurs:r.schluss,w:(I[r.ticker]||{}).waehrung||'',d:r.datum,
+    m1:r.r_1m,m3:r.r_3m,m12:r.r_12m,rs:r.rs_3m,rsi:r.rsi14,hoch:r.abst_hoch==null?null:-Math.abs(r.abst_hoch),t200:r.ueber_sma200,score:r.score,sperre:r.sperre||'',
+    ums:F[r.ticker]?F[r.ticker].umsatz_yoy:null,marge:F[r.ticker]?F[r.ticker].op_marge:null,ik:N[r.ticker]?N[r.ticker].kaeufe:null,iv:N[r.ticker]?N[r.ticker].verkaeufe:null,ter:(T[r.ticker]||{}).datum||''}));
+  const opt=(el,vals)=>{const cur=el.value;el.innerHTML=el.options[0].outerHTML+[...new Set(vals)].sort().map(v=>'<option>'+esc(v)+'</option>').join('');el.value=cur};
+  opt($('#fl-sek'),rows.map(r=>r.sek));opt($('#fl-reg'),rows.map(r=>r.reg));
+  const cols=[['t','Wert'],['sek','Sektor'],['kurs','Kurs'],['m1','1 M'],['m3','3 M'],['m12','12 M'],['rs','RS 3 M'],['rsi','RSI'],['hoch','vom Hoch'],['t200','200T'],['score','Radar'],['ums','Umsatz ggü. VJ'],['marge','Op.-Marge'],['ik','Insider K/V'],['ter','Nächste Zahlen']];
+  const P={Momentum:{rs:10,t200:true},'Nahe Hoch':{hochMax:3,t200:true},'Überverkauft':{rsiMax:35},'Wachstum':{ums:15},'Insider-Käufe':{ins:true},'Frei & stark':{frei:true,rs:5,t200:true}};
+  let sort={k:'score',dir:-1},pre='';
+  const val=id=>{const v=$(id).value;return v===''?null:+v};
+  const draw=()=>{
+    const qq=$('#fl-q').value.trim().toUpperCase(),sek=$('#fl-sek').value,reg=$('#fl-reg').value,p=P[pre]||{};
+    const rs=val('#fl-rs')??p.rs,ums=val('#fl-ums')??p.ums,t200=$('#fl-200').checked||p.t200,frei=$('#fl-frei').checked||p.frei,ins=$('#fl-ins').checked||p.ins;
+    let R=rows.filter(r=>(!qq||r.t.includes(qq)||String(r.n).toUpperCase().includes(qq))&&(!sek||r.sek===sek)&&(!reg||r.reg===reg)&&(!t200||r.t200)&&(!frei||!r.sperre)&&(!ins||r.ik>0)
+      &&(rs==null||(r.rs!=null&&r.rs*100>=rs))&&(ums==null||(r.ums!=null&&r.ums*100>=ums))&&(p.rsiMax==null||(r.rsi!=null&&r.rsi<=p.rsiMax))&&(p.hochMax==null||(r.hoch!=null&&-r.hoch*100<=p.hochMax)));
+    R.sort((a,b)=>{const x=a[sort.k],y=b[sort.k];if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return (x>y?1:x<y?-1:0)*sort.dir});
+    const c=(x,f)=>x==null?'<td class="mut">–</td>':'<td class="num '+(x>=0?'up':'dn')+'">'+f(x)+'</td>';
+    $('#fl-tab').innerHTML='<thead><tr>'+cols.map(([k,l])=>'<th data-k="'+k+'"'+(sort.k===k?' aria-sort="'+(sort.dir<0?'descending':'ascending')+'"':'')+'>'+l+'</th>').join('')+'</tr></thead><tbody>'+
+      R.map(r=>'<tr><td><a href="#wert/'+esc(r.t)+'"><b>'+esc(r.t)+'</b></a> <span class="mut">'+esc(String(r.n).slice(0,22))+'</span>'+(r.sperre?' <span class="tag" title="'+esc(r.sperre)+'">Sperre</span>':'')+'</td><td>'+esc(r.sek)+'</td>'+
+        '<td class="num">'+fmt(r.kurs)+(r.w==='USD'?' $':r.w==='EUR'?' €':'')+'</td>'+c(r.m1,sgn)+c(r.m3,sgn)+c(r.m12,sgn)+c(r.rs,sgn)+
+        '<td class="num">'+(r.rsi==null?'–':fmt(r.rsi,0))+'</td>'+c(r.hoch,x=>sgn(x).replace('+',''))+'<td>'+(r.t200==null?'–':r.t200?'<span class="up">über</span>':'<span class="dn">unter</span>')+'</td>'+
+        '<td class="num">'+(r.score==null?'–':Math.round(r.score*100))+'</td>'+c(r.ums,sgn)+'<td class="num">'+(r.marge==null?'–':pct(r.marge))+'</td>'+
+        '<td class="num">'+(r.ik==null?'–':r.ik+' / '+r.iv)+'</td><td class="num">'+(r.ter?dmy(r.ter)+r.ter.slice(2,4):'–')+'</td></tr>').join('')+'</tbody>';
+    $('#fl-n').textContent=R.length+' von '+rows.length+' Werten · Kurse Stand '+dmy((rows[0]||{}).d||'')+' · Spaltenkopf klicken = sortieren';
+  };
+  $('#fl-pre').innerHTML=Object.keys(P).map(k=>'<button type="button" data-p="'+esc(k)+'">'+esc(k)+'</button>').join('')+'<button type="button" data-p="">zurücksetzen</button>';
+  $('#fl-pre').onclick=e=>{const b=e.target.closest('button');if(!b)return;pre=b.dataset.p;if(!pre){['#fl-q','#fl-rs','#fl-ums'].forEach(i=>$(i).value='');['#fl-200','#fl-frei','#fl-ins'].forEach(i=>$(i).checked=false);$('#fl-sek').value='';$('#fl-reg').value=''}
+    $('#fl-pre').querySelectorAll('button').forEach(x=>x.classList.toggle('on',!!pre&&x.dataset.p===pre));draw()};
+  $('#fl-tab').onclick=e=>{const th=e.target.closest('th');if(!th)return;const k=th.dataset.k;sort=sort.k===k?{k,dir:-sort.dir}:{k,dir:['t','sek','ter'].includes(k)?1:-1};draw()};
+  ['#fl-q','#fl-sek','#fl-reg','#fl-200','#fl-frei','#fl-ins','#fl-rs','#fl-ums'].forEach(i=>$(i).addEventListener('input',draw));
+  draw();
+}
 function tidee(){
   if(!$('#tidee'))return;
   const P=Q().papier||{},L=(P.positionen||[]).slice(-1)[0];

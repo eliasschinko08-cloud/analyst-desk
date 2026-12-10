@@ -127,11 +127,14 @@ datiert und vorwärts, nichts was Geld kostet, keine Trades/Konten. Jede Umsetzu
         Aufnahme selbst bleibt Handarbeit der Sitzung (FIRMA §6). Start: ARXS (09.12.), ANT (19.11., 14 Tage – frühestens ≈ 18.12.).
   - [ ] Nachrichten-Leiste: neueste Meldungen aller Quellen als laufende Liste mit Zeitstempel und Ticker-Link (SEC 8-K/Form 4,
         Fed/EZB, GDELT-Schlagzeilen); Filter je Wert/Sektor.
-  - [ ] Screener mit Befehl `EQS`-ähnlich, aber eigener Name `FILTER`: Universum nach Kennzahlen filtern (Radar-Score, RS, Abstand
+  - [x] Screener `FILTER` (10.12., Entwickler-Sitzung): 131 Werte, Filter Sektor/Region/200T/Sperre/Insider/RS/Umsatz, Vorlagen
+        (Momentum, Nahe Hoch, Überverkauft, Wachstum, Insider-Käufe, Frei & stark), sortierbar; kein KGV (nur letztes Quartal im Desk).
+        Ursprünglicher Plan: Screener mit Befehl `EQS`-ähnlich, aber eigener Name `FILTER`: Universum nach Kennzahlen filtern (Radar-Score, RS, Abstand
         zum Hoch, KGV/Umsatzwachstum aus XBRL, Leerverkaufsanteil, Insider), Ergebnis als sortierbare Tabelle.
   - [ ] Wirtschaftskalender mit Erwartung/Ist (BLS/BEA/Fed-Termine, FRED-Werte nach Veröffentlichung) und Marktreaktion.
   - [ ] Korrelation/Risiko je Depot: Beta, Klumpenrisiko nach Sektor, Szenario „SPY −5 %“ für Papier- und eigenes Depot.
   - [ ] Tastatur zuerst: Tastenkürzel für alle Ansichten, dichte Darstellung (Kompakt-Modus), dunkles Farbschema als Option.
+        Teil erledigt 10.12.: Hell/Dunkel-Knopf (Taste T, Wahl bleibt gespeichert); Grunddesign hell (Nutzer 08.12.). Offen: Kompakt-Modus, weitere Tasten.
   - [x] Alarme (nur Hinweise, keine Orders): Watchlist-Bedingung erfüllt, Stop/Ziel einer Idee nahe → „Neu seit gestern“ und Push
         (10.12., `tools/desk_alarme.py`; neue 8-K zu offenen Werten zeigt „Neu seit gestern“ schon als „Zahlen“).
       Grenze ehrlich: keine Echtzeitkurse (frei nur Tagesdaten/verzögert), keine Analystenschätzungen in der Breite, keine

@@ -1,4 +1,7 @@
 # HANDOFF
+> **10.12.2026 ≈ 12:45 Berlin – Entwickler-Sitzung:** Screener `FILTER` (Ansicht + Befehl, FIRMA §5 abgehakt), Hell/Dunkel-Knopf (Taste T),
+> Fix „Nächste Termine“ (Datum im Stand war deutsch formatiert → vergangene Termine). Veröffentlichung der App jetzt nur noch 14:53 und 23:53
+> (Wochenlimit; Ausfall 08.12. abends–09.12. wegen Limit). **Aufbau macht weiter mit Terminal Punkt 5 (Nachrichten-Leiste); Screener nicht doppelt bauen.**
 > **10.12.2026 ≈ 12:00 Berlin – Aufbau (Terminal-Richtung Punkte 2–4, FIRMA §5):** (2) Wertpapier-Unterseiten per Befehl `TICKER DES/GP/FA/ERN/HDS/CN`
 > (GP: Kurs gegen SPY, 1M–1J), Reiter auf der Seite; (3) Monitor `MON` (Indizes, Sektor-ETFs, Zinsen, Dollar, Öl – 1T/1W/1M als Farbtabelle;
 > Gold/Bitcoin ohne freie Reihe → Lücke); (4) Börsengänge `tools/desk_ipo.py` (SEC 424B4 + S-1, Handelstage ab Prospekt; ARXS, ANT 14 Tage).

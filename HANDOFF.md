@@ -1,4 +1,11 @@
 # HANDOFF
+> **10.12.2026 ≈ 06:30 Berlin – Verbesserungsliste 10.12. abgearbeitet (Nutzer: „Liste schreiben und selbständig abarbeiten“, FIRMA §5):**
+> (1) Ausfallsicherheit: Zwischen-Commits Pflicht, Nachhol-Läufe `--art "… (nachgeholt …)"`, `desk_health` zeigt „verspätet“. (2) Yahoo-Drosselung:
+> Wiederholung mit Wartezeit, query1/query2, zweite Runde. (3) AV-Ersatzkerzen: Plausibilitätsprüfung + protokollierte Umstellung auf Yahoo
+> (`kurs_korrekturen.csv`): SPY 07.12. (Tief 690,65 → 718,92), S/LLY/ULTA 07.–08.12. – **Einstieg S jetzt 32,00 $** (vorher AV 32,09 $), kein Stop/Ziel
+> berührt. (4) 8-K-Leser: LULU jetzt „gesenkt“. (5) `tools/desk_earnings.py` (Earnings-Vorlage im Tageslauf). (6) `tools/desk_alarme.py` +
+> `desk/watchlist_alarme.csv` → App „Neu seit gestern“; **erster Alarm: NFLX B1 erfüllt** (Schluss 09.12. 59,94 $ > 59,68 $, Watchlist 1/3).
+> 105 Tests grün. **Nächster Schritt:** Tagesanalyse 10.12. (CPI 14:30 Berlin, COST abends) nutzt Alarme + Earnings-Vorlage; Aufbau 10.12. Terminal Punkt 2.
 > **10.12.2026 ≈ 05:10 UTC – Ausfall 09.12. (Läufer-Sitzung neu gestartet):** Aufbau, Tagesanalyse und Abendanalyse vom 09.12. kamen erst am
 > 10.12. ≈ 05:00 UTC an. Nachgeholt: Commit der Abendanalyse 08.12. (LULU, keine Idee) und Abendanalyse 09.12. (Fed +25 bp; AVGO → Schatten
 > X-20261209-1 + Watchlist; ADBE archiviert). **Nicht nachgeholt:** Tagesanalyse und Papier-Tagesidee 09.12. (wären verspätet), Aufbau 09.12.

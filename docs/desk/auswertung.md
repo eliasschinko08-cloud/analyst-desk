@@ -1,6 +1,6 @@
 # Analyst-Desk – Auswertung
 
-Stand: 10.12.2026 13:54
+Stand: 10.12.2026 13:56
 
 - ideen: 2
 - abgeschlossen: 0
@@ -27,9 +27,9 @@ Stand: 10.12.2026 13:54
 
 ## Schattenbuch (verworfene Kandidaten – zeigt, ob die Auswahl Wert hat)
 
-- ideen: 5
+- ideen: 6
 - abgeschlossen: 0
-- offen: 5
+- offen: 6
 - ohne_kurse: 0
 
 | id           | ticker   | markt   | category   |   conviction | status   | entry      | exit   | reason   |   net |   spy |   excess |   cost |
@@ -39,6 +39,7 @@ Stand: 10.12.2026 13:54
 | X-20261207-3 | ABBV     | US      | other      |            1 | open     | 2026-12-08 |        |          |   nan |   nan |      nan |  0.004 |
 | X-20261208-1 | TGT      | US      | other      |            1 | open     | 2026-12-08 |        |          |   nan |   nan |      nan |  0.004 |
 | X-20261209-1 | AVGO     | US      | earnings   |            1 | open     |            |        |          |   nan |   nan |      nan |  0.004 |
+| X-20261210-1 | DIS      | US      | other      |            1 | open     |            |        |          |   nan |   nan |      nan |  0.004 |
 
 
 ## Radar-Protokoll (Quant-Vorauswahl ohne Analysten – zählt nicht für die Annahme-Regel)

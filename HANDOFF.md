@@ -1,4 +1,9 @@
 # HANDOFF
+> **10.12.2026 ≈ 14:30 Berlin – Entwickler-Sitzung (Liste):** (1) Alle Seiten im hellen Design geprüft; Markdown-Ersatz `mdLite`, falls das CDN
+> (marked/DOMPurify) nicht lädt. (2) Kompakt-Modus (Taste K, Knopf in der Seitenleiste) und Tasten 1–9 für die Reiter. (3) Risiko je Depot
+> (PAPIER und DEPOT): Beta gegen SPY aus bis zu 120 Handelstagen (`kurse/*.json`), Sektor-Klumpen, größte Position, Szenario „SPY −5 %“.
+> Es handelt sich um eine Schätzung; Schwellen sind rot markiert (Sektor >40 %, Einzelwert >25 %). Stand Papierdepot: LLY und ABBV, 100 % Gesundheit, Beta ≈ 0.
+> FIRMA §5 abgehakt. Getestet: Playwright ohne JS-Fehler, 390 px ohne Überlauf, 109 Tests, desk_check ok.
 > **10.12.2026 ≈ 12:45 Berlin – Entwickler-Sitzung:** Screener `FILTER` (Ansicht + Befehl, FIRMA §5 abgehakt), Hell/Dunkel-Knopf (Taste T),
 > Fix „Nächste Termine“ (Datum im Stand war deutsch formatiert → vergangene Termine). Veröffentlichung der App jetzt nur noch 14:53 und 23:53
 > (Wochenlimit; Ausfall 08.12. abends–09.12. wegen Limit). **Aufbau macht weiter mit Terminal Punkt 5 (Nachrichten-Leiste); Screener nicht doppelt bauen.**

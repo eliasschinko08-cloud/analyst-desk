@@ -132,9 +132,8 @@ datiert und vorwärts, nichts was Geld kostet, keine Trades/Konten. Jede Umsetzu
         Ursprünglicher Plan: Screener mit Befehl `EQS`-ähnlich, aber eigener Name `FILTER`: Universum nach Kennzahlen filtern (Radar-Score, RS, Abstand
         zum Hoch, KGV/Umsatzwachstum aus XBRL, Leerverkaufsanteil, Insider), Ergebnis als sortierbare Tabelle.
   - [ ] Wirtschaftskalender mit Erwartung/Ist (BLS/BEA/Fed-Termine, FRED-Werte nach Veröffentlichung) und Marktreaktion.
-  - [ ] Korrelation/Risiko je Depot: Beta, Klumpenrisiko nach Sektor, Szenario „SPY −5 %“ für Papier- und eigenes Depot.
-  - [ ] Tastatur zuerst: Tastenkürzel für alle Ansichten, dichte Darstellung (Kompakt-Modus), dunkles Farbschema als Option.
-        Teil erledigt 10.12.: Hell/Dunkel-Knopf (Taste T, Wahl bleibt gespeichert); Grunddesign hell (Nutzer 08.12.). Offen: Kompakt-Modus, weitere Tasten.
+  - [x] Korrelation/Risiko je Depot: Beta, Klumpenrisiko nach Sektor, Szenario „SPY −5 %“ für Papier- und eigenes Depot. (10.12., Entwickler-Sitzung: Ansichten PAPIER und DEPOT, Beta aus 120 Handelstagen gegen SPY, Schätzung.)
+  - [x] Tastatur zuerst: Tastenkürzel für alle Ansichten, dichte Darstellung (Kompakt-Modus), dunkles Farbschema als Option. (10.12., Entwickler-Sitzung: Tasten 1–9, T = Farbschema, K = Kompakt-Modus, / = Befehlszeile.)
   - [x] Alarme (nur Hinweise, keine Orders): Watchlist-Bedingung erfüllt, Stop/Ziel einer Idee nahe → „Neu seit gestern“ und Push
         (10.12., `tools/desk_alarme.py`; neue 8-K zu offenen Werten zeigt „Neu seit gestern“ schon als „Zahlen“).
       Grenze ehrlich: keine Echtzeitkurse (frei nur Tagesdaten/verzögert), keine Analystenschätzungen in der Breite, keine

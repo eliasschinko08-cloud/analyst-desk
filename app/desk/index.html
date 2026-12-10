@@ -334,6 +334,7 @@ table.t td.r,table.t th.r{text-align:right}
       <div class="scroll"><table class="t stack" id="dpos"></table></div>
     </div>
   </div>
+<div class="pan sec" style="padding:6px 14px" id="d-risk"></div>
   <div class="pan sec" style="padding:6px 14px"><div class="sech" style="padding-top:12px"><h2>Trade-Journal</h2><button type="button" class="btn ghost" id="dcopy">als CSV kopieren</button></div><div class="scroll"><table class="t stack" id="dtr"></table></div></div>
   <div class="pan sec" style="padding:6px 14px"><div class="sech" style="padding-top:12px"><h2>Desk-Idee gegen deinen Trade</h2><span class="mut" style="font-size:13px">gleiche Idee, Ergebnis in % – zeigt, ob Ein- und Ausstieg dem Modell folgen</span></div><div class="scroll"><table class="t stack" id="dvs"></table></div></div>
   <p class="dnote">Gespeichert in deinem privaten Bereich dieser App (nur für dich sichtbar). Desk-Kurse der Ideen sind in US-Dollar und dienen nur als Hinweis.</p>
@@ -513,7 +514,8 @@ details.why ul{margin:0;padding-inline-start:18px;font-size:14px}
   <div class="figs" id="pp-figs" style="margin:14px 0 18px"></div>
   <div class="pan" style="padding:16px 18px;margin-bottom:18px"><div class="sech"><h2>Depotwert</h2><span class="mut" style="font-size:13px">gegen 10.000 € in SPY ab dem ersten Kauf · Schlusskurse</span></div><div class="eqc" id="pp-chart"></div></div>
   <div class="pan" style="padding:6px 14px;margin-bottom:18px"><div class="sech" style="padding-top:12px"><h2>Offen und wartend</h2></div><div class="scroll"><table class="t stack" id="pp-open"></table></div><div style="height:8px"></div></div>
-  <div class="pan" style="padding:6px 14px"><div class="sech" style="padding-top:12px"><h2>Abgeschlossen</h2><span class="mut" style="font-size:13px" id="pp-cn"></span></div><div class="scroll"><table class="t stack" id="pp-closed"></table></div><div style="height:8px"></div></div>
+<div class="pan sec" style="padding:6px 14px" id="pp-risk"></div>
+  <div class="pan sec" style="padding:6px 14px"><div class="sech" style="padding-top:12px"><h2>Abgeschlossen</h2><span class="mut" style="font-size:13px" id="pp-cn"></span></div><div class="scroll"><table class="t stack" id="pp-closed"></table></div><div style="height:8px"></div></div>
 </section>
 <section class="view" id="v-filter">
   <div class="sech"><h2 style="font-size:30px">Screener</h2><span class="mut" style="font-size:13px" id="fl-n"></span></div>
@@ -767,7 +769,7 @@ function render(){
   reader('#jl','#jr',D.journals,'name',j=>j.name.replace('_',' · '));
   reader('#rl','#rr',D.research,'name',r=>r.name==='README'?'Überblick & Checkliste':r.name);
   covers();team();ahist();sparks();perf();wcards();timeline();initDepot();recs();makro();daten();monat();
-  [filterv,tidee,papier,lage,idxv,instr,meld,testsv,geov,pmv,arxv,gesundv,neuv].forEach(f=>{try{f()}catch(e){console.error(f.name,e)}});
+  [filterv,risikoPapier,tidee,papier,lage,idxv,instr,meld,testsv,geov,pmv,arxv,gesundv,neuv].forEach(f=>{try{f()}catch(e){console.error(f.name,e)}});
   standbar();linkify(document.querySelector('main'));search();route();
 }
 
@@ -872,7 +874,7 @@ function renderDepot(){
     (open.length?open.map(p=>{const k=KURSE[p.ticker],v=k?p.qty*k:null,pl=v==null?null:v-p.cost;return '<tr><td><b>'+esc(p.ticker)+'</b> <span class="mut">'+esc(p.name)+'</span><div class="mut" style="font-size:12px">'+(p.depot==='etf'?'ETF-Fundament':'Trading')+'</div></td><td class="r num">'+fmt(p.qty,p.qty%1?3:0)+'</td><td class="r num">'+fmt(p.cost/p.qty)+'</td><td class="r"><input class="kin" type="number" step="any" min="0" data-k="'+esc(p.ticker)+'" value="'+(k||'')+'" aria-label="aktueller Kurs '+esc(p.ticker)+'"></td><td class="r num">'+(v==null?'–':fmt(v,0)+' €')+'</td><td class="r num '+(pl==null?'':pl>=0?'pos':'neg')+'">'+(pl==null?'–':(pl>=0?'+':'')+fmt(pl,0)+' €')+'</td></tr>'}).join(''):'<tr><td class="mut" colspan="6">Noch keine offene Position.</td></tr>')+'</tbody>';
   $('#dtr').innerHTML='<thead><tr><th>Datum</th><th>Depot</th><th>Art</th><th>Wert</th><th class="r">Stück</th><th class="r">Kurs €</th><th class="r">Gebühr</th><th>Idee / Notiz</th><th></th></tr></thead><tbody>'+
     (TR.length?TR.slice().sort((x,y)=>(y.datum+y.id).localeCompare(x.datum+x.id)).map(t=>'<tr><td class="num">'+esc(t.datum)+'</td><td>'+(t.depot==='etf'?'ETF':'Trading')+'</td><td>'+(t.typ==='kauf'?'Kauf':'Verkauf')+'</td><td><b>'+esc(t.ticker)+'</b> '+esc(t.name||'')+'</td><td class="r num">'+fmt(+t.stueck,(+t.stueck)%1?3:0)+'</td><td class="r num">'+fmt(+t.kurs)+'</td><td class="r num">'+fmt(+t.gebuehr)+'</td><td style="font-size:14px">'+esc(t.idee||'')+(t.notiz?' · '+esc(t.notiz):'')+'</td><td><button type="button" class="del" data-del="'+esc(t.id)+'">löschen</button></td></tr>').join(''):'<tr><td class="mut" colspan="9">Noch keine Trades. Trage deinen ersten Kauf links ein.</td></tr>')+'</tbody>';
-  deskVsMine();
+  deskVsMine();risikoMein();
   const miss=a.miss+b.miss; $('#dstate').textContent=miss?'privat – für '+miss+' Position(en) fehlt der aktuelle Kurs (bis dahin zum Einstand gerechnet)':'privat – nur du siehst diese Daten';
 }
 function depotOff(msg){$('#tf').querySelectorAll('input,select,button').forEach(x=>x.disabled=true);$('#f-msg').textContent=msg}
@@ -1381,6 +1383,35 @@ function tidee(){
     (O.uebergabe?'<div class="mut" style="margin-top:6px">Ordervorschau für echtes Handeln: '+O.stueck+' Stück, Limit '+fmt(O.limit_eur)+' € – nur du entscheidest.</div>':'')+'</div></div>';
   linkify($('#tidee'));
 }
+/* Risiko je Depot: Beta gegen SPY (120 Handelstage), Sektor-Klumpen, Szenario „SPY −5 %“ – Schätzung, keine Prognose */
+async function kurseLaden(t){if(KC[t])return KC[t];try{const r=await fetch('kurse/'+encodeURIComponent(t)+'.json');if(!r.ok)return null;KC[t]=await r.json();return KC[t]}catch(e){return null}}
+function betaAus(a,b,n=120){const m={};b.forEach(r=>m[r[0]]=r[1]);const xs=[],ys=[];let pa=null,pb=null;
+  a.slice(-(n+1)).forEach(r=>{const cb=m[r[0]];if(cb==null)return;if(pa!=null){ys.push(r[1]/pa-1);xs.push(cb/pb-1)}pa=r[1];pb=cb});
+  if(xs.length<40)return null;const mx=xs.reduce((s,x)=>s+x,0)/xs.length,my=ys.reduce((s,y)=>s+y,0)/ys.length;let c=0,v=0;xs.forEach((x,i)=>{c+=(x-mx)*(ys[i]-my);v+=(x-mx)**2});return v?{b:c/v,n:xs.length}:null}
+async function risiko(el,titel,items,hinweis){
+  const box=$(el);if(!box)return;
+  if(!items.length){box.innerHTML='<div class="sech" style="padding-top:12px"><h2>'+esc(titel)+'</h2></div><p class="mut">Keine offene Position.</p>';return}
+  box.innerHTML='<div class="sech" style="padding-top:12px"><h2>'+esc(titel)+'</h2><span class="mut" style="font-size:13px">rechne …</span></div>';
+  const I={};(Q().instrumente||[]).forEach(x=>I[x.ticker]=x);
+  const spy=await kurseLaden('SPY');
+  for(const p of items){const k=await kurseLaden(p.ticker);const b=k&&spy?betaAus(k,spy):null;p.beta=b?b.b:null;p.bn=b?b.n:0;p.sek=(I[p.ticker]||{}).branche||'unbekannt'}
+  const tot=items.reduce((s,p)=>s+p.wert,0),mitB=items.filter(p=>p.beta!=null),wB=mitB.reduce((s,p)=>s+p.wert,0);
+  const pb=wB?mitB.reduce((s,p)=>s+p.beta*p.wert,0)/wB:null,sz=mitB.reduce((s,p)=>s+p.beta*-0.05*p.wert,0);
+  const sek={};items.forEach(p=>sek[p.sek]=(sek[p.sek]||0)+p.wert);const S=Object.entries(sek).sort((a,b)=>b[1]-a[1]);
+  const gross=items.slice().sort((a,b)=>b.wert-a.wert)[0];
+  const fig=(n,l,c)=>'<div class="pan fig1"><div class="n num'+(c?' '+c:'')+'">'+n+'</div><div class="l">'+l+'</div></div>';
+  box.innerHTML='<div class="sech" style="padding-top:12px"><h2>'+esc(titel)+'</h2><span class="mut" style="font-size:13px">Beta aus Tagesrenditen gegen SPY (bis 120 Handelstage) · Schätzung, keine Prognose</span></div>'+
+    '<div class="figs" style="margin-bottom:12px">'+fig(eur(tot),'Positionen gesamt')+fig(pb==null?'–':fmt(pb,2),'Depot-Beta (gewichtet)')+fig(mitB.length?(sz>=0?'+':'−')+eur(Math.abs(sz)):'–','Szenario SPY −5 % (Beta-Schätzung)',sz<0?'dn':'')+
+      fig(pct(S[0][1]/tot),'größter Sektor: '+esc(S[0][0]),S[0][1]/tot>0.4?'dn':'')+fig(pct(gross.wert/tot),'größte Position: '+esc(gross.ticker),gross.wert/tot>0.25?'dn':'')+fig(items.length,'offene Positionen')+'</div>'+
+    '<div class="grid2"><div class="scroll"><table class="t"><thead><tr><th>Wert</th><th class="r">Betrag</th><th class="r">Anteil</th><th class="r">Beta</th><th class="r">SPY −5 %</th></tr></thead><tbody>'+
+      items.map(p=>'<tr><td><b>'+esc(p.ticker)+'</b> <span class="mut">'+esc(p.sek)+'</span></td><td class="r num">'+eur(p.wert)+'</td><td class="r num">'+pct(p.wert/tot)+'</td><td class="r num"'+(p.beta==null?' title="zu wenig gemeinsame Kurstage"':' title="'+p.bn+' Tagesrenditen"')+'>'+(p.beta==null?'–':fmt(p.beta,2))+'</td><td class="r num dn">'+(p.beta==null?'–':'−'+eur(Math.abs(p.beta*0.05*p.wert)))+'</td></tr>').join('')+'</tbody></table></div>'+
+    '<div><div class="mut" style="font-size:13px;margin:6px 0">Verteilung nach Sektor</div>'+S.map(([k,v])=>'<div style="display:grid;grid-template-columns:9em 1fr 4em;gap:8px;align-items:center;font-size:13px;margin:4px 0"><span>'+esc(k)+'</span><span style="height:10px;border-radius:5px;background:var(--line);overflow:hidden"><i style="display:block;height:100%;width:'+(v/tot*100).toFixed(1)+'%;background:'+(v/tot>0.4?'var(--brick)':'var(--acc)')+'"></i></span><span class="num r">'+pct(v/tot)+'</span></div>').join('')+
+    '<p class="mut" style="font-size:12.5px;margin-top:10px">'+esc(hinweis)+' Rot: Sektor über 40 % oder Einzelwert über 25 % des Depots. Beta schwankt je nach Zeitraum; Kurslücken (z. B. nach Zahlen) sind darin nicht abgebildet.</p></div></div>';
+}
+function risikoPapier(){const A=((Q().papier||{}).positionen||[]).filter(x=>x.status==='offen');
+  risiko('#pp-risk','Risiko Papierdepot',A.map(x=>({ticker:x.ticker,wert:(x.wert_ein||0)+(x.unreal_eur||0)})),'Beträge: Einstand plus unrealisierter Gewinn/Verlust in €.')}
+function risikoMein(){try{const P=positions().filter(p=>p.qty>1e-9);
+  risiko('#d-risk','Risiko Mein Depot',P.map(p=>({ticker:p.ticker,wert:KURSE[p.ticker]?p.qty*KURSE[p.ticker]:p.cost})),'Beträge: Stück × eingetragener €-Kurs, sonst Einstand. Beta nur für Werte mit Kursdatei im Desk.')}catch(e){console.error('risikoMein',e)}}
 function papier(){
   const P=Q().papier||{},K=P.kennzahlen||{},A=P.positionen||[],V=P.verlauf||[];
   $('#pp-n').textContent=A.length+' Tagesideen seit '+(A.length?String(A[0].published_utc).slice(0,10):'–')+' · Stand '+D.stand;

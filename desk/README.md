@@ -23,7 +23,7 @@ Kennzahl mit Quelle. Kein Handel, keine Konten, keine Zugangsdaten – der Desk 
    **Daten (seit 06.12.2026 abends):** `python -m tools.desk_sources all` (frei: FRED-Makro, SEC-Insider, SEC-Quartalszahlen),
    `python -m tools.desk_data plan` → Kurse in dieser Reihenfolge abrufen und mit `python -m tools.desk_data ingest TICKER datei`
    einspielen (Protokoll für das AV-Budget). `python -m tools.desk_quant` zeigt Quant-Ampel, Radar, Insider-Käufe, Basisraten.
-   **Scout (seit 10.12.2026):** Der Tageslauf durchsucht den ganzen US-Markt (≈ 4.000 Firmen mit Kürzel an Nasdaq/NYSE) nach
+   **Scout (seit 10.12.2026):** Der Tageslauf durchsucht den ganzen US-Markt (≈ 6.000 Firmen mit Kürzel an Nasdaq/NYSE/CBOE) nach
    Insider-Käufen am offenen Markt (Form 4), neuen 13D-Beteiligungen und beschleunigtem Umsatz (SEC XBRL Frames) →
    `data/desk/scout/kandidaten.csv`, App-Reiter SCOUT. Die Tagesanalyse sieht sich die ersten 5 handelbaren Kandidaten an
    (8-K/Pressemitteilung, Grund des Insiderkaufs, Zukauf statt eigenem Wachstum?). Ein guter Kandidat kommt zuerst als eigene Zeile ins

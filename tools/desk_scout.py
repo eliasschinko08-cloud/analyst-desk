@@ -313,11 +313,11 @@ def signale(heute=None) -> pd.DataFrame:
             continue                       # nur Fonds/10-%-Eigner: anderes Motiv als Management-Käufe
         if r["kaeufer"] >= 2:
             p = 3 + (1 if r["chef"] else 0) + (1 if r["summe_usd"] >= 1e6 else 0)
-            add(r["ticker"], r["firma"], p, f"Insider-Cluster {r['kaeufer']} Käufer, {r['summe_usd']/1e3:,.0f} T$"
+            add(r["ticker"], r["firma"], p, f"Insider-Cluster {r['kaeufer']} Käufer, {r['summe_usd']/1e3:,.0f} T$".replace(",", ".")
                 + (" (inkl. CEO/CFO)" if r["chef"] else ""))
         elif r["summe_usd"] >= 250_000:
             add(r["ticker"], r["firma"], 1 + (0.5 if r["chef"] else 0),
-                f"Insider-Kauf {r['summe_usd']/1e3:,.0f} T$" + (" (CEO/CFO)" if r["chef"] else ""))
+                f"Insider-Kauf {r['summe_usd']/1e3:,.0f} T$".replace(",", ".") + (" (CEO/CFO)" if r["chef"] else ""))
     ap = OUT / "aktivisten.csv"
     if ap.exists():
         a = pd.read_csv(ap)
@@ -443,7 +443,7 @@ def app_daten(n: int = 40) -> dict:
     wp = OUT / "wachstum.csv"
     if wp.exists():
         w = pd.read_csv(wp)
-        w = w[(w["umsatz"] >= 50e6) & (w["wachstum"] >= 0.2)].sort_values("beschleunigung", ascending=False)
+        w = w[(w["umsatz"] >= 50e6) & w["wachstum"].between(0.2, 3) & (w["wachstum_vq"] >= 0.1)].sort_values("beschleunigung", ascending=False)
         o["wachstum"] = rec(w[["ticker", "firma", "quartal", "umsatz", "wachstum", "wachstum_vq", "beschleunigung",
                                "gewinnwende", "konzept"]].head(n))
         o["wachstum_n"] = int(len(pd.read_csv(wp)))

@@ -98,3 +98,5 @@ Gratis-Kontingent: höchstens ~20 Abfragen je Sitzung, nacheinander; Kurse nur f
   liefert, stellt die nächste Sitzung diese Tage mit `desk_data.correct_day` auf Yahoo um (nur bei gleichem Schluss; Protokoll
   `data/desk/kurs_korrekturen.csv`, nur anhängen). Am 10.12. so geschehen: SPY 07.12. (fehlerhafte AV-Spanne), S/LLY/ULTA 07.–08.12.
   (Einstieg S damit 32,00 $ statt 32,09 $; kein Stop/Ziel berührt).
+- **Earnings-Vorlage (seit 10.12.2026):** Der Tageslauf druckt am Ende „Ergebnis-Meldungen der letzten 3 Tage“ (`python -m tools.desk_earnings`).
+  Die Abendanalyse nimmt die Tabelle als Ausgangspunkt (Reaktion in ATR, Basisrate/Break-even) und prüft die Kennzahlen an der Primärquelle.

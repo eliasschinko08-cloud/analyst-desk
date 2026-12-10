@@ -106,7 +106,8 @@ datiert und vorwärts, nichts was Geld kostet, keine Trades/Konten. Jede Umsetzu
         protokollierte Umstellung auf Yahoo (`kurs_korrekturen.csv`, desk_check: nur anhängen). Korrigiert 10.12.: SPY 07.12., S/LLY/ULTA 07.–08.12.
   - [x] 4. 8-K-Leser: „updating … outlook to reflect softer …“ → gesenkt (stärker → angehoben); „maintain“ zählt nur, wenn es sich auf die
         Prognose bezieht. Neu gelesen 130 Meldungen: LULU bestätigt → **gesenkt**, DECK/MRVL (ältere Meldung) bestätigt → eingeführt; Tests (10.12.).
-  - [ ] 5. Earnings-Werkzeug `tools/desk_earnings.py`: je Wert mit Zahlen eine Vorlage (8-K-Kennzahlen, Reaktion in ATR, Basisrate/Break-even, Trend).
+  - [x] 5. Earnings-Werkzeug `tools/desk_earnings.py`: je Universumswert mit 8-K/6-K der letzten Tage eine Vorlage (gelesene Kennzahlen,
+        Prognose-Signal, Reaktion in ATR, Trend 50T/200T, Basisrate/Break-even, Watchlist-Bezug); am Ende jedes Tageslaufs gedruckt, Test (10.12.).
   - [ ] 6. Watchlist-Alarme: mechanische Kursbedingungen automatisch prüfen → „Neu seit gestern“ und Push-Nachricht.
 - [ ] **Terminal-Richtung (Nutzer 08.12.2026: „der Desk soll perfekt werden, ähnlich wie ein Bloomberg-Terminal – in diese
       Richtung“).** Nur freie, erlaubte Quellen; kein Nachbau fremder Marken/Oberflächen, nur die Arbeitsweise. Reihenfolge

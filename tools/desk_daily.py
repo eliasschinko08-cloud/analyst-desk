@@ -154,6 +154,12 @@ def main(argv=None):
             print(f"- {t} quarter={q}: {why}")
     except Exception as e:
         print(f"- Plan nicht verfügbar: {str(e)[:100]}")
+    print("\nErgebnis-Meldungen der letzten 3 Tage (Vorlage für die Earnings-Analyse, `python -m tools.desk_earnings`):")
+    try:
+        from tools import desk_earnings
+        print(desk_earnings.report(3))
+    except Exception as e:
+        print(f"- Vorlage nicht verfügbar: {str(e)[:100]}")
 
 
 if __name__ == "__main__":

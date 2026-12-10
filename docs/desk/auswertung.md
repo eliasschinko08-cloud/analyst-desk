@@ -1,6 +1,6 @@
 # Analyst-Desk – Auswertung
 
-Stand: 10.12.2026 10:56
+Stand: 10.12.2026 13:54
 
 - ideen: 2
 - abgeschlossen: 0
@@ -43,9 +43,9 @@ Stand: 10.12.2026 10:56
 
 ## Radar-Protokoll (Quant-Vorauswahl ohne Analysten – zählt nicht für die Annahme-Regel)
 
-- ideen: 7
+- ideen: 12
 - abgeschlossen: 0
-- offen: 7
+- offen: 12
 - ohne_kurse: 0
 
 | id           | ticker   | markt   | category   |   conviction | status   | entry      | exit   | reason   |   net |   spy |   excess |   cost |
@@ -57,4 +57,9 @@ Stand: 10.12.2026 10:56
 | R-20261208-3 | TGT      | US      | other      |            1 | open     | 2026-12-08 |        |          |   nan |   nan |      nan |  0.004 |
 | R-20261208-4 | DIS      | US      | other      |            1 | open     | 2026-12-08 |        |          |   nan |   nan |      nan |  0.004 |
 | R-20261208-5 | SPOT     | US      | other      |            1 | open     | 2026-12-08 |        |          |   nan |   nan |      nan |  0.004 |
+| R-20261210-1 | CMG      | US      | other      |            1 | open     |            |        |          |   nan |   nan |      nan |  0.004 |
+| R-20261210-2 | WMT      | US      | other      |            1 | open     |            |        |          |   nan |   nan |      nan |  0.004 |
+| R-20261210-3 | SBUX     | US      | other      |            1 | open     |            |        |          |   nan |   nan |      nan |  0.004 |
+| R-20261210-4 | VRTX     | US      | other      |            1 | open     |            |        |          |   nan |   nan |      nan |  0.004 |
+| R-20261210-5 | HD       | US      | other      |            1 | open     |            |        |          |   nan |   nan |      nan |  0.004 |
 

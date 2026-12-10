@@ -115,9 +115,10 @@ datiert und vorwärts, nichts was Geld kostet, keine Trades/Konten. Jede Umsetzu
       Richtung“).** Nur freie, erlaubte Quellen; kein Nachbau fremder Marken/Oberflächen, nur die Arbeitsweise. Reihenfolge
       (jeder Punkt einzeln fertig, getestet, in der App):
   - [x] Befehlszeile: Kürzel + Enter (TOP, ECO, WEI, IDEE, EMP, PORT, WL, RES, BT, AKT, DQ, Ticker; „?“ = Hilfe) (08.12.)
-  - [ ] Wert-Ansicht als Wertpapier-Seite mit Unterseiten per Befehl (`ULTA DES` Beschreibung/Kennzahlen, `ULTA GP` Chart mit
-        Zeitraum-Wahl und Vergleich gegen SPY/Sektor, `ULTA CN` Meldungen, `ULTA FA` Quartalszahlen-Tabelle aus SEC XBRL,
-        `ULTA HDS` 13F/Insider, `ULTA ERN` Zahlenhistorie + Kursreaktion je Quartal).
+  - [x] Wert-Ansicht mit Unterseiten per Befehl (10.12.): `TICKER DES` (Überblick), `GP` (Kurs gegen SPY, 1M/3M/6M/1J, beide auf 0 %),
+        `FA` (Quartalszahlen + Pressemitteilung), `ERN` (Zahlen-Reaktionen + Ideen), `HDS` (Insider, 13F, Leerverkäufe), `CN` (8-K-Meldungen).
+        Befehlszeile: „ULTA GP“ + Enter, „ULTA “ zeigt alle Unterseiten; Reiter auf der Wertpapier-Seite. Geprüft im Browser (Playwright).
+        Offen: Vergleich gegen Sektor-ETF, FA als Mehrquartals-Tabelle (XBRL-Historie liegt im Desk nur als letztes Quartal vor).
   - [ ] Markt-Übersicht auf einen Blick („Monitor“): Indizes, Sektoren-ETFs, Zinsen (FRED), Dollar, Öl/Gold, Bitcoin – Tages-,
         Wochen-, Monatsveränderung als Farbtabelle (Heatmap), Stand und Quelle je Zeile.
   - [ ] Neue Börsengänge im Universum aufnehmen, sobald ≥ 20 Handelstage vorliegen (Lehre 08.12.: ANT/Anthropic seit 19.11.

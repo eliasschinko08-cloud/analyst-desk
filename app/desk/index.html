@@ -658,7 +658,7 @@ function route(){
   const v=isW?'wert':views.includes(h)?h:'heute';
   views.concat('wert').forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
   if(!isW)document.title='Analyst-Desk';
-  if(isW){try{wert(h.slice(5).toUpperCase())}catch(e){$('#wert').innerHTML='<p class="mut">Ansicht nicht verfügbar: '+esc(e.message)+'</p>'}}
+  if(isW){try{const [wt,ws]=h.slice(5).toUpperCase().split('/');wert(wt,undefined,ws)}catch(e){$('#wert').innerHTML='<p class="mut">Ansicht nicht verfügbar: '+esc(e.message)+'</p>'}}
   document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v)&&a.setAttribute('aria-current','page'));
   window.scrollTo(0,0);
 }
@@ -914,6 +914,10 @@ const CMD={TOP:{v:'meldungen',t:'Meldungen – SEC, Pressemitteilungen, Insider'
   WL:{v:'watchlist',t:'Watchlist inkl. Bitcoin-Bedingungen'},RES:{v:'research',t:'Research und neue Studien'},BT:{v:'tests',t:'Strategietests (Backtest-Labor)'},
   AKT:{v:'akten',t:'Coverage-Akten'},INST:{v:'instrumente',t:'Instrumente und Ordervorschau'},ANA:{v:'analysen',t:'Journale und Analysen'},DQ:{v:'daten',t:'Daten, Quellen, Läufe'},REG:{v:'team',t:'Regeln und Team'},HOME:{v:'heute',t:'Heute'},
   N:{v:'meldungen',t:'Meldungen',alias:1},NEWS:{v:'meldungen',t:'Meldungen',alias:1},KAL:{v:'kalender',t:'Termine',alias:1},MAKRO:{v:'makro',t:'Markt & Makro',alias:1},BTC:{v:'watchlist',t:'Bitcoin auf der Watchlist',alias:1},RADAR:{v:'empfehlungen',t:'Radar',alias:1}};
+/* Unterseiten der Wertpapier-Seite (Terminal-Richtung Punkt 2, 10.12.2026): „ULTA GP“ + Enter */
+const WSUB={DES:'Überblick (alles)',GP:'Chart mit Zeitraum und Vergleich gegen SPY',FA:'Quartalszahlen (SEC XBRL, Pressemitteilung)',ERN:'Zahlen-Historie und Kursreaktion',HDS:'Insider, Institutionen (13F), Leerverkäufe',CN:'Meldungen (SEC 8-K, Pressemitteilungen)'};
+const WSEC={GP:['chart'],FA:['fund','quellen'],ERN:['zahlen','ideen'],HDS:['insider','quellen'],CN:['zahlen','quellen']};
+let GPR='1J';
 /* Suche: Ticker oder Name, Pfeiltasten + Enter, „/“ fokussiert */
 function search(){
   const inp=$('#q'),box=$('#qres');let hits=[],sel=0;
@@ -923,6 +927,9 @@ function search(){
   inp.oninput=()=>{const raw=inp.value.trim(),v=raw.split(/\s+/)[0].toLowerCase(),c=CMD[raw.toUpperCase()]||(raw.includes(' ')?null:CMD[v.toUpperCase()]);sel=0;
     const th=!v?[]:U.map(u=>[u,u.ticker.toLowerCase()===v?0:u.ticker.toLowerCase().startsWith(v)?1:String(u.name).toLowerCase().startsWith(v)?2:(u.ticker+' '+u.name).toLowerCase().includes(v)?3:9]).filter(x=>x[1]<9).sort((a,b)=>a[1]-b[1]).slice(0,8).map(x=>x[0]);
     const exact=th[0]&&th[0].ticker.toLowerCase()===v;
+    const pr=raw.toUpperCase().split(/\s+/);
+    if(pr.length===2&&exact&&WSUB[pr[1]]){hits=[{cmd:pr[0]+' '+pr[1],v:'wert/'+th[0].ticker+'/'+pr[1],t:WSUB[pr[1]]+' – '+th[0].name}];show();return}
+    if(pr.length===2&&exact){hits=Object.entries(WSUB).filter(([k])=>k.startsWith(pr[1])).map(([k,x])=>({cmd:pr[0]+' '+k,v:'wert/'+th[0].ticker+'/'+k,t:x+' – '+th[0].name}));show();return}
     hits=(c&&!exact?[{cmd:raw.toUpperCase(),...c}]:[]).concat(th).slice(0,8);
     if(raw==='?'||raw.toUpperCase()==='HELP')hits=Object.entries(CMD).filter(([k,x])=>!x.alias).map(([k,x])=>({cmd:k,...x}));show()};
   inp.onkeydown=e=>{if(e.key==='ArrowDown'){sel=Math.min(sel+1,hits.length-1);show();e.preventDefault()}else if(e.key==='ArrowUp'){sel=Math.max(sel-1,0);show();e.preventDefault()}
@@ -940,7 +947,8 @@ function chart(K,lv){
   return '<div class="chart"><div class="hov num mut" id="hov"></div><svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="Kursverlauf">'+hl+line(3,'var(--ochre)',1.4,'')+line(2,'var(--moss)',1.4,'')+line(1,'var(--ink)',2,'')+'<line id="xh" y1="0" y2="'+H+'" stroke="var(--mut)" stroke-width="1" vector-effect="non-scaling-stroke" visibility="hidden"/></svg></div>';
 }
 const KC={};
-function wert(t,K0){
+function wert(t,K0,sub){
+  sub=WSUB[sub]?sub:'DES';
   const q=Q(),u=(D.universe||[]).find(x=>x.ticker===t);
   if(!u){$('#wert').innerHTML='<p class="mut">'+esc(t)+' ist nicht im Universum (desk/universe.csv).</p>';return}
   const W=(q.werte||{})[t]||{},K=K0||KC[t]||[],F=(q.fundamentals||[]).find(x=>x.ticker===t)||{},R=(q.radar||[]).find(x=>x.ticker===t);
@@ -951,8 +959,10 @@ function wert(t,K0){
     R&&R.sperre?['gesperrt: '+R.sperre,'r']:null,ins.cluster?['Insider-Cluster','g']:null,ins.ceo_cfo_kauf?['CEO/CFO-Kauf','g']:null,cov?['Akte vorhanden','']:null].filter(Boolean);
   const IN=(q.instrumente||[]).find(x=>x.ticker===t);if(IN)tags.push([IN.klasse+' · '+IN.region,''],['Liquidität '+IN.liquiditaet,IN.liquiditaet==='niedrig'?'y':''],['Scalable '+IN.scalable,IN.scalable==='bestätigt'?'g':'y']);
   let h='<div class="whead"><h2>'+esc(t)+'</h2><span style="font-size:20px">'+esc(u.name)+'</span><span class="mut">'+esc(u.sector)+' · '+esc(u.industry||'')+' · '+esc(u.markt)+'</span><a class="mut" href="javascript:history.back()" style="margin-inline-start:auto">← zurück</a></div>'+
-    '<div class="tags" style="margin-bottom:16px">'+tags.map(([x,c])=>'<span class="tag '+c+'">'+esc(x)+'</span>').join('')+'</div>';
+    '<div class="tags" style="margin-bottom:12px">'+tags.map(([x,c])=>'<span class="tag '+c+'">'+esc(x)+'</span>').join('')+'</div>'+
+    '<div class="tags" style="margin-bottom:16px" aria-label="Unterseiten">'+Object.keys(WSUB).map(k=>'<a class="tag'+(k===sub?' g':'')+'" href="#wert/'+encodeURIComponent(t)+(k==='DES'?'':'/'+k)+'" title="'+esc(WSUB[k])+'"'+(k===sub?' aria-current="page"':'')+'><b class="num">'+k+'</b></a>').join('')+'<span class="mut" style="font-size:13px;align-self:center">Befehl: '+esc(t)+' GP · FA · ERN · HDS · CN</span></div><!--S:kopf-->';
   // Chart
+  h+='<!--S:chart-->';
   if(K.length>1){
     const last=K[K.length-1],lv=[];const m=(open[0]||{}).mtm||{};
     if(m.entry_px){lv.push({y:m.entry_px,c:'var(--mut)'},{y:m.entry_px*(1-open[0].stop_pct),c:'var(--brick)'},{y:m.entry_px*(1+(+open[0].target_pct)),c:'var(--moss)'})}
@@ -962,6 +972,7 @@ function wert(t,K0){
       (R?'<div class="figs">'+[[R.rsi14!=null?fmt(R.rsi14,0):'–','RSI 14'],[sgn(R.abst_hoch),'Abstand zum Hoch'],[pct(R.atr_pct),'ATR (Tagesschwankung)'],[sgn(R.rs_3m),'3 M gegen '+({US:'S&P 500',XETRA:'DAX (EXS1)',EU:'Euro Stoxx 50 (EXW1)'}[u.markt]||'Maßstab')],[R.vorschlag_p_basis!=null?pct(R.vorschlag_p_basis):'–','Basisrate (BE '+pct(R.vorschlag_breakeven_p)+')']].map(([n,l])=>'<div class="pan fig1"><div class="n num" style="font-size:24px">'+n+'</div><div class="l">'+esc(l)+'</div></div>').join('')+'</div>':'')+'</div>';
   } else h+='<div class="pan" style="padding:16px 18px;margin-bottom:18px"><p class="mut" style="margin:0">Für '+esc(t)+' gibt es keine Tageskurse (bei Yahoo nicht verfügbar, z. B. Krypto-ETPs ohne Börsenkürzel).</p></div>';
   // Fundament vs. Branche
+  h+='<!--S:fund-->';
   const peers=(q.fundamentals||[]).filter(f=>{const v=(D.universe||[]).find(x=>x.ticker===f.ticker);return v&&v.sector===u.sector});
   const med=k=>{const v=peers.map(p=>p[k]).filter(x=>x!=null&&!isNaN(x)).sort((a,b)=>a-b);return v.length?(v.length%2?v[(v.length-1)/2]:(v[v.length/2-1]+v[v.length/2])/2):null};
   const cm=[['umsatz_yoy','Umsatz J/J',sgn],['op_marge','op. Marge',pct],['netto_marge','Netto-Marge',pct],['sue','SUE (Überraschung)',x=>fmt(x,1)],['aktien_yoy','Aktienzahl J/J',sgn]];
@@ -970,15 +981,18 @@ function wert(t,K0){
       return '<div class="pan"><div class="l">'+esc(l)+'</div><div class="v num" style="color:'+c+'">'+(v!=null?f(v):'–')+'</div><div class="m num">Branche '+(m!=null?f(m):'–')+'</div></div>'}).join('')+'</div>'+
       '<p class="dnote">Umsatz '+usd(F.umsatz_q)+' im Quartal'+(F.umsatz_ttm?' · '+usd(F.umsatz_ttm)+' in 12 Monaten':'')+(F.eps_verwaessert_q!=null?' · EPS verwässert '+fmt(F.eps_verwaessert_q):'')+(F.op_cashflow_q!=null&&F.capex_q!=null?' · Free Cashflow '+usd(F.op_cashflow_q-F.capex_q):'')+'. Grün = besser als der Branchen-Median (bei der Aktienzahl: stärker gesunken).</p>':'<p class="mut">Für diesen Wert liefert SEC XBRL keine Quartalsreihe (z. B. ausländischer Emittent mit IFRS-Bericht).</p>')+'</div>';
   // Insider + Zahlen
+  h+='<!--S:insider-->';
   const I=W.insider||[];
   h+='<div class="grid2" style="margin-bottom:18px"><div class="pan" style="padding:6px 14px"><div class="sech" style="padding-top:12px"><h2>Insider</h2><span class="mut" style="font-size:13px">SEC Form 4, 12 Monate, Kauf P / Verkauf S</span></div>'+
     (I.length?'<div class="scroll"><table class="t stack"><thead><tr><th>Datum</th><th>Insider</th><th class="r">Betrag</th></tr></thead><tbody>'+I.map(x=>'<tr><td class="num"><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.trade_date)+'</a></td><td data-l="Insider" style="font-size:14px">'+esc(x.insider)+'<div class="mut" style="font-size:12px">'+esc(x.role||'')+(x.plan?' · 10b5-1-Plan':'')+'</div></td><td class="r num" data-l="Betrag"><b style="color:'+(x.code==='P'?'var(--moss)':'var(--brick)')+'">'+(x.code==='P'?'Kauf ':'Verkauf ')+usd(x.value_usd)+'</b><div class="mut" style="font-size:12px">'+fmt(x.shares,0)+(x.price?' × '+fmt(x.price)+' $':'')+'</div></td></tr>').join('')+'</tbody></table></div>':'<p class="mut">Keine Käufe oder Verkäufe in 12 Monaten gemeldet.</p>')+
     '<p class="dnote" style="padding-bottom:12px">Verkäufe sind meist Steuern/Diversifikation und kein Signal; 10b5-1 = vorab festgelegter Plan.</p></div>';
   const RE=(q.reaktionen||[]).filter(x=>x.ticker===t),M=W.meldungen||[];
+  h+='<!--S:zahlen-->';
   h+='<div class="pan" style="padding:6px 14px"><div class="sech" style="padding-top:12px"><h2>Zahlen</h2><span class="mut" style="font-size:13px">'+(kal.length?'Kalender: '+esc(kal[0].replace(/^[-*|\s]+/,'').replace(/\s*\|\s*/g,' · ').replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').slice(0,90)):(q.termine||{})[t]?'nächster Termin '+esc(q.termine[t].datum)+(q.termine[t].zeit?' '+esc(q.termine[t].zeit):'')+' · '+esc(q.termine[t].quelle):est?'nächster Termin ≈ '+esc(est)+' (geschätzt aus SEC 8-K)':'kein Termin bekannt')+'</span></div>'+
     (RE.length?'<table class="t stack"><thead><tr><th>Reaktionstag</th><th class="r">Lücke</th><th class="r">Tag 0</th><th class="r">5 Tage vs. SPY</th></tr></thead><tbody>'+RE.map(r=>'<tr><td class="num"><a href="'+esc(r.url)+'" target="_blank" rel="noopener">'+esc(r.reaktionstag)+'</a></td><td class="r num" data-l="Lücke">'+sgn(r.luecke)+'</td><td class="r num" data-l="Tag 0">'+sgn(r.tag0)+'</td><td class="r num" data-l="5 Tage vs. SPY">'+sgn(r.ueber_5)+'</td></tr>').join('')+'</tbody></table>':'<p class="mut" style="font-size:14px">Kursreaktionen erscheinen, sobald Kurse um den Meldetag vorliegen.</p>')+
     (M.length?'<p class="dnote">Letzte Ergebnismeldungen (8-K 2.02): '+M.map(m=>'<a href="'+esc(m.url)+'" target="_blank" rel="noopener">'+esc(String(m.accepted_utc).slice(0,10))+'</a>').join(' · ')+'</p>':'')+'<div style="height:12px"></div></div></div>';
   // Weitere Quellen (07.12.2026): Pressemitteilung, Leerverkaufsvolumen, 13F, Transkript
+  h+='<!--S:quellen-->';
   const PM=W.pm||[],SH=W.short,IS=W.inst,TK=W.transkript;
   if(PM.length||SH||IS||TK){
     const box=(t2,src,body)=>'<div class="pan" style="padding:14px 16px"><div class="lbl">'+esc(t2)+'</div>'+body+'<div class="mut" style="font-size:12px;margin-top:6px">'+src+'</div></div>';
@@ -997,23 +1011,44 @@ function wert(t,K0){
     h+='<div class="sech"><h2>Weitere Quellen</h2><span class="mut" style="font-size:13px">nur Information – gehen nicht in die Annahme-Regel ein</span></div><div class="grid2" style="margin-bottom:18px">'+x+'</div>';
   }
   // Ideen + Radar-Protokoll
+  h+='<!--S:ideen-->';
   const st={closed:'abgeschlossen',open:'läuft',no_data:'wartet'};
   const rows=sig.map(x=>['Desk-Idee',x]).concat(RL.map(x=>['Radar-Protokoll',x]));
   if(rows.length)h+='<div class="pan" style="padding:6px 14px;margin-bottom:18px"><div class="sech" style="padding-top:12px"><h2>Ideen und Radar-Einträge</h2></div><table class="t stack"><thead><tr><th>Eintrag</th><th>Status</th><th class="r">Stop / Ziel</th><th class="r">Ergebnis</th></tr></thead><tbody>'+rows.map(([k,x])=>{const e=x.eval||{};return '<tr><td>'+esc(k)+' <span class="mut">'+esc(x.id)+'</span><div class="mut" style="font-size:12px">'+esc(String(x.published_utc).slice(0,10))+'</div></td><td data-l="Status">'+esc(st[e.status]||'–')+(e.reason?' · '+esc(e.reason):'')+'</td><td class="r num" data-l="Stop / Ziel">−'+pct(+x.stop_pct)+' / +'+pct(+x.target_pct)+'</td><td class="r num" data-l="Ergebnis">'+(e.net!=null?sgn(e.net):(x.mtm||{}).unreal_net!=null?sgn(x.mtm.unreal_net)+' offen':'–')+'</td></tr>'}).join('')+'</tbody></table><div style="height:12px"></div></div>';
   // Akte + Datenqualität
+  h+='<!--S:akte-->';
   const dq=(q.dq||[]).filter(x=>new RegExp('(^|[^A-Z])'+t+'([^A-Z]|$)').test(x.text+' '+x.datei));
   if(dq.length)h+='<div class="pan" style="padding:12px 16px;margin-bottom:18px"><b>Datenqualität:</b> '+dq.map(x=>esc(x.stufe+': '+x.text)).join(' · ')+'</div>';
   if(cov)h+='<div class="pan reader md" style="padding:16px 20px">'+md(cov.text)+'</div>';
   h+='<p class="mut" style="font-size:14px;margin-top:18px">Alle Zahlen aus den genannten Quellen; Vorwärtstest, kein Handelsrat.</p>';
-  $('#wert').innerHTML=h;document.title=t+' · Analyst-Desk';
+  if(sub!=='DES'){const parts=h.split(/<!--S:(\w+)-->/),keep=WSEC[sub]||[];let o=parts[0];
+    for(let i=1;i<parts.length;i+=2){const n=parts[i],body=parts[i+1]||'';if(n==='kopf')o+=body;else if(n==='chart'&&sub==='GP')o+=gpView(t,u,K);else if(keep.includes(n))o+=body}
+    h=o+'<p class="mut" style="font-size:14px;margin-top:18px">Unterseite '+sub+' · '+esc(WSUB[sub])+'. Alle Zahlen aus den genannten Quellen; Vorwärtstest, kein Handelsrat.</p>'}
+  $('#wert').innerHTML=h;document.title=t+(sub!=='DES'?' '+sub:'')+' · Analyst-Desk';
   if(!K.length&&W.kurse_tage&&!KC[t]){$('#wert').querySelector('.pan p.mut')&&($('#wert').querySelector('.pan p.mut').textContent='Kurse werden geladen …');
-    fetch('kurse/'+encodeURIComponent(t)+'.json').then(r=>r.json()).then(k=>{KC[t]=k;if(decodeURIComponent(location.hash.slice(1)).toUpperCase()==='WERT/'+t)wert(t)}).catch(()=>{});return}
+    fetch('kurse/'+encodeURIComponent(t)+'.json').then(r=>r.json()).then(k=>{KC[t]=k;{const hh=decodeURIComponent(location.hash.slice(1)).toUpperCase();if(hh==='WERT/'+t||hh.startsWith('WERT/'+t+'/'))wert(t,undefined,hh.split('/')[2])}}).catch(()=>{});return}
   // Hover-Anzeige
-  const svg=$('#wert svg');if(svg&&K.length>1){const xh=svg.querySelector('#xh'),hov=$('#hov');
+  const svg=$('#wert svg:not(.cmp)');if(sub==='DES'&&svg&&K.length>1){const xh=svg.querySelector('#xh'),hov=$('#hov');
     svg.onmousemove=e=>{const b=svg.getBoundingClientRect(),i=Math.max(0,Math.min(K.length-1,Math.round((e.clientX-b.left)/b.width*(K.length-1)))),k=K[i],x=6+i*988/(K.length-1);
       xh.setAttribute('x1',x);xh.setAttribute('x2',x);xh.setAttribute('visibility','visible');hov.textContent=k[0]+' · '+fmt(k[1])+(u.markt==='US'?' $':' €')+(k[2]?' · 50T '+fmt(k[2]):'')+(k[3]?' · 200T '+fmt(k[3]):'')};
     svg.onmouseleave=()=>{xh.setAttribute('visibility','hidden');hov.textContent=''}}
   window.scrollTo(0,0);
+}
+/* GP: Kurs gegen SPY, Zeitraum wählbar (beide auf 0 % zum Start des Zeitraums) */
+function gpView(t,u,K){
+  const n={'1M':21,'3M':63,'6M':126,'1J':260}[GPR]||260,S=KC.SPY||[];
+  if(!S.length&&t!=='SPY'){fetch('kurse/SPY.json').then(r=>r.json()).then(k=>{KC.SPY=k;const hh=decodeURIComponent(location.hash.slice(1)).toUpperCase();if(hh==='WERT/'+t+'/GP')wert(t,undefined,'GP')}).catch(()=>{})}
+  const btn='<div class="tags" style="margin:0 0 10px">'+['1M','3M','6M','1J'].map(r=>'<a class="tag'+(r===GPR?' g':'')+'" href="javascript:void(0)" onclick="GPR=\''+r+'\';wert(\''+t+'\',undefined,\'GP\')">'+r+'</a>').join('')+'</div>';
+  if(K.length<2)return '<div class="pan" style="padding:16px 18px;margin-bottom:18px">'+btn+'<p class="mut" style="margin:0">Kurse werden geladen …</p></div>';
+  const A=K.slice(-n),d0=A[0][0],sm=new Map(S.map(k=>[k[0],k[1]])),s0=sm.get(d0);
+  const a=A.map(k=>k[1]/A[0][1]-1),b=s0?A.map(k=>sm.has(k[0])?sm.get(k[0])/s0-1:null):[];
+  const all=a.concat(b.filter(x=>x!=null)).concat([0]),lo=Math.min(...all),hi=Math.max(...all),W=1000,H=280,P=6;
+  const X=i=>P+i*(W-2*P)/(A.length-1),Y=v=>P+(hi-v)/(hi-lo||1)*(H-2*P);
+  const pl=(v,col,w)=>{const pts=v.map((x,i)=>x==null?null:X(i).toFixed(1)+','+Y(x).toFixed(1)).filter(Boolean);return pts.length>1?'<polyline fill="none" stroke="'+col+'" stroke-width="'+w+'" vector-effect="non-scaling-stroke" points="'+pts.join(' ')+'"/>':''};
+  const la=a[a.length-1],lb=b.length?b[b.length-1]:null;
+  return '<div class="pan" style="padding:16px 18px;margin-bottom:18px"><div class="sech"><h2>'+esc(t)+' gegen SPY</h2><span class="mut" style="font-variant-numeric:tabular-nums">'+esc(d0)+' – '+esc(A[A.length-1][0])+' · '+esc(t)+' '+sgn(la)+(lb!=null?' · SPY '+sgn(lb)+' · Differenz '+sgn(la-lb):'')+'</span></div>'+btn+
+    '<div class="chart"><svg class="cmp" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="Kurs gegen SPY"><line x1="0" x2="'+W+'" y1="'+Y(0).toFixed(1)+'" y2="'+Y(0).toFixed(1)+'" stroke="var(--mut)" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>'+pl(b,'var(--ochre)',1.4)+pl(a,'var(--ink)',2)+'</svg></div>'+
+    '<div class="leg"><span><i style="border-color:var(--ink)"></i>'+esc(t)+' (Schluss)</span><span><i style="border-color:var(--ochre)"></i>SPY (S&amp;P 500)</span><span>beide auf 0 % zum ersten Tag des Zeitraums · Quelle Yahoo-Tageskurse im Desk</span></div></div>';
 }
 function spark(pts,W,H){if(!pts||pts.length<2)return '';const v=pts.map(p=>p[1]),lo=Math.min(...v),hi=Math.max(...v);
   return '<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none"><polyline fill="none" stroke="var(--ink)" stroke-width="1.6" vector-effect="non-scaling-stroke" points="'+pts.map((p,i)=>(i*W/(pts.length-1)).toFixed(1)+','+(2+(hi-p[1])/(hi-lo||1)*(H-4)).toFixed(1)).join(' ')+'"/></svg>'}

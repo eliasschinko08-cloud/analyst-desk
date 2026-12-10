@@ -1,4 +1,10 @@
 # HANDOFF
+> **10.12.2026 ≈ 20:30 Berlin – Entwickler-Sitzung: Scout (FIRMA §5, Nutzer: „Datenquellen, Qualität und Umfang, um Ideen zu scouten“):**
+> `tools/desk_scout.py` durchsucht ≈ 6.000 US-Firmen (SEC): Form-4-Käufe marktweit (14 Tage: 5.342 Meldungen, 1.039 Kaufzeilen, 0 Lesefehler),
+> neue 13D-Beteiligungen (88 in 30 Tagen), Umsatzwachstum aus XBRL Frames (4.400 Firmen; Gegenprobe 49/49 ohne Abweichung > 2 Pp.).
+> Kandidaten mit Kurslage → App-Reiter SCOUT, Protokoll `desk/scout_log.csv` (erste 10 Einträge, nur anhängen, desk_check). Tageslauf
+> braucht dafür bis ≈ 20 min länger (Insider-Teil max. 15 min). **Tagesanalyse: die ersten 5 handelbaren Scout-Kandidaten ansehen
+> (desk/README.md); gute erst ins Universum, dann Watchlist – nie direkt als Idee.** Erste Spitze: RELY, FIVN, SEI (Insider-Cluster).
 > **10.12.2026 ≈ 14:30 Berlin – Entwickler-Sitzung (Liste):** (1) Alle Seiten im hellen Design geprüft; Markdown-Ersatz `mdLite`, falls das CDN
 > (marked/DOMPurify) nicht lädt. (2) Kompakt-Modus (Taste K, Knopf in der Seitenleiste) und Tasten 1–9 für die Reiter. (3) Risiko je Depot
 > (PAPIER und DEPOT): Beta gegen SPY aus bis zu 120 Handelstagen (`kurse/*.json`), Sektor-Klumpen, größte Position, Szenario „SPY −5 %“.

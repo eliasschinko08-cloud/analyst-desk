@@ -100,7 +100,8 @@ datiert und vorwärts, nichts was Geld kostet, keine Trades/Konten. Jede Umsetzu
       Nachtrag 08.12.). (4) Akten LULU, ADBE, AVGO, COST mit „Vorschau 08.12.“ (Kurs, Konsens [S], Prüfpunkte).
 - [ ] **Verbesserungsliste 10.12.2026 (Nutzer: „du schreibst wieder eine Liste, welche du dann selbständig abarbeitest“)** – Anlass:
       Ausfall der Läufe am 09.12., Yahoo-Drosselung, fehlerhafte AV-Spanne SPY, 8-K-Leser-Fehler bei LULU:
-  - [ ] 1. Ausfallsicherheit: Läufe committen Zwischenstände sofort; `desk_health` meldet fehlende Läufe je Tag und erkennt Nachhol-Läufe.
+  - [x] 1. Ausfallsicherheit: Arbeitsanweisung „Zwischenstände sofort committen“, Nachhol-Läufe mit `--art … (nachgeholt …)`, keine
+        rückwirkenden Ideen; `desk_health` nutzt die angegebene Art und meldet verspätete Läufe als „verspätet (nachgeholt …)“ (gelb), Test (10.12.).
   - [x] 2. Yahoo-Drosselung: `yahoo_get` mit Wiederholung (8 s, 16 s), Wechsel query1/query2, zweite Runde für gedrosselte Werte (10.12.).
   - [x] 3. Plausibilität der Ersatzkurse: `desk_data.plausible` beim AV-Einspielen (Protokoll `kurs_abgelehnt.csv`), `correct_day` für
         protokollierte Umstellung auf Yahoo (`kurs_korrekturen.csv`, desk_check: nur anhängen). Korrigiert 10.12.: SPY 07.12., S/LLY/ULTA 07.–08.12.

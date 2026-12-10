@@ -23,3 +23,17 @@ def test_noch_nicht_faellig_und_fehlerzaehlung():
     assert z["Aufbau"].startswith("ok, 2")
     assert z["Tagesanalyse"] == "noch nicht fällig"
     assert s["gesamt"] == "gelb"
+
+
+def test_late_catchup_is_verspaetet_not_ok():
+    import pandas as pd
+    from tools import desk_health as H
+    laeufe = pd.DataFrame([
+        {"start_utc": "2026-12-08T09:48:00Z", "art": "Aufbau", "modus": "online", "schritte_fehler": 0},
+        {"start_utc": "2026-12-10T05:00:00Z", "art": "Abendanalyse (nachgeholt 09.12.)", "modus": "online", "schritte_fehler": 0},
+    ])
+    now = pd.Timestamp("2026-12-10T07:00:00", tz="Europe/Berlin")
+    s = H.status(laeufe, now=now, start_ab="2026-12-08 00:00")
+    z = {r["lauf"]: r["zustand"] for r in s["laeufe"]}
+    assert z["Abendanalyse"].startswith("verspätet")
+    assert z["Aufbau"] == "fehlt"            # 09.12. 10:47 fehlt; der 10.12.-Lauf ist ausdrücklich Abendanalyse

@@ -100,3 +100,8 @@ Gratis-Kontingent: höchstens ~20 Abfragen je Sitzung, nacheinander; Kurse nur f
   (Einstieg S damit 32,00 $ statt 32,09 $; kein Stop/Ziel berührt).
 - **Earnings-Vorlage (seit 10.12.2026):** Der Tageslauf druckt am Ende „Ergebnis-Meldungen der letzten 3 Tage“ (`python -m tools.desk_earnings`).
   Die Abendanalyse nimmt die Tabelle als Ausgangspunkt (Reaktion in ATR, Basisrate/Break-even) und prüft die Kennzahlen an der Primärquelle.
+- **Ausfallsicherheit (seit 10.12.2026, Lehre aus dem Ausfall 09.12.):** (1) Jeder Lauf committet und pusht **Zwischenstände sofort** – nach dem
+  Tageslauf, nach jedem fertigen Journal-Abschnitt und vor längeren Recherchen –, nicht erst am Ende (am 08.12. ging ein fertiger Abendabschnitt
+  beim Neustart der Sitzung fast verloren). (2) Nachgeholte Läufe rufen den Tageslauf mit `--art "<Lauf> (nachgeholt TT.MM.)"` auf; `desk_health`
+  zeigt sie dann als „verspätet“ statt sie einem anderen Lauf zuzuordnen. (3) Ein verspätet ankommender Tagesauftrag wird nicht rückwirkend
+  ausgeführt: keine Papier-Tagesidee und keine Desk-Idee nach der Stichzeit; nur Teile, deren Einstieg noch in der Zukunft liegt, werden nachgeholt.

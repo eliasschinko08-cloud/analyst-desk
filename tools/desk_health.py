@@ -49,7 +49,13 @@ def status(laeufe: pd.DataFrame | None = None, now: pd.Timestamp | None = None, 
         laeufe = pd.read_csv(LAEUFE) if LAEUFE.exists() else pd.DataFrame(columns=["start_utc", "modus", "schritte_fehler"])
     d = laeufe.copy()
     d["t"] = pd.to_datetime(d["start_utc"], utc=True).dt.tz_convert(TZ)
-    d["plan"] = d["t"].map(art_von)
+    # Ausdrücklich angegebene Art (desk_daily --art) geht vor; sonst Zuordnung nach Uhrzeit (seit 10.12.2026)
+    auto = d["t"].map(art_von)
+    if "art" in d:
+        expl = d["art"].astype(str).str.extract(r"^(Aufbau|Tagesanalyse|Abendanalyse|Wochenbericht)")[0]
+        d["plan"] = expl.where(expl.notna(), auto)
+    else:
+        d["plan"] = auto
     beginn = pd.to_datetime(start_ab).tz_localize(TZ) if start_ab else (d["t"].min() if len(d) else now)
     rows = []
     for name, tage, hm in PLAN:
@@ -58,14 +64,20 @@ def status(laeufe: pd.DataFrame | None = None, now: pd.Timestamp | None = None, 
         last = mine["t"].max() if len(mine) else None
         if soll is None or soll < beginn - pd.Timedelta(hours=1):
             zustand = "noch nicht fällig"
-        elif last is not None and last >= soll - pd.Timedelta(minutes=30):
-            fehl = int(mine.loc[mine["t"] >= soll - pd.Timedelta(minutes=30), "schritte_fehler"].fillna(0).max())
-            zustand = "ok" if fehl == 0 else f"ok, {fehl} Schritt(e) mit Fehler"
         else:
-            zustand = "fehlt"
+            puenktlich = mine[(mine["t"] >= soll - pd.Timedelta(minutes=30)) & (mine["t"] <= soll + KULANZ)]
+            spaeter = mine[mine["t"] > soll + KULANZ]
+            if len(puenktlich):
+                fehl = int(puenktlich["schritte_fehler"].fillna(0).max())
+                zustand = "ok" if fehl == 0 else f"ok, {fehl} Schritt(e) mit Fehler"
+            elif len(spaeter):      # Lauf kam, aber erst nach der Kulanz (Ausfall + Nachholung, z. B. 09.12.2026)
+                zustand = f"verspätet (nachgeholt {spaeter['t'].min().strftime('%d.%m. %H:%M')})"
+            else:
+                zustand = "fehlt"
         rows.append({"lauf": name, "soll": soll.strftime("%d.%m. %H:%M") if soll is not None else None,
                      "letzter": last.strftime("%d.%m. %H:%M") if last is not None else None, "zustand": zustand})
-    gesamt = "rot" if any(r["zustand"] == "fehlt" for r in rows) else "gelb" if any("Fehler" in r["zustand"] for r in rows) else "grün"
+    gesamt = ("rot" if any(r["zustand"] == "fehlt" for r in rows)
+              else "gelb" if any("Fehler" in r["zustand"] or "verspätet" in r["zustand"] for r in rows) else "grün")
     return {"gesamt": gesamt, "laeufe": rows, "stand": now.strftime("%d.%m.%Y %H:%M"),
             "letzte": d.sort_values("t").tail(12).drop(columns=["t"]).astype(object).where(lambda x: x.notna(), None).to_dict("records")}
 

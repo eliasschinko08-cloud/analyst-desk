@@ -297,7 +297,9 @@ def _uni() -> set[str]:
 def signale(heute=None) -> pd.DataFrame:
     """Rohsignale je Ticker mit Punkten. Gewichte begründet in `desk/research/` (Insider-Cluster vorn), nicht optimiert:
     Insider-Cluster ≥ 2 Käufer 3 P. (+1 mit CEO/CFO, +1 ab 1 Mio. $), einzelner Kauf ab 250 T$ 1 P.; neue 13D 2 P.;
-    Umsatzwachstum ≥ 20 % und beschleunigt ≥ 5 Pp. 2 P. (≥ 20 % allein 1 P.); Gewinnwende 1 P."""
+    Umsatzwachstum ≥ 20 %, beschleunigt ≥ 5 Pp. und schon im Vorquartal ≥ 10 % 1,5 P. (dazu Gewinnwende 0,5 P.), ≥ 20 % allein 0,5 P.;
+    über 300 % zählt nicht (Einmaleffekt). Wachstum wiegt bewusst weniger als Insider-Cluster (desk/research/: Umsatz-
+    überraschungen bei Großwerten nach Kosten kaum belegt; Insider-Cluster am besten belegt)."""
     rows = {}
 
     def add(t, firma, p, text):
@@ -320,19 +322,19 @@ def signale(heute=None) -> pd.DataFrame:
     if ap.exists():
         a = pd.read_csv(ap)
         seit = (pd.Timestamp(heute or pd.Timestamp.now()) - pd.Timedelta(days=30)).strftime("%Y-%m-%d")
-        for _, r in a[a["datum"] >= seit].iterrows():
-            add(r["ticker"], r["firma"], 2, f"13D neu {r['datum']}: {str(r['melder'])[:50]}")
+        for t, g in a[a["datum"] >= seit].groupby("ticker"):            # mehrere 13D zählen einmal
+            add(t, g["firma"].iloc[0], 2, f"13D neu ({len(g)}×, zuletzt {g['datum'].max()}): {str(g['melder'].iloc[-1])[:50]}")
     wp = OUT / "wachstum.csv"
     if wp.exists():
         w = pd.read_csv(wp)
-        w = w[w["umsatz"] >= 50e6]                          # Mini-Firmen raus (Quartalsumsatz < 50 Mio. $)
+        w = w[(w["umsatz"] >= 50e6) & (w["wachstum"] <= 3)]   # Mini-Firmen und Einmaleffekte (> 300 %, z. B. Lizenzzahlung) raus
         for _, r in w.iterrows():
-            if r["wachstum"] >= 0.2 and r["beschleunigung"] >= 0.05:
-                add(r["ticker"], r["firma"], 2, f"Umsatz +{r['wachstum']:.0%} (Vq. +{r['wachstum_vq']:.0%}) {r['quartal']}")
+            if r["wachstum"] >= 0.2 and r["beschleunigung"] >= 0.05 and r["wachstum_vq"] >= 0.1:
+                add(r["ticker"], r["firma"], 1.5, f"Umsatz +{r['wachstum']:.0%} (Vq. +{r['wachstum_vq']:.0%}) {r['quartal']}")
+                if r["gewinnwende"]:
+                    add(r["ticker"], r["firma"], 0.5, "Gewinnwende (Vorjahresquartal Verlust)")
             elif r["wachstum"] >= 0.2:
-                add(r["ticker"], r["firma"], 1, f"Umsatz +{r['wachstum']:.0%} {r['quartal']}")
-            if r["gewinnwende"]:
-                add(r["ticker"], r["firma"], 1, "Gewinnwende (Vorjahresquartal Verlust)")
+                add(r["ticker"], r["firma"], 0.5, f"Umsatz +{r['wachstum']:.0%} {r['quartal']}")
     d = pd.DataFrame(rows.values())
     if not len(d):
         return d

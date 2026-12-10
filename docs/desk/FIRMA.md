@@ -124,7 +124,7 @@ datiert und vorwärts, nichts was Geld kostet, keine Trades/Konten. Jede Umsetzu
          Vorjahreswert immer aus **demselben** Umsatz-Konzept (sonst Scheinwachstum durch Konzeptwechsel); Gegenprobe gegen die
          Universums-Quartalszahlen 49 gleiche Quartale, 0 Abweichungen > 2 Pp. Grenzen: Firmen, deren Geschäftsjahr im Quartal
          endet, fehlen (10-K ohne Quartalswert, z. B. AAPL); Zukäufe erscheinen als Wachstum.
-      4. *Kandidaten* = Punkte (Insider-Cluster 3–5, 13D 2, Umsatz beschleunigt 2, Gewinnwende 1) + Kurslage aus Yahoo für die besten
+      4. *Kandidaten* = Punkte (Insider-Cluster 3–5, 13D 2, Umsatz beschleunigt und schon im Vorquartal ≥ 10 % 1,5, dazu Gewinnwende 0,5; > 300 % zählt nicht) + Kurslage aus Yahoo für die besten
          60 (über 200T +1, unter −1, nahe Hoch +0,5, Stärke 3 M +0,5); handelbar nur ab 5 $ und 5 Mio. $ Ø-Tagesumsatz. Gewichte aus
          `desk/research/` gesetzt, **nicht** optimiert. Protokoll `desk/scout_log.csv` (bis 10/Tag, nur anhängen, desk_check) →
          Auswertung wie Radar ab 40 Fällen. Keine Ideen: Aufnahme ins Universum und Prüfung bleiben Sache des Teams.

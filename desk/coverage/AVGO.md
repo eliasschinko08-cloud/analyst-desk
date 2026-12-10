@@ -1,4 +1,4 @@
-# AVGO – Broadcom (Halbleiter · Custom-KI-Chips/Netzwerk/Software) · zuletzt aktualisiert: 2026-12-08
+# AVGO – Broadcom (Halbleiter · Custom-KI-Chips/Netzwerk/Software) · zuletzt aktualisiert: 2026-12-10
 
 ## These (Arbeitsthese)
 KI-Halbleiter wachsen dreistellig (Q3 16,7 Mrd. $, +221 %; Q4-Ziel 21,7 Mrd. $), aber der Mix (speicherlastige Custom-XPUs) drückt die
@@ -41,3 +41,9 @@ keine
   ([Morningstar](https://www.morningstar.com/stocks/what-watch-broadcom-earnings-ai-jitters-pressure-shares), [S]).
 - Hauptrisiko: Bericht vom 20.11. über gekürzte Google-Bestellungen 2027 (Aktie −11 %, [S]) → entscheidend ist der KI-Ausblick Q1 GJ27.
   Umfeld: KI-Ausverkauf 04.–07.12. (NVDA-Kontrollschwäche, OpenAI-Umsatzsorgen), FOMC am selben Tag.
+
+## Ergebnis Q4 GJ26 (09.12.2026, [SEC 8-K Ex. 99](https://www.sec.gov/Archives/edgar/data/0001730168/000173016826000089/avgo-11012026x8kxex99.htm))
+- Umsatz 35,44 Mrd. $ (+97 %), KI-Halbleiter 22,3 Mrd. $ (+245 %), EPS non-GAAP 3,91 $, FCF 13,3 Mrd. $ (38 % v. U.); Dividende 0,72 $ (+11 %),
+  Rückkauf bis 20 Mrd. $ bis Ende 2027. Q1 GJ27: Umsatz ≈ 38,7 Mrd. $ (+100 %), KI 26,0 Mrd. $, op. Marge ≈ 66 %.
+- Reaktion nachbörslich +1 bis +4 % ([S]) < 1 ATR (6,0 %). Desk-Urteil: keine Idee (Trend unter 50T/200T, kein zweites Muster, Basisrate 0,171 < 0,388);
+  Schattenbuch X-20261209-1, Watchlist ab 10.12. (`desk/journal/2026-12-09.md`).

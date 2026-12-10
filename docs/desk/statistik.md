@@ -1,6 +1,6 @@
 # Vertiefte Auswertung (Verlauf, Zerlegung, statistische Sicherheit, Marktlage)
 
-Stand: 08.12.2026 22:50 · Ergänzt `docs/desk/auswertung.md`; die Annahme-Regel bleibt allein maßgeblich.
+Stand: 10.12.2026 06:10 · Ergänzt `docs/desk/auswertung.md`; die Annahme-Regel bleibt allein maßgeblich.
 
 ## Desk-Ideen
 
@@ -10,7 +10,7 @@ Stand: 08.12.2026 22:50 · Ergänzt `docs/desk/auswertung.md`; die Annahme-Regel
 
 ## Schattenbuch
 
-- Einträge 4, abgeschlossen 0
+- Einträge 5, abgeschlossen 0
 - Bootstrap ab 3 abgeschlossenen Fällen
 - Für den Nachweis von +0,5 % Ø-Überrendite (95 % Sicherheit, 80 % Trennschärfe) nötig: **≈ 891 Ideen** (Streuung 6.0%, Annahme bis 5 Fälle vorliegen).
 
@@ -22,5 +22,5 @@ Stand: 08.12.2026 22:50 · Ergänzt `docs/desk/auswertung.md`; die Annahme-Regel
 
 ## Merkmals-Labor (Schnappschüsse → Überrendite 20 Handelstage)
 
-3 Schnappschuss-Tage gespeichert, noch keiner reif (braucht 20 Handelstage Zukunft und Kurse für ≥ 8 Ticker). Erste Auswertung frühestens Anfang Januar 2027.
+4 Schnappschuss-Tage gespeichert, noch keiner reif (braucht 20 Handelstage Zukunft und Kurse für ≥ 8 Ticker). Erste Auswertung frühestens Anfang Januar 2027.
 

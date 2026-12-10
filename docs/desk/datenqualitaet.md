@@ -1,6 +1,6 @@
 # Datenqualität
 
-Stand: 08.12.2026 22:50 · Prüfregeln: `tools/desk_dq.py`
+Stand: 10.12.2026 06:10 · Prüfregeln: `tools/desk_dq.py`
 
 **1 Fehler · 4 Warnungen · 25 Hinweise**
 
@@ -11,7 +11,7 @@ Stand: 08.12.2026 22:50 · Prüfregeln: `tools/desk_dq.py`
 | Warnung | Quartalszahlen | data/desk/fundamentals.csv   | NVO: keine Umsatzreihe in XBRL (andere Tags?)                                    |
 | Warnung | Quartalszahlen | data/desk/fundamentals.csv   | SPOT: keine Umsatzreihe in XBRL (andere Tags?)                                   |
 | Warnung | Quartalszahlen | data/desk/fundamentals.csv   | TJX: keine Umsatzreihe in XBRL (andere Tags?)                                    |
-| Hinweis | Insider        | data/desk/insider/form4.csv  | 193 gleichlautende Zeilen (oft echte Mehrfach-Teilgeschäfte, prüfen)             |
+| Hinweis | Insider        | data/desk/insider/form4.csv  | 195 gleichlautende Zeilen (oft echte Mehrfach-Teilgeschäfte, prüfen)             |
 | Hinweis | Kurse          | data/desk/prices/DDOG.csv    | Tagesbewegung 31% am 2026-05-07 (Zahlentag/Split? prüfen)                        |
 | Hinweis | Kurse          | data/desk/prices/DOCU.csv    | Tagesbewegung 28% am 2024-12-06 (Zahlentag/Split? prüfen)                        |
 | Hinweis | Kurse          | data/desk/prices/EUNL.DE.csv | 2 Handelstage der Börse fehlen, z. B. 2025-10-24 (andere Börse/Feiertag möglich) |

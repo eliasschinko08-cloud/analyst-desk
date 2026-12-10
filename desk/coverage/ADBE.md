@@ -1,4 +1,4 @@
-# ADBE – Adobe (Technologie · Anwendungssoftware/Kreativ & Marketing) · zuletzt aktualisiert: 2026-12-08
+# ADBE – Adobe (Technologie · Anwendungssoftware/Kreativ & Marketing) · zuletzt aktualisiert: 2026-12-10
 
 ## These (Arbeitsthese)
 Operativ intakt (Q3 +13 % Umsatz, non-GAAP-op. Marge ≈ 44 %, FY-Ziele dreimal angehoben), aber Aktie ≈ −24 % seit Anfang September und ≈ 8,0× Konsens-EPS GJ27
@@ -45,3 +45,8 @@ keine
   widersprüchlich (6,09–6,3x $) → nicht verwendet.
 - Neuer CEO Chakravarthy seit 01.12.; erster GJ27-Ausblick ist der eigentliche Katalysator. Am selben Tag FOMC-Entscheid (14:00 ET) → Reaktion
   vermischt sich mit dem Zinsentscheid.
+
+## Ergebnis Q4 GJ26 (09.12.2026; Zahlen laut [StockAnalysis](https://stockanalysis.com/news/adbe-q4-fy2026-earnings-weak-outlook/), sekundär – SEC 8-K im Desk-Datensatz)
+- Q4 Umsatz 6,87 Mrd. $ (+11 %), EPS non-GAAP 6,38 $ (Konsens 6,33 $). GJ27: Umsatz 27,90–28,10 Mrd. $ (Konsens 29,05 Mrd. $), EPS 28,00–28,20 $
+  (Konsens 27,60 $), ARR-Wachstum ≈ 3 % (GJ26 9,5 %); 53. Woche bringt ≈ 520 Mio. $ im Q1.
+- Kurs 09.12. −5,7 % auf 208,10 $ (Yahoo), nachbörslich weitere −5 bis −7 % ([S]). Desk-Urteil: Watchlist-Bedingung nicht erfüllt, archiviert; keine Idee.

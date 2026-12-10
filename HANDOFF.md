@@ -1,4 +1,8 @@
 # HANDOFF
+> **10.12.2026 ≈ 22:30 Berlin – Entwickler-Sitzung:** **Plan für alle automatischen Sitzungen: `docs/desk/PLAN_SITZUNGEN.md` (ab 11.12. lesen
+> und befolgen).** Neu: Scout-Vorwärtstest (Kurse nachführen, 20-T-Auswertung gegen SPY), Steckbriefe Top 5, Zusatzmerkmale Rückkauf/
+> Verwässerung/Marge; Scout-Abruf nur in Aufbau und Abend (Tagesanalyse liest, Frist 15:25). B7 (Insider-Cluster historisch, PREREG-Nachtrag
+> 10.12.) läuft – Ergebnis in `docs/desk/backtest_b7.md`. Vorschlagsliste: `docs/desk/VORSCHLAEGE_2026-12-10.md`.
 > **10.12.2026 ≈ 20:30 Berlin – Entwickler-Sitzung: Scout (FIRMA §5, Nutzer: „Datenquellen, Qualität und Umfang, um Ideen zu scouten“):**
 > `tools/desk_scout.py` durchsucht ≈ 6.000 US-Firmen (SEC): Form-4-Käufe marktweit (14 Tage: 5.342 Meldungen, 1.039 Kaufzeilen, 0 Lesefehler),
 > neue 13D-Beteiligungen (88 in 30 Tagen), Umsatzwachstum aus XBRL Frames (4.400 Firmen; Gegenprobe 49/49 ohne Abweichung > 2 Pp.).

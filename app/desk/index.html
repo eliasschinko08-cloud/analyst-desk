@@ -381,6 +381,7 @@ table.t td.r,table.t th.r{text-align:right}
 </section>
 <section class="view" id="v-makro">
   <div class="sech"><h2 style="font-size:34px">Markt &amp; Makro</h2><span class="mut">Primärquelle FRED (Federal Reserve Bank of St. Louis), täglich neu geladen</span></div>
+  <div class="pan" style="padding:6px 14px;margin-bottom:18px" id="m-mon"></div>
   <div class="pan" style="padding:16px 18px;margin-bottom:18px"><div class="sech"><h2>Quant-Ampel <span id="m-amp"></span></h2><span class="mut" style="font-size:13px">rechnerisch – die Ampel im Journal bleibt das Urteil des Makro-Teams</span></div><div class="rgrid" id="m-pts"></div></div>
   <div class="sec"><div class="sech"><h2>Indizes</h2><span class="mut" style="font-size:13px">Indikatoren, nicht handelbar · Yahoo Finance, Tagesschluss</span></div><div class="mgrid" id="m-idx"></div></div>
   <div id="m-groups"></div>
@@ -909,7 +910,7 @@ function linkify(root){
     if(TK.has(t)&&!b.closest('a')){const a=document.createElement('a');a.className='tk';a.href='#wert/'+encodeURIComponent(t);a.title=t+' – alle Daten zum Wert';b.replaceWith(a);a.appendChild(b)}});
 }
 /* Befehlszeile im Stil eines Terminals: Kürzel + Enter (z. B. TOP, ECO, WEI, ULTA). „?“ zeigt alle Befehle. */
-const CMD={TOP:{v:'meldungen',t:'Meldungen – SEC, Pressemitteilungen, Insider'},ECO:{v:'kalender',t:'Termine – Zahlen, Fed, CPI'},WEI:{v:'makro',t:'Markt & Makro – Indizes, Zinsen, Geopolitik'},
+const CMD={TOP:{v:'meldungen',t:'Meldungen – SEC, Pressemitteilungen, Insider'},ECO:{v:'kalender',t:'Termine – Zahlen, Fed, CPI'},WEI:{v:'makro',t:'Markt & Makro – Indizes, Zinsen, Geopolitik'},MON:{v:'makro',t:'Monitor – alle Märkte 1T/1W/1M'},
   IDEE:{v:'ideen',t:'Desk-Ideen und Schattenbuch'},EMP:{v:'empfehlungen',t:'Empfehlungen und Radar'},PORT:{v:'papier',t:'Papierdepot (simuliert)'},DEPOT:{v:'depot',t:'Mein Depot'},
   WL:{v:'watchlist',t:'Watchlist inkl. Bitcoin-Bedingungen'},RES:{v:'research',t:'Research und neue Studien'},BT:{v:'tests',t:'Strategietests (Backtest-Labor)'},
   AKT:{v:'akten',t:'Coverage-Akten'},INST:{v:'instrumente',t:'Instrumente und Ordervorschau'},ANA:{v:'analysen',t:'Journale und Analysen'},DQ:{v:'daten',t:'Daten, Quellen, Läufe'},REG:{v:'team',t:'Regeln und Team'},HOME:{v:'heute',t:'Heute'},
@@ -1078,8 +1079,20 @@ function arxv(){
   const A=Q().arxiv||[];
   $('#r-arx').innerHTML='<thead><tr><th>Erschienen</th><th>Titel</th><th>Gebiet</th></tr></thead><tbody>'+(A.slice(0,20).map(r=>'<tr><td class="num">'+esc(String(r.eingereicht_utc||'').slice(0,10))+'</td><td><a href="'+esc(r.url_abs)+'" target="_blank" rel="noopener">'+esc(r.titel)+'</a> <a class="mut" style="font-size:12px" href="'+esc(r.url_pdf)+'" target="_blank" rel="noopener">PDF</a><div class="mut" style="font-size:12px">'+esc(String(r.autoren||'').slice(0,90))+'</div></td><td class="mut" data-l="Gebiet">'+esc(r.kategorie||'')+'</td></tr>').join('')||'<tr><td class="mut" colspan="3">Noch keine Einträge.</td></tr>')+'</tbody>';
 }
+/* Monitor (Terminal-Richtung Punkt 3, 10.12.2026): 1 Tag / 1 Woche / 1 Monat als Farbtabelle */
+function monitorView(){
+  const G=Q().monitor||[];if(!G.length){$('#m-mon').innerHTML='<p class="mut" style="padding:10px 4px">Monitor-Daten fehlen.</p>';return}
+  const cell=(v,pp)=>{if(v==null)return '<td class="r num mut">–</td>';const x=pp?v/0.25:v/0.04,a=Math.min(1,Math.abs(x));
+    const bg=v===0?'transparent':(v>0?'rgba(22,163,74,':'rgba(214,60,60,')+(0.08+0.32*a).toFixed(2)+')';return '<td class="r num" style="background:'+bg+'">'+(pp?(v>0?'+':'')+fmt(v,2):sgn(v))+'</td>'};
+  $('#m-mon').innerHTML='<div class="sech" style="padding-top:12px"><h2>Monitor</h2><span class="mut" style="font-size:13px">Befehl MON · Veränderung 1 Tag / 1 Woche / 1 Monat · Zinsen in Prozentpunkten · grün steigt, rot fällt (beim VIX und den Aufschlägen heißt grün: mehr Stress)</span></div>'+
+    '<div class="scroll"><table class="t stack"><thead><tr><th>Markt</th><th class="r">Stand</th><th class="r">1 T</th><th class="r">1 W</th><th class="r">1 M</th><th>Datum · Quelle</th></tr></thead><tbody>'+
+    G.map(g=>'<tr><td colspan="6" style="padding-top:14px"><b>'+esc(g.gruppe)+'</b></td></tr>'+g.zeilen.map(r=>r.fehlt?'<tr><td data-l="Markt">'+esc(r.name)+'</td><td colspan="5" class="mut">'+esc(r.fehlt)+'</td></tr>':
+      '<tr><td data-l="Markt">'+esc(r.name)+'</td><td class="r num" data-l="Stand">'+fmt(r.wert,r.wert<10?2:r.wert<1000?2:0)+(r.einheit==='Pp.'?' %':'')+'</td>'+cell(r.d1,r.einheit==='Pp.')+cell(r.w1,r.einheit==='Pp.')+cell(r.m1,r.einheit==='Pp.')+'<td class="mut num" data-l="Quelle" style="font-size:13px">'+esc(r.stand)+' · '+esc(r.quelle)+'</td></tr>').join('')).join('')+
+    '</tbody></table></div><p class="dnote" style="padding-bottom:10px">Indizes und ETFs: Yahoo-Tagesschluss (Europa-ETFs in €). Zinsen, Dollar, Öl: FRED (teils mit Verzug). Gold und Bitcoin: keine freie Tagesreihe im Desk – bewusst leer statt geschätzt.</p>';
+}
 function makro(){
   const q=Q(),rg=q.regime||{},M=q.macro||{};
+  try{monitorView()}catch(e){$('#m-mon').innerHTML='<p class="mut">Monitor nicht verfügbar: '+esc(e.message)+'</p>'}
   $('#m-amp').innerHTML=rg.ampel?'<span class="dot" style="background:'+colv(rg.ampel)+'"></span>'+esc(rg.ampel.toUpperCase()):'–';
   $('#m-pts').innerHTML=(rg.punkte||[]).map(p=>'<div class="pan rp" style="--c:'+colv(p.farbe)+'"><b>'+esc(p.name)+'</b><div style="font-size:14px">'+esc(p.text)+'</div><div class="mut" style="font-size:12px">Stand '+esc(p.datum)+'</div></div>').join('')||'<p class="mut">Noch keine Makrodaten.</p>';
   const groups={};Object.entries(M).forEach(([id,x])=>{(groups[x.gruppe]=groups[x.gruppe]||[]).push([id,x])});

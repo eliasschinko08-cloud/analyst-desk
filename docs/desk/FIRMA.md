@@ -119,8 +119,8 @@ datiert und vorwärts, nichts was Geld kostet, keine Trades/Konten. Jede Umsetzu
         `FA` (Quartalszahlen + Pressemitteilung), `ERN` (Zahlen-Reaktionen + Ideen), `HDS` (Insider, 13F, Leerverkäufe), `CN` (8-K-Meldungen).
         Befehlszeile: „ULTA GP“ + Enter, „ULTA “ zeigt alle Unterseiten; Reiter auf der Wertpapier-Seite. Geprüft im Browser (Playwright).
         Offen: Vergleich gegen Sektor-ETF, FA als Mehrquartals-Tabelle (XBRL-Historie liegt im Desk nur als letztes Quartal vor).
-  - [ ] Markt-Übersicht auf einen Blick („Monitor“): Indizes, Sektoren-ETFs, Zinsen (FRED), Dollar, Öl/Gold, Bitcoin – Tages-,
-        Wochen-, Monatsveränderung als Farbtabelle (Heatmap), Stand und Quelle je Zeile.
+  - [x] Monitor (10.12., Befehl MON, `tools/desk_monitor.py`): 8 Indizes, 9 Sektor-/Themen-ETFs, 7 Zins-/Kreditreihen, Dollar, USD/EUR,
+        Öl – 1T/1W/1M als Farbtabelle mit Datum und Quelle je Zeile. Gold und Bitcoin ohne freie Tagesreihe → als Lücke ausgewiesen.
   - [ ] Neue Börsengänge im Universum aufnehmen, sobald ≥ 20 Handelstage vorliegen (Lehre 08.12.: ANT/Anthropic seit 19.11.
         notiert, war nicht im Universum); wöchentlich SEC `company_tickers.json` gegen das Universum abgleichen und große
         Neuzugänge (S-1/424B4) auf die Watchlist.

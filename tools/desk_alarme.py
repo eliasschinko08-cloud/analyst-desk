@@ -31,6 +31,8 @@ def watchlist(regeln: Path = REGELN, prices: Path = PRICES, today=None) -> list[
         if pd.notna(r.get("bis")) and pd.Timestamp(r["bis"]) < today.normalize():
             continue
         px = E.load_prices(prices / f"{r['ticker']}.csv")
+        if px is None:                       # Scout-Werte außerhalb des Universums (11.12.2026)
+            px = E.load_prices(ROOT / "data" / "desk" / "scout" / "kurse" / f"{r['ticker']}.csv")
         if px is None or len(px) < 50:
             continue
         c = float(px["close"].iloc[-1])

@@ -116,3 +116,5 @@ Gratis-Kontingent: höchstens ~20 Abfragen je Sitzung, nacheinander; Kurse nur f
 - **Alarme (seit 10.12.2026):** Wer eine Watchlist-Zeile mit Kursbedingung anlegt, übersetzt sie zusätzlich in `desk/watchlist_alarme.csv`
   (`schluss_ueber`/`schluss_unter` mit Wert, `ueber_sma50`/`unter_sma50`, Ablauf `bis`). Der Tageslauf druckt die erfüllten Alarme; sie erscheinen in der
   App unter „Neu seit gestern“ und gehören in die Push-Nachricht. Ein Alarm ist nur ein Hinweis – die Watchlist-Zeile bleibt maßgeblich.
+- **Scout-Akten (seit 11.12.2026):** Akten für Scout-Kandidaten außerhalb des Universums liegen in `desk/coverage/scout/<TICKER>.md`. Bei Aufnahme
+  ins Universum (eigene Zeile in `desk/universe.csv`, Commit vor jeder Idee) wird die Akte nach `desk/coverage/` verschoben.

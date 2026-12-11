@@ -1,6 +1,6 @@
 # RELY – Remitly Global (Finanzen · Zahlungsdienste/Auslandsüberweisungen) · zuletzt aktualisiert: 2026-12-11
 
-**Status:** Scout-Kandidat (Platz 1 der Scout-Liste 10.12.), **nicht im Universum** – eine Idee setzt erst eine Universumszeile mit Commit voraus
+**Status:** (Ablage `desk/coverage/scout/` bis zur Aufnahme ins Universum) – Scout-Kandidat (Platz 1 der Scout-Liste 10.12.), **nicht im Universum** – eine Idee setzt erst eine Universumszeile mit Commit voraus
 (FIRMA §6, PLAN_SITZUNGEN). Akte angelegt im Aufbau 11.12. aus Primärquellen (SEC).
 
 ## These (falsifizierbar)

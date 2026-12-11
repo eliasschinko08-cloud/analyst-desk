@@ -1,4 +1,4 @@
-# ORCL – Oracle (Technologie · Software/Cloud-Infrastruktur) · zuletzt aktualisiert: 2026-12-05
+# ORCL – Oracle (Technologie · Software/Cloud-Infrastruktur) · zuletzt aktualisiert: 2026-12-11
 
 ## These (Arbeitsthese, keine Idee)
 KI-Rechenzentrums-Ausbau (OCI +121 %, RPO 664 Mrd. $) gegen negativen FCF und steigende Verschuldung. Der Markt preist seit
@@ -20,7 +20,7 @@ Börsenwert ≈ 303 Mrd. $ bei 97,52 $ (04.12.2026, [Fool](https://fool.com/inve
 (rechnerisch 97,52 / 8,10 ≈ 12× auf die Unternehmens-EPS-Prognose GJ27 – eigene Rechnung, kein Konsens).
 
 ## Katalysatoren & Termine
-- **Q2 GJ27: nicht bestätigt** – 10.12. ([financecalendar, Schätzung](https://www.financecalendar.com/event/orcl-earnings-december-2026/)) bzw. 14.12. (Fool). Vor Ideen IR-Seite prüfen.
+- **Q2 GJ27: Mo 14.12.2026 nach Börsenschluss, Call 16:00 ET – bestätigt** ([Oracle IR 07.12.2026](https://investor.oracle.com/investor-news/news-details/2026/Oracle-Sets-the-Date-for-its-Second-Quarter-Fiscal-Year-2027-Earnings-Announcement/default.aspx)).
 - 21.11.: Oracle meldet gesicherte Finanzierung des OpenAI-Projekts, Abilene fast fertig (+12,5 % am 23.11., Fool).
 
 ## Flows
@@ -35,3 +35,13 @@ OpenAI (FT-Bericht über niedrigeren OpenAI-Umsatz, via [TrendSpider 09.10.](htt
 
 ## Desk-Historie
 keine
+
+## Vorschau 11.12.2026 (Aufbau, vor den Zahlen am Mo 14.12. nach US-Schluss)
+- Kurs 10.12.: 96,76 $, unter 50T (122,2 $) und 200T (150,0 $), −61 % vom 52-W-Hoch 250,2 $, ATR 7,2 % je Tag (Yahoo, eigene Rechnung) → Reaktionen von
+  ±10–15 % sind möglich.
+- Messlatte = eigene Prognose vom 10.09.: Umsatz +30–34 %, Cloud +65–71 %, EPS non-GAAP 1,85–1,93 $; GJ27 ≥ 90 Mrd. $ / 8,10 $ (Akte oben). Ein
+  Barchart-Konsens von 1,56 $ ([S], laut [ValueAdd](https://valueaddvc.com/blog/oracle-earnings-december-14-2026-q2-fy27-preview-rpo-openai)) widerspricht der eigenen Prognose → **nicht verwendet**, an der Quelle prüfen.
+- Prüfpunkte für die Abendanalyse 14.12.: (1) RPO (zuletzt 664 Mrd. $) und Anteil weniger Großkunden; (2) Capex und FCF (Q1 −5,4 Mrd. $), Finanzierung;
+  (3) Cloud-Wachstum in der Spanne; (4) GJ27-Ziele bestätigt? Laut ValueAdd nennt Oracle OpenAI in 10-K/10-Q nicht namentlich ([S]).
+- Umfeld: KI-Ausverkauf seit 04.12., Fed +25 bp mit weiteren Erhöhungen, SPY −2,9 % am 10.12. Laut Research-Bibliothek nur Richtungsfilter – eine Idee
+  bräuchte Überraschung + Prognose gleichgerichtet, Reaktion ≥ 1 ATR **und** ein zweites Muster.

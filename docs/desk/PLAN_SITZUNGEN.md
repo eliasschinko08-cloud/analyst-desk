@@ -39,7 +39,7 @@ Zusätzlich zu den bisherigen Teilen:
 | Datum | Was | Wer |
 |---|---|---|
 | Do 10.12. abends | COST Q1 (sekundär) | Abendanalyse 10.12. |
-| ≈ Mo 14.12. | ORCL Q2 (unbestätigt – Aufbau 11.12. bestätigen) | Aufbau / Abend |
+| Mo 14.12. abends | ORCL Q2 (bestätigt 11.12., Oracle IR; Call 16:00 ET) | Abendanalyse 14.12. |
 | Do 17.12. abends | MU Q1, NKE Q2 (bestätigt) | Abendanalyse 17.12. |
 | Mo 21.12. | Befesa in den MDAX (kein Universumswert) | – |
 | ≈ 18.12. | ANT (Börsengang 19.11.) erreicht 20 Kurstage → Aufnahme prüfen | Aufbau |

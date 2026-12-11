@@ -84,6 +84,7 @@ a.stand:hover{color:var(--ink)}
 .tape span{flex:none;padding:7px 14px;border-right:1px solid #22304a;display:flex;gap:8px;align-items:baseline}
 .tape b{font-weight:600;color:#fff;font-family:"Inter Tight",sans-serif;font-size:12.5px}
 .nw{padding:8px 0;border-top:1px solid var(--line)}.nwh{display:flex;gap:8px;align-items:center;margin-bottom:4px}.nwi{display:grid;grid-template-columns:52px 1fr;gap:8px;font-size:13px;padding:2px 0;line-height:1.35}.nwi b{font:600 12px var(--mono)}.nwi a{color:var(--ink);text-decoration:none;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.nwi a:hover{color:var(--acc)}
+.nleiste{background:#0b1322;font-family:"Inter Tight",sans-serif;font-size:12.5px}.nleiste a{color:#c7d0dc;text-decoration:none}.nleiste a:hover{color:#fff;text-decoration:underline}.nleiste em{font-style:normal;color:#e0930f;font:11px var(--mono)}
 .tape i{font-style:normal;color:#8d9ab0}.tape i.up{color:#4ade80}.tape i.dn{color:#f87171}
 a.tk{text-decoration:none;border-bottom:1px dotted var(--mut)}
 a.tk:hover{border-bottom-color:var(--ink)}
@@ -92,7 +93,7 @@ a.tk:hover{border-bottom-color:var(--ink)}
   <div class="bar"><a class="brand" href="#heute" style="text-decoration:none"><i id="dot"></i>Analyst-Desk</a><span class="ver" title="Version der App-Oberfläche">App 10.12.</span><button type="button" class="thm" id="thm" title="Hell/Dunkel umschalten (Taste T)">◐ Dunkel</button>
     <div class="srch"><input id="q" type="search" placeholder="Wert oder Befehl … ( / , ? = Hilfe)" aria-label="Wertpapier suchen (Ticker oder Name)" autocomplete="off"><div id="qres" class="qres pan" role="listbox" hidden></div></div>
     <a class="stand" id="stand" href="#daten" title="Datenstand je Quelle – Details unter Daten">Lade Daten …</a><button class="btn ghost" id="inst" hidden>Als App installieren</button></div>
-</div><div class="tape" id="tape" aria-label="Marktzeile"></div></header>
+</div><div class="tape" id="tape" aria-label="Marktzeile"></div><div class="tape nleiste" id="nleiste" aria-label="Nachrichten-Leiste"></div></header>
 
 <style>
 main{padding-block:0 64px}
@@ -486,7 +487,7 @@ details.why ul{margin:0;padding-inline-start:18px;font-size:14px}
 <section class="view" id="v-meldungen">
   <div class="sech"><h2 style="font-size:34px">Meldungen</h2><span class="mut" id="f-n"></span></div>
   <div class="pan" style="padding:14px 14px 6px">
-    <div class="fbar"><label>Art<select id="f-a"></select></label><label>Wert<input id="f-t" placeholder="Ticker"></label><label>Anzeige<select id="f-new"><option value="">alle (30 Tage)</option><option value="1">nur neu (24 Std.)</option></select></label></div>
+    <div class="fbar"><label>Art<select id="f-a"></select></label><label>Wert<input id="f-t" placeholder="Ticker"></label><label>Sektor<select id="f-s"></select></label><label>Anzeige<select id="f-new"><option value="">alle (30 Tage)</option><option value="1">nur neu (24 Std.)</option></select></label></div>
     <div class="scroll"><table class="t stack" id="f-tab"></table></div>
     <p class="dnote" style="padding-bottom:12px"><b>Veröffentlicht</b> = Zeitpunkt laut Quelle (SEC-Annahmezeit, Einreichungsdatum, FRED-Beobachtungsdatum). <b>Vom Desk gesehen</b> = erster Abruf durch den Desk (nur anhängend protokolliert in data/desk/feed_gesehen.csv) – Grundlage gegen Look-ahead: eine Idee darf nur auf Meldungen stehen, die vor ihrer Veröffentlichung gesehen wurden. „bestand“ = war beim Start des Protokolls (07.12.2026) schon da, genauer Abrufzeitpunkt nicht protokolliert.</p>
   </div>
@@ -775,9 +776,14 @@ function tape(){
   const rg=((q.regime||{}).punkte||[]).filter(p=>['VIX','10J-Rendite','Zinskurve'].includes(p.name));
   $('#tape').innerHTML=IX.map(x=>'<span><b>'+esc(x.name)+'</b>'+esc(n(x.schluss))+f(x.t1)+'</span>').join('')+rg.map(p=>'<span><b>'+esc(p.name)+'</b>'+esc(n(p.wert))+(p.name==='VIX'?'':' %')+'</span>').join('')+'<span><b>Bitcoin-Bedingungen</b>'+esc(D.btc||'–')+'</span>';
 }
+/* Nachrichten-Leiste (Terminal Punkt 5, 11.12.2026): neueste Meldungen aller Quellen ohne Makro-Reihen, mit Zeit und Wert */
+function nleiste(){
+  const F=(Q().feed||[]).filter(x=>x.art!=='Makrodaten'&&x.art!=='Insider-Verkauf').slice(0,14);
+  $('#nleiste').innerHTML=F.length?'<span><b>Meldungen</b><a href="#meldungen">alle →</a></span>'+F.map(x=>'<span>'+(x.neu?'<em>NEU</em>':'')+'<i>'+esc(String(x.veroeffentlicht).slice(5,16).replace('T',' '))+'</i>'+(x.ticker?'<a href="#wert/'+encodeURIComponent(x.ticker)+'"><b>'+esc(x.ticker)+'</b></a>':'<b>'+esc(String(x.art).replace(/ \(.*\)/,''))+'</b>')+'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(String(x.text||x.art).slice(0,80))+'</a></span>').join(''):'';
+}
 function render(){
   $('#stand').textContent='Stand '+D.stand;
-  signal();try{tape()}catch(e){console.error('tape',e)}try{mkt()}catch(e){console.error('mkt',e)}figs('#figs',false);ladders();wlShort();ideas();
+  signal();try{tape()}catch(e){console.error('tape',e)}try{nleiste()}catch(e){console.error('nleiste',e)}try{mkt()}catch(e){console.error('mkt',e)}figs('#figs',false);ladders();wlShort();ideas();
   $('#wl').innerHTML=md(D.watchlist);$('#kal').innerHTML=md(D.kalender);
   reader('#jl','#jr',D.journals,'name',j=>j.name.replace('_',' · '));
   reader('#rl','#rr',D.research,'name',r=>r.name==='README'?'Überblick & Checkliste':r.name);
@@ -1281,10 +1287,10 @@ function instr(){
 /* Meldungen mit Herkunft */
 function meld(){
   const q=Q(),F=q.feed||[],V=q.verzoegerung||{};
-  const a=$('#f-a');if(!a.options.length){a.innerHTML='<option value="">alle</option>'+[...new Set(F.map(x=>x.art))].sort().map(x=>'<option>'+esc(x)+'</option>').join('');a.onchange=draw;$('#f-t').oninput=draw;$('#f-new').onchange=draw}
+  const a=$('#f-a');if(!a.options.length){a.innerHTML='<option value="">alle</option>'+[...new Set(F.map(x=>x.art))].sort().map(x=>'<option>'+esc(x)+'</option>').join('');a.onchange=draw;$('#f-s').innerHTML='<option value="">alle</option>'+[...new Set(F.map(x=>x.sektor).filter(Boolean))].sort().map(x=>'<option>'+esc(x)+'</option>').join('');$('#f-s').onchange=draw;$('#f-t').oninput=draw;$('#f-new').onchange=draw}
   function draw(){
-    const av=a.value,tv=$('#f-t').value.trim().toUpperCase(),nv=$('#f-new').value;
-    const R=F.filter(x=>(!av||x.art===av)&&(!tv||String(x.ticker||'').includes(tv))&&(!nv||x.neu));
+    const av=a.value,tv=$('#f-t').value.trim().toUpperCase(),nv=$('#f-new').value,sv=$('#f-s').value;
+    const R=F.filter(x=>(!av||x.art===av)&&(!tv||String(x.ticker||'').includes(tv))&&(!nv||x.neu)&&(!sv||x.sektor===sv));
     $('#f-n').textContent=F.filter(x=>x.neu).length+' neu in 24 Std. · '+F.length+' in 30 Tagen · Stand '+D.stand;
     $('#f-tab').innerHTML='<thead><tr><th>Veröffentlicht</th><th>Vom Desk gesehen</th><th>Art</th><th>Wert</th><th>Inhalt</th><th>Quelle</th></tr></thead><tbody>'+(R.map(x=>'<tr><td class="num">'+(x.neu?'<span class="newb">NEU</span>':'')+esc(String(x.veroeffentlicht).replace('T',' ').replace('Z',' UTC'))+'</td><td class="num mut" data-l="Gesehen">'+esc(String(x.erstmals_gesehen).replace('T',' ').replace('Z',' UTC'))+'</td><td data-l="Art">'+esc(x.art)+'</td><td data-l="Wert">'+(x.ticker?'<b>'+esc(x.ticker)+'</b>':'–')+'</td><td data-l="Inhalt" style="font-size:14px">'+esc(x.text)+'</td><td data-l="Quelle"><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.quelle)+'</a></td></tr>').join('')||'<tr><td class="mut" colspan="6">Keine Meldungen für diese Auswahl.</td></tr>')+'</tbody>';
     linkify($('#f-tab'));

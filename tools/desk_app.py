@@ -49,7 +49,8 @@ def _csv(p: Path) -> list[dict]:
 
 
 def ampel(text: str) -> str:
-    m = re.search(r"Markt-Ampel:?\s*\**\s*([A-ZÄÖÜa-zäöü\-– ]+?)\**\s*(?:\n|$|\()", text)
+    ms = list(re.finditer(r"Markt-Ampel:?\s*\**\s*([A-ZÄÖÜa-zäöü\-– ]+?)\**\s*(?:\n|$|\()", text))
+    m = ms[-1] if ms else None        # letzte Ampel des Tages (Abendanalyse kann sie ändern, 11.12.2026)
     return m.group(1).strip(" *") if m else ""
 
 

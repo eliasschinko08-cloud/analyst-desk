@@ -149,8 +149,10 @@ datiert und vorwärts, nichts was Geld kostet, keine Trades/Konten. Jede Umsetzu
         (Folgeemissionen übergangen); Ticker/Börse aus SEC `company_tickers_exchange.json`; `data/desk/boersengaenge.csv` (nur anhängen).
         Handelstage ab Prospekt aus Yahoo (`data/desk/ipo_kurse/`); ab 20 Tagen „Aufnahme ins Universum prüfen“ in „Neu seit gestern“.
         Aufnahme selbst bleibt Handarbeit der Sitzung (FIRMA §6). Start: ARXS (09.12.), ANT (19.11., 14 Tage – frühestens ≈ 18.12.).
-  - [ ] Nachrichten-Leiste: neueste Meldungen aller Quellen als laufende Liste mit Zeitstempel und Ticker-Link (SEC 8-K/Form 4,
-        Fed/EZB, GDELT-Schlagzeilen); Filter je Wert/Sektor.
+  - [x] Nachrichten-Leiste (11.12.): zweite Zeile unter der Kurszeile mit den 14 neuesten Meldungen (Zeit, Wert-Link, Quelle-Link, NEU);
+        Feed `desk_feed` um SEC 6-K, Fed/EZB, GDELT-Konfliktschlagzeilen, Börsengänge und Umsatz/Prognose aus der Pressemitteilung erweitert,
+        Sektor je Wert; Ansicht Meldungen mit Sektor-Filter. „Vom Desk gesehen“ übernimmt frühere Zeitpunkte aus den Protokollen der Quellen.
+        Nebenbei: App liest die **letzte** Ampel-Zeile des Tages (Abendanalyse 10.12. → ROT). Tests.
   - [x] Screener `FILTER` (10.12., Entwickler-Sitzung): 131 Werte, Filter Sektor/Region/200T/Sperre/Insider/RS/Umsatz, Vorlagen
         (Momentum, Nahe Hoch, Überverkauft, Wachstum, Insider-Käufe, Frei & stark), sortierbar; kein KGV (nur letztes Quartal im Desk).
         Ursprünglicher Plan: Screener mit Befehl `EQS`-ähnlich, aber eigener Name `FILTER`: Universum nach Kennzahlen filtern (Radar-Score, RS, Abstand

@@ -6,6 +6,7 @@ Gegen Look-ahead: Für jede Meldung wird festgehalten, wann der Desk sie zum ers
 
 Quellen: SEC EDGAR 8-K (Item 2.02 Ergebnisse) mit Annahmezeit der SEC, SEC Form 4 (Insider-Käufe/-Verkäufe) mit
 Einreichungsdatum, FRED (Beobachtungsdatum; der Veröffentlichungstermin der Reihe wird nicht gespeichert).
+Seit 11.12.2026 zusätzlich: SEC 6-K (Europa), Fed/EZB-Mitteilungen, GDELT-Konfliktschlagzeilen, Börsengänge (424B4); je Wert der Sektor.
 """
 from __future__ import annotations
 
@@ -24,7 +25,16 @@ VERZOEGERUNG = {
     "SEC Form 4": "Einreichung bis 2 Werktage nach dem Geschäft (SEC-Regel); Abruf im Tageslauf",
     "FRED": "je Reihe 1 Tag bis 1 Monat hinter dem Beobachtungsdatum (Veröffentlichungsrhythmus der Quelle)",
     "Indizes (Yahoo Finance)": "Tagesschluss, nur Indikator",
+    "Fed / EZB": "RSS der Notenbank; Abruf im Tageslauf",
+    "GDELT": "Schlagzeilen der letzten 24 Std.; aus der Cloud oft gedrosselt (dann alter Stand)",
+    "SEC 424B4": "aktuelle Prospekte der SEC (wenige Tage); Abruf im Tageslauf",
 }
+
+
+def _min(ts) -> str | None:
+    """Erster Abruf laut eigenem Protokoll der Quelle (z. B. notenbank_gesehen.csv) im Feed-Format JJJJ-MM-TTTHH:MMZ."""
+    t = pd.to_datetime(ts, utc=True, errors="coerce")
+    return None if pd.isna(t) else t.strftime("%Y-%m-%dT%H:%MZ")
 
 
 def _items(days: int = 30, today: pd.Timestamp | None = None) -> list[dict]:
@@ -35,9 +45,21 @@ def _items(days: int = 30, today: pd.Timestamp | None = None) -> list[dict]:
     if p.exists():
         x = pd.read_csv(p)
         x["t"] = pd.to_datetime(x["accepted_utc"], utc=True, errors="coerce")
+        pm = {}
+        if (DATA / "pressemitteilungen.csv").exists():
+            pm = {r["url"]: r for r in pd.read_csv(DATA / "pressemitteilungen.csv").to_dict("records")}
         for r in x[x["t"] >= lo].to_dict("records"):
-            out.append({"key": f"8K|{r['url']}", "art": "Ergebnismeldung (8-K 2.02)", "ticker": r["ticker"],
-                        "veroeffentlicht": r["accepted_utc"], "quelle": "SEC 8-K", "url": r["url"], "text": f"Items {r['items']}"})
+            six = str(r.get("form")) == "6-K"
+            q = pm.get(r["url"]) or {}
+            extra = []
+            if pd.notna(q.get("umsatz_yoy", float("nan"))):
+                extra.append(f"Umsatz {q['umsatz_yoy']:+.1f} % J/J")
+            if q.get("prognose") and q.get("prognose") not in ("keines", "keine Anlage"):
+                extra.append(f"Prognose {q['prognose']}")
+            out.append({"key": f"8K|{r['url']}", "art": "Ergebnismeldung (6-K)" if six else "Ergebnismeldung (8-K 2.02)",
+                        "ticker": r["ticker"], "veroeffentlicht": r["accepted_utc"], "quelle": "SEC 6-K" if six else "SEC 8-K",
+                        "url": q.get("ex99_url") if isinstance(q.get("ex99_url"), str) else r["url"],
+                        "text": " · ".join(extra) or f"Items {r['items']}"})
     p = DATA / "insider" / "form4.csv"
     if p.exists():
         x = pd.read_csv(p)
@@ -52,6 +74,34 @@ def _items(days: int = 30, today: pd.Timestamp | None = None) -> list[dict]:
                         "veroeffentlicht": r["filed"], "quelle": "SEC Form 4", "url": r["url"],
                         "text": f"{r['insider']} ({r['role']}) {r['value']:,.0f} $".replace(",", ".")
                         + (" · Plan 10b5-1" if r["plan"] else "")})
+    # Seit 11.12.2026 (Terminal Punkt 5, Nachrichten-Leiste): Notenbanken, GDELT-Schlagzeilen, Börsengänge
+    p = DATA / "notenbank_gesehen.csv"
+    if p.exists():
+        x = pd.read_csv(p)
+        x["t"] = pd.to_datetime(x["veroeffentlicht_utc"], utc=True, errors="coerce")
+        for r in x[x["t"] >= lo].to_dict("records"):
+            out.append({"key": f"CB|{r['id']}", "art": f"Notenbank ({r['quelle']})", "ticker": None,
+                        "veroeffentlicht": r["veroeffentlicht_utc"], "quelle": r["quelle"], "url": r["url"], "text": r["titel"],
+                        "gesehen_vorher": _min(r.get("erstmals_gesehen"))})
+    p = DATA / "geo" / "gdelt_schlagzeilen.json"
+    if p.exists():
+        import json
+        for r in json.loads(p.read_text(encoding="utf-8")):
+            t = pd.to_datetime(r.get("zeit_utc"), format="%Y%m%dT%H%M%SZ", utc=True, errors="coerce")
+            if pd.isna(t) or t < lo:
+                continue
+            out.append({"key": f"GD|{r['url']}", "art": "Schlagzeile (GDELT, Konflikt)", "ticker": None,
+                        "veroeffentlicht": t.strftime("%Y-%m-%dT%H:%M:%SZ"), "quelle": f"GDELT · {r.get('quelle', '')}",
+                        "url": r["url"], "text": r["titel"]})
+    p = DATA / "boersengaenge.csv"
+    if p.exists():
+        x = pd.read_csv(p)
+        x["t"] = pd.to_datetime(x["prospekt_utc"], utc=True, errors="coerce")
+        for r in x[x["t"] >= lo].to_dict("records"):
+            out.append({"key": f"IPO|{r['cik']}", "art": "Börsengang (424B4)", "ticker": r["ticker"] if pd.notna(r["ticker"]) else None,
+                        "veroeffentlicht": r["prospekt_utc"], "quelle": "SEC 424B4", "url": r["prospekt_url"],
+                        "text": f"{r['name']} – {r['boerse'] if pd.notna(r['boerse']) else 'Börse offen'}, Erstregistrierung {r['erstregistrierung']}",
+                        "gesehen_vorher": _min(r.get("erkannt_utc"))})
     md = DATA / "macro"
     if md.exists():
         for f in sorted(md.glob("*.csv")):
@@ -78,11 +128,17 @@ def feed(days: int = 30, seen: Path = SEEN, now: pd.Timestamp | None = None, rec
     for it in items:
         k = it["key"]
         if k not in known:
-            known[k] = "bestand" if first_run else stamp
+            # Wurde die Meldung schon vorher von einem anderen Desk-Protokoll gesehen, gilt dieser Zeitpunkt (11.12.2026)
+            known[k] = "bestand" if first_run else (it.pop("gesehen_vorher", None) or stamp)
             new_rows.append({"key": k, "erstmals_gesehen": known[k]})
+        it.pop("gesehen_vorher", None)
         it["erstmals_gesehen"] = known[k]
         it["neu"] = known[k] != "bestand" and now - pd.Timestamp(known[k]) < pd.Timedelta(hours=24)
     if record and new_rows:
         pd.DataFrame(new_rows).to_csv(seen, mode="a", header=not seen.exists(), index=False)
+    uni = ROOT / "desk" / "universe.csv"
+    sek = pd.read_csv(uni).set_index("ticker")["sector"].to_dict() if uni.exists() else {}
+    for it in items:
+        it["sektor"] = sek.get(it.get("ticker")) if it.get("ticker") else None
     items.sort(key=lambda r: str(r["veroeffentlicht"]), reverse=True)
     return items

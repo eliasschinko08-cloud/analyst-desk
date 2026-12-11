@@ -1,6 +1,6 @@
 # Analyst-Desk – Auswertung
 
-Stand: 10.12.2026 23:09
+Stand: 11.12.2026 11:01
 
 - ideen: 2
 - abgeschlossen: 1
@@ -60,48 +60,56 @@ Nach conviction:
 ## Schattenbuch (verworfene Kandidaten – zeigt, ob die Auswahl Wert hat)
 
 - ideen: 7
-- abgeschlossen: 0
-- offen: 7
+- abgeschlossen: 1
+- offen: 6
 - ohne_kurse: 0
+- treffer: 0.0000
+- pf: 0.0000
+- avg_net: -0.0718
+- avg_excess: -0.0451
+- t_excess: nan
+- placebo_avg: 0.0292
+- placebo_rang: 0.0000
 
-| id           | ticker   | markt   | category   |   conviction | status   | entry      | exit   | reason   |   net |   spy |   excess |   cost |
-|:-------------|:---------|:--------|:-----------|-------------:|:---------|:-----------|:-------|:---------|------:|------:|---------:|-------:|
-| X-20261207-1 | LLY      | US      | other      |            1 | open     | 2026-12-08 |        |          |   nan |   nan |      nan |  0.004 |
-| X-20261207-2 | HOOD     | US      | flow       |            1 | open     | 2026-12-08 |        |          |   nan |   nan |      nan |  0.004 |
-| X-20261207-3 | ABBV     | US      | other      |            1 | open     | 2026-12-08 |        |          |   nan |   nan |      nan |  0.004 |
-| X-20261208-1 | TGT      | US      | other      |            1 | open     | 2026-12-08 |        |          |   nan |   nan |      nan |  0.004 |
-| X-20261209-1 | AVGO     | US      | earnings   |            1 | open     | 2026-12-10 |        |          |   nan |   nan |      nan |  0.004 |
-| X-20261210-1 | DIS      | US      | other      |            1 | open     |            |        |          |   nan |   nan |      nan |  0.004 |
-| X-20261210-2 | COST     | US      | earnings   |            1 | open     |            |        |          |   nan |   nan |      nan |  0.004 |
+| id           | ticker   | markt   | category   |   conviction | status   | entry      | exit       | reason   |         net |         spy |      excess |   cost |
+|:-------------|:---------|:--------|:-----------|-------------:|:---------|:-----------|:-----------|:---------|------------:|------------:|------------:|-------:|
+| X-20261207-1 | LLY      | US      | other      |            1 | open     | 2026-12-08 |            |          | nan         | nan         | nan         |  0.004 |
+| X-20261207-2 | HOOD     | US      | flow       |            1 | open     | 2026-12-08 |            |          | nan         | nan         | nan         |  0.004 |
+| X-20261207-3 | ABBV     | US      | other      |            1 | open     | 2026-12-08 |            |          | nan         | nan         | nan         |  0.004 |
+| X-20261208-1 | TGT      | US      | other      |            1 | closed   | 2026-12-08 | 2026-12-10 | stop_gap |  -0.0717823 |  -0.0266882 |  -0.0450941 |  0.004 |
+| X-20261209-1 | AVGO     | US      | earnings   |            1 | open     | 2026-12-10 |            |          | nan         | nan         | nan         |  0.004 |
+| X-20261210-1 | DIS      | US      | other      |            1 | open     | 2026-12-10 |            |          | nan         | nan         | nan         |  0.004 |
+| X-20261210-2 | COST     | US      | earnings   |            1 | open     |            |            |          | nan         | nan         | nan         |  0.004 |
 
+Ideen minus Schatten (Ø netto): +0.0078
 
 ## Radar-Protokoll (Quant-Vorauswahl ohne Analysten – zählt nicht für die Annahme-Regel)
 
 - ideen: 12
-- abgeschlossen: 1
-- offen: 11
+- abgeschlossen: 2
+- offen: 10
 - ohne_kurse: 0
 - treffer: 0.0000
 - pf: 0.0000
-- avg_net: -0.0650
-- avg_excess: -0.0355
+- avg_net: -0.0684
+- avg_excess: -0.0403
 - t_excess: nan
-- placebo_avg: -0.0071
+- placebo_avg: 0.0018
 - placebo_rang: 0.0000
 
-| id           | ticker   | markt   | category   |   conviction | status   | entry      | exit       | reason   |     net |         spy |      excess |   cost |
-|:-------------|:---------|:--------|:-----------|-------------:|:---------|:-----------|:-----------|:---------|--------:|------------:|------------:|-------:|
-| R-20261206-1 | S        | US      | other      |            1 | open     | 2026-12-07 |            |          | nan     | nan         | nan         |  0.004 |
-| R-20261206-2 | ULTA     | US      | other      |            1 | closed   | 2026-12-07 | 2026-12-10 | stop     |  -0.065 |  -0.0294678 |  -0.0355322 |  0.004 |
-| R-20261208-1 | LLY      | US      | other      |            1 | open     | 2026-12-08 |            |          | nan     | nan         | nan         |  0.004 |
-| R-20261208-2 | ABBV     | US      | other      |            1 | open     | 2026-12-08 |            |          | nan     | nan         | nan         |  0.004 |
-| R-20261208-3 | TGT      | US      | other      |            1 | open     | 2026-12-08 |            |          | nan     | nan         | nan         |  0.004 |
-| R-20261208-4 | DIS      | US      | other      |            1 | open     | 2026-12-08 |            |          | nan     | nan         | nan         |  0.004 |
-| R-20261208-5 | SPOT     | US      | other      |            1 | open     | 2026-12-08 |            |          | nan     | nan         | nan         |  0.004 |
-| R-20261210-1 | CMG      | US      | other      |            1 | open     | 2026-12-10 |            |          | nan     | nan         | nan         |  0.004 |
-| R-20261210-2 | WMT      | US      | other      |            1 | open     |            |            |          | nan     | nan         | nan         |  0.004 |
-| R-20261210-3 | SBUX     | US      | other      |            1 | open     |            |            |          | nan     | nan         | nan         |  0.004 |
-| R-20261210-4 | VRTX     | US      | other      |            1 | open     |            |            |          | nan     | nan         | nan         |  0.004 |
-| R-20261210-5 | HD       | US      | other      |            1 | open     |            |            |          | nan     | nan         | nan         |  0.004 |
+| id           | ticker   | markt   | category   |   conviction | status   | entry      | exit       | reason   |         net |         spy |      excess |   cost |
+|:-------------|:---------|:--------|:-----------|-------------:|:---------|:-----------|:-----------|:---------|------------:|------------:|------------:|-------:|
+| R-20261206-1 | S        | US      | other      |            1 | open     | 2026-12-07 |            |          | nan         | nan         | nan         |  0.004 |
+| R-20261206-2 | ULTA     | US      | other      |            1 | closed   | 2026-12-07 | 2026-12-10 | stop     |  -0.065     |  -0.0294678 |  -0.0355322 |  0.004 |
+| R-20261208-1 | LLY      | US      | other      |            1 | open     | 2026-12-08 |            |          | nan         | nan         | nan         |  0.004 |
+| R-20261208-2 | ABBV     | US      | other      |            1 | open     | 2026-12-08 |            |          | nan         | nan         | nan         |  0.004 |
+| R-20261208-3 | TGT      | US      | other      |            1 | closed   | 2026-12-08 | 2026-12-10 | stop_gap |  -0.0717823 |  -0.0266882 |  -0.0450941 |  0.004 |
+| R-20261208-4 | DIS      | US      | other      |            1 | open     | 2026-12-08 |            |          | nan         | nan         | nan         |  0.004 |
+| R-20261208-5 | SPOT     | US      | other      |            1 | open     | 2026-12-08 |            |          | nan         | nan         | nan         |  0.004 |
+| R-20261210-1 | CMG      | US      | other      |            1 | open     | 2026-12-10 |            |          | nan         | nan         | nan         |  0.004 |
+| R-20261210-2 | WMT      | US      | other      |            1 | open     | 2026-12-10 |            |          | nan         | nan         | nan         |  0.004 |
+| R-20261210-3 | SBUX     | US      | other      |            1 | open     | 2026-12-10 |            |          | nan         | nan         | nan         |  0.004 |
+| R-20261210-4 | VRTX     | US      | other      |            1 | open     | 2026-12-10 |            |          | nan         | nan         | nan         |  0.004 |
+| R-20261210-5 | HD       | US      | other      |            1 | open     | 2026-12-10 |            |          | nan         | nan         | nan         |  0.004 |
 
-Ideen minus Radar (Ø netto): +0.0010
+Ideen minus Radar (Ø netto): +0.0044

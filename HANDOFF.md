@@ -1,4 +1,9 @@
 # HANDOFF
+> **11.12.2026 ≈ 12:00 Berlin – Aufbau (Läufer):** Terminal Punkt 5 **Nachrichten-Leiste** (zweite Zeile unter der Kurszeile, Feed + 6-K, Fed/EZB, GDELT,
+> Börsengänge, Sektor-Filter; „gesehen“ übernimmt frühere Protokollzeiten); App liest die **letzte** Ampel des Tages (jetzt ROT). Kalender: **ORCL Mo 14.12.**
+> nach Schluss bestätigt (Akte mit Vorschau), SAN.PA 28.01.2027 und OR.PA 11.02.2027 bestätigt. Scout-Akten **RELY**, **GKOS** (`desk/coverage/scout/`,
+> Validator verlangt Universum für `desk/coverage/`), beide auf der Watchlist mit Alarm. 120 Tests grün, Datenqualität 0 Fehler.
+> **Nächster Schritt (Aufbau 12.12.):** B8 13D-Ereignisse – PREREG-Nachtrag zuerst committen, dann Lauf (PLAN_SITZUNGEN Aufbau-Reihenfolge Punkt 2).
 > **10.12.2026 ≈ 23:00 Berlin – B7 nicht bestanden:** Insider-Cluster marktweit 2016–2026, OOS Ø −0,14 % netto je Trade (273 Trades), unter
 > Placebo und SPY (`docs/desk/backtest_b7.md`). Scout-Gewichte datiert gesenkt (Cluster 1,5–2,5, 13D 1,5). Transparenz: Ein Neulauf der
 > Kandidaten nach der Gewichtsänderung hatte 7 weitere Protokollzeilen für den 10.12. angehängt (über der Grenze 10/Tag); sie waren noch

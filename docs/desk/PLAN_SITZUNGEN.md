@@ -49,13 +49,13 @@ Zusätzlich zu den bisherigen Teilen:
 | Anfang Jan. | Arbeitsmarktbericht Dezember – Termin auf bls.gov prüfen (vor 04.01.) | Aufbau |
 
 ## Aufbau-Reihenfolge (ab 11.12., je Lauf so weit es geht; Haken in FIRMA §5)
-1. **Terminal Punkt 5: Nachrichten-Leiste** (bereits geplant, HANDOFF 10.12.).
+1. ~~Terminal Punkt 5: Nachrichten-Leiste~~ erledigt 11.12. (FIRMA §5).
 2. ~~B7 auswerten~~ erledigt 10.12. spät: **nicht bestanden**, Scout-Gewichte datiert gesenkt (FIRMA §5 Scout Punkt 7). Nächster Test:
    B8 13D-Ereignisse (vorher PREREG-Nachtrag committen), dann B9 Rückkauf/Verwässerung mit Meldedatum aus dem Index.
-3. **Scout-Kandidaten → Coverage:** 3–5 Akten je Lauf für die stärksten Scout-Werte (Primärquellen).
+3. **Scout-Kandidaten → Coverage:** 3–5 Akten je Lauf für die stärksten Scout-Werte (Primärquellen). 11.12.: RELY, GKOS (`desk/coverage/scout/`); nächste CHYM, SEI, FIVN.
 4. **Wirtschaftskalender mit Erwartung/Ist** (Terminal-Punkt, offen).
 5. Coverage-Akten für Universumswerte ohne Akte (bisher 14 Akten bei 150 Werten).
-6. DAX/EU-Zahlentermine (IR-Seiten) – ohne Termin bleiben Nicht-US-Werte im Radar gesperrt.
+6. DAX/EU-Zahlentermine (IR-Seiten) – ohne Termin bleiben Nicht-US-Werte im Radar gesperrt. 11.12.: SAN.PA 28.01., OR.PA 11.02. bestätigt; MRK.DE/FRE.DE ohne bestätigten Termin; nächste QIA.DE, HEN3.DE, SHL.DE, IBE.MC.
 
 ## Was die Sitzungen NICHT tun
 Keine Ideen aus Scout-Werten ohne Universumszeile und Akte; keine Änderung von Scout-Gewichten ohne datierten Nachtrag;

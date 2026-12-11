@@ -1,6 +1,6 @@
 # Quant-Werkbank (Information für das Team – keine Ideen, keine Regeländerung)
 
-Stand: 11.12.2026 11:01
+Stand: 11.12.2026 13:58
 
 ## Makro-Regime (FRED + SPY): **gelb**
 
@@ -184,7 +184,7 @@ Stand: 11.12.2026 11:01
 | DECK     |        0 |         0 |          0 |           0 |             0 | False     | False          |                | True              |
 | DIS      |        0 |         0 |          0 |          14 |    46,442,133 | False     | False          |                | True              |
 | DOCU     |        0 |         0 |          0 |          22 |     6,601,356 | False     | False          |                | True              |
-| GE       |        0 |         0 |          0 |           5 |     8,276,184 | False     | False          |                | True              |
+| GE       |        0 |         0 |          0 |           6 |    11,795,490 | False     | False          |                | True              |
 | GEV      |        0 |         0 |          0 |           0 |             0 | False     | False          |                | True              |
 | GOOGL    |        0 |         0 |          0 |           4 |       165,462 | False     | False          |                | True              |
 | GS       |        0 |         0 |          0 |          11 |    11,624,259 | False     | False          |                | True              |

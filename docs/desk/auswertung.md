@@ -1,6 +1,6 @@
 # Analyst-Desk – Auswertung
 
-Stand: 11.12.2026 11:01
+Stand: 11.12.2026 13:58
 
 - ideen: 2
 - abgeschlossen: 1
@@ -85,9 +85,9 @@ Ideen minus Schatten (Ø netto): +0.0078
 
 ## Radar-Protokoll (Quant-Vorauswahl ohne Analysten – zählt nicht für die Annahme-Regel)
 
-- ideen: 12
+- ideen: 17
 - abgeschlossen: 2
-- offen: 10
+- offen: 15
 - ohne_kurse: 0
 - treffer: 0.0000
 - pf: 0.0000
@@ -111,5 +111,10 @@ Ideen minus Schatten (Ø netto): +0.0078
 | R-20261210-3 | SBUX     | US      | other      |            1 | open     | 2026-12-10 |            |          | nan         | nan         | nan         |  0.004 |
 | R-20261210-4 | VRTX     | US      | other      |            1 | open     | 2026-12-10 |            |          | nan         | nan         | nan         |  0.004 |
 | R-20261210-5 | HD       | US      | other      |            1 | open     | 2026-12-10 |            |          | nan         | nan         | nan         |  0.004 |
+| R-20261211-1 | OR.PA    | EU      | other      |            1 | open     |            |            |          | nan         | nan         | nan         |  0.004 |
+| R-20261211-2 | SAN.PA   | EU      | other      |            1 | open     |            |            |          | nan         | nan         | nan         |  0.004 |
+| R-20261211-3 | COST     | US      | other      |            1 | open     |            |            |          | nan         | nan         | nan         |  0.004 |
+| R-20261211-4 | V        | US      | other      |            1 | open     |            |            |          | nan         | nan         | nan         |  0.004 |
+| R-20261211-5 | MA       | US      | other      |            1 | open     |            |            |          | nan         | nan         | nan         |  0.004 |
 
 Ideen minus Radar (Ø netto): +0.0044

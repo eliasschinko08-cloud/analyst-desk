@@ -1,6 +1,6 @@
 # Vertiefte Auswertung (Verlauf, Zerlegung, statistische Sicherheit, Marktlage)
 
-Stand: 11.12.2026 11:01 · Ergänzt `docs/desk/auswertung.md`; die Annahme-Regel bleibt allein maßgeblich.
+Stand: 11.12.2026 13:58 · Ergänzt `docs/desk/auswertung.md`; die Annahme-Regel bleibt allein maßgeblich.
 
 ## Desk-Ideen
 
@@ -60,7 +60,7 @@ Nach Quant-Ampel am Einstiegstag:
 
 ## Radar-Protokoll
 
-- Einträge 12, abgeschlossen 2
+- Einträge 17, abgeschlossen 2
 - Bootstrap ab 3 abgeschlossenen Fällen
 - Für den Nachweis von +0,5 % Ø-Überrendite (95 % Sicherheit, 80 % Trennschärfe) nötig: **≈ 891 Ideen** (Streuung 6.0%, Annahme bis 5 Fälle vorliegen).
 

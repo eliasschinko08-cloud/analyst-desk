@@ -33,3 +33,8 @@ Alle kostenlos. **A** = kann der Desk selbst umsetzen (ständige Erlaubnis FIRMA
     (heute nur Link zur SEC-Meldung).
 13. **A – Startseite:** „Scout: 3 stärkste Kandidaten“ als eigene Kachel unter den Ideen (klar als Kandidat, nicht Idee, markiert).
 14. **N – Benachrichtigung:** Sollen starke Scout-Funde (z. B. ≥ 3 Insider-Käufer inkl. CEO) eine eigene Push-Zeile bekommen?
+
+## Entscheidungen des Nutzers (11.12.2026)
+- Punkt 7 (BaFin): **ja** – Host-Freigabe `portal.mvp.bafin.de` beantragt; Abruf erst nach Freigabe und Prüfung der Nutzungsbedingungen/robots.txt.
+- Punkt 9 (Kurzlauf am Abend): **ja** – umgesetzt (`tools/desk_abend.py`, desk/README.md).
+- Punkt 14 (Push-Zeile Scout): **ja** – umgesetzt (`desk_scout.starke_funde`).

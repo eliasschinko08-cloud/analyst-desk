@@ -1,4 +1,8 @@
 # HANDOFF
+> **11.12.2026 ≈ 16:30 Berlin – Entwickler-Sitzung (Nutzer: „ja ja ja“ zu den drei offenen Fragen):** (1) **Abendanalyse voll/kurz**
+> ab heute Abend: Tageslauf druckt „Abendanalyse: VOLL/KURZ“ (`tools/desk_abend.py`, feste Regel, desk/README.md) – **befolgen**.
+> (2) **Starke Scout-Funde** als eigene Push-Zeile (`desk_scout.starke_funde`, Protokoll `data/desk/scout/push_gemeldet.csv`). (3) BaFin-Host
+> beantragt; bis zur Freigabe kein Abruf. 124 Tests grün.
 > **11.12.2026 ≈ 12:00 Berlin – Aufbau (Läufer):** Terminal Punkt 5 **Nachrichten-Leiste** (zweite Zeile unter der Kurszeile, Feed + 6-K, Fed/EZB, GDELT,
 > Börsengänge, Sektor-Filter; „gesehen“ übernimmt frühere Protokollzeiten); App liest die **letzte** Ampel des Tages (jetzt ROT). Kalender: **ORCL Mo 14.12.**
 > nach Schluss bestätigt (Akte mit Vorschau), SAN.PA 28.01.2027 und OR.PA 11.02.2027 bestätigt. Scout-Akten **RELY**, **GKOS** (`desk/coverage/scout/`,

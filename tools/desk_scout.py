@@ -587,6 +587,62 @@ def steckbriefe(n: int = 5, out: Path = OUT / "steckbriefe.json", pause: float =
     return {"steckbriefe": len(res)}
 
 
+# ------------------------------------------------------------------ starke Funde (Push-Zeile, Nutzer 11.12.2026)
+GEMELDET = OUT / "push_gemeldet.csv"
+
+
+def _typen(signale: str) -> set[str]:
+    """Unabhängige Hauptsignale eines Kandidaten (Zusatzmerkmale wie Rückkauf/Marge zählen nicht)."""
+    t = set()
+    m = re.search(r"Insider-Cluster (\d+) Käufer, ([\d.]+) T\$", signale)
+    if m and int(m.group(2).replace(".", "")) >= 250:          # Cluster unter 250 T$ zählt hier nicht (z. B. SEI 55 T$)
+        t.add("insider")
+    if "13D neu" in signale:
+        t.add("13d")
+    if re.search(r"Umsatz \+\d+% \(Vq\.", signale):          # nur beschleunigtes Wachstum, nicht „Umsatz +x %“ allein
+        t.add("wachstum")
+    return t
+
+
+def starke_funde(src: Path = OUT / "kandidaten.csv", gemeldet: Path = GEMELDET, merken: bool = True, jetzt=None,
+                 sperre_tage: int = 30) -> list[dict]:
+    """Starke Scout-Funde für eine eigene Zeile in der Push-Nachricht (Nutzer-Entscheidung 11.12.2026, gilt ab 11.12. abends).
+    Fest und vorab: handelbar, über der 200-Tage-Linie, 3-Monats-Rendite ≥ 0 (kein fallendes Messer, vgl. FIVN 11.12.) UND
+    entweder ≥ 2 unabhängige Hauptsignale (Insider-Cluster ≥ 250 T$, neue 13D, beschleunigtes Umsatzwachstum) oder
+    Insider-Cluster mit ≥ 3 Käufern inkl. CEO/CFO. Je Ticker höchstens einmal in `sperre_tage` Tagen (Protokoll `push_gemeldet.csv`,
+    nur anhängen). Ein Fund ist ein Hinweis zum Lesen – keine Idee, kein Handelsrat; B7 ist nicht bestanden."""
+    if not src.exists():
+        return []
+    d = pd.read_csv(src)
+    if "handelbar" not in d:
+        return []
+    jetzt = pd.Timestamp(jetzt) if jetzt is not None else pd.Timestamp.now("UTC")
+    if jetzt.tzinfo is None:
+        jetzt = jetzt.tz_localize("UTC")
+    schon = set()
+    if gemeldet.exists():
+        g = pd.read_csv(gemeldet)
+        z = pd.to_datetime(g["zeit_utc"], utc=True)
+        schon = set(g.loc[z >= jetzt - pd.Timedelta(days=sperre_tage), "ticker"])
+    out = []
+    for _, r in d.iterrows():
+        if str(r.get("handelbar")).lower() != "true" or str(r.get("ueber_sma200")).lower() != "true":
+            continue
+        if not pd.notna(r.get("r_3m")) or r["r_3m"] < 0 or r["ticker"] in schon:
+            continue
+        s = str(r["signale"])
+        ty = _typen(s)
+        m = re.search(r"Insider-Cluster (\d+) Käufer", s)
+        gross = bool(m and int(m.group(1)) >= 3 and "CEO/CFO" in s)
+        if len(ty) >= 2 or gross:
+            out.append({"ticker": r["ticker"], "firma": r["firma"], "signale": s, "punkte": r.get("punkte_gesamt"),
+                        "schluss": r.get("schluss"), "text": f"{r['ticker']} ({r['firma']}): {s} – Kurs {r.get('schluss')} $, 3 M {r['r_3m']:+.0%}"})
+    if merken and out:
+        neu = pd.DataFrame([{"zeit_utc": jetzt.strftime("%Y-%m-%dT%H:%M:%SZ"), "ticker": o["ticker"], "signale": o["signale"]} for o in out])
+        neu.to_csv(gemeldet, mode="a", header=not gemeldet.exists(), index=False)
+    return out
+
+
 def app_daten(n: int = 40) -> dict:
     """Für die App: Kandidaten, Insider-Cluster, 13D, Wachstums-Spitze, Protokoll – alles mit Quelle/Link."""
     def rec(d):

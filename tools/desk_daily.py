@@ -184,6 +184,19 @@ def main(argv=None):
         print(desk_earnings.report(3))
     except Exception as e:
         print(f"- Vorlage nicht verfügbar: {str(e)[:100]}")
+    # seit 11.12.2026 (Nutzer-Entscheidung): starke Scout-Funde als eigene Push-Zeile; Abendanalyse voll oder kurz
+    print("\nStarke Scout-Funde (eigene Zeile in der Push-Nachricht, `desk_scout.starke_funde`; Hinweis, keine Idee):")
+    try:
+        from tools import desk_scout
+        sf = desk_scout.starke_funde(merken=bool(scout and not a.offline))
+        print("\n".join(f"- {x['text']}" for x in sf) or "- keine")
+    except Exception as e:
+        print(f"- nicht verfügbar: {str(e)[:100]}")
+    try:
+        from tools import desk_abend
+        print("\n" + desk_abend.text(desk_abend.modus(fehler=sum(1 for _, ok, _ in ERGEBNIS if not ok))))
+    except Exception as e:
+        print(f"\nAbendanalyse: **VOLL** – Prüfung nicht möglich ({str(e)[:100]})")
 
 
 if __name__ == "__main__":

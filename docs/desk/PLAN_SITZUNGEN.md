@@ -25,8 +25,9 @@ mit Scout-Abruf (Aufbau, Abend) bis ≈ 35 min.
 4. Radar und Scout getrennt halten: Radar = Universum, Scout = ganzer US-Markt.
 
 ### Abendanalyse – Mo–Fr 22:41
-1. Tageslauf online **mit Scout** (holt die Form-4-Meldungen des Tages).
-2. Zahlen nach Börsenschluss (nächste Woche siehe Kalender unten), Ideen 0–3 für die Eröffnung morgen.
+1. Tageslauf online **mit Scout** (holt die Form-4-Meldungen des Tages). **Seit 11.12.: Zeile „Abendanalyse: VOLL/KURZ“ am Ende
+   befolgen** (desk/README.md); im Kurzlauf nur Daten, offene Ideen/Papierdepot/Alarme, kurzer Journal-Abschnitt, Push.
+2. (nur voll) Zahlen nach Börsenschluss (nächste Woche siehe Kalender unten), Ideen 0–3 für die Eröffnung morgen.
 3. Neue Scout-Kandidaten mit Insider-Cluster **nach** einem Zahlentermin besonders ansehen (Kauf nach Zahlen = Management sieht Wert).
 
 ### Wochenbericht – So 17:34
@@ -56,6 +57,9 @@ Zusätzlich zu den bisherigen Teilen:
 4. **Wirtschaftskalender mit Erwartung/Ist** (Terminal-Punkt, offen).
 5. Coverage-Akten für Universumswerte ohne Akte (bisher 14 Akten bei 150 Werten).
 6. DAX/EU-Zahlentermine (IR-Seiten) – ohne Termin bleiben Nicht-US-Werte im Radar gesperrt. 11.12.: SAN.PA 28.01., OR.PA 11.02. bestätigt; MRK.DE/FRE.DE ohne bestätigten Termin; nächste QIA.DE, HEN3.DE, SHL.DE, IBE.MC.
+
+## Push-Nachricht (alle Läufe, seit 11.12.)
+Starke Scout-Funde aus dem Tageslauf als eigene Zeile „Scout-Fund (Kandidat, keine Idee): …“; ohne Fund keine Zeile.
 
 ## Was die Sitzungen NICHT tun
 Keine Ideen aus Scout-Werten ohne Universumszeile und Akte; keine Änderung von Scout-Gewichten ohne datierten Nachtrag;

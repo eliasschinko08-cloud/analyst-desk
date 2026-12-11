@@ -118,3 +118,13 @@ Gratis-Kontingent: höchstens ~20 Abfragen je Sitzung, nacheinander; Kurse nur f
   App unter „Neu seit gestern“ und gehören in die Push-Nachricht. Ein Alarm ist nur ein Hinweis – die Watchlist-Zeile bleibt maßgeblich.
 - **Scout-Akten (seit 11.12.2026):** Akten für Scout-Kandidaten außerhalb des Universums liegen in `desk/coverage/scout/<TICKER>.md`. Bei Aufnahme
   ins Universum (eigene Zeile in `desk/universe.csv`, Commit vor jeder Idee) wird die Akte nach `desk/coverage/` verschoben.
+- **Abendanalyse voll oder kurz (seit 11.12.2026, Nutzer-Entscheidung – Wochenlimit schonen):** Der Tageslauf druckt am Ende
+  „Abendanalyse: VOLL/KURZ“ (`python -m tools.desk_abend`, feste Regel). **Voll** nur, wenn ein Universumswert heute Zahlen hat
+  (bestätigter oder Alpha-Vantage-Termin, oder 8-K/6-K Item 2.02 heute), eine offene Idee heute eine Meldung hat oder ≤ 1 ATR vor
+  Stop/Ziel steht, SPY ≥ 2 % bewegt oder ein Schritt mit ✗ scheiterte. **Kurz:** Tageslauf (mit Scout) committen/pushen, offene
+  Ideen, Papierdepot und Alarme prüfen, Journal-Abschnitt „Abend (Kurzlauf)“ mit dem Grund in 3–6 Zeilen, Push. Im Kurzlauf keine
+  Earnings-Agenten, keine Web-Recherche, keine neuen Desk-Ideen, keine Termin-/Transkript-Abfragen. Im Zweifel voll.
+- **Starke Scout-Funde in der Push-Nachricht (seit 11.12.2026, Nutzer-Entscheidung):** Der Tageslauf druckt „Starke Scout-Funde“
+  (`desk_scout.starke_funde`, feste Regel: handelbar, über 200-Tage-Linie, 3 M ≥ 0 und ≥ 2 unabhängige Hauptsignale oder
+  Insider-Cluster ≥ 3 Käufer inkl. CEO/CFO; je Ticker höchstens einmal in 30 Tagen, Protokoll `data/desk/scout/push_gemeldet.csv`).
+  Jede Push-Nachricht bekommt dann eine eigene Zeile „Scout-Fund (Kandidat, keine Idee): …“ je Fund; ohne Fund entfällt die Zeile.

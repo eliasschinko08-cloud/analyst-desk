@@ -21,6 +21,12 @@ beim Unternehmen bestätigen.
 | Di 19.01.2027 | vorbörslich ≈ 07:30 ET, Call 09:30 ET | GS | Q4 2026 | bestätigt (AV nennt fälschlich 21.01.) | [GS-Pressemitteilung 18.12.2025](https://www.goldmansachs.com/pressroom/press-releases/2025/updated-conference-call-number-for-4q25-and-2026-earnings-results) |
 | ≈ Di 19.01.2027 | nach US-Schluss | NFLX | Q4 2026 | sekundär (unbestätigt; MarketScreener: 21.01.) | AV EARNINGS_CALENDAR 06.12., [Wall Street Horizon](https://wallstreethorizon.com/netflix-earnings-calendar) |
 | ≈ 28.01.2027 | – | SAP.DE | Q4/GJ26 | sekundär | [MarketScreener](https://www.marketscreener.com/quote/stock/SAP-SE-436555/calendar/) |
+| Do 28.01.2027 | Webcast 13:30–14:30 MEZ | SAN.PA | Q4/GJ26 | bestätigt (11.12.) | [Sanofi IR – Q4 results 2026](https://www.sanofi.com/en/investors/financial-results-and-events/financial-results/q4-results-2026) |
+| Do 11.02.2027 | nach Börsenschluss Paris | OR.PA | GJ26 | bestätigt (11.12.) | [L'Oréal Finanzkalender](https://www.loreal-finance.com/eng/financial-calendar) |
+
+_11.12.2026 (Aufbau): Merck KGaA (MRK.DE) nur Schätzung ≈ 10.03.2027 (MarketScreener) und Fresenius SE (FRE.DE) nur Termin des
+Geschäftsberichts 24.03.2027 (WpHG-Vorabbekanntmachung, die Ergebnis-Mitteilung kann früher kommen) – beide bewusst **nicht** eingetragen,
+damit das Radar sie nicht ohne bestätigten Ergebnistermin freigibt._
 
 ## Makro-Termine (US) · Stand 06.12.2026
 

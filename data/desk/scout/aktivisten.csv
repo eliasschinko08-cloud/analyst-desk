@@ -7,43 +7,43 @@ datum,ticker,firma,melder,accession,url
 2026-11-12,MTRI,"Mentari Therapeutics, Inc.",Fairmount Funds Management LLC,0001193125-26-458677,https://www.sec.gov/Archives/edgar/data/1728328/0001193125-26-458677.txt
 2026-11-12,AGLT,"Agility Robotics, Inc.",Hurst Jonathan,0001213900-26-118976,https://www.sec.gov/Archives/edgar/data/2074973/0001213900-26-118976.txt
 2026-11-13,COUR,"Coursera, Inc.",NEW ENTERPRISE ASSOCIATES 13 LP,0001072613-26-000890,https://www.sec.gov/Archives/edgar/data/1651562/0001072613-26-000890.txt
-2026-11-16,CKX,"CKX LANDS, INC.","Jacobs Private Equity II, LLC",0000950142-26-003080,https://www.sec.gov/Archives/edgar/data/352955/0000950142-26-003080.txt
-2026-11-16,BANL,CBL International Ltd,Chia Teck Lim,0001493152-26-052084,https://www.sec.gov/Archives/edgar/data/1914805/0001493152-26-052084.txt
-2026-11-16,AZTR,"Azitra, Inc.","Young Pharmaceuticals, Inc.",0000945621-26-001427,https://www.sec.gov/Archives/edgar/data/1701478/0000945621-26-001427.txt
-2026-11-16,FUN,Six Flags Entertainment Corporation/NEW,"H PARTNERS MANAGEMENT, LLC",0000919574-26-008157,https://www.sec.gov/Archives/edgar/data/1999001/0000919574-26-008157.txt
 2026-11-16,AQB,AQUABOUNTY TECHNOLOGIES INC,"UNIVEST SECURITIES, LLC",0001753926-26-002162,https://www.sec.gov/Archives/edgar/data/1603978/0001753926-26-002162.txt
+2026-11-16,FUN,Six Flags Entertainment Corporation/NEW,"H PARTNERS MANAGEMENT, LLC",0000919574-26-008157,https://www.sec.gov/Archives/edgar/data/1999001/0000919574-26-008157.txt
+2026-11-16,AZTR,"Azitra, Inc.","Young Pharmaceuticals, Inc.",0000945621-26-001427,https://www.sec.gov/Archives/edgar/data/1701478/0000945621-26-001427.txt
+2026-11-16,BANL,CBL International Ltd,Chia Teck Lim,0001493152-26-052084,https://www.sec.gov/Archives/edgar/data/1914805/0001493152-26-052084.txt
+2026-11-16,CKX,"CKX LANDS, INC.","Jacobs Private Equity II, LLC",0000950142-26-003080,https://www.sec.gov/Archives/edgar/data/352955/0000950142-26-003080.txt
 2026-11-17,FF,FutureFuel Corp.,"222 Capital, U/I dated March 25, 2003",0001493152-26-052855,https://www.sec.gov/Archives/edgar/data/1337298/0001493152-26-052855.txt
 2026-11-17,TDTH,Trident Digital Tech Holdings Ltd,Lim Soon Huat,0001213900-26-121050,https://www.sec.gov/Archives/edgar/data/1983550/0001213900-26-121050.txt
 2026-11-18,TRIP,"TripAdvisor, Inc.",Pale Fire Capital SE,0000921895-26-003216,https://www.sec.gov/Archives/edgar/data/1526520/0000921895-26-003216.txt
 2026-11-19,REPX,"Riley Exploration Permian, Inc.",Estate of Alvin Libin,0001213900-26-122366,https://www.sec.gov/Archives/edgar/data/1001614/0001213900-26-122366.txt
 2026-11-19,BKD,Brookdale Senior Living Inc.,"CARRONADE CAPITAL MANAGEMENT, LP",0000902664-26-004629,https://www.sec.gov/Archives/edgar/data/1332349/0000902664-26-004629.txt
-2026-11-20,NAMI,Jinxin Technology Holding Co,Xu Jin Justing,0001213900-26-122856,https://www.sec.gov/Archives/edgar/data/1967631/0001213900-26-122856.txt
-2026-11-20,GPN,GLOBAL PAYMENTS INC,GTCR W Aggregator LP,0001193125-26-470458,https://www.sec.gov/Archives/edgar/data/1123360/0001193125-26-470458.txt
-2026-11-20,NIPG,NIP Group Inc.,Noveau Jumpstar Ltd,0001493152-26-053398,https://www.sec.gov/Archives/edgar/data/1966233/0001493152-26-053398.txt
-2026-11-20,SVRN,"SVRN, Inc.",Proximity Labs,0001493152-26-053483,https://www.sec.gov/Archives/edgar/data/1869467/0001493152-26-053483.txt
-2026-11-20,ZTR,Virtus Total Return Fund Inc.,"Saba Capital Management, L.P.",0001062993-26-006214,https://www.sec.gov/Archives/edgar/data/836412/0001062993-26-006214.txt
-2026-11-20,DXYZ,Destiny Tech100 Inc.,"Saba Capital Management, L.P.",0001062993-26-006212,https://www.sec.gov/Archives/edgar/data/1843974/0001062993-26-006212.txt
-2026-11-20,SRXH,SRX Global Inc.,EGAN KEVIN,0000921895-26-003228,https://www.sec.gov/Archives/edgar/data/1471727/0000921895-26-003228.txt
 2026-11-20,VRSA,Versa Bancorp,GBH Inc./ON,0001104659-26-130508,https://www.sec.gov/Archives/edgar/data/2100848/0001104659-26-130508.txt
+2026-11-20,SRXH,SRX Global Inc.,EGAN KEVIN,0000921895-26-003228,https://www.sec.gov/Archives/edgar/data/1471727/0000921895-26-003228.txt
+2026-11-20,DXYZ,Destiny Tech100 Inc.,"Saba Capital Management, L.P.",0001062993-26-006212,https://www.sec.gov/Archives/edgar/data/1843974/0001062993-26-006212.txt
+2026-11-20,ZTR,Virtus Total Return Fund Inc.,"Saba Capital Management, L.P.",0001062993-26-006214,https://www.sec.gov/Archives/edgar/data/836412/0001062993-26-006214.txt
+2026-11-20,NIPG,NIP Group Inc.,Noveau Jumpstar Ltd,0001493152-26-053398,https://www.sec.gov/Archives/edgar/data/1966233/0001493152-26-053398.txt
+2026-11-20,GPN,GLOBAL PAYMENTS INC,GTCR W Aggregator LP,0001193125-26-470458,https://www.sec.gov/Archives/edgar/data/1123360/0001193125-26-470458.txt
+2026-11-20,NAMI,Jinxin Technology Holding Co,Xu Jin Justing,0001213900-26-122856,https://www.sec.gov/Archives/edgar/data/1967631/0001213900-26-122856.txt
+2026-11-20,SVRN,"SVRN, Inc.",Proximity Labs,0001493152-26-053483,https://www.sec.gov/Archives/edgar/data/1869467/0001493152-26-053483.txt
+2026-11-23,BNH,BROOKFIELD Corp /ON/,Brookfield Infrastructure Partners Inc.,0001104659-26-131062,https://www.sec.gov/Archives/edgar/data/1001085/0001104659-26-131062.txt
 2026-11-23,WWB,WINDWARD BIO GROUP AG,"SR ONE CAPITAL MANAGEMENT, LLC",0001072613-26-000927,https://www.sec.gov/Archives/edgar/data/2145089/0001072613-26-000927.txt
 2026-11-23,HPK,"HighPeak Energy, Inc.",PT Tunas Harapan Perkasa,0001437749-26-038125,https://www.sec.gov/Archives/edgar/data/1792849/0001437749-26-038125.txt
 2026-11-23,WIX,Wix.com Ltd.,"VA Partners I, LLC",0001418812-26-000003,https://www.sec.gov/Archives/edgar/data/1576789/0001418812-26-000003.txt
 2026-11-23,WWB,WINDWARD BIO GROUP AG,ORBIMED ADVISORS LLC,0000947871-26-001045,https://www.sec.gov/Archives/edgar/data/2145089/0000947871-26-001045.txt
 2026-11-23,HPK,"HighPeak Energy, Inc.",PT Danantara Energy International,0001437749-26-038124,https://www.sec.gov/Archives/edgar/data/1792849/0001437749-26-038124.txt
-2026-11-23,BNH,BROOKFIELD Corp /ON/,Brookfield Infrastructure Partners Inc.,0001104659-26-131062,https://www.sec.gov/Archives/edgar/data/1001085/0001104659-26-131062.txt
 2026-11-23,MNTS,Momentus Inc.,"OA3, LLC",0000905148-26-005136,https://www.sec.gov/Archives/edgar/data/1781162/0000905148-26-005136.txt
+2026-11-24,EFR,Eaton Vance Senior Floating-Rate Trust,"Saba Capital Management, L.P.",0001062993-26-006243,https://www.sec.gov/Archives/edgar/data/1258623/0001062993-26-006243.txt
+2026-11-24,DHF,BNY MELLON HIGH YIELD STRATEGIES FUND,"Saba Capital Management, L.P.",0001062993-26-006271,https://www.sec.gov/Archives/edgar/data/1057861/0001062993-26-006271.txt
+2026-11-24,VNDA,Vanda Pharmaceuticals Inc.,Polymeropoulos Mihael Hristos,0001193125-26-475804,https://www.sec.gov/Archives/edgar/data/1347178/0001193125-26-475804.txt
 2026-11-24,ZONE,Zone Frontier Inc.,Field Jacob Robert,0001213900-26-123820,https://www.sec.gov/Archives/edgar/data/1956741/0001213900-26-123820.txt
 2026-11-24,CLYD,"Clywedog Therapeutics Holdings, Inc.","TPAV, LLC",0001104659-26-131592,https://www.sec.gov/Archives/edgar/data/2094256/0001104659-26-131592.txt
 2026-11-24,IOTR,iOThree Ltd,Koh Eng Chye,0001213900-26-123652,https://www.sec.gov/Archives/edgar/data/1997637/0001213900-26-123652.txt
-2026-11-24,VNDA,Vanda Pharmaceuticals Inc.,Polymeropoulos Mihael Hristos,0001193125-26-475804,https://www.sec.gov/Archives/edgar/data/1347178/0001193125-26-475804.txt
-2026-11-24,DHF,BNY MELLON HIGH YIELD STRATEGIES FUND,"Saba Capital Management, L.P.",0001062993-26-006271,https://www.sec.gov/Archives/edgar/data/1057861/0001062993-26-006271.txt
-2026-11-24,EFR,Eaton Vance Senior Floating-Rate Trust,"Saba Capital Management, L.P.",0001062993-26-006243,https://www.sec.gov/Archives/edgar/data/1258623/0001062993-26-006243.txt
-2026-11-25,OTLY,Oatly Group AB,Platin S.a r.l.,0001104659-26-132204,https://www.sec.gov/Archives/edgar/data/1843586/0001104659-26-132204.txt
-2026-11-25,GLND,Greenland Energy Co,Vision Marine Technologies Inc.,0001829126-26-012896,https://www.sec.gov/Archives/edgar/data/2093507/0001829126-26-012896.txt
-2026-11-25,VESI,"Vesicor Therapeutics Holdings, Inc.",Hosseinion Warren,0001829126-26-012887,https://www.sec.gov/Archives/edgar/data/2000775/0001829126-26-012887.txt
-2026-11-25,VESI,"Vesicor Therapeutics Holdings, Inc.",Feng Luo,0001829126-26-012888,https://www.sec.gov/Archives/edgar/data/2000775/0001829126-26-012888.txt
 2026-11-25,CLYD,"Clywedog Therapeutics Holdings, Inc.",ORBIMED ADVISORS LLC,0000947871-26-001052,https://www.sec.gov/Archives/edgar/data/2094256/0000947871-26-001052.txt
+2026-11-25,VESI,"Vesicor Therapeutics Holdings, Inc.",Feng Luo,0001829126-26-012888,https://www.sec.gov/Archives/edgar/data/2000775/0001829126-26-012888.txt
 2026-11-25,RMIX,"Suncrete, Inc.",Rees-Jones David,0001193125-26-476713,https://www.sec.gov/Archives/edgar/data/2094433/0001193125-26-476713.txt
+2026-11-25,GLND,Greenland Energy Co,Vision Marine Technologies Inc.,0001829126-26-012896,https://www.sec.gov/Archives/edgar/data/2093507/0001829126-26-012896.txt
+2026-11-25,OTLY,Oatly Group AB,Platin S.a r.l.,0001104659-26-132204,https://www.sec.gov/Archives/edgar/data/1843586/0001104659-26-132204.txt
+2026-11-25,VESI,"Vesicor Therapeutics Holdings, Inc.",Hosseinion Warren,0001829126-26-012887,https://www.sec.gov/Archives/edgar/data/2000775/0001829126-26-012887.txt
 2026-11-25,VESI,"Vesicor Therapeutics Holdings, Inc.",Luqman Elisa V,0001829126-26-012884,https://www.sec.gov/Archives/edgar/data/2000775/0001829126-26-012884.txt
 2026-11-27,XGPU,"Reliance Global Group, Inc.",Beyman Ezra,0001493152-26-054496,https://www.sec.gov/Archives/edgar/data/1812727/0001493152-26-054496.txt
 2026-11-30,AVZO,"Avenzo Therapeutics, Inc.",ORBIMED ADVISORS LLC,0000947871-26-001068,https://www.sec.gov/Archives/edgar/data/1739410/0000947871-26-001068.txt
@@ -54,22 +54,23 @@ datum,ticker,firma,melder,accession,url
 2026-11-30,AVZO,"Avenzo Therapeutics, Inc.",Countouriotis Athena,0001571469-26-000008,https://www.sec.gov/Archives/edgar/data/1739410/0001571469-26-000008.txt
 2026-11-30,EVRL,Everli Global Holdings Inc.,Palella Holdings LLC,0001213900-26-124667,https://www.sec.gov/Archives/edgar/data/2016221/0001213900-26-124667.txt
 2026-11-30,ALDX,"Aldeyra Therapeutics, Inc.",Brady Todd C,0001193125-26-482346,https://www.sec.gov/Archives/edgar/data/1341235/0001193125-26-482346.txt
-2026-12-01,LFS,"LEIFRAS Co., Ltd.","Oriental Land Innovations Co., Ltd.",0001104659-26-132975,https://www.sec.gov/Archives/edgar/data/2030277/0001104659-26-132975.txt
-2026-12-01,OXLC,Oxford Lane Capital Corp.,"Saba Capital Management, L.P.",0001062993-26-006364,https://www.sec.gov/Archives/edgar/data/1495222/0001062993-26-006364.txt
-2026-12-01,PBT,"PBT Land & Minerals, Inc.","Blackbeard Security Holdings, LLC",0001213900-26-125254,https://www.sec.gov/Archives/edgar/data/2142855/0001213900-26-125254.txt
-2026-12-01,LGHL,Lion Group Holding Ltd,Prospero Holding Ltd,0002163488-26-000002,https://www.sec.gov/Archives/edgar/data/1806524/0002163488-26-000002.txt
-2026-12-01,FJDI,ARC Group Securities Acquisition I,FDB I,0001493152-26-054771,https://www.sec.gov/Archives/edgar/data/2094712/0001493152-26-054771.txt
 2026-12-01,FJDI,ARC Group Securities Acquisition I,Chiam Brynner Zet Han,0001493152-26-054769,https://www.sec.gov/Archives/edgar/data/2094712/0001493152-26-054769.txt
+2026-12-01,FJDI,ARC Group Securities Acquisition I,FDB I,0001493152-26-054771,https://www.sec.gov/Archives/edgar/data/2094712/0001493152-26-054771.txt
+2026-12-01,LGHL,Lion Group Holding Ltd,Prospero Holding Ltd,0002163488-26-000002,https://www.sec.gov/Archives/edgar/data/1806524/0002163488-26-000002.txt
+2026-12-01,PBT,"PBT Land & Minerals, Inc.","Blackbeard Security Holdings, LLC",0001213900-26-125254,https://www.sec.gov/Archives/edgar/data/2142855/0001213900-26-125254.txt
+2026-12-01,OXLC,Oxford Lane Capital Corp.,"Saba Capital Management, L.P.",0001062993-26-006364,https://www.sec.gov/Archives/edgar/data/1495222/0001062993-26-006364.txt
+2026-12-01,LFS,"LEIFRAS Co., Ltd.","Oriental Land Innovations Co., Ltd.",0001104659-26-132975,https://www.sec.gov/Archives/edgar/data/2030277/0001104659-26-132975.txt
 2026-12-02,NG,NovaGold Corp,Paulson Advisers LLC,0001013594-26-001244,https://www.sec.gov/Archives/edgar/data/1173420/0001013594-26-001244.txt
 2026-12-02,BBCI,Bradbury Capital Inc.,LOO SEE YUEN,0001493152-26-054951,https://www.sec.gov/Archives/edgar/data/1986694/0001493152-26-054951.txt
 2026-12-03,GRDX,GridAI Power Corp.,D'Onofrio Nicholas Robert,0001104659-26-134151,https://www.sec.gov/Archives/edgar/data/1604191/0001104659-26-134151.txt
 2026-12-03,ONEN,ONE Nuclear Energy Inc.,Taylor Richard David,0001493152-26-055310,https://www.sec.gov/Archives/edgar/data/1846416/0001493152-26-055310.txt
 2026-12-03,CCG,Cheche Group Inc.,Xing Qiang,0001493152-26-055182,https://www.sec.gov/Archives/edgar/data/1965473/0001493152-26-055182.txt
 2026-12-03,ONEN,ONE Nuclear Energy Inc.,Dowd Kevin Francis,0001493152-26-055311,https://www.sec.gov/Archives/edgar/data/1846416/0001493152-26-055311.txt
+2026-12-04,CLBT,Cellebrite DI Ltd.,Pertento Partners LLP,0000919574-26-008372,https://www.sec.gov/Archives/edgar/data/1854587/0000919574-26-008372.txt
+2026-12-04,WWB,WINDWARD BIO GROUP AG,"Omega Fund VII, L.P.",0001856879-26-000004,https://www.sec.gov/Archives/edgar/data/2145089/0001856879-26-000004.txt
 2026-12-04,RDVT,"Red Violet, Inc.",Dubner Derek,0001193125-26-488716,https://www.sec.gov/Archives/edgar/data/1720116/0001193125-26-488716.txt
 2026-12-04,ONEN,ONE Nuclear Energy Inc.,Carilli Robert,0001493152-26-055367,https://www.sec.gov/Archives/edgar/data/1846416/0001493152-26-055367.txt
-2026-12-04,WWB,WINDWARD BIO GROUP AG,"Omega Fund VII, L.P.",0001856879-26-000004,https://www.sec.gov/Archives/edgar/data/2145089/0001856879-26-000004.txt
-2026-12-04,CLBT,Cellebrite DI Ltd.,Pertento Partners LLP,0000919574-26-008372,https://www.sec.gov/Archives/edgar/data/1854587/0000919574-26-008372.txt
+2026-12-07,ABTC,American Bitcoin Corp.,Mateen Justin,0001193125-26-490053,https://www.sec.gov/Archives/edgar/data/1755953/0001193125-26-490053.txt
 2026-12-07,FLNA,"FILANA THERAPEUTICS, INC.",Barry Richard,0001493152-26-055615,https://www.sec.gov/Archives/edgar/data/1069530/0001493152-26-055615.txt
 2026-12-07,PBT,"PBT Land & Minerals, Inc.","SoftVest Advisors, LLC",0001104659-26-135279,https://www.sec.gov/Archives/edgar/data/2142855/0001104659-26-135279.txt
 2026-12-07,RYAM,RAYONIER ADVANCED MATERIALS INC.,"Condire Management, LP",0001104659-26-135349,https://www.sec.gov/Archives/edgar/data/1597672/0001104659-26-135349.txt
@@ -77,18 +78,17 @@ datum,ticker,firma,melder,accession,url
 2026-12-07,RIG,Transocean Ltd.,Famatown Finance Ltd,0000919574-26-008379,https://www.sec.gov/Archives/edgar/data/1451505/0000919574-26-008379.txt
 2026-12-07,LNZA,"LanzaTech Global, Inc.",SITEGROUND CAPITAL LTD,0001539497-26-003190,https://www.sec.gov/Archives/edgar/data/1843724/0001539497-26-003190.txt
 2026-12-07,CTGO,Contango Silver & Gold Inc.,FURY GOLD MINES LTD,0001062993-26-006428,https://www.sec.gov/Archives/edgar/data/1502377/0001062993-26-006428.txt
-2026-12-07,ABTC,American Bitcoin Corp.,Mateen Justin,0001193125-26-490053,https://www.sec.gov/Archives/edgar/data/1755953/0001193125-26-490053.txt
-2026-12-08,SUPA,"Superplanet, Inc.",Metaplanet Inc.,0001193125-26-491340,https://www.sec.gov/Archives/edgar/data/1621672/0001193125-26-491340.txt
-2026-12-08,ACHR,Archer Aviation Inc.,BOEING CO,0001193125-26-491269,https://www.sec.gov/Archives/edgar/data/1824502/0001193125-26-491269.txt
-2026-12-08,JBS,JBS N.V.,J&F S.A.,0001213900-26-127727,https://www.sec.gov/Archives/edgar/data/1791942/0001213900-26-127727.txt
 2026-12-08,BN,Brookfield Corp Ltd.,Partners Value Investments L.P.,0001104659-26-135691,https://www.sec.gov/Archives/edgar/data/2161815/0001104659-26-135691.txt
+2026-12-08,JBS,JBS N.V.,J&F S.A.,0001213900-26-127727,https://www.sec.gov/Archives/edgar/data/1791942/0001213900-26-127727.txt
+2026-12-08,ACHR,Archer Aviation Inc.,BOEING CO,0001193125-26-491269,https://www.sec.gov/Archives/edgar/data/1824502/0001193125-26-491269.txt
+2026-12-08,SUPA,"Superplanet, Inc.",Metaplanet Inc.,0001193125-26-491340,https://www.sec.gov/Archives/edgar/data/1621672/0001193125-26-491340.txt
+2026-12-09,PW,Power REIT,Bradley & Daytona Railway & Land Co. LLC,0002005138-26-000015,https://www.sec.gov/Archives/edgar/data/1532619/0002005138-26-000015.txt
 2026-12-09,BOXL,Boxlight Corp,J.J. Astor & Co.,0001213900-26-127983,https://www.sec.gov/Archives/edgar/data/1624512/0001213900-26-127983.txt
 2026-12-09,VVVV,vVARDIS Holding AG,Abivardi Bronner Haleh,0000950103-26-019065,https://www.sec.gov/Archives/edgar/data/1907709/0000950103-26-019065.txt
 2026-12-09,AIOS,AIOS Tech Inc.,Lau Satria,0001213900-26-127860,https://www.sec.gov/Archives/edgar/data/1603993/0001213900-26-127860.txt
 2026-12-09,EVF,Eaton Vance Senior Income Trust,"Saba Capital Management, L.P.",0001062993-26-006464,https://www.sec.gov/Archives/edgar/data/1070732/0001062993-26-006464.txt
-2026-12-09,PW,Power REIT,Bradley & Daytona Railway & Land Co. LLC,0002005138-26-000015,https://www.sec.gov/Archives/edgar/data/1532619/0002005138-26-000015.txt
-2026-12-10,PRFX,PRF Technologies Ltd.,GELLER EHUD,0001178913-26-005646,https://www.sec.gov/Archives/edgar/data/1801834/0001178913-26-005646.txt
-2026-12-10,TPST,"Tempest Therapeutics, Inc.",Factor Bioscience LLC,0002088183-26-000002,https://www.sec.gov/Archives/edgar/data/1544227/0002088183-26-000002.txt
 2026-12-10,ACP,abrdn Income Credit Strategies Fund,"Saba Capital Management, L.P.",0001062993-26-006484,https://www.sec.gov/Archives/edgar/data/1503290/0001062993-26-006484.txt
 2026-12-10,XRPN,Evernorth Holdings Inc.,"SBI Holdings, Inc.",0001140361-26-047594,https://www.sec.gov/Archives/edgar/data/2092592/0001140361-26-047594.txt
+2026-12-10,PRFX,PRF Technologies Ltd.,GELLER EHUD,0001178913-26-005646,https://www.sec.gov/Archives/edgar/data/1801834/0001178913-26-005646.txt
+2026-12-10,TPST,"Tempest Therapeutics, Inc.",Factor Bioscience LLC,0002088183-26-000002,https://www.sec.gov/Archives/edgar/data/1544227/0002088183-26-000002.txt
 2026-12-10,RACV,Research Alliance Corp V,Research Alliance Holdings V LLC,0002137808-26-000007,https://www.sec.gov/Archives/edgar/data/2137779/0002137808-26-000007.txt

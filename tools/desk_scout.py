@@ -397,7 +397,8 @@ def kurs(t: str, base: Path = OUT / "kurse", get=None, max_alter_s: float = 20 *
     return d
 
 
-def kandidaten(n_kurse: int = 60, out: Path = OUT / "kandidaten.csv", heute=None, get=None, pause: float = 0.5) -> dict:
+def kandidaten(n_kurse: int = 60, out: Path = OUT / "kandidaten.csv", heute=None, get=None, pause: float = 0.5,
+               budget_s: float = 600.0) -> dict:
     """Signale + Kurslage. Für die `n_kurse` besten Rohsignale werden Kurse geholt; dann Filter Handelbarkeit
     (Kurs ≥ 5 $, Ø-Umsatz 20 T ≥ 5 Mio. $) und Trend-Punkte: über 200-Tage-Linie +1, Abstand 52-W-Hoch ≤ 10 % +0,5,
     Stärke 3 M gegen SPY > 0 +0,5; unter 200-Tage-Linie −1 (fallende Messer meiden)."""
@@ -408,7 +409,11 @@ def kandidaten(n_kurse: int = 60, out: Path = OUT / "kandidaten.csv", heute=None
     spy = pd.read_csv(DATA / "prices" / "SPY.csv")
     uni = _uni()
     rows = []
+    t_end = time.time() + budget_s    # 11.12.2026: Abendlauf hing bei Yahoo-Drosselung > 30 min in diesem Schritt
     for _, r in s.head(n_kurse).iterrows():
+        if time.time() > t_end:
+            rows.append({**r, "hinweis": "kein Kursabruf (Zeitbudget erschöpft)"})
+            continue
         px = kurs(r["ticker"], get=get)
         time.sleep(pause)
         if px is None or len(px) < 30:

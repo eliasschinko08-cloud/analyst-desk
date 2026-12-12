@@ -145,8 +145,8 @@ def wichtige_werte() -> list[str]:
     return sorted({t for t in s + w + e + k if t in us})
 
 
-def faellig(tage: int = 7) -> bool:
-    p = OUT / "ueberraschungen.csv"
+def faellig(tage: int = 7, datei: str = "ueberraschungen.csv") -> bool:
+    p = OUT / datei
     return not p.exists() or (pd.Timestamp.now() - pd.Timestamp(p.stat().st_mtime, unit="s")).days >= tage
 
 

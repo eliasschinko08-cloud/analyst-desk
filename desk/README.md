@@ -161,3 +161,6 @@ Gratis-Kontingent: höchstens ~20 Abfragen je Sitzung, nacheinander; Kurse nur f
   Empfehlungsbild. **Sekundärquelle, meist bereinigtes EPS** – in der Abendanalyse gegen die Pressemitteilung prüfen.
 - **Bitcoin-Bedingungen automatisch** (seit 12.12.2026, `tools/desk_bitcoin.py`): Tageslauf prüft B1 (höheres Tief > 41.700 $ seit 10.12., 3 Tage bestätigt)
   und B4 (Schluss > 50.000 $) aus Yahoo BTC-USD; B2/B3 ohne kostenlose Quelle = nicht belegt. Die Watchlist-Karte der App zeigt den Stand.
+- **Akten-Entwürfe** (seit 12.12.2026, `tools/desk_akte.py`): für Universumswerte ohne Akte aus belegten Daten (SEC, Pressemitteilung inkl. Prognose-Wortlaut,
+  Finnhub, Radar, Termin); These/Risiken/Urteil bleiben „offen (Entwurf)“ und werden in Aufbau/Analyse von Hand ergänzt – dann den Entwurf-Hinweis entfernen.
+  Warnt, wenn das XBRL-Quartal älter ist als die letzte Mitteilung (z. B. NVDA, 10-Q verspätet).

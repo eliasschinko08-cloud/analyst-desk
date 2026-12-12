@@ -9,6 +9,8 @@ Die Abfrage läuft über das Alpha-Vantage-Werkzeug der Sitzung; dieses Modul pl
 klein ist (25/Tag), fragt der Desk nur Werte ab, deren geschätzter Termin in den nächsten 35 Tagen liegt und für die noch
 kein exakter Termin vorliegt (bzw. der vorliegende älter als 14 Tage ist).
 Ein Versuch mit dem Nasdaq-Kalender (07.12.) wurde verworfen: Die Seite blockiert automatische Abrufe.
+**Seit 12.12.2026:** `fetch_nasdaq()` liest den Nasdaq-Ergebniskalender (api.nasdaq.com, frei, ohne Anmeldung) für die nächsten
+Handelstage – Termin, Zeit, EPS-Konsens und Zahl der Schätzungen – ersetzt die Finnhub-Idee (Nutzer 12.12., kein Konto nötig).
 Reihenfolge im Desk (tools/desk_quant.next_earnings): desk/kalender.md (von Hand bestätigt) > Alpha Vantage > Schätzung.
 """
 from __future__ import annotations
@@ -34,6 +36,66 @@ def parse_av(csv_text: str, now: str | None = None) -> pd.DataFrame:
                          "zeit": d.get("timeOfTheDay", pd.Series([""] * len(d))).map(lambda x: ZEIT.get(x, "unbekannt")),
                          "eps_konsens": pd.to_numeric(d.get("estimate"), errors="coerce"),
                          "abgerufen_utc": now, "quelle": "Alpha Vantage"})[COLS]
+
+
+NASDAQ = "https://api.nasdaq.com/api/calendar/earnings?date={d}"
+NZEIT = {"time-pre-market": "vor Börse", "time-after-hours": "nach Börse"}
+
+
+def _eps(x) -> float | None:
+    x = str(x or "").replace("$", "").replace(",", "").strip()
+    if not x or x in ("N/A", "--"):
+        return None
+    neg = x.startswith("(") and x.endswith(")")
+    try:
+        v = float(x.strip("()"))
+    except ValueError:
+        return None
+    return -v if neg else v
+
+
+def parse_nasdaq(js: dict, datum: str, now: str) -> pd.DataFrame:
+    rows = ((js or {}).get("data") or {}).get("rows") or []
+    q = lambda r: pd.to_datetime(r.get("fiscalQuarterEnding"), format="%b/%Y", errors="coerce")
+    return pd.DataFrame([{"ticker": str(r.get("symbol", "")).upper(), "datum": datum, "zeit": NZEIT.get(r.get("time"), "unbekannt"),
+                          "quartal_ende": (q(r) + pd.offsets.MonthEnd(0)).strftime("%Y-%m-%d") if pd.notna(q(r)) else "",
+                          "eps_konsens": _eps(r.get("epsForecast")), "abgerufen_utc": now,
+                          "quelle": f"Nasdaq-Kalender ({r.get('noOfEsts') or '?'} Schätzungen, Vorjahr {r.get('lastYearEPS') or '–'})"}
+                         for r in rows], columns=COLS)
+
+
+def fetch_nasdaq(tage: int = 30, out: Path = OUT, get=None, pause: float = 0.4, nur_universum: bool = True) -> dict:
+    """Nasdaq-Ergebniskalender für die nächsten `tage` Werktage; nur Universumswerte (Standard)."""
+    import time
+    import requests
+    get = get or (lambda u: requests.get(u, headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"}, timeout=30))
+    now = pd.Timestamp.now("UTC").strftime("%Y-%m-%dT%H:%M:%SZ")
+    uni = set(pd.read_csv(ROOT / "desk" / "universe.csv")["ticker"])
+    frames, fehler = [], 0
+    for d in pd.bdate_range(pd.Timestamp.now().normalize(), periods=tage):
+        try:
+            r = get(NASDAQ.format(d=d.strftime("%Y-%m-%d")))
+            if r.status_code != 200:
+                fehler += 1
+                continue
+            f = parse_nasdaq(r.json(), d.strftime("%Y-%m-%d"), now)
+            frames.append(f[f["ticker"].isin(uni)] if nur_universum else f)
+        except Exception:
+            fehler += 1
+        time.sleep(pause)
+    new = pd.concat(frames) if frames else pd.DataFrame(columns=COLS)
+    st = _merge(new, out)
+    return {**st, "tage": tage, "fehler": fehler}
+
+
+def _merge(new: pd.DataFrame, out: Path) -> dict:
+    old = pd.read_csv(out) if out.exists() else pd.DataFrame(columns=COLS)
+    heute = pd.Timestamp.now("UTC").strftime("%Y-%m-%d")
+    old = old[~(old["ticker"].isin(new["ticker"]) & (old["datum"] >= heute))]
+    allr = pd.concat([old, new]).drop_duplicates(["ticker", "datum"], keep="last").sort_values(["datum", "ticker"])
+    out.parent.mkdir(parents=True, exist_ok=True)
+    allr.to_csv(out, index=False)
+    return {"eingespielt": len(new), "werte": sorted(new["ticker"].unique().tolist())}
 
 
 def ingest(csv_text: str, out: Path = OUT) -> dict:

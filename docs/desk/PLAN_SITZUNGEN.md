@@ -53,7 +53,8 @@ Zusätzlich zu den bisherigen Teilen:
 1. ~~Terminal Punkt 5: Nachrichten-Leiste~~ erledigt 11.12. (FIRMA §5).
 2. ~~B7 auswerten~~ erledigt 10.12. spät: **nicht bestanden**, Scout-Gewichte datiert gesenkt (FIRMA §5 Scout Punkt 7). Nächster Test:
    ~~B8 13D-Ereignisse~~ erledigt 12.12.: **nicht bestanden** (OOS Ø −4,23 %, 57 Trades), Scout-Gewicht 13D datiert auf 0,75 gesenkt. **B9 Drift nach Zahlen-Reaktion erledigt 12.12.: knapp nicht bestanden** (Vorschlag Vorwärtsmessung in QUESTIONS). Nächster Test:
-   B10 Rückkauf/Verwässerung mit Meldedatum aus dem Index (PREREG zuerst).
+   ~~B10 Rückkauf/Verwässerung~~ erledigt 12.12.: **nicht bestanden** (OOS +0,89 % < Placebo-95 % +1,58 %), Scout-Bonus Rückkauf 0,5 → 0,25.
+   Danach **Verbesserungsliste 12.12. in FIRMA §5** abarbeiten (Reihenfolge dort). Neue historische Tests nur mit neuem Anlass (Variantenzähler 12).
 3. **Scout-Kandidaten → Coverage:** 3–5 Akten je Lauf für die stärksten Scout-Werte (Primärquellen). 11.12.: RELY, GKOS (`desk/coverage/scout/`); **CHYM am 12.12. ins Universum aufgenommen** (Akte `desk/coverage/CHYM.md`); SEI/FIVN verworfen (Journal 11.12.).
 4. **Wirtschaftskalender mit Erwartung/Ist** (Terminal-Punkt, offen).
 5. Coverage-Akten für Universumswerte ohne Akte (bisher 14 Akten bei 150 Werten).

@@ -1,5 +1,5 @@
 # HANDOFF
-> **12.12.2026 ≈ 14:30 Berlin – Aufbau-Nachtrag (Läufer, Nutzer: „mache weiter, was sinnvoll ist“):** **B9 Zahlen-Reaktion (PEAD/EAR):
+> **12.12.2026 ≈ 11:50 Berlin – Aufbau-Nachtrag (Läufer, Nutzer: „mache weiter, was sinnvoll ist“):** **B9 Zahlen-Reaktion (PEAD/EAR):
 > knapp nicht bestanden** – OOS 236 Trades Ø +2,20 % netto, PF 1,73 bei 1,5× Kosten, aber Placebo-95 % +2,25 % (Placebo-Mittel +1,00 %)
 > (`docs/desk/backtest_b9.md`). Vorschlag Vorwärtsmessung im Schattenbuch steht in QUESTIONS (12.12.) – **ohne Nutzer-Zustimmung nichts
 > einführen**. App: Tests-Ansicht zeigt jetzt auch B7–B9 (`backtests_zusatz`). 11 Varianten gezählt. 131 Tests grün.

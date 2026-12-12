@@ -10,3 +10,4 @@ zeit,id,strategie,params,daten,n_is,pf_is,n_oos,pf_oos,pf_oos_15,urteil
 2026-12-10 21:55,B7c,insider_cluster_chef,"{""chef"": true, ""fenster"": 10, ""hold"": 20, ""min_kaeufer"": 2, ""min_usd"": 10000}",50c444210773,122,1.189,147,0.913,0.845,nicht bestanden
 2026-12-12 11:05,B8,dreizehn_d,"{""form"": ""SC 13D|SCHEDULE 13D"", ""hold"": 20, ""sperre_tage"": 28}",2ba78c842979,68,1.328,57,0.372,0.345,nicht bestanden
 2026-12-12 11:09,B9,ear_hoch,"{""hold"": 20, ""k_atr"": 2.0, ""quelle"": ""8-K 2.02""}",61de3c3ad4a5,136,2.474,236,1.832,1.728,nicht bestanden
+2026-12-12 12:28,B10,rueckkauf,"{""hold"": 20, ""quelle"": ""dei SharesOutstanding 10-Q/10-K"", ""schwelle"": -0.02}",61de3c3ad4a5,326,1.248,334,1.304,1.226,nicht bestanden

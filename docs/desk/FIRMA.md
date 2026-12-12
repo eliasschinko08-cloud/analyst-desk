@@ -137,7 +137,7 @@ datiert und vorwärts, nichts was Geld kostet, keine Trades/Konten. Jede Umsetzu
          vorwärts):** Scout-Gewicht Insider-Cluster 3–5 → 1,5–2,5, 13D 2 → 1,5; kein Scout-Signal gilt als belegt.
 - [ ] **Verbesserungsliste 12.12.2026 (Nutzer: „passt alles“; Reihenfolge 1 → 5 → 2 → 3 → 6 → 4 → 7 → 8)**
   - [x] Vorab: Krypto-ETPs freigegeben (KONZEPT-Nachtrag 12.12.), B9-Vorwärtsmessung, FOMC-/CPI-Folgetag-Messung
-  - [ ] 1 B10 Rückkauf/Verwässerung (PREREG zuerst)
+  - [x] 1 B10 Rückkauf/Verwässerung – 12.12.: nicht bestanden (`docs/desk/backtest_b10.md`), Scout-Bonus 0,5 → 0,25
   - [ ] 5 Kurslücken erkennen und gezielt nachladen
   - [ ] 2 Scout-Merkmale vorwärts messen (20 T gegen SPY je Auslöser, Urteil nach 40)
   - [ ] 3 Ausgangs-Anzeige offener Ideen (Abstand Stop/Ziel in ATR, Resttage) + automatische Post-Mortem-Vorlage

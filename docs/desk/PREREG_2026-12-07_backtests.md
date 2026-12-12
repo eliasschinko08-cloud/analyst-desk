@@ -213,3 +213,14 @@ früher liegt (die mit dem Abstand am nächsten an 365 Tagen) − 1. Ausgeschlos
 **Grenzen, vorab benannt:** Survivorship stark (heutige Großwerte; Rückkäufer sind oft die Gewinner → eher zu gut). 20 Tage sind kurz für einen
 Rückkauf-Effekt (Literatur misst über Jahre, Ikenberry et al. 1995) – ein Durchfallen heißt nur „kein Swing-Signal“. Deckblatt-Zahl weicht je Firma
 im Stichtag ab; Kurse nicht dividendenbereinigt. Kein Einfluss auf die Annahme-Regel.
+
+## Ergebnis 12.12.2026 12:28 – B10 (Lauf nach dem Nachtrag oben, Daten-Hash 61de3c3ad4a5)
+Zeitangabe korrigiert: Der Nachtrag oben trägt im Titel „abends“, committet wurde er tatsächlich um 12:26 Berlin (Git-Zeit 11:26 UTC), vor dem Lauf.
+| ID | Meldungen mit Vorjahr | Signale | OOS-Trades | Ø netto | PF | PF 1,5× | Placebo-95 % | Ø über SPY | Urteil |
+|---|---|---|---|---|---|---|---|---|---|
+| B10 `rueckkauf` | 3.253 (123 ausgeschl.) | 669 | 334 | +0,89 % | 1,30 | 1,23 | +1,58 % | +0,74 % | **nicht bestanden** |
+| `verwaesserung` (beschreibend, zählt nicht) | – | 213 | 84 | +1,45 % | 1,35 | 1,30 | +3,90 % | +2,10 % | – |
+
+61 von 68 US-Werten mit Deckblatt-Aktienzahl (z. B. GOOGL ohne dei-Wert). IS +0,78 % (326 Trades), OOS +0,89 % – positiv, aber nicht besser als
+zufällige Tage in denselben Aktien. **Folgerung:** Scout-Bonus „Rückkauf“ datiert 0,5 → 0,25 (`tools/desk_scout.py`); der Malus „Verwässerung ≥ 10 %“
+bleibt (vorsichtig, die beschreibende Zeile zählt nicht und ist durch Survivorship geschönt). 12 gezählte Varianten, eine (B6) besteht.

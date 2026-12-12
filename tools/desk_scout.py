@@ -366,7 +366,8 @@ def signale(heute=None) -> pd.DataFrame:
             x = z.loc[t]
             ay, md = x.get("aktien_yoy"), x.get("marge_delta")
             if pd.notna(ay) and ay <= -0.03:
-                add(t, r["firma"], 0.5, f"Rückkauf: Aktienzahl {ay:+.0%} zum Vorjahr")
+                # Gewicht 0,5 → 0,25 (12.12.2026): B10 nicht bestanden (OOS +0,89 % < Placebo-95 % +1,58 %, docs/desk/backtest_b10.md)
+                add(t, r["firma"], 0.25, f"Rückkauf: Aktienzahl {ay:+.0%} zum Vorjahr")
             elif pd.notna(ay) and ay >= 0.10:
                 add(t, r["firma"], -1, f"Verwässerung: Aktienzahl {ay:+.0%} zum Vorjahr")
             if pd.notna(md) and 0.03 <= md <= 0.3 and abs(x.get("op_marge", 0)) < 1:   # > 30 Pp. meist Sondereffekt im Vorjahr

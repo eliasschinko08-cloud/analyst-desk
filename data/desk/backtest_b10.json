@@ -1,0 +1,146 @@
+{
+ "erstellt": "2026-12-12 12:28",
+ "prereg": "docs/desk/PREREG_2026-12-07_backtests.md",
+ "daten": "61de3c3ad4a5",
+ "beginn": "2016-12-05",
+ "stand": "2026-12-04",
+ "oos_ab": "2022-01-01",
+ "werte": 68,
+ "werte_mit_aktienzahl": 61,
+ "strategien": [
+  {
+   "id": "B10",
+   "name": "rueckkauf",
+   "ereignisse": {
+    "meldungen": 3253,
+    "ausgeschlossen": 123,
+    "ohne_kurse": 0,
+    "signale": 669
+   },
+   "is": {
+    "trades": 326,
+    "treffer": 0.5705521472392638,
+    "avg": 0.007751951360968094,
+    "median": 0.013704714359682551,
+    "pf": 1.2480725610083367,
+    "rendite": 0.25154644333721454,
+    "rendite_pa": 0.04522080136844009,
+    "vol_trade": 0.102778118377266,
+    "max_dd": 0.2991217285146538,
+    "groesster_anteil": 0.15828327638990317,
+    "haltetage": 20.0,
+    "kosten_runde": 0.004366503067484662,
+    "jahre": 5.07,
+    "vol_pa": 0.090461327032931
+   },
+   "oos": {
+    "trades": 334,
+    "treffer": 0.5449101796407185,
+    "avg": 0.008905851817884575,
+    "median": 0.0057127360000435,
+    "pf": 1.3038236591224883,
+    "rendite": 0.326972206377524,
+    "rendite_pa": 0.05915237383620142,
+    "vol_trade": 0.08616206381078138,
+    "max_dd": 0.11305506877420747,
+    "groesster_anteil": 0.10038261165351364,
+    "haltetage": 20.0,
+    "kosten_runde": 0.004132694610778443,
+    "jahre": 4.92,
+    "vol_pa": 0.07758160266424578
+   },
+   "oos_15": {
+    "trades": 334,
+    "treffer": 0.5239520958083832,
+    "avg": 0.006839504512495348,
+    "median": 0.0037227360000435007,
+    "pf": 1.2259252845557893,
+    "rendite": 0.26023931352038066,
+    "rendite_pa": 0.0481085560862522,
+    "vol_trade": 0.08617195927007662,
+    "max_dd": 0.1244520788953682,
+    "groesster_anteil": 0.1298390225525441,
+    "haltetage": 20.0,
+    "kosten_runde": 0.006199041916167664,
+    "jahre": 4.92,
+    "vol_pa": 0.07753927766002429
+   },
+   "placebo": {
+    "mittel": 0.006918749292893251,
+    "p95": 0.01575811931232471
+   },
+   "ueber_spy_oos": 0.007378235254491195,
+   "urteil": "nicht bestanden",
+   "gruende": [
+    "Ø OOS +0.89% nicht über Placebo-95 % +1.58%"
+   ]
+  }
+ ],
+ "beschreibend_verwaesserung": {
+  "name": "verwaesserung (nur beschreibend, keine Variante)",
+  "ereignisse": {
+   "meldungen": 3253,
+   "ausgeschlossen": 123,
+   "ohne_kurse": 0,
+   "signale": 213
+  },
+  "is": {
+   "trades": 124,
+   "treffer": 0.5564516129032258,
+   "avg": 0.02309753328919791,
+   "median": 0.0135064655214772,
+   "pf": 1.7419392281835882,
+   "rendite": 0.28640941278605414,
+   "rendite_pa": 0.05089673102370362,
+   "vol_trade": 0.11672367940411815,
+   "max_dd": 0.08827480170535326,
+   "groesster_anteil": 0.16109208797912533,
+   "haltetage": 20.0,
+   "kosten_runde": 0.004310645161290321,
+   "jahre": 5.07,
+   "vol_pa": 0.058637578633563815
+  },
+  "oos": {
+   "trades": 84,
+   "treffer": 0.4880952380952381,
+   "avg": 0.014479650712929443,
+   "median": -0.00041807260958422405,
+   "pf": 1.3543894027999501,
+   "rendite": 0.12162906598860723,
+   "rendite_pa": 0.023591088808837535,
+   "vol_trade": 0.12997377849853217,
+   "max_dd": 0.10157738767332058,
+   "groesster_anteil": 0.43279850523300606,
+   "haltetage": 20.0,
+   "kosten_runde": 0.004134761904761903,
+   "jahre": 4.92,
+   "vol_pa": 0.05361122061781338
+  },
+  "oos_15": {
+   "trades": 84,
+   "treffer": 0.4880952380952381,
+   "avg": 0.012412269760548485,
+   "median": -0.002658072609584224,
+   "pf": 1.2960215868496214,
+   "rendite": 0.10426306598860724,
+   "rendite_pa": 0.02035162310183236,
+   "vol_trade": 0.12999511667729355,
+   "max_dd": 0.10590638767332061,
+   "groesster_anteil": 0.5029765569956112,
+   "haltetage": 20.0,
+   "kosten_runde": 0.006202142857142856,
+   "jahre": 4.92,
+   "vol_pa": 0.05361444739330307
+  },
+  "placebo": {
+   "mittel": 0.012545328581492163,
+   "p95": 0.03896610358045154
+  },
+  "ueber_spy_oos": 0.020984363204149755,
+  "urteil": "nicht bestanden",
+  "gruende": [
+   "Ø OOS +1.45% nicht über Placebo-95 % +3.90%"
+  ]
+ },
+ "varianten_gesamt": 12
+}

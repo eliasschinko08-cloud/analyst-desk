@@ -1,6 +1,6 @@
 # QUESTIONS – Nutzer-Entscheidungen und offene Fragen (neueste gehen vor)
 
-## 12.12.2026 – Nutzer-Entscheidungen (Chat ≈ 15:00)
+## 12.12.2026 – Nutzer-Entscheidungen (Chat ≈ 12:15)
 - Verbesserungsliste 12.12. (8 Punkte, Reihenfolge 1 → 5 → 2 → 3 → 6 → 4 → 7 → 8): **„passt alles“** → wird abgearbeitet (FIRMA §5).
 - **B9-Vorwärtsmessung im Schattenbuch: ja.** **FOMC-/CPI-Folgetag-Messung (Wochenbericht 06.12.): ja.** Beides nur Messung.
 - **Krypto: freigegeben** („krypto kannst du schon starten, spread passt“) → KONZEPT-Nachtrag 12.12.; Kosten bleiben 2 % je Runde.

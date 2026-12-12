@@ -25,6 +25,8 @@ beim Unternehmen bestätigen.
 | Do 28.01.2027 | Webcast 13:30–14:30 MEZ | SAN.PA | Q4/GJ26 | bestätigt (11.12.) | [Sanofi IR – Q4 results 2026](https://www.sanofi.com/en/investors/financial-results-and-events/financial-results/q4-results-2026) |
 | Do 11.02.2027 | nach Börsenschluss Paris | OR.PA | GJ26 | bestätigt (11.12.) | [L'Oréal Finanzkalender](https://www.loreal-finance.com/eng/financial-calendar) |
 
+_12.12.2026 (Läufer): Zalando (≈ 12.03., AJ Bell, Prognose), Qiagen (≈ Anfang Feb., Vorjahr 04.02.), Henkel (≈ 08./09.03., MarketScreener-Prognose), Scout24 (≈ Ende Feb., Vorjahr 26.02.) – **keine Firmenbestätigung gefunden**, bleiben gesperrt. Quellen: [Zalando-Kalender](https://corporate.zalando.com/en/investor-relations/financial-calendar), [Henkel-Events](https://henkel.com/investors-and-analysts/events), [Scout24-Kalender](https://www.scout24.com/en/investor-relations/financial-events/financial-calendar)._
+
 _11.12.2026 (Aufbau): Merck KGaA (MRK.DE) nur Schätzung ≈ 10.03.2027 (MarketScreener) und Fresenius SE (FRE.DE) nur Termin des
 Geschäftsberichts 24.03.2027 (WpHG-Vorabbekanntmachung, die Ergebnis-Mitteilung kann früher kommen) – beide bewusst **nicht** eingetragen,
 damit das Radar sie nicht ohne bestätigten Ergebnistermin freigibt._

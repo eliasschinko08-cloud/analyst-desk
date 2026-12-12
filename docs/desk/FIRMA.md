@@ -91,6 +91,7 @@ datiert und vorwärts, nichts was Geld kostet, keine Trades/Konten. Jede Umsetzu
       (Scalable-Aufschlag 0,99 % je Seite) und eigener Auswertungsspalte; Tests.
 - [x] **Desk-Cockpit** als Web-App (06.12., siehe 2b); Ausbau 06.12. abends: Mein Depot (Datenbank), Mini-Charts, Ampel-Verlauf
 - [x] Web-App 06.12.: Performance-Chart (Ideen kumuliert gegen SPY und Schattenbuch), Suche in Akten, „Desk-Idee gegen deinen Trade“
+- [x] **Interface-Ausbau 12.12.2026 (Nutzer: „professionell, schöne Grafiken, interaktive Modelle“):** Markt-Heatmap (Startseite, Treemap nach Sektor/Börsenwert, 1 W/1 M/3 M/RS), neue Seite **Modelle** (Ideen-Rechner mit exakter Ergebnisverteilung, Monte-Carlo der Annahme-Regel, Klumpenrisiko-Korrelationsmatrix), interaktiver Depot-Chart (Lightweight Charts), Radar-Landkarte (Streudiagramm)
 - [x] Web-App nächste Stufe (erledigt, zuletzt 12.12.): Watchlist als Karten mit Ablaufdatum/Bedingungs-Fortschritt, Bitcoin-Bedingungen als Ampel-Checkliste, Kalender als Zeitleiste, Monatsbilanz-Ansicht
 - [x] **Arbeitsliste 08.12.2026 (Aufbau):** (1) Läufe-Protokoll geprüft – erster Läufer-Eintrag 07.12. 21:41 (Abendanalyse,
       19 ok / 1 Fehler: `xlrd` fehlte, nachinstalliert). (2) *B6-Prüfung* `desk_geo.b6_status` + Schritt im Tageslauf + Test

@@ -190,7 +190,7 @@ html[data-dense] .why{font-size:14px}
 </style>
 <div class="shell"><aside class="side" aria-label="Bereiche"><nav id="nav">
   <div class="grp"><h4>Überblick</h4><a href="#heute"><kbd>HOME</kbd>Start</a><a href="#makro"><kbd>WEI</kbd>Markt &amp; Makro</a><a href="#meldungen"><kbd>TOP</kbd>Meldungen</a><a href="#kalender"><kbd>ECO</kbd>Termine</a></div>
-  <div class="grp"><h4>Ideen</h4><a href="#ideen"><kbd>IDEE</kbd>Desk-Ideen</a><a href="#papier"><kbd>PORT</kbd>Papierdepot</a><a href="#empfehlungen"><kbd>EMP</kbd>Radar</a><a href="#watchlist"><kbd>WL</kbd>Watchlist</a><a href="#depot"><kbd>DEPOT</kbd>Mein Depot</a></div>
+  <div class="grp"><h4>Ideen</h4><a href="#ideen"><kbd>IDEE</kbd>Desk-Ideen</a><a href="#papier"><kbd>PORT</kbd>Papierdepot</a><a href="#modelle"><kbd>MOD</kbd>Modelle</a><a href="#empfehlungen"><kbd>EMP</kbd>Radar</a><a href="#watchlist"><kbd>WL</kbd>Watchlist</a><a href="#depot"><kbd>DEPOT</kbd>Mein Depot</a></div>
   <div class="grp"><h4>Recherche</h4><a href="#analysen"><kbd>ANA</kbd>Analysen</a><a href="#akten"><kbd>AKT</kbd>Akten</a><a href="#research"><kbd>RES</kbd>Research</a><a href="#scout"><kbd>SCOUT</kbd>Scout (ganzer US-Markt)</a><a href="#filter"><kbd>FILTER</kbd>Screener</a><a href="#instrumente"><kbd>INST</kbd>Instrumente</a></div>
   <div class="grp"><h4>Firma</h4><a href="#tests"><kbd>BT</kbd>Strategietests</a><a href="#daten"><kbd>DQ</kbd>Daten &amp; Läufe</a><a href="#team"><kbd>REG</kbd>Regeln &amp; Team</a></div>
 <div class="keys"><b>Tasten</b><br><kbd>/</kbd> Befehl · <kbd>?</kbd> Hilfe<br><kbd>1</kbd>–<kbd>9</kbd> Bereiche oben<br><kbd>T</kbd> Hell/Dunkel · <kbd>K</kbd> Kompakt</div><button type="button" class="thm" id="dense" style="margin:10px 10px 0">▤ Kompakt</button></nav></aside>
@@ -208,6 +208,7 @@ html[data-dense] .why{font-size:14px}
     <div class="right"><div class="mkt" id="mkt"></div><div class="pan mlx" id="mlx"></div></div>
   </div>
 
+  <div class="sec"><div class="sech"><h2>Markt-Heatmap</h2><span class="hmctl" id="hm-ctl"></span></div><div class="pan hmwrap"><div id="hm"></div><div class="hmleg" id="hm-leg"></div></div></div>
   <div class="sec"><div class="sech"><h2>Ideen</h2><span class="mut" style="font-size:13px" id="ti-n"></span></div>
     <div id="ladders"></div><div id="ti-more"></div></div>
 
@@ -399,6 +400,7 @@ table.t td.r,table.t th.r{text-align:right}
     <div class="pan tier" style="--c:var(--mut)"><b>3 · Quant-Radar</b><span>Rechnerische Vorauswahl aus Kursen, Insider-Meldungen und Fundamentaldaten – Arbeitsliste für die Analysten, keine Kaufempfehlung.</span></div>
   </div>
   <div class="pan" style="padding:16px 18px"><div class="sech"><h2>Aktuelle Desk-Ideen</h2><span class="mut" style="font-size:13px">P(Ziel) der Analysten gegen die Basisrate der Aktie</span></div><div id="e-ideas"></div></div>
+  <div class="pan sec" style="padding:14px 18px"><div class="sech"><h2>Radar-Landkarte</h2><span class="mut" style="font-size:13px">x = Abstand zum 52-W-Hoch · y = relative Stärke 3 M · Größe = Radar-Punkte · Farbe = Trend · Klick öffnet den Wert</span></div><div class="mchart" id="e-map"></div></div>
   <div class="pan sec" style="padding:6px 14px"><div class="sech" style="padding-top:12px"><h2>Quant-Radar</h2><span class="mut" style="font-size:13px" id="e-rnote"></span></div><div class="scroll"><table class="t stack" id="e-radar"></table></div>
     <p class="dnote" style="padding-bottom:12px">Punkte (0–1): relative Stärke 3 Monate gegen den Maßstab der eigenen Börse (S&amp;P 500, DAX, Euro Stoxx 50), Nähe zum Hoch, Trend über 50/200-Tage-Linie, Insider-Käufe (Cluster/CEO/CFO stärker). Vorschlag: Stop = 2 ATR, Ziel = 1,67 × Stop, 20 Tage. <b>Break-even</b> = Trefferquote, ab der die Idee nach 0,40 % Kosten etwas verdient; liegt die Basisrate darunter, muss die Analyse den Unterschied liefern.</p></div>
   <div class="pan sec" style="padding:6px 14px"><div class="sech" style="padding-top:12px"><h2>Radar-Protokoll</h2><span class="mut" style="font-size:13px">die besten freien Radar-Werte jedes Tages, mit Zeitstempel festgehalten und nach denselben Regeln ausgewertet – zeigt, ob das Radar ohne Analysten etwas taugt</span></div><div class="figs" id="e-rlfigs" style="margin:6px 0 10px"></div><div class="scroll"><table class="t stack" id="e-rlog"></table></div></div>
@@ -513,6 +515,12 @@ details.why ul{margin:0;padding-inline-start:18px;font-size:14px}
 .stp span.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .eqc svg{width:100%;height:240px;display:block}
 </style>
+<section class="view" id="v-modelle">
+  <div class="sech pghead"><h2 style="font-size:34px">Modelle</h2><span class="mut">Interaktive Erklärhilfen – keine Signale, keine Regeländerung</span></div>
+  <div class="pan mdl" id="m-rechner"></div>
+  <div class="pan mdl" id="m-mc"></div>
+  <div class="pan mdl" id="m-korr"></div>
+</section>
 <section class="view" id="v-papier">
   <div class="sech"><h2 style="font-size:34px">Papierdepot</h2><span class="mut" id="pp-n"></span></div>
   <div class="warnbox"><b>Simulation ohne Geld.</b> Der Desk schlägt jeden Handelstag mindestens eine Idee vor und kauft sie hier theoretisch: zur nächsten Eröffnung, mit Stückzahl nach der Positionsregel, Kosten wie bei Scalable (Annahme) und festem Stop, Ziel und Zeitlimit. Nichts davon wird an einen Broker gesendet. Die Auswahlregel ist vorab festgelegt (KONZEPT-Nachtrag 07.12.2026); jede Idee steht mit Git-Zeitstempel fest, bevor der Kaufkurs bekannt ist.</div>
@@ -747,7 +755,7 @@ function team(){
   $('#team').innerHTML=md('# Das Team hinter dem Desk\n\n'+part(f,'## 1.','## 3.')+'\n'+part(k,'## Annahme-Regel','## Datenquellen')+'\n'+part(k,'## Nachtrag 05.12.2026 10:40')+'\n\n'+part(f,'## 5.'));
 }
 
-const views=['heute','scout','filter','empfehlungen','ideen','papier','depot','watchlist','instrumente','meldungen','tests','analysen','akten','research','makro','kalender','daten','team'];
+const views=['heute','modelle','scout','filter','empfehlungen','ideen','papier','depot','watchlist','instrumente','meldungen','tests','analysen','akten','research','makro','kalender','daten','team'];
 function route(){
   const h=decodeURIComponent(location.hash.slice(1));
   const isW=h.startsWith('wert/')&&D;
@@ -1609,8 +1617,170 @@ $('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b
 (async()=>{try{const dt=window.claude?.use?await window.claude.use('desktop'):null;const ins=dt&&dt.install;if(!ins)return;const st=await ins.state();const b=$('#inst');
   if(st==='available'){b.hidden=false;b.onclick=()=>ins.request().catch(()=>{})}else if(st==='installed'&&ins.open){b.hidden=false;b.textContent='In der App öffnen';b.onclick=()=>ins.open()}}catch(e){}})();
 route();
-fetch('data.json').then(r=>r.json()).then(d=>{D=d;render()}).catch(e=>{console.error(e);$('#stand').textContent='Daten konnten nicht geladen werden.'});
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;window.D=d;render();window.dispatchEvent(new Event('desk-data'))}).catch(e=>{console.error(e);$('#stand').textContent='Daten konnten nicht geladen werden.'});
 }
 </script>
+
+<style>
+.hmwrap{padding:14px 16px}
+#hm{position:relative;width:100%;height:420px}
+#hm .hc{position:absolute;overflow:hidden;border:1px solid var(--pan);border-radius:3px;cursor:pointer;color:#fff;padding:4px 6px;line-height:1.15;transition:filter .15s}
+#hm .hc:hover{filter:brightness(1.15);outline:2px solid var(--ink);z-index:2}
+#hm .hc b{display:block;font-size:13px;letter-spacing:.02em}
+#hm .hc span{font-size:11px;opacity:.92;font-variant-numeric:tabular-nums}
+#hm .hs{position:absolute;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);pointer-events:none}
+.hmleg{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut);margin-top:10px;flex-wrap:wrap}
+.hmleg i{display:inline-block;width:180px;height:10px;border-radius:5px;background:linear-gradient(90deg,#b4232a,#6b6f76 50%,#1f8a4c)}
+.hmctl{display:inline-flex;gap:4px}.hmctl button,.seg button{font:inherit;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:var(--pan2);color:var(--ink);cursor:pointer}
+.hmctl button.on,.seg button.on{background:var(--ink);color:var(--pan);border-color:var(--ink)}
+.mdl{padding:18px 20px;margin-bottom:18px}
+.mdl h3{margin:0 0 4px;font-size:22px}.mdl .sub{color:var(--mut);font-size:13px;margin:0 0 14px}
+.mgr{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:22px}
+@media(max-width:860px){.mgr{grid-template-columns:minmax(0,1fr)}#hm{height:520px}}
+.ctl{display:grid;gap:12px}
+.ctl label{display:grid;gap:4px;font-size:13px;color:var(--mut)}
+.ctl label b{color:var(--ink);font-variant-numeric:tabular-nums;font-size:14px;float:right}
+.ctl input[type=range]{width:100%;accent-color:var(--ink)}
+.ctl select,.ctl input[type=number]{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--pan2);color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:var(--pan2);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.kpi .l{font-size:12px;color:var(--mut)}.kpi .v{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.kpi.g .v{color:var(--moss)}.kpi.r .v{color:var(--brick)}
+.mchart svg{width:100%;height:auto;display:block}
+.mchart text{font-size:11px;fill:var(--mut);font-variant-numeric:tabular-nums}
+@media(max-width:600px){.mchart text{font-size:20px}}
+.korr{overflow:auto}.korr table{border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
+.korr td,.korr th{padding:0;text-align:center}.korr th{font-weight:600;color:var(--mut);padding:2px 4px;white-space:nowrap}
+.korr td div{width:38px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:3px;margin:1px}
+.korr th.rot{writing-mode:vertical-rl;transform:rotate(180deg);height:56px}
+</style>
+<script>
+/* ===== Interface-Ausbau 12.12.2026: Heatmap, Ideen-Rechner, Monte-Carlo der Annahme-Regel, Korrelation, Depot-Chart ===== */
+(function(){
+const DD=()=>window.D||null;const Qd=()=>(DD()&&DD().quant)||{};
+const fmtN=(x,d=1)=>x==null||isNaN(x)?'–':Number(x).toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pc=(x,d=1)=>x==null||isNaN(x)?'–':(x>=0?'+':'')+fmtN(x*100,d)+' %';
+const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* Farbskala Rendite: rot – grau – grün, symmetrisch um 0 */
+function rcol(v,lim){if(v==null||isNaN(v))return '#6b6f76';const t=Math.max(-1,Math.min(1,v/lim));const a=[107,111,118],g=[31,138,76],r=[180,35,42];const b=t>=0?g:r,k=Math.abs(t);return 'rgb('+a.map((x,i)=>Math.round(x+(b[i]-x)*k)).join(',')+')'}
+/* Squarified Treemap (Bruls et al.) */
+function squarify(items,x,y,w,h){const out=[];let rest=items.slice();const total=rest.reduce((s,i)=>s+i.v,0);if(!total)return out;const scale=w*h/total;rest=rest.map(i=>({...i,a:i.v*scale}));
+  function worst(row,side){const s=row.reduce((a,b)=>a+b.a,0),mx=Math.max(...row.map(r=>r.a)),mn=Math.min(...row.map(r=>r.a));return Math.max(side*side*mx/(s*s),(s*s)/(side*side*mn))}
+  while(rest.length){const side=Math.min(w,h);let row=[rest[0]],i=1;while(i<rest.length&&worst(row.concat(rest[i]),side)<=worst(row,side)){row.push(rest[i]);i++}
+    const s=row.reduce((a,b)=>a+b.a,0);if(w>=h){const cw=s/h;let cy=y;row.forEach(r=>{const ch=r.a/cw;out.push({...r,x,y:cy,w:cw,h:ch});cy+=ch});x+=cw;w-=cw}
+    else{const ch=s/w;let cx=x;row.forEach(r=>{const cw=r.a/ch;out.push({...r,x:cx,y,w:cw,h:ch});cx+=cw});y+=ch;h-=ch}rest=rest.slice(row.length)}
+  return out}
+let HMK='r_1m';
+function heatmap(){const el=document.getElementById('hm');if(!el)return;const q=Qd(),R=(q.radar||[]).filter(r=>r[HMK]!=null),F=q.finnhub||{};
+  const ctl=document.getElementById('hm-ctl');ctl.innerHTML=[['r_1w','1 W'],['r_1m','1 M'],['r_3m','3 M'],['rs_3m','RS 3 M']].map(([k,l])=>'<button type="button" class="'+(k===HMK?'on':'')+'" data-k="'+k+'">'+l+'</button>').join('');
+  ctl.querySelectorAll('button').forEach(b=>b.onclick=()=>{HMK=b.dataset.k;heatmap()});
+  if(!R.length){el.innerHTML='<p class="mut">Keine Radar-Daten.</p>';return}
+  const W=el.clientWidth||1000,H=el.clientHeight||420,lim=HMK==='r_1w'?0.06:HMK==='r_1m'?0.12:0.25;
+  const size=r=>{const b=(F[r.ticker]||{}).bewertung;return Math.sqrt(b&&b.boersenwert_mio?b.boersenwert_mio:20000)};
+  const bySek={};R.forEach(r=>{(bySek[r.sektor||'Sonstige']=bySek[r.sektor||'Sonstige']||[]).push({...r,v:size(r)})});
+  const secs=Object.entries(bySek).map(([k,a])=>({name:k,items:a.sort((x,y)=>y.v-x.v),v:a.reduce((s,i)=>s+i.v,0)})).sort((a,b)=>b.v-a.v);
+  const blocks=squarify(secs,0,0,W,H);let html='';
+  blocks.forEach(b=>{const pad=14;const cells=squarify(b.items,b.x+1,b.y+pad,b.w-2,b.h-pad-1);
+    html+='<div class="hs" style="left:'+(b.x+4)+'px;top:'+(b.y+1)+'px;width:'+(b.w-8)+'px;overflow:hidden;white-space:nowrap">'+E(b.name)+'</div>';
+    cells.forEach(c=>{const v=c[HMK],big=c.w>54&&c.h>30;html+='<div class="hc" title="'+E(c.ticker+' · '+c.name+' · '+pc(v)+' · Radar '+Math.round((c.score||0)*100))+'" data-t="'+E(c.ticker)+'" style="left:'+c.x+'px;top:'+c.y+'px;width:'+Math.max(0,c.w)+'px;height:'+Math.max(0,c.h)+'px;background:'+rcol(v,lim)+'">'+(big?'<b>'+E(c.ticker)+'</b><span>'+pc(v)+'</span>':(c.w>26&&c.h>14?'<b style="font-size:10px">'+E(c.ticker)+'</b>':''))+'</div>'})});
+  el.innerHTML=html;el.querySelectorAll('.hc').forEach(d=>d.onclick=()=>{location.hash='wert/'+encodeURIComponent(d.dataset.t)});
+  document.getElementById('hm-leg').innerHTML='<span>'+pc(-lim,0)+'</span><i></i><span>'+pc(lim,0)+'</span><span>· Fläche ≈ Börsenwert (Finnhub, sonst gleich) · Gruppen = Sektoren · Klick öffnet die Wertpapier-Seite · Quelle Yahoo-Schlusskurse '+E((R[0]||{}).datum||'')+'</span>'}
+window.addEventListener('resize',()=>{clearTimeout(window._hmT);window._hmT=setTimeout(heatmap,150)});
+
+/* ---- Ideen-Rechner ---- */
+const RS={tk:null,stop:0.06,ziel:0.10,p:0.40,kost:0.004,depot:10000,risk:0.0075};
+function rechner(){const el=document.getElementById('m-rechner');if(!el)return;const R=(Qd().radar||[]).slice().sort((a,b)=>(b.score||0)-(a.score||0));
+  if(!RS.tk&&R.length){const r=R[0];RS.tk=r.ticker;RS.stop=r.vorschlag_stop_pct||RS.stop;RS.ziel=r.vorschlag_target_pct||RS.ziel;RS.p=r.vorschlag_p_basis||RS.p}
+  const r=R.find(x=>x.ticker===RS.tk)||{};
+  const S=RS.stop,T=RS.ziel,p=RS.p,c=RS.kost,ev=p*T-(1-p)*S-c,be=(S+c)/(T+S),pos=Math.min(RS.depot*RS.risk/S,RS.depot*0.15),loss=pos*S,gain=pos*T,px=r.schluss;
+  const atr=r.atr_pct,sATR=atr?S/atr:null;
+  const opt=R.map(x=>'<option value="'+E(x.ticker)+'"'+(x.ticker===RS.tk?' selected':'')+'>'+E(x.ticker+' – '+x.name)+'</option>').join('');
+  const sl=(id,l,v,min,max,st,f)=>'<label>'+l+' <b id="'+id+'-v">'+f(v)+'</b><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+st+'" value="'+v+'"></label>';
+  /* Ergebnisverteilung exakt: Anzahl Treffer k unter 40 Ideen ~ Binomial(40, p) → Ø netto je Idee */
+  const n=40,lnf=[0];for(let i=1;i<=n;i++)lnf[i]=lnf[i-1]+Math.log(i);
+  const dist=[];for(let k=0;k<=n;k++){const pr=Math.exp(lnf[n]-lnf[k]-lnf[n-k]+k*Math.log(Math.max(p,1e-9))+(n-k)*Math.log(Math.max(1-p,1e-9)));dist.push({k,v:(k*T-(n-k)*S)/n-c,pr})}
+  const show=dist.filter(d=>d.pr>0.0005),mx=Math.max(...show.map(d=>d.pr)),Wc=600,Hc=170,bw=Wc/show.length,lo=show[0].v,hi=show[show.length-1].v;
+  const zx=lo<0&&hi>0?(0-lo)/(hi-lo)*(Wc-bw)+bw/2:null;
+  const hist='<svg viewBox="0 0 '+Wc+' '+(Hc+22)+'">'+show.map((d,i)=>{const h=d.pr/mx*(Hc-10);return '<rect x="'+(i*bw+1)+'" y="'+(Hc-h)+'" width="'+Math.max(1,bw-2)+'" height="'+h+'" rx="2" fill="'+(d.v>=0?'var(--moss)':'var(--brick)')+'" opacity=".85"><title>'+d.k+' Treffer: Ø '+pc(d.v)+' je Idee · Wahrscheinlichkeit '+fmtN(d.pr*100,1)+' %</title></rect>'}).join('')+
+    (zx!=null?'<line x1="'+zx+'" x2="'+zx+'" y1="0" y2="'+Hc+'" stroke="var(--ink)" stroke-dasharray="3 3"/>':'')+
+    '<text x="0" y="'+(Hc+16)+'">'+pc(lo)+'</text><text x="'+Wc+'" y="'+(Hc+16)+'" text-anchor="end">'+pc(hi)+'</text><text x="'+(Wc/2)+'" y="'+(Hc+16)+'" text-anchor="middle">Ø netto je Idee nach 40 Ideen (exakte Verteilung)</text></svg>';
+  const pPos=dist.filter(d=>d.v>0).reduce((s,d)=>s+d.pr,0);
+  /* Preisleiter */
+  const lad=px?'<svg viewBox="0 0 600 70"><rect x="0" y="28" width="'+(600*S/(S+T))+'" height="14" rx="3" fill="var(--brick)" opacity=".35"/><rect x="'+(600*S/(S+T))+'" y="28" width="'+(600*T/(S+T))+'" height="14" rx="3" fill="var(--moss)" opacity=".35"/>'+
+    '<line x1="'+(600*S/(S+T))+'" x2="'+(600*S/(S+T))+'" y1="18" y2="52" stroke="var(--ink)" stroke-width="2"/><text x="2" y="14">Stop '+fmtN(px*(1-S),2)+'</text><text x="'+(600*S/(S+T))+'" y="66" text-anchor="middle">Einstieg ≈ '+fmtN(px,2)+'</text><text x="598" y="14" text-anchor="end">Ziel '+fmtN(px*(1+T),2)+'</text></svg>':'';
+  el.innerHTML='<h3>Ideen-Rechner</h3><p class="sub">Was eine Idee nach Kosten erwarten lässt – Stop, Ziel und Trefferquote verschieben, Werte aus dem Radar vorbelegt. Modell: Ziel oder Stop wird erreicht (Zeitausstiege vereinfacht), Kosten je Runde '+pc(c)+'.</p>'+
+    '<div class="mgr"><div class="ctl"><label>Wert (Radar-Rang)<select id="rc-tk">'+opt+'</select></label>'+
+    sl('rc-s','Stop',S,0.01,0.2,0.0025,v=>'−'+fmtN(v*100,1)+' %')+sl('rc-t','Ziel',T,0.01,0.4,0.0025,v=>'+'+fmtN(v*100,1)+' %')+sl('rc-p','Trefferquote (Ziel zuerst)',p,0.05,0.95,0.01,v=>fmtN(v*100,0)+' %')+
+    '<p class="dnote" style="margin:0">Basisrate laut Radar: '+(r.vorschlag_p_basis!=null?fmtN(r.vorschlag_p_basis*100,0)+' %':'–')+(atr?' · Stop = '+fmtN(sATR,1)+' × ATR ('+pc(atr)+'/Tag)':'')+'</p>'+
+    '<button type="button" id="rc-reset" class="tag" style="justify-self:start">Radar-Werte übernehmen</button></div>'+
+    '<div><div class="kpis"><div class="kpi '+(ev>0?'g':'r')+'"><div class="l">Erwartung je Idee (netto)</div><div class="v">'+pc(ev,2)+'</div></div><div class="kpi"><div class="l">Break-even-Trefferquote</div><div class="v">'+fmtN(be*100,1)+' %</div></div>'+
+    '<div class="kpi"><div class="l">Chance : Risiko</div><div class="v">'+fmtN(T/S,2)+' : 1</div></div><div class="kpi"><div class="l">Position (0,75-%-Regel)</div><div class="v">'+fmtN(pos,0)+' €</div></div>'+
+    '<div class="kpi r"><div class="l">Verlust bis Stop</div><div class="v">−'+fmtN(loss,0)+' €</div></div><div class="kpi g"><div class="l">Gewinn am Ziel</div><div class="v">+'+fmtN(gain,0)+' €</div></div></div>'+
+    '<div class="mchart">'+lad+hist+'</div><p class="dnote">Nach 40 solcher Ideen liegt der Durchschnitt mit '+fmtN(pPos*100,0)+' % Wahrscheinlichkeit über 0. '+(p<be?'<b>Trefferquote unter Break-even – Erwartung negativ.</b>':'')+'</p></div></div>';
+  const bind=(id,k)=>{const i=document.getElementById(id);i.oninput=()=>{RS[k]=+i.value;rechner()}};
+  bind('rc-s','stop');bind('rc-t','ziel');bind('rc-p','p');
+  document.getElementById('rc-tk').onchange=e=>{const x=R.find(y=>y.ticker===e.target.value);RS.tk=x.ticker;RS.stop=x.vorschlag_stop_pct||RS.stop;RS.ziel=x.vorschlag_target_pct||RS.ziel;RS.p=x.vorschlag_p_basis||RS.p;rechner()};
+  document.getElementById('rc-reset').onclick=()=>{RS.tk=null;rechner()};
+  const a=document.activeElement&&document.activeElement.id;if(a&&document.getElementById(a))document.getElementById(a).focus()}
+
+/* ---- Monte-Carlo der Annahme-Regel (40 Ideen) ---- */
+const MC={p:0.45,ziel:0.08,stop:0.05,markt:0.005,n:40,kost:0.004};
+function montecarlo(){const el=document.getElementById('m-mc');if(!el)return;const {p,ziel,stop,markt,n,kost}=MC,N=3000;let seed=11;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+  const paths=[],res={best:0,abb:0,mitte:0},avgs=[];
+  for(let k=0;k<N;k++){let cum=0,g=0,l=0;const pa=[0];for(let i=0;i<n;i++){const g1=Math.sqrt(-2*Math.log(rnd()||1e-9))*Math.cos(2*Math.PI*rnd()),net=(rnd()<p?ziel:-stop)-kost+0.012*g1,ex=net-markt*(0.6+0.8*rnd());cum+=ex;if(net>0)g+=net;else l-=net;pa.push(cum)}
+    const avg=cum/n,pf=l?g/l:Infinity;avgs.push(avg);if(avg>0.005&&pf>=1.3)res.best++;else if(avg<=0)res.abb++;else res.mitte++;if(k<N)paths.push(pa)}
+  const qs=[0.05,0.25,0.5,0.75,0.95],band=qs.map(()=>[]);for(let i=0;i<=n;i++){const col=paths.map(pa=>pa[i]).sort((a,b)=>a-b);qs.forEach((q,j)=>band[j].push(col[Math.floor(q*(col.length-1))]))}
+  const all=band.flat(),lo=Math.min(...all,0),hi=Math.max(...all,0),W=640,H=260,X=i=>40+i*(W-50)/n,Y=v=>10+(hi-v)/(hi-lo||1)*(H-30);
+  const area=(a,b)=>a.map((v,i)=>X(i)+','+Y(v)).join(' ')+' '+b.map((v,i)=>X(b.length-1-i)+','+Y(b[b.length-1-i])).join(' ');
+  const ex=[0,1,2].map(j=>paths[j]);
+  const svg='<svg viewBox="0 0 '+W+' '+H+'"><line x1="40" x2="'+(W-10)+'" y1="'+Y(0)+'" y2="'+Y(0)+'" stroke="var(--line)"/>'+
+    '<polygon points="'+area(band[0],band[4])+'" fill="var(--ochre)" opacity=".15"/><polygon points="'+area(band[1],band[3])+'" fill="var(--ochre)" opacity=".3"/>'+
+    ex.map(pa=>'<polyline fill="none" stroke="var(--mut)" stroke-width="1" opacity=".5" points="'+pa.map((v,i)=>X(i)+','+Y(v)).join(' ')+'"/>').join('')+
+    '<polyline fill="none" stroke="var(--ink)" stroke-width="2.2" points="'+band[2].map((v,i)=>X(i)+','+Y(v)).join(' ')+'"/>'+
+    [0,10,20,30,40].filter(i=>i<=n).map(i=>'<text x="'+X(i)+'" y="'+(H-4)+'" text-anchor="middle">'+i+'</text>').join('')+
+    [lo,0,hi].map(v=>'<text x="36" y="'+(Y(v)+4)+'" text-anchor="end">'+pc(v,0)+'</text>').join('')+'</svg>';
+  const sl=(id,l,v,min,max,st,f)=>'<label>'+l+' <b>'+f(v)+'</b><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+st+'" value="'+v+'"></label>';
+  el.innerHTML='<h3>Annahme-Regel im Modell</h3><p class="sub">Wie wahrscheinlich besteht ein Desk mit dieser Trefferquote die feste Regel nach 40 Ideen? Bestanden = Ø Überrendite > 0,5 % je Idee <b>und</b> Profit-Faktor ≥ 1,3; Abbruch = Ø Überrendite ≤ 0 (KONZEPT). Je Idee Ziel oder Stop plus Streuung (σ 1,2 % für Kurslücken/Zeitausstiege); der Placebo-Rang ist nicht modelliert. '+N.toLocaleString('de-DE')+' simulierte Pfade.</p>'+
+    '<div class="mgr"><div class="ctl">'+sl('mc-p','Trefferquote',p,0.2,0.8,0.01,v=>fmtN(v*100,0)+' %')+sl('mc-t','Ziel',ziel,0.02,0.2,0.0025,v=>'+'+fmtN(v*100,1)+' %')+sl('mc-s','Stop',stop,0.02,0.15,0.0025,v=>'−'+fmtN(v*100,1)+' %')+
+    sl('mc-m','Markt (SPY) je Idee',markt,-0.02,0.03,0.001,v=>pc(v))+'<p class="dnote" style="margin:0">Bisheriger Stand: '+E(((DD()||{}).summary||{}).abgeschlossen||0)+'/40 Desk-Ideen abgeschlossen.</p></div>'+
+    '<div><div class="kpis"><div class="kpi g"><div class="l">Bestanden</div><div class="v">'+fmtN(res.best/N*100,0)+' %</div></div><div class="kpi"><div class="l">Weiter beobachten</div><div class="v">'+fmtN(res.mitte/N*100,0)+' %</div></div><div class="kpi r"><div class="l">Abbruch/Umbau</div><div class="v">'+fmtN(res.abb/N*100,0)+' %</div></div></div>'+
+    '<div class="mchart">'+svg+'</div><p class="dnote">Kumulierte Überrendite über 40 Ideen: Linie = Median, dunkles Band = mittlere 50 %, helles Band = 90 % der Pfade, grau = drei Einzelpfade. Zeigt, wie viel Zufall in 40 Ideen steckt.</p></div></div>';
+  [['mc-p','p'],['mc-t','ziel'],['mc-s','stop'],['mc-m','markt']].forEach(([id,k])=>{const i=document.getElementById(id);i.oninput=()=>{MC[k]=+i.value;montecarlo();document.getElementById(id).focus()}})}
+
+/* ---- Korrelationsmatrix ---- */
+function korr(){const el=document.getElementById('m-korr');if(!el)return;const K=Qd().korrelation||{};if(!K.werte){el.innerHTML='<h3>Klumpenrisiko</h3><p class="mut">Keine Daten.</p>';return}
+  const w=K.werte,m=K.matrix,col=v=>{if(v==null)return 'var(--pan2)';const t=Math.max(-1,Math.min(1,v));return t>=0?'rgba(180,35,42,'+(0.12+0.78*t)+')':'rgba(31,138,76,'+(0.12+0.78*-t)+')'};
+  let hi=[];for(let i=0;i<w.length;i++)for(let j=i+1;j<w.length;j++)if(m[i][j]!=null&&m[i][j]>=0.6&&w[i]!=='SPY'&&w[j]!=='SPY')hi.push(w[i]+'/'+w[j]+' '+fmtN(m[i][j],2));
+  el.innerHTML='<h3>Klumpenrisiko</h3><p class="sub">Korrelation der Tagesrenditen der letzten '+K.tage+' Kurstage (bis '+E(K.stand)+') – Papierdepot, Desk-Ideen, Watchlist und SPY. Rot = laufen zusammen (Risiko addiert sich), grün = gegenläufig.</p>'+
+    '<div class="korr"><table><thead><tr><th></th>'+w.map(x=>'<th class="rot">'+E(x)+'</th>').join('')+'</tr></thead><tbody>'+w.map((x,i)=>'<tr><th style="text-align:right">'+E(x)+'</th>'+m[i].map((v,j)=>'<td><div title="'+E(x+' / '+w[j]+': '+(v==null?'–':fmtN(v,2)))+'" style="background:'+col(v)+';color:'+(v!=null&&Math.abs(v)>0.55?'#fff':'var(--ink)')+'">'+(i===j?'':v==null?'':fmtN(v,1))+'</div></td>').join('')+'</tr>').join('')+'</tbody></table></div>'+
+    '<p class="dnote">'+(hi.length?'Stark verbunden (≥ 0,6): '+E(hi.slice(0,10).join(' · '))+' – nicht gleichzeitig als volle Positionen führen.':'Keine Paare mit Korrelation ≥ 0,6.')+'</p>'}
+
+/* ---- Depot-Chart interaktiv (Lightweight Charts, falls geladen) ---- */
+function depotChart(){const box=document.getElementById('pp-chart');const P=Qd().papier||{},V=P.verlauf||[];if(!box||V.length<2||typeof lwcLoad!=='function')return;
+  lwcLoad().then(L=>{if(!document.body.contains(box))return;box.innerHTML='';box.style.height='280px';const cs=getComputedStyle(document.documentElement),v=n=>cs.getPropertyValue(n).trim()||undefined;
+    const ch=L.createChart(box,{autoSize:true,layout:{background:{color:'transparent'},textColor:v('--mut'),fontFamily:'inherit'},grid:{vertLines:{color:v('--line')},horzLines:{color:v('--line')}},rightPriceScale:{borderColor:v('--line')},timeScale:{borderColor:v('--line')},localization:{locale:'de-DE',priceFormatter:x=>x.toLocaleString('de-DE',{maximumFractionDigits:0})+' €'}});
+    const a=ch.addSeries(L.AreaSeries,{lineColor:v('--moss')||'#1f8a4c',topColor:'rgba(31,138,76,.28)',bottomColor:'rgba(31,138,76,0)',lineWidth:2,title:'Papierdepot'});a.setData(V.map(x=>({time:x.datum,value:x.depot})));
+    const s=ch.addSeries(L.LineSeries,{color:v('--mut')||'#888',lineWidth:1,lineStyle:2,title:'SPY'});s.setData(V.filter(x=>x.spy!=null).map(x=>({time:x.datum,value:x.spy})));
+    a.createPriceLine({price:P.start||10000,color:v('--line')||'#ccc',lineWidth:1,lineStyle:1,axisLabelVisible:true,title:'Start'});ch.timeScale().fitContent()}).catch(()=>{})}
+
+const runAll=()=>{try{heatmap()}catch(e){console.error(e)}try{radarMap()}catch(e){console.error(e)}try{rechner();montecarlo();korr()}catch(e){console.error(e)}if(location.hash==='#papier')depotChart()};
+window.addEventListener('desk-data',()=>setTimeout(runAll,30));
+if(window.D)setTimeout(runAll,30);
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h==='papier')setTimeout(depotChart,30);if(h===''||h==='heute')setTimeout(heatmap,30);if(h==='modelle')setTimeout(()=>{rechner();montecarlo();korr()},30);if(h==='empfehlungen')setTimeout(radarMap,30)});
+/* ---- Radar-Landkarte (Streudiagramm) ---- */
+function radarMap(){const el=document.getElementById('e-map');if(!el)return;const R=(Qd().radar||[]).filter(r=>r.rs_3m!=null&&r.abst_hoch!=null);if(!R.length){el.innerHTML='<p class="mut">Keine Daten.</p>';return}
+  const W=900,H=380,L=48,B=34,xs=R.map(r=>r.abst_hoch),ys=R.map(r=>r.rs_3m),x0=Math.min(...xs,-0.6),x1=0.02,y0=Math.min(...ys),y1=Math.max(...ys);
+  const X=v=>L+(v-x0)/(x1-x0)*(W-L-16),Y=v=>18+(y1-v)/(y1-y0||1)*(H-B-26);
+  const col=r=>r.ueber_sma50&&r.ueber_sma200?'var(--moss)':(!r.ueber_sma50&&!r.ueber_sma200?'var(--brick)':'var(--ochre)');
+  const gx=[-0.6,-0.4,-0.2,0].filter(v=>v>=x0),gy=[-0.4,-0.2,0,0.2,0.4].filter(v=>v>=y0&&v<=y1);
+  const lab=[];R.slice().sort((a,b)=>(b.score||0)-(a.score||0)).forEach(r=>{if(lab.length>=10)return;const x=X(r.abst_hoch),y=Y(r.rs_3m);if(lab.every(l=>Math.abs(l.x-x)>44||Math.abs(l.y-y)>15))lab.push({t:r.ticker,x,y})});const labT=new Set(lab.map(l=>l.t));
+  const dots=R.slice().sort((a,b)=>(a.score||0)-(b.score||0)).map(r=>{const rad=3+9*(r.score||0);return '<a href="#wert/'+encodeURIComponent(r.ticker)+'"><circle cx="'+X(r.abst_hoch).toFixed(1)+'" cy="'+Y(r.rs_3m).toFixed(1)+'" r="'+rad.toFixed(1)+'" fill="'+col(r)+'" fill-opacity=".55" stroke="'+col(r)+'" stroke-width="1"><title>'+E(r.ticker+' · '+r.name+' · RS 3M '+pc(r.rs_3m)+' · '+pc(r.abst_hoch)+' vom Hoch · Radar '+Math.round((r.score||0)*100)+(r.sperre?' · gesperrt':''))+'</title></circle>'+(labT.has(r.ticker)?'<text x="'+(X(r.abst_hoch)+rad+2).toFixed(1)+'" y="'+(Y(r.rs_3m)+4).toFixed(1)+'" style="fill:var(--ink)">'+E(r.ticker)+'</text>':'')+'</a>'}).join('');
+  el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Radar-Landkarte">'+gx.map(v=>'<line x1="'+X(v)+'" x2="'+X(v)+'" y1="12" y2="'+(H-B)+'" stroke="var(--line)"/><text x="'+X(v)+'" y="'+(H-B+16)+'" text-anchor="middle">'+pc(v,0)+'</text>').join('')+
+    gy.map(v=>'<line x1="'+L+'" x2="'+(W-12)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--line)"'+(v===0?' stroke-width="2"':'')+'/><text x="'+(L-6)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+pc(v,0)+'</text>').join('')+
+    '<text x="'+(W-14)+'" y="26" text-anchor="end">stark &amp; nahe Hoch ↗</text><text x="'+(L+6)+'" y="'+(H-B-8)+'">schwach &amp; weit unter Hoch</text>'+dots+'</svg><p class="dnote">Grün = über 50T und 200T, gelb = gemischt, rot = unter beiden. Beschriftet: die stärksten Radarwerte (ohne Überlappung); Maus über einen Punkt zeigt Details. Nur Lagebild – Ideen entstehen nach der Annahme-Regel und dem Team-Raster.</p>'}
+window.deskUI={heatmap,rechner,montecarlo,korr,depotChart,radarMap};
+})();
+</script>
+
 </body>
 </html>

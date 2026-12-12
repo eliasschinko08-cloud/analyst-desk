@@ -177,6 +177,7 @@ def quant(pdir: Path) -> dict:
         "bitcoin": lambda: __import__("tools.desk_bitcoin", fromlist=["status"]).status(),   # 12.12.2026
         "finnhub": lambda: __import__("tools.desk_finnhub", fromlist=["je_wert"]).je_wert(),   # 12.12.2026
         "positionierung": lambda: __import__("tools.desk_positionierung", fromlist=["app_daten"]).app_daten(),   # 12.12.2026
+        "korrelation": lambda: _korrelation(),   # 12.12.2026
         "wirtschaftskalender": lambda: __import__("tools.desk_wirtschaft", fromlist=["kalender"]).kalender(),   # 12.12.2026
         "backtests_zusatz": lambda: _bt_zusatz(),   # B7–B9 (eigene Werkzeuge, 12.12.2026)
         "orders": lambda: _orders(),
@@ -202,6 +203,38 @@ def quant(pdir: Path) -> dict:
             out[k] = None
             out.setdefault("fehler", {})[k] = str(e)[:200]
     return out
+
+
+def _korrelation(tage: int = 60) -> dict:
+    """Korrelation der Tagesrenditen (letzte `tage` Kurstage) für Papier-/Desk-Positionen und Watchlist-Werte im Universum, dazu SPY –
+    Klumpenrisiko-Prüfung für die App (12.12.2026, nur Information)."""
+    import re as _re
+    pdir = ROOT / "data" / "desk" / "prices"
+    t: list[str] = []
+    try:
+        pp = pd.read_csv(ROOT / "desk" / "papier.csv")
+        t += pp["ticker"].tail(12).tolist()
+    except Exception:
+        pass
+    try:
+        t += pd.read_csv(ROOT / "desk" / "signals.csv")["ticker"].tolist()
+        wl = (ROOT / "desk" / "watchlist.md").read_text(encoding="utf-8").split("## Archiv")[0]
+        t += _re.findall(r"^\| \*\*([A-Z][A-Z.]{0,6})\*\*", wl, flags=_re.M)
+    except Exception:
+        pass
+    t = [x for x in dict.fromkeys(t) if (pdir / f"{x}.csv").exists()]
+    ser = {}
+    for x in t + ["SPY"]:
+        d = E.load_prices(pdir / f"{x}.csv")
+        if d is not None and len(d) > tage:
+            ser[x] = d.set_index("date")["close"].astype(float).pct_change().tail(tage)
+    if len(ser) < 3:
+        return {}
+    m = pd.DataFrame(ser).dropna(how="all")
+    c = m.corr(min_periods=int(tage * 0.6)).round(2)
+    keys = list(c.columns)
+    return {"tage": tage, "werte": keys, "matrix": [[None if pd.isna(v) else float(v) for v in c.loc[k, keys]] for k in keys],
+            "stand": str(m.index.max())}
 
 
 def _bt_zusatz() -> list[dict]:

@@ -1,4 +1,8 @@
 # HANDOFF
+> **12.12.2026 ≈ 20:30 Berlin – Läufer (Nutzer: Interface professionell, Grafiken, interaktive Modelle):** Startseite **Markt-Heatmap** (Treemap, Klick → Wert);
+> neue Seite **Modelle** (`#modelle`, Kürzel MOD): Ideen-Rechner (EV, Break-even, Position, exakte Binomialverteilung nach 40 Ideen), **Monte-Carlo der Annahme-Regel**
+> (Fächer, Bestanden/Weiter/Abbruch), **Klumpenrisiko** (Korrelation 60 T, `desk_app._korrelation`); Papierdepot-Chart interaktiv; Radar-Landkarte. Daten-Ereignis
+> `desk-data` (window.D) für spätere Module. Geprüft in Hell/Dunkel/390 px, keine JS-Fehler. **Nächster Schritt:** Wochenbericht So; Abendanalyse Mo ORCL.
 > **12.12.2026 ≈ 18:30 Berlin – Läufer (selbständig):** Datenqualität **0 Fehler** (A3GPMN-OHLC 21 Kerzen protokolliert korrigiert, Krypto-Kerzen beim Abruf
 > begrenzt; Monatsreihen; XBRL-Umsatz-Tag für CRWD/TJX). 8-K-Leser: Spannen nur mit to/–/between (MSFT-Fehltreffer behoben), Entwürfe neu erzeugt.
 > Thesen von Hand: MCD, PANW, LOW, META, DOCU, AMZN, AAPL, MSFT (+ HOOD/NVDA/CAT). Akten SAN.PA, OR.PA (Primärquellen). ZAL/QIA/HEN3/G24-Termine ohne

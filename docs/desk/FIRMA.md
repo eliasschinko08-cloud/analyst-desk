@@ -143,7 +143,7 @@ datiert und vorwärts, nichts was Geld kostet, keine Trades/Konten. Jede Umsetzu
   - [x] 3 Ausgangs-Anzeige – 12.12.: Abstand Stop/Ziel in ATR + Hinweise (nahe Stop/Ziel, Zeitausstieg ≤ 3 T) in Auswertung und Ideen-Karte; Post-Mortem-Vorlage legt der Tageslauf jetzt automatisch an (überschreibt nie)
   - [x] 6 Wirtschaftskalender – 12.12.: `tools/desk_wirtschaft.py`, Termine mit Quelle (Fed/BLS/BEA), Ist aus FRED (+PAYEMS, CPILFESL), SPY am Tag, App „Kalender“
   - [x] 4 edgartools-Gegenprobe – 12.12.: `tools/desk_gegenprobe.py`, wöchentlich im Tageslauf (Aufbau/Abend); erster Lauf 17/17 gleich (12 Form 4, 5 8-K)
-  - [ ] 7 Akten fürs Universum (5 je Aufbau), Kalender 6 Wochen lückenlos – **laufend**: 12.12. Akten MS, UNH, JNJ, INTC, GE, ISRG, BA, ABBV, LLY, CMG, DIS, WMT (+ Vorschauen ORCL/MU/NKE), Kalender MS 14.01. + Arbeitsmarkt 08.01. bestätigt (UNH/JNJ noch ohne Firmenmeldung); weiter je Aufbau
+  - [ ] 7 Akten fürs Universum (5 je Aufbau), Kalender 6 Wochen lückenlos – **laufend**: 12.12. Akten MS, UNH, JNJ, INTC, GE, ISRG, BA, ABBV, LLY, CMG, DIS, WMT, HD, TGT, V, MA (+ Vorschauen ORCL/MU/NKE; SPOT ohne SEC-XBRL, später), Kalender MS 14.01. + Arbeitsmarkt 08.01. bestätigt (UNH/JNJ noch ohne Firmenmeldung); weiter je Aufbau
   - [x] 8 App – 12.12.: Karten/Zeitleiste/Monatsbilanz gab es schon; Fortschritt liest jetzt den **neuesten** Stand (vorher ältesten), Resttage bis Ablauf; Wirtschaftskalender, B7–B10 in Tests, Scout je Merkmal
 - [ ] **GitHub-Recherche 12.12.2026 (Nutzer: „GitHub nach nützlichen Repos durchsuchen“)** – Bewertung in `docs/desk/github_recherche_2026-12-12.md`:
   - [x] ~~`pandas_market_calendars` statt `BDay`~~ **geprüft 12.12., zurückgestellt:** Einstieg/Ausstieg rechnen bereits auf den echten Kurstagen der Kursdateien

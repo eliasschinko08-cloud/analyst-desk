@@ -1,4 +1,6 @@
 # HANDOFF
+> **12.12.2026 ≈ 16:20 Berlin – Läufer:** Punkt 7 weiter: Akten für die stärksten Radarwerte ohne Akte – ABBV, LLY, CMG (alle im Papierdepot), DIS (Schatten),
+> WMT, HD, TGT, V, MA (SEC + Finnhub). Jetzt 31 Akten. SPOT fehlt (Auslandsemittent ohne XBRL). **Nächster Schritt:** Wochenbericht So; Abendanalyse Mo ORCL.
 > **12.12.2026 ≈ 15:50 Berlin – Läufer:** Finnhub zusätzlich Bewertung (KGV, EV/EBITDA …), Vergleichswerte, Firmennachrichten (App: Wertpapier-Seite).
 > Vorschau **MU** (Konsens 39,39 $ / 63,82 Mrd. $ **über** der eigenen Prognose-Oberkante) und **NKE** (0,38 $ / 11,22 Mrd. $; Finnhub-Datum 16.12. falsch,
 > bestätigt 17.12.) in den Akten. **Bitcoin B1/B4 automatisch** (`tools/desk_bitcoin.py`): 12.12. 0/4; Nachtrag: Schluss 09.12. 50.420 $ > 50.000 $.

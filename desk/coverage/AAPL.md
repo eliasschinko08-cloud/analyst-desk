@@ -1,9 +1,9 @@
 # AAPL – Apple  (Technologie · Hardware) · zuletzt aktualisiert: 2026-12-12
 
-> **Entwurf (automatisch, `tools/desk_akte.py`)** – nur belegte Daten; These, Risiken und Bewertungsurteil schreibt ein Analyst.
+> Datenteile automatisch (`tools/desk_akte.py`), These/Risiken von Hand (12.12.2026).
 
 ## These (2–4 Sätze, falsifizierbar)
-offen (Entwurf).
+Rekordquartal (Umsatz 114,5 Mrd. $, +12 %; Ex. 99.1), aber Bewertung hoch (KGV erwartet ≈ 36, Finnhub) und Kurs unter 50T. Kein Katalysator vor den Zahlen (≈ 28.01.); defensiver Kern ohne Swing-Vorteil.
 
 ## Kennzahlen (letztes Quartal, Quelle)
 | Umsatz | Wachstum J/J | Bruttomarge | op. Marge | EPS (bereinigt) | FCF | Nettoverschuldung |
@@ -26,10 +26,10 @@ Finnhub (2026-12-12): KGV 12 M 37,5, KGV erwartet 35,8, EV/EBITDA 29,2, EV/Umsat
 Aktienzahl -1,7 % zum Vorjahr (XBRL). Analysten (Finnhub, 2026-12-01): 33 Kaufen / 13 Halten / 5 Verkaufen. Ist vs. Konsens: 4,2 % / 1,1 % / -0,9 % / 3,6 %.
 
 ## Technik (Trend 50/200, relative Stärke, Schlüsselmarken)
-Radar: Score 0,60 – RS 3M +10% · -6% vom Hoch (252 T) · Trend unter 50T/über 200T · Sektor RS -6%; Schluss 338,65 (2026-12-11), ATR 2,1 %.
+Radar: Score 0,58 – RS 3M +10% · -6% vom Hoch (252 T) · Trend unter 50T/über 200T · Sektor RS -9%; Schluss 338,65 (2026-12-11), ATR 2,1 %.
 
 ## Risiken / Invalidierung
-offen (Entwurf).
+Bewertung, China, Regulierung (App Store), Zölle.
 
 ## Desk-Historie (Ideen-IDs mit Ergebnis)
 Keine.

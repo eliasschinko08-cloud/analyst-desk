@@ -1,9 +1,9 @@
 # MCD – McDonald's  (Konsum · Gastronomie) · zuletzt aktualisiert: 2026-12-12
 
-> **Entwurf (automatisch, `tools/desk_akte.py`)** – nur belegte Daten; These, Risiken und Bewertungsurteil schreibt ein Analyst.
+> Datenteile automatisch (`tools/desk_akte.py`), These/Risiken von Hand (12.12.2026).
 
 ## These (2–4 Sätze, falsifizierbar)
-offen (Entwurf).
+Defensiver Wert mit RS 3 M +19 % (Score 0,80), Umsatz Q3 nur +1,1 %, aber US-Besucher erholen sich nach der Preis-/Wertoffensive (CEO-Zitat, Ex. 99.1). Ist vs. Konsens 4× leicht darüber (+0,9 … +4,4 %). Stärke ist eher Rotation in Defensive (Markt-Ampel ROT) als Wachstum – falsch, wenn die US-Vergleichsumsätze wieder fallen.
 
 ## Kennzahlen (letztes Quartal, Quelle)
 | Umsatz | Wachstum J/J | Bruttomarge | op. Marge | EPS (bereinigt) | FCF | Nettoverschuldung |
@@ -29,7 +29,7 @@ Aktienzahl -0,9 % zum Vorjahr (XBRL). Analysten (Finnhub, 2026-12-01): 23 Kaufen
 Radar: Score 0,80 – RS 3M +19% · -17% vom Hoch (252 T) · Trend über 50T/über 200T · Sektor RS +11%; Schluss 283,78 (2026-12-11), ATR 1,8 %.
 
 ## Risiken / Invalidierung
-offen (Entwurf).
+Schwache Konsumnachfrage niedriger Einkommen, Preisaktionen drücken Marge, Rotation zurück in Wachstum.
 
 ## Desk-Historie (Ideen-IDs mit Ergebnis)
 Keine.

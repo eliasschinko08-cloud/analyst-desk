@@ -156,8 +156,10 @@ def strip_head(s: str) -> str:
     return HEAD.sub("", s)
 
 
-RANGE = re.compile(r"(?i)(\$\s?\d[\d,.]*\s*(?:billion|million|bn|b|m)?\s*(?:to|-|–|and)\s*\$?\s?\d[\d,.]*\s*(?:billion|million|bn|b|m)?"
-                   r"|\d[\d,.]*\s*%\s*(?:to|-|–|and)\s*\d[\d,.]*\s*%|\$\s?\d[\d,.]*\s*(?:billion|million)?\s*(?:±|\+/-|plus or minus)\s*\$?\s?\d[\d,.]*)")
+# „and“ nur nach „between“ (sonst „$207 million and $0.03“ = zwei Werte, keine Spanne; MSFT 12.12.2026)
+RANGE = re.compile(r"(?i)(\$\s?\d[\d,.]*\s*(?:billion|million|bn|b|m)?\s*(?:to|-|–)\s*\$?\s?\d[\d,.]*\s*(?:billion|million|bn|b|m)?"
+                   r"|between\s+\$?\s?\d[\d,.]*\s*(?:%|billion|million)?\s*and\s+\$?\s?\d[\d,.]*\s*(?:%|billion|million)?"
+                   r"|\d[\d,.]*\s*%\s*(?:to|-|–)\s*\d[\d,.]*\s*%|\$\s?\d[\d,.]*\s*(?:billion|million)?\s*(?:±|\+/-|plus or minus)\s*\$?\s?\d[\d,.]*)")
 GKEY = re.compile(r"(?i)\b(outlook|guidance|expects?|expected|anticipates?|forecast|full[- ]year|fiscal (?:year )?20\d\d|for (?:the )?(?:first|second|third|fourth) quarter)\b")
 
 

@@ -1,9 +1,9 @@
 # AMZN – Amazon  (Konsum · Online-Handel) · zuletzt aktualisiert: 2026-12-12
 
-> **Entwurf (automatisch, `tools/desk_akte.py`)** – nur belegte Daten; These, Risiken und Bewertungsurteil schreibt ein Analyst.
+> Datenteile automatisch (`tools/desk_akte.py`), These/Risiken von Hand (12.12.2026).
 
 ## These (2–4 Sätze, falsifizierbar)
-offen (Entwurf).
+Rekord-Marge 13,9 %, AWS +39 % (schnellstes Wachstum seit fast 5 Jahren; Ex. 99.1, 29.10.), Q4-Prognose Umsatz 240–247 Mrd. $ / op. Ergebnis 28,5–33,5 Mrd. $. Gegen: Ist vs. Konsens in 3 der letzten 4 Quartale darunter (Finnhub), Kurs unter 50T. Kandidat nach den Zahlen (≈ Anfang Feb.) bei Trendwende.
 
 ## Kennzahlen (letztes Quartal, Quelle)
 | Umsatz | Wachstum J/J | Bruttomarge | op. Marge | EPS (bereinigt) | FCF | Nettoverschuldung |
@@ -29,7 +29,7 @@ Aktienzahl +1,1 % zum Vorjahr (XBRL). Analysten (Finnhub, 2026-12-01): 66 Kaufen
 Radar: Score 0,64 – RS 3M +7% · -12% vom Hoch (252 T) · Trend unter 50T/über 200T · Sektor RS +11%; Schluss 252,39 (2026-12-11), ATR 3,4 %.
 
 ## Risiken / Invalidierung
-offen (Entwurf).
+KI-Capex, Handelsmarge (Zölle), Regulierung; Konsens-Treffer wechselhaft.
 
 ## Desk-Historie (Ideen-IDs mit Ergebnis)
 Keine.

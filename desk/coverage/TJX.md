@@ -14,7 +14,7 @@ Quellen: SEC XBRL companyfacts (Abruf 2026-12-12); [Pressemitteilung 2026-11-18]
 Kernsätze (Wortlaut, gekürzt): „Net sales for the third quarter of Fiscal 2027 were $16.0 billion, an increase of 6% versus the third quarter of Fiscal 2026. | Third quarter Fiscal 2027 consolidated comparable sales increased 4%.“
 
 ## Ausblick / Guidance (Quelle, Datum)
-Richtung laut Desk-Leser: keines. Wortlaut: „…funds and Related Expense Accruals During the third quarter and first nine months of Fiscal 2027, the Company received aggregate refunds of $132 million and $463 million, respectively, for a portion of the IEEPA tariffs it previously paid. | Due to these tariff refunds, the Company accrued incremental expenses during the third quarter and first nine months of Fiscal 2027 of $55 million and $167 million, respectively, for year-end incentive compensation and non-executive discretion | The net ben“
+Richtung laut Desk-Leser: keines. Wortlaut: „For the fourth quarter of Fiscal 2027, the Company is planning consolidated comparable sales to be up 2% to 3%. | The Company expects pretax profit margin to be in the range of 11.5% to 11.6%. | …om tariff refund related incremental compensation expense accruals, the Company expects adjusted pretax profit margin to be in the range of 11.8% to 11.9%.“
 
 ## Bewertung (KGV erw., EV/Umsatz, gegenüber Historie/Peers)
 Finnhub (2026-12-12): KGV 12 M 24,3, KGV erwartet 25,0, EV/EBITDA 15,1, EV/Umsatz 2,3, Börsenwert 149,7 Mrd. $, Beta 0,57. Vergleichswerte: ROST BURL URBN VSXY ANF GAP BOOT AEO. Urteil: offen.

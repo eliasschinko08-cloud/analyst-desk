@@ -1,9 +1,9 @@
 # DOCU – DocuSign  (Technologie · Software) · zuletzt aktualisiert: 2026-12-12
 
-> **Entwurf (automatisch, `tools/desk_akte.py`)** – nur belegte Daten; These, Risiken und Bewertungsurteil schreibt ein Analyst.
+> Datenteile automatisch (`tools/desk_akte.py`), These/Risiken von Hand (12.12.2026).
 
 ## These (2–4 Sätze, falsifizierbar)
-offen (Entwurf).
+Prognose GJ27 für Umsatz und ARR angehoben (Ex. 99.1, 03.12.2026), 4× über Konsens, Rückkauf (Aktien −7,5 %). Reaktion auf die Zahlen ≥ 2 ATR wäre ein B9-Fall gewesen (Messung startet erst 12.12.). Analysten skeptisch (10/18/1), ATR 5,6 %.
 
 ## Kennzahlen (letztes Quartal, Quelle)
 | Umsatz | Wachstum J/J | Bruttomarge | op. Marge | EPS (bereinigt) | FCF | Nettoverschuldung |
@@ -26,10 +26,10 @@ Finnhub (2026-12-12): KGV 12 M 42,6, KGV erwartet 16,2, EV/EBITDA 25,2, EV/Umsat
 Aktienzahl -7,5 % zum Vorjahr (XBRL). Analysten (Finnhub, 2026-12-01): 10 Kaufen / 18 Halten / 1 Verkaufen. Ist vs. Konsens: 4,6 % / 7,8 % / 4,7 % / 4,1 %.
 
 ## Technik (Trend 50/200, relative Stärke, Schlüsselmarken)
-Radar: Score 0,73 – RS 3M +27% · -12% vom Hoch (252 T) · Trend über 50T/über 200T · Sektor RS -6%; Schluss 81,94 (2026-12-11), ATR 5,6 %.
+Radar: Score 0,72 – RS 3M +27% · -12% vom Hoch (252 T) · Trend über 50T/über 200T · Sektor RS -9%; Schluss 81,94 (2026-12-11), ATR 5,6 %.
 
 ## Risiken / Invalidierung
-offen (Entwurf).
+Langsames Wachstum (+9,6 %), Wettbewerb, hohe Tagesschwankung; Abstand zum Hoch −12 %.
 
 ## Desk-Historie (Ideen-IDs mit Ergebnis)
 Keine.

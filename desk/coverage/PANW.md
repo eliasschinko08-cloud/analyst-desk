@@ -1,9 +1,9 @@
 # PANW – Palo Alto Networks  (Technologie · Cybersecurity) · zuletzt aktualisiert: 2026-12-12
 
-> **Entwurf (automatisch, `tools/desk_akte.py`)** – nur belegte Daten; These, Risiken und Bewertungsurteil schreibt ein Analyst.
+> Datenteile automatisch (`tools/desk_akte.py`), These/Risiken von Hand (12.12.2026).
 
 ## These (2–4 Sätze, falsifizierbar)
-offen (Entwurf).
+Starkes Wachstum (Umsatz +39 %, Prognose NGS-ARR GJ27 11,475–11,525 Mrd. $, +26–27 %; Ex. 99.1), RS 3 M +27 %, 4× über Konsens. Aber: Aktienzahl +17,8 % zum Vorjahr (Zukäufe per Aktie – Verwässerung), KGV erwartet ≈ 85 (Finnhub), ATR 6,3 %. Kandidat nur mit weitem Stop und außerhalb der Zahlentermine (≈ Mitte Feb.).
 
 ## Kennzahlen (letztes Quartal, Quelle)
 | Umsatz | Wachstum J/J | Bruttomarge | op. Marge | EPS (bereinigt) | FCF | Nettoverschuldung |
@@ -26,10 +26,10 @@ Finnhub (2026-12-12): KGV 12 M 792,3, KGV erwartet 84,5, EV/EBITDA 225,6, EV/Ums
 Aktienzahl +17,8 % zum Vorjahr (XBRL). Analysten (Finnhub, 2026-12-01): 49 Kaufen / 11 Halten / 1 Verkaufen. Ist vs. Konsens: 7,2 % / 4,8 % / 2,4 % / 6,0 %.
 
 ## Technik (Trend 50/200, relative Stärke, Schlüsselmarken)
-Radar: Score 0,77 – RS 3M +27% · -9% vom Hoch (252 T) · Trend über 50T/über 200T · Sektor RS -6%; Schluss 439,82 (2026-12-11), ATR 6,3 %.
+Radar: Score 0,75 – RS 3M +27% · -9% vom Hoch (252 T) · Trend über 50T/über 200T · Sektor RS -9%; Schluss 439,82 (2026-12-11), ATR 6,3 %.
 
 ## Risiken / Invalidierung
-offen (Entwurf).
+Bewertung, Verwässerung durch Übernahmen, Konsolidierung in der Branche (CRWD/ZS), hohe Tagesschwankung.
 
 ## Desk-Historie (Ideen-IDs mit Ergebnis)
 Keine.

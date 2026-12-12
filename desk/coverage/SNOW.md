@@ -26,7 +26,7 @@ Finnhub (2026-12-12): KGV 12 M –, KGV erwartet 119,3, EV/EBITDA –, EV/Umsatz
 Aktienzahl +4,1 % zum Vorjahr (XBRL). Analysten (Finnhub, 2026-12-01): 50 Kaufen / 6 Halten / 1 Verkaufen. Ist vs. Konsens: 15,6 % / 20,1 % / 36,2 % / -6,4 %.
 
 ## Technik (Trend 50/200, relative Stärke, Schlüsselmarken)
-Radar: Score 0,25 – RS 3M -14% · -31% vom Hoch (252 T) · Trend unter 50T/über 200T · Sektor RS -6%; Schluss 265,00 (2026-12-11), ATR 7,1 %.
+Radar: Score 0,23 – RS 3M -14% · -31% vom Hoch (252 T) · Trend unter 50T/über 200T · Sektor RS -9%; Schluss 265,00 (2026-12-11), ATR 7,1 %.
 
 ## Risiken / Invalidierung
 offen (Entwurf).

@@ -14,7 +14,7 @@ Quellen: SEC XBRL companyfacts (Abruf 2026-12-06); [Pressemitteilung 2026-11-02]
 Kernsätze (Wortlaut, gekürzt): „In the U.S., total revenue increased 10% to $2.17 billion from continued strong CF patient demand, including from new initiations of ALYFTREK; higher realized net prices in CF versus the prior year; and contributions from CASGEVY, JOURNAVX, and PALSONIFY. | Outside the U.S., total revenue increased 16% to $1.27 billion from strong CF performance across multiple geographies, including ALYFTREK uptake; increased CASGEVY infusions; and a favorable impact from foreign exchange. | Embedded in this gu“
 
 ## Ausblick / Guidance (Quelle, Datum)
-Richtung laut Desk-Leser: angehoben. Wortlaut: „…on and transaction-related expenses associated with the Crinetics Pharmaceuticals acquisition. 1 GAAP and non-GAAP effective tax rates were 16.6% and 18.0%, respectively, compared to 16.6% and 17.6%, respectively, for the third quarter | …edded in this guidance are expectations for continued growth in CF, $500 million or more in revenue from CASGEVY and JOURNAVX combined, and $40 million to $50 million in revenue from PALSONIFY following the closing of the Crinetics Pharmaceutical“
+Richtung laut Desk-Leser: angehoben. Wortlaut: „…edded in this guidance are expectations for continued growth in CF, $500 million or more in revenue from CASGEVY and JOURNAVX combined, and $40 million to $50 million in revenue from PALSONIFY following the closing of the Crinetics Pharmaceutical“
 
 ## Bewertung (KGV erw., EV/Umsatz, gegenüber Historie/Peers)
 Finnhub (2026-12-12): KGV 12 M 31,7, KGV erwartet 27,2, EV/EBITDA 27,8, EV/Umsatz 9,6, Börsenwert 125,9 Mrd. $, Beta 0,31. Vergleichswerte: 950220.KQ ABBV 950220.KQ AMGN GILD REGN MRNA 950200.KQ. Urteil: offen.

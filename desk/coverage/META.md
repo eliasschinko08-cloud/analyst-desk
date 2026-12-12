@@ -1,9 +1,9 @@
 # META – Meta Platforms  (Kommunikation · Internet) · zuletzt aktualisiert: 2026-12-12
 
-> **Entwurf (automatisch, `tools/desk_akte.py`)** – nur belegte Daten; These, Risiken und Bewertungsurteil schreibt ein Analyst.
+> Datenteile automatisch (`tools/desk_akte.py`), These/Risiken von Hand (12.12.2026).
 
 ## These (2–4 Sätze, falsifizierbar)
-offen (Entwurf).
+Umsatz Q3 +26 % auf 64,6 Mrd. $, Q4-Prognose 73–76 Mrd. $, Reality-Labs-Verluste 2026 sinkend (18–19 Mrd. $; Ex. 99.1). Bereinigt 7,40 $ vs. GAAP 3,83 $ (Sonderbelastung), freier Cashflow im Quartal negativ (−2,1 Mrd. $) wegen KI-Investitionen. Zahlen ≈ 26.01. (Finnhub, Konsens 8,55 $) – Idee frühestens danach.
 
 ## Kennzahlen (letztes Quartal, Quelle)
 | Umsatz | Wachstum J/J | Bruttomarge | op. Marge | EPS (bereinigt) | FCF | Nettoverschuldung |
@@ -29,7 +29,7 @@ Aktienzahl – zum Vorjahr (XBRL). Analysten (Finnhub, 2026-12-01): 60 Kaufen / 
 Radar: Score 0,74 – RS 3M +11% · -12% vom Hoch (252 T) · Trend über 50T/über 200T · Sektor RS +3%; Schluss 687,34 (2026-12-11), ATR 4,0 %.
 
 ## Risiken / Invalidierung
-offen (Entwurf).
+KI-Capex ohne direkte Erträge, Regulierung (EU, Jugendschutz), Werbemarkt; Ist vs. Konsens einmal −16 % in den letzten 4 Quartalen.
 
 ## Desk-Historie (Ideen-IDs mit Ergebnis)
 Keine.

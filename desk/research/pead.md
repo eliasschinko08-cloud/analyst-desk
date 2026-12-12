@@ -35,3 +35,8 @@ Stand 06.12.2026 · Legende: **[P]** im Paper belegt (Abstract/Volltext geprüft
   bestimmen (vor/nach Börse) – wir haben die SEC-Annahmezeit, das genügt (`desk_quant.reaction_day`).
 - **Desk-Schritt [H]:** eigene PEAD-Messung als PREREG-Test (nächste B-Nummer) auf den Universumswerten mit `data/desk/pressemitteilungen_historie.csv` + XBRL-SUE;
   erwartet nach Martineau (2022): kein Effekt bei Großwerten nach Kosten. Erst danach Gewicht für Earnings-Ideen ändern (datierter Nachtrag).
+
+## Eigener Test B9 (12.12.2026, `docs/desk/backtest_b9.md`)
+- Kauf am Tag nach einer Reaktion ≥ 2 ATR auf Zahlen (68 heutige US-Großwerte, 2016–2026): OOS 236 Trades, Ø +2,20 % netto in 20 Tagen, aber Zufallseinstiege
+  in denselben Aktien +1,00 % im Mittel, 95-%-Hürde +2,25 % → **knapp nicht bestanden**; Survivorship nach oben. Kauf nach starker **negativer** Reaktion: +0,25 % (nichts).
+- Für Regel 3 oben („Gap > 2 ATR → nicht hinterherlaufen“): eigene Daten stützen sie **nicht**; sie bleibt bis zu einem Vorwärtstest unverändert.

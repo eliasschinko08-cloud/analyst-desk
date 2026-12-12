@@ -1,5 +1,11 @@
 # QUESTIONS – Nutzer-Entscheidungen und offene Fragen (neueste gehen vor)
 
+## 12.12.2026 – Vorschlag: B9 als Vorwärtsmessung im Schattenbuch (❓, keine Eile)
+Test B9 (Kauf am Tag nach einer starken positiven Reaktion auf Quartalszahlen, ≥ 2 ATR) ist **knapp nicht bestanden**: OOS Ø +2,20 % netto je Trade gegen
+Zufall +1,00 % (Hürde 95 %: +2,25 %), Bericht `docs/desk/backtest_b9.md`. Historische Daten mit heutigen Großwerten sind geschönt – klären kann das nur die
+Zukunft. **Vorschlag:** Solche Fälle im Universum ab jetzt automatisch als Schatteneintrag „B9“ protokollieren (nur Messung, wie B6; keine Desk-Idee,
+Annahme-Regel unverändert) und nach 40 Fällen urteilen. ❓ Einverstanden? (Ohne Antwort bleibt es bei der reinen Dokumentation.)
+
 ## 07.12.2026 – Nutzer-Entscheidung: Europa-Meldungen „was am besten ist, es muss kostenlos sein“
 Geprüft: EQS News (ehem. DGAP) – Nutzungsbedingungen aus der Cloud nicht lesbar (Host gesperrt), daher unklar, ob automatischer
 Abruf erlaubt ist; Unternehmensregister – kostenlos, aber keine dokumentierte Schnittstelle (Automatisierung hieße Sperren

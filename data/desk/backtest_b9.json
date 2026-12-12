@@ -1,0 +1,145 @@
+{
+ "erstellt": "2026-12-12 11:09",
+ "prereg": "docs/desk/PREREG_2026-12-07_backtests.md",
+ "daten": "61de3c3ad4a5",
+ "beginn": "2016-12-05",
+ "stand": "2026-12-04",
+ "oos_ab": "2022-01-01",
+ "werte": 68,
+ "B9": {
+  "id": "B9",
+  "name": "ear_hoch",
+  "ereignisse": {
+   "meldungen": 2114,
+   "ohne_kurse": 0,
+   "zu_frueh": 150,
+   "signale": 379
+  },
+  "is": {
+   "trades": 136,
+   "treffer": 0.6985294117647058,
+   "avg": 0.028550460300949432,
+   "median": 0.03181185638176802,
+   "pf": 2.4742801430647394,
+   "rendite": 0.38828626009291245,
+   "rendite_pa": 0.06680351564245579,
+   "vol_trade": 0.0879258576054549,
+   "max_dd": 0.07822805410689429,
+   "groesster_anteil": 0.0764821800290134,
+   "haltetage": 20.0,
+   "kosten_runde": 0.004531470588235294,
+   "jahre": 5.07,
+   "vol_pa": 0.045909992807768654
+  },
+  "oos": {
+   "trades": 236,
+   "treffer": 0.5720338983050848,
+   "avg": 0.02201156546860755,
+   "median": 0.016539028076209036,
+   "pf": 1.8319518319065315,
+   "rendite": 0.5077909039866695,
+   "rendite_pa": 0.0869977357698053,
+   "vol_trade": 0.10093549362421886,
+   "max_dd": 0.08767638526396848,
+   "groesster_anteil": 0.08765122698180669,
+   "haltetage": 20.0,
+   "kosten_runde": 0.004187627118644067,
+   "jahre": 4.92,
+   "vol_pa": 0.07369405569524856
+  },
+  "oos_15": {
+   "trades": 236,
+   "treffer": 0.559322033898305,
+   "avg": 0.01991775190928551,
+   "median": 0.014299028076209034,
+   "pf": 1.7279654028811675,
+   "rendite": 0.459226152737918,
+   "rendite_pa": 0.07979237556593777,
+   "vol_trade": 0.1009240138202621,
+   "max_dd": 0.09150838526396843,
+   "groesster_anteil": 0.09644203454650295,
+   "haltetage": 20.0,
+   "kosten_runde": 0.006281440677966103,
+   "jahre": 4.92,
+   "vol_pa": 0.07355760445707799
+  },
+  "placebo": {
+   "mittel": 0.009976021480680693,
+   "p95": 0.022496611491142026
+  },
+  "ueber_spy_oos": 0.012844852621769938,
+  "urteil": "nicht bestanden",
+  "gruende": [
+   "Ø OOS +2.20% nicht über Placebo-95 % +2.25%"
+  ]
+ },
+ "beschreibend_tief": {
+  "name": "ear_tief (nur beschreibend, keine Variante)",
+  "ereignisse": {
+   "meldungen": 2114,
+   "ohne_kurse": 0,
+   "zu_frueh": 150,
+   "signale": 349
+  },
+  "is": {
+   "trades": 104,
+   "treffer": 0.5288461538461539,
+   "avg": 0.009501424703405882,
+   "median": 0.01203116522539786,
+   "pf": 1.3432102537554138,
+   "rendite": 0.09881481691542127,
+   "rendite_pa": 0.018747940452225498,
+   "vol_trade": 0.08423883876051162,
+   "max_dd": 0.07853301662593182,
+   "groesster_anteil": 0.21057257392346257,
+   "haltetage": 20.0,
+   "kosten_runde": 0.0043646153846153835,
+   "jahre": 5.07,
+   "vol_pa": 0.03916718487720085
+  },
+  "oos": {
+   "trades": 241,
+   "treffer": 0.46887966804979253,
+   "avg": 0.0025230870732403056,
+   "median": -0.009588687879871233,
+   "pf": 1.065750146949057,
+   "rendite": 0.06068629408417481,
+   "rendite_pa": 0.012040273596385376,
+   "vol_trade": 0.1114568602804979,
+   "max_dd": 0.15995081069454095,
+   "groesster_anteil": 0.9788952897873964,
+   "haltetage": 20.0,
+   "kosten_runde": 0.004104481327800829,
+   "jahre": 4.92,
+   "vol_pa": 0.07995534547929765
+  },
+  "oos_15": {
+   "trades": 241,
+   "treffer": 0.4605809128630705,
+   "avg": 0.0004708464093398823,
+   "median": -0.011767080237183782,
+   "pf": 1.011930298583247,
+   "rendite": 0.011493323221703822,
+   "rendite_pa": 0.002324162457012946,
+   "vol_trade": 0.1114451764488563,
+   "max_dd": 0.1669913050515821,
+   "groesster_anteil": 5.22358470346862,
+   "haltetage": 20.0,
+   "kosten_runde": 0.006156721991701246,
+   "jahre": 4.92,
+   "vol_pa": 0.07988345990987765
+  },
+  "placebo": {
+   "mittel": 0.008306959803291224,
+   "p95": 0.02011714577224227
+  },
+  "ueber_spy_oos": -0.005622064884678252,
+  "urteil": "nicht bestanden",
+  "gruende": [
+   "PF OOS bei 1,5× Kosten 1.01 (≤ 1,1)",
+   "Ø OOS +0.25% nicht über Placebo-95 % +2.01%",
+   "Nettogewinn ≤ 0 oder ein Trade > 50 % davon"
+  ]
+ },
+ "varianten_gesamt": 11
+}

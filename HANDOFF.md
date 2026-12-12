@@ -1,4 +1,8 @@
 # HANDOFF
+> **12.12.2026 ≈ 17:40 Berlin – Läufer (selbständig):** **ZS ist Übernahmeziel** (CRWD, 1,135 Aktien je ZS, 8-K 23.11.) → Universum-Status „pruefen“;
+> neuer **Übernahme-Wächter** im Tageslauf (SEC 425/14A/TO/S-4; 12.12.: CRWD, MRVL als Käufer, ZS als Ziel). 8-K-Leser: Kostenprognose gesenkt ≠ negativ
+> (HOOD war fälschlich „gesenkt“), zurückgezogene Prognose eigene Kategorie; 131 Mitteilungen neu gelesen. Thesen HOOD/NVDA/CAT von Hand.
+> **Nächster Schritt:** Wochenbericht So 13.12.; Abendanalyse Mo ORCL; Aufbau: Thesen weiterer Entwürfe.
 > **12.12.2026 ≈ 17:00 Berlin – Läufer (Nutzer: „selbständiger weiterarbeiten“, in CLAUDE.md vermerkt):** 8-K-Leser liest Prognose-Spannen im Wortlaut
 > (`prognose_zahlen`, 65 von 131 Mitteilungen); **Akten-Generator** `tools/desk_akte.py` → alle 69 US-Werte haben eine Akte (39 Entwürfe, These offen –
 > in Aufbau-Läufen von Hand ergänzen, Entwurf-Hinweis dann entfernen; NVDA/AMAT/DE: XBRL-Quartal älter als Mitteilung). Finnhub-Bewertung für alle 69 Werte

@@ -164,3 +164,6 @@ Gratis-Kontingent: höchstens ~20 Abfragen je Sitzung, nacheinander; Kurse nur f
 - **Akten-Entwürfe** (seit 12.12.2026, `tools/desk_akte.py`): für Universumswerte ohne Akte aus belegten Daten (SEC, Pressemitteilung inkl. Prognose-Wortlaut,
   Finnhub, Radar, Termin); These/Risiken/Urteil bleiben „offen (Entwurf)“ und werden in Aufbau/Analyse von Hand ergänzt – dann den Entwurf-Hinweis entfernen.
   Warnt, wenn das XBRL-Quartal älter ist als die letzte Mitteilung (z. B. NVDA, 10-Q verspätet).
+- **Übernahme-Wächter** (seit 12.12.2026, `tools/desk_uebernahmen.py`, Tageslauf): SEC-Formulare 425, PREM14A/DEFM14A, SC TO/14D9, S-4 der letzten 45 Tage je
+  US-Wert. Bei Treffer Meldung lesen: **Übernahmeziel → Universum-Status „pruefen“** (12.12.: ZS, Ziel von CRWD); Käufer bleibt aktiv, Hinweis in der Akte
+  (12.12.: CRWD kauft ZS, MRVL kauft Lumentum).

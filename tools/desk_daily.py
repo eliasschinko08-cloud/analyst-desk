@@ -135,6 +135,8 @@ def main(argv=None):
             step("SEC 6-K Ergebnismeldungen Europa (SAP, FME, Qiagen)", desk_sources.fetch_earnings_6k)
             step("SEC 424B4: neue Börsengänge", lambda: (lambda m: {**m.fetch(), "kurstage": m.kurse_laden()})(__import__("tools.desk_ipo", fromlist=["fetch"])))
             step("Insider-Einstufung (Routine/opportunistisch)", lambda: len(desk_sources.classify_insiders()))
+            # seit 12.12.2026: Übernahme-Formulare (425, Fusions-Vollmacht, Übernahmeangebot, S-4) im Universum – Ziel → Status „pruefen“
+            step("Übernahme-Wächter (SEC 425/14A/TO/S-4)", lambda: __import__("tools.desk_uebernahmen", fromlist=["pruefen"]).pruefen()["werte_mit_treffern"])
             # Zusatzquellen (07.12.2026, nur Information – keine Regeländerung, KONZEPT-Nachtrag 07.12.2026)
             step("8-K Pressemitteilungen lesen (Umsatz, EPS, Prognose)", lambda: desk_8k.fetch())
             ip = ROOT / "data" / "desk" / "inst_13f.csv"

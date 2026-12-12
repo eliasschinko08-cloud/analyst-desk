@@ -29,7 +29,7 @@ Aktienzahl +3,5 % zum Vorjahr (XBRL). Analysten (Finnhub, 2026-12-01): 44 Kaufen
 Radar: Score 0,03 – RS 3M -27% · -55% vom Hoch (252 T) · Trend unter 50T/unter 200T · Sektor RS -16%; Schluss 148,86 (2026-12-11), ATR 8,2 %.
 
 ## Risiken / Invalidierung
-offen (Entwurf).
+offen (Entwurf). **Hinweis 12.12.:** MRVL ist **Käufer** von Lumentum (reiner Aktientausch, 4,500 MRVL je LITE, Unternehmenswert ≈ 115 Mrd. $, Abschluss erwartet 1. Hj. 2028; SEC 425 vom 02.11., S-4 vom 01.12.2026 – laut [Bloomberg Government](https://news.bgov.com/mergers-and-acquisitions/marvell-reaches-115-billion-deal-for-lumentum-holdings), Wortlaut prüfen) → starke Verwässerung (MRVL-Aktionäre ≈ 67 %), Integrationsrisiko; kein Übernahmeziel, bleibt aktiv.
 
 ## Desk-Historie (Ideen-IDs mit Ergebnis)
 Keine.

@@ -3,8 +3,9 @@
 ## 12.12.2026 – Freigabe kostenloser API-Schlüssel (Chat ≈ 13:40)
 Nutzer: „der der am meisten bringt, gerne auch mehrere, hauptsache kostenlos“. Formulare geöffnet für **Finnhub** (finnhub.io, Header
 X-Finnhub-Token) und **Tiingo** (api.tiingo.com, „Authorization: Token“). Schlüssel liegen nur in der Umgebung (Proxy), nie im Repo.
-Erster Testabruf 13:45: beide „ungültiger Schlüssel“ (Finnhub 401, Tiingo 403) → ❓ Nutzer prüft, ob die Schlüssel aus dem jeweiligen
-Konto (Dashboard) eingetragen sind. Bis dahin keine Nutzung, alles läuft wie bisher.
+Erster Testabruf 13:45: beide „ungültiger Schlüssel“ (Platzhalter „.“). ✅ Danach echte Schlüssel über das Formular eingetragen:
+Finnhub läuft (Tageslauf „Zahlentermine Finnhub“), Tiingo läuft als Kurs-Ersatz (`fetch_prices`). Hinweis an den Nutzer: Der Finnhub-Schlüssel
+stand einmal im Chat – bei Bedarf im Finnhub-Dashboard neu erzeugen und erneut über das Formular eintragen.
 
 ## 12.12.2026 – Nutzer-Entscheidungen (Chat ≈ 12:15)
 - Verbesserungsliste 12.12. (8 Punkte, Reihenfolge 1 → 5 → 2 → 3 → 6 → 4 → 7 → 8): **„passt alles“** → wird abgearbeitet (FIRMA §5).

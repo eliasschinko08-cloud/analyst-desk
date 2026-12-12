@@ -153,3 +153,6 @@ Gratis-Kontingent: höchstens ~20 Abfragen je Sitzung, nacheinander; Kurse nur f
   NKE laut Finnhub 16.12., laut Nike bestätigt 17.12.; JPM „nach Börse“, laut JPM vorbörslich. Bestätigte Termine in `desk/kalender.md` gehen
   vor; vor jeder Idee beim Unternehmen bestätigen. EPS-Konsens weicht je Quelle ab (ORCL: Finnhub 1,93 $, Nasdaq 1,56 $ – vermutlich bereinigt
   vs. GAAP; vor Nutzung im Journal klären).
+- **Tiingo als Kurs-Ersatz** (seit 12.12.2026, kostenloser Schlüssel des Nutzers, nur in der Umgebung): Liefert Yahoo einen US-Wert nicht
+  (Drosselung, Fehler, Zeitbudget), holt `fetch_prices` die letzten 45 Tage von Tiingo – mit Plausibilitätsprüfung, Quelle in
+  `data/desk/kursquellen.csv` („Yahoo + Tiingo (Ersatz)“). Abgleich 12.12.: S 08.–11.12. identisch mit Yahoo.

@@ -541,6 +541,22 @@ def yahoo_get(sym: str, rng: str, tries: int = 3, wait: float = 8.0, sleep=time.
             sleep(wait * (2 ** i))
     return r
 KURSQUELLEN = DATA / "kursquellen.csv"
+TIINGO = "https://api.tiingo.com/tiingo/daily/{sym}/prices?startDate={start}"
+
+
+def tiingo_daily(sym: str, start: str, get=None) -> pd.DataFrame | None:
+    """Tageskerzen von Tiingo (US-Aktien/ETFs; Schlüssel setzt der Proxy ein, dieser Code sendet keinen). Unbereinigte Kurse
+    wie bei Yahoo. Gibt None bei Fehler zurück."""
+    get = get or (lambda u: requests.get(u, headers=UA, timeout=30))
+    r = get(TIINGO.format(sym=sym.replace(".", "-"), start=start))
+    if r.status_code != 200:
+        return None
+    rows = r.json()
+    if not rows:
+        return None
+    d = pd.DataFrame(rows)
+    d["date"] = pd.to_datetime(d["date"]).dt.strftime("%Y-%m-%d")
+    return d[["date", "open", "high", "low", "close", "volume"]]
 
 
 def parse_yahoo(j: dict, today: str | None = None) -> pd.DataFrame:
@@ -570,7 +586,7 @@ def _agree(old: pd.DataFrame, new: pd.DataFrame) -> float | None:
 
 
 def fetch_prices(tickers: list[str] | None = None, rng: str = "2y", base: Path = DATA / "prices", pause: float = 0.4,
-                 budget_s: float = 600.0, runde2_wait: float = 60.0, get=None) -> dict:
+                 budget_s: float = 600.0, runde2_wait: float = 60.0, get=None, tiingo: bool = True) -> dict:
     """Tageskerzen aus Yahoo für das Universum (US, XETRA, EU, ETF). Bestehende Tage werden nie überschrieben – Ideen sind
     mit diesen Kursen ausgewertet. Neue Tage kommen nur dazu, wenn Yahoo an gemeinsamen Tagen mit dem Bestand übereinstimmt
     (Median-Abweichung < 0,5 %); sonst bleibt die Datei unverändert und die Abweichung wird gemeldet (Split? falsche Quelle?).
@@ -626,6 +642,20 @@ def fetch_prices(tickers: list[str] | None = None, rng: str = "2y", base: Path =
             break
         time.sleep(min(runde2_wait, max(0.0, t_end - time.time())))
         queue = gedrosselt
+    # Ersatz Tiingo (seit 12.12.2026, kostenloser Schlüssel des Nutzers in der Umgebung): US-Werte, die Yahoo nicht lieferte
+    if tiingo:
+        mk = uni.set_index("ticker")["markt"].to_dict()
+        for t in [t for t in tickers if str(stat.get(t, "")).startswith(("HTTP", "fehler", "Zeitbudget", "leer")) and mk.get(t) in ("US", "US-ETF")]:
+            try:
+                new = tiingo_daily(t, (pd.Timestamp.now() - pd.Timedelta(days=45)).strftime("%Y-%m-%d"), get=get)
+                if new is None or not len(new):
+                    continue
+                n, tot = DD.merge(t, new, base, check=True)   # Plausibilitätsprüfung wie bei Ersatzkerzen
+                DD.log(t, "tiingo daily 45d", n, quelle="Tiingo")
+                src.append({"ticker": t, "quelle": "Yahoo + Tiingo (Ersatz)", "abweichung": None})
+                stat[t] = f"+{n} ({tot}) Tiingo"
+            except Exception as e:
+                stat[t] = f"{stat.get(t)}; Tiingo fehler {str(e)[:30]}"
     if src:
         d = pd.DataFrame(src).assign(abruf=pd.Timestamp.now(tz="Europe/Berlin").strftime("%Y-%m-%d"))
         if KURSQUELLEN.exists():

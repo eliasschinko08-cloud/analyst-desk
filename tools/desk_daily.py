@@ -146,6 +146,8 @@ def main(argv=None):
 
         def g_rest():
             step("FRED-Makro", lambda: sum(1 for v in desk_sources.fetch_macro().values() if v[0] != "fehler"))
+            # seit 12.12.2026: Bitcoin-Watchlist B1/B4 automatisch aus Tageskursen (B2/B3 ohne kostenlose Quelle)
+            step("Bitcoin-Bedingungen (Kurs, B1/B4)", lambda: (lambda m: (m.laden(), {k: v for k, v in m.status().items() if k in ("stand", "schluss", "b1_text", "b4_text", "erfuellt")})[1])(__import__("tools.desk_bitcoin", fromlist=["status"])))
             step("Geopolitik-Index GPR (Caldara/Iacoviello)", desk_geo.fetch_gpr)
             step("B6-Prüfung (GPR-Spitze, nur Schattenbuch)", lambda: (lambda b: b and {k: b[k] for k in ("stand", "ma7", "schwelle", "letzte_kreuzung", "signal")})(desk_geo.b6_status()))
             step("GDELT Nachrichtenlage (höchstens 3 min)", lambda: desk_geo.fetch_gdelt(budget_s=180))

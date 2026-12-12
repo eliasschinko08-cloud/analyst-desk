@@ -159,3 +159,5 @@ Gratis-Kontingent: höchstens ~20 Abfragen je Sitzung, nacheinander; Kurse nur f
 - **Finnhub Ist/Konsens + Empfehlungen** (seit 12.12.2026, `tools/desk_finnhub.py`): wöchentlich alle US-Werte, sonst nach frischen Zahlen
   nur die betroffenen Werte. Earnings-Vorlage zeigt „EPS Ist / Konsens“, die Wertpapier-Seite (ERN) die letzten 4 Quartale und das
   Empfehlungsbild. **Sekundärquelle, meist bereinigtes EPS** – in der Abendanalyse gegen die Pressemitteilung prüfen.
+- **Bitcoin-Bedingungen automatisch** (seit 12.12.2026, `tools/desk_bitcoin.py`): Tageslauf prüft B1 (höheres Tief > 41.700 $ seit 10.12., 3 Tage bestätigt)
+  und B4 (Schluss > 50.000 $) aus Yahoo BTC-USD; B2/B3 ohne kostenlose Quelle = nicht belegt. Die Watchlist-Karte der App zeigt den Stand.

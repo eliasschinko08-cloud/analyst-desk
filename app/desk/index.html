@@ -858,10 +858,11 @@ function wcards(){
   const rows=wlRows();
   $('#wcards').innerHTML=rows.length?rows.map(r=>{
     const [wert,auf,grund,bed,stand,ab]=r;
+    const BT=/Bitcoin/.test(wert)&&Q().bitcoin&&Q().bitcoin.stand?Q().bitcoin:null;
     const mm=[...String(stand||'').matchAll(/(\d)\s*\/\s*(\d)/g)], m=mm.length?mm[mm.length-1]:null, prog=m?'<div class="prog"><b style="width:'+(m[1]/m[2]*100)+'%"></b></div><div class="lbl">'+m[1]+' von '+m[2]+' Bedingungen erfüllt</div>':'';
     const parts=String(bed||'').split(/\s(?=\d\)\s)/).filter(Boolean);
     const conds=parts.length>1?'<ol class="cond">'+parts.map(c=>'<li>'+mdi(c.replace(/^\d\)\s*/,''))+'</li>').join('')+'</ol>':'<div class="txt">'+mdi(bed)+'</div>';
-    return '<div class="pan wc"><h3>'+mdi(wert)+'</h3><div class="lbl">aufgenommen '+esc(auf)+(ab?' · läuft ab: '+esc(ab)+(()=>{const x=String(ab).match(/(\d{2})\.(\d{2})\.(\d{4})/);if(!x)return '';const t=Math.round((new Date(x[3]+'-'+x[2]+'-'+x[1])-new Date())/864e5);return t>=0?' (noch '+t+' T)':' (abgelaufen)'})():'')+'</div><div class="txt">'+mdi(grund)+'</div><div class="lbl">Bedingungen für eine Idee</div>'+conds+prog+(stand&&!m?'<div class="lbl">Stand</div><div class="txt">'+mdi(stand)+'</div>':(stand?'<div class="txt">'+mdi(stand)+'</div>':''))+'</div>'}).join(''):'<p class="mut">Die Watchlist ist leer.</p>';
+    return '<div class="pan wc"><h3>'+mdi(wert)+'</h3><div class="lbl">aufgenommen '+esc(auf)+(ab?' · läuft ab: '+esc(ab)+(()=>{const x=String(ab).match(/(\d{2})\.(\d{2})\.(\d{4})/);if(!x)return '';const t=Math.round((new Date(x[3]+'-'+x[2]+'-'+x[1])-new Date())/864e5);return t>=0?' (noch '+t+' T)':' (abgelaufen)'})():'')+'</div><div class="txt">'+mdi(grund)+'</div><div class="lbl">Bedingungen für eine Idee</div>'+conds+prog+(BT?'<div class="lbl">Automatisch (Kurs '+esc(BT.stand)+', '+esc(BT.quelle)+')</div><div class="txt">B1: '+esc(BT.b1_text)+'<br>B4: '+esc(BT.b4_text)+'<br><span class="mut">'+esc(BT.hinweis)+'</span></div>':'')+(stand&&!m?'<div class="lbl">Stand</div><div class="txt">'+mdi(stand)+'</div>':(stand?'<div class="txt">'+mdi(stand)+'</div>':''))+'</div>'}).join(''):'<p class="mut">Die Watchlist ist leer.</p>';
 }
 /* Kalender als Zeitleiste */
 function timeline(){

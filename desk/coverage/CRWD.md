@@ -29,7 +29,7 @@ Aktienzahl – zum Vorjahr (XBRL). Analysten (Finnhub, 2026-12-01): 45 Kaufen / 
 Radar: Score 0,46 – RS 3M +6% · -19% vom Hoch (252 T) · Trend unter 50T/über 200T · Sektor RS -6%; Schluss 231,40 (2026-12-11), ATR 7,4 %.
 
 ## Risiken / Invalidierung
-offen (Entwurf).
+offen (Entwurf). **Hinweis 12.12.:** CRWD übernimmt Zscaler per Aktientausch (1,135 CRWD je ZS, ≈ 43,9 Mrd. $; 8-K 23.11.2026, Akte ZS) – Verwässerung (ZS-Aktionäre ≈ 15,9 %) und Integrationsrisiko.
 
 ## Desk-Historie (Ideen-IDs mit Ergebnis)
 Keine.

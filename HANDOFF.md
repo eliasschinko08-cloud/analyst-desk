@@ -1,8 +1,12 @@
 # HANDOFF
-> **12.12.2026 ≈ 21:15 Berlin – Läufer, Interface Stufe 2:** Sektor-Rotation (Startseite), Wertpapier-Seite ERN mit Überraschungs-Balken + Analysten-Ring,
+> **12.12.2026 ≈ 21:05 Berlin – Läufer (Nutzer: „ausführlicher und genauer am Interface“):** Gründliche Prüfung aller 22 Ansichten in Hell/Dunkel × 1300/390 px,
+> 12 Mängel behoben (Diagramme in echter Pixelbreite statt verkleinert, Handy-Tabellen, Navigation als eine wischbare Zeile, Ampel-Titel, ERN-Grafik, Radar-Karte,
+> Monte-Carlo-Achsen, geschützte Leerzeichen vor %/Einheit, Pressemitteilungs-Kopfzeilen, Ersatz-Markdown). Prüfliste mit Vorher/Nachher:
+> `docs/desk/ui_pruefung_2026-12-12.md`. Schlusslauf 4 × 22 Ansichten ohne JS-Fehler/Überlauf. **Nächster Schritt:** Wochenbericht So; Abendanalyse Mo ORCL.
+> **12.12.2026 20:41 Berlin (Commit-Zeit; vorher fälschlich „≈ 21:15“) – Läufer, Interface Stufe 2:** Sektor-Rotation (Startseite), Wertpapier-Seite ERN mit Überraschungs-Balken + Analysten-Ring,
 > Bewertung gegenüber Vergleichswerten (KGV erw.), Makro: interaktiver Zins-Chart (US 2/10 J, EZB 2/10 J) und COT-Verläufe (3 J, `desk_positionierung.app_daten`
 > liefert jetzt Verläufe). Hell/Dunkel/390 px ohne JS-Fehler. **Nächster Schritt:** Wochenbericht So; Abendanalyse Mo ORCL.
-> **12.12.2026 ≈ 20:30 Berlin – Läufer (Nutzer: Interface professionell, Grafiken, interaktive Modelle):** Startseite **Markt-Heatmap** (Treemap, Klick → Wert);
+> **12.12.2026 20:09 Berlin (Commit-Zeit; vorher fälschlich „≈ 20:30“) – Läufer (Nutzer: Interface professionell, Grafiken, interaktive Modelle):** Startseite **Markt-Heatmap** (Treemap, Klick → Wert);
 > neue Seite **Modelle** (`#modelle`, Kürzel MOD): Ideen-Rechner (EV, Break-even, Position, exakte Binomialverteilung nach 40 Ideen), **Monte-Carlo der Annahme-Regel**
 > (Fächer, Bestanden/Weiter/Abbruch), **Klumpenrisiko** (Korrelation 60 T, `desk_app._korrelation`); Papierdepot-Chart interaktiv; Radar-Landkarte. Daten-Ereignis
 > `desk-data` (window.D) für spätere Module. Geprüft in Hell/Dunkel/390 px, keine JS-Fehler. **Nächster Schritt:** Wochenbericht So; Abendanalyse Mo ORCL.

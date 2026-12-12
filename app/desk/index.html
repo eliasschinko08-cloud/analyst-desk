@@ -164,7 +164,7 @@ html[data-dense] .why{font-size:14px}
 .side nav a[aria-current=page]{background:color-mix(in srgb,var(--acc) 10%,transparent);color:var(--acc);font-weight:600;border-left-color:var(--acc)}
 .side nav a[aria-current=page] kbd{color:var(--acc)}
 .shell main.wrap{max-width:1180px;margin:0;width:100%;padding-inline:clamp(16px,2.4vw,32px)}
-@media(max-width:900px){.shell{grid-template-columns:minmax(0,1fr)}.side{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line);padding:6px 10px;overflow-x:auto}.side nav{display:flex;gap:2px}.side .grp{display:flex;gap:2px}.side .grp+.grp{border-left:1px solid var(--line);padding-left:4px}.side h4{display:none}.side nav a{white-space:nowrap;border-left:0;border-bottom:2px solid transparent;border-radius:0}.side nav a[aria-current=page]{border-bottom-color:var(--acc)}.side nav a kbd{display:none}}
+@media(max-width:900px){.shell{grid-template-columns:minmax(0,1fr)}.side{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line);padding:6px 10px;overflow-x:auto}.side nav{display:flex;gap:2px;flex-wrap:nowrap}.side{scrollbar-width:thin;scroll-behavior:smooth}.side .grp{display:flex;gap:2px;flex:none}.side .grp+.grp{border-left:1px solid var(--line);padding-left:4px}.side h4{display:none}.side nav a{white-space:nowrap;border-left:0;border-bottom:2px solid transparent;border-radius:0}.side nav a[aria-current=page]{border-bottom-color:var(--acc)}.side nav a kbd{display:none}}
 
 .view{display:none;padding-top:22px}.view.on{display:block}
 .hero{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:16px;align-items:start}
@@ -180,7 +180,7 @@ html[data-dense] .why{font-size:14px}
 .ahist{display:flex;gap:4px;flex-wrap:wrap;margin-top:14px;font-size:12px;align-items:center}
 .ahist i{width:14px;height:14px;border-radius:2px;display:inline-block;border:1px solid var(--line)}
 .lamps{position:absolute;right:16px;top:18px;display:flex;gap:6px}
-.signal>div:first-of-type+div{padding-right:44px}
+.signal>div:first-of-type+div{padding-right:68px}
 .lamps b{width:14px;height:14px;border-radius:50%;background:var(--line);display:block}
 #l-r.on{background:var(--brick)}#l-y.on{background:var(--ochre)}#l-g.on{background:var(--moss)}
 .lamps b.on{box-shadow:0 0 10px currentColor}
@@ -293,7 +293,7 @@ table.t td.r,table.t th.r{text-align:right}
 .cov button span{font-size:12px;color:var(--mut)}
 .cov button[aria-pressed=true]{outline:2px solid var(--ink)}
 @media(max-width:700px){.split{grid-template-columns:minmax(0,1fr)}.list{grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto}}
-@media(max-width:600px){table.t{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mut);font-size:13px;flex:none}.stack td:first-child{display:block}}
+@media(max-width:600px){table.t{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td .bar1{display:inline-block;width:55%;vertical-align:middle;margin-right:8px}.stack td,table.t.stack td{display:block;text-align:right;border:0;padding:4px 0;overflow-wrap:anywhere;min-width:0}.stack td::before{content:attr(data-l);color:var(--mut);font-size:13px;float:left;margin-right:14px;text-align:left;font-family:"Inter Tight",sans-serif}table.stack td:first-child{text-align:left}table.stack td:first-child::before{content:none}table.stack td[data-l=Warum],table.stack td[data-l=Titel],table.stack td[data-l=Feststellung],table.stack td[data-l=Ereignis],table.stack td[data-l=Insider],table.stack td[data-l=Begründung],table.stack td[data-l=Prognose],table.stack td[data-l=Bedingung]{text-align:left}table.stack td[data-l=Warum]::before,table.stack td[data-l=Titel]::before,table.stack td[data-l=Feststellung]::before,table.stack td[data-l=Ereignis]::before,table.stack td[data-l=Begründung]::before{float:none;display:block;margin-bottom:2px}.stack td::after{content:'';display:block;clear:both}table.stack td[data-l=Titel]::before{content:none}}
 </style>
 
 <section class="view" id="v-ideen">
@@ -609,12 +609,12 @@ function mdLite(src){
       out.push((ol?'<ol>':'<ul>')+items.map(t=>'<li>'+mdInl(t)+'</li>').join('')+(ol?'</ol>':'</ul>'));continue}
     const b=[];while(i<L.length&&L[i].trim()&&!/^(#{1,4}\s|```|>|\s*([-*+]|\d+[.)])\s+)/.test(L[i])&&!isTab(L[i]))b.push(L[i++]);
     if(!b.length){b.push(L[i++])}
-    out.push('<p>'+b.map(mdInl).join('<br>')+'</p>');}
+    out.push('<p>'+b.map((x,j)=>mdInl(x.replace(/\s+$/,''))+(j<b.length-1?(/  $/.test(x)?'<br>':' '):'')).join('')+'</p>');}
   return out.join('\n');
 }
 const md=t=>{try{if(window.marked&&window.DOMPurify){const h=DOMPurify.sanitize(marked.parse(String(t||''),{mangle:false,headerIds:false}),{ADD_ATTR:['target']});return h.replace(/<table>/g,'<div class="tw"><table>').replace(/<\/table>/g,'</table></div>')}}catch(e){}return mdLite(t)};
 const mdi=t=>{try{if(window.marked&&window.DOMPurify)return DOMPurify.sanitize(marked.parseInline(String(t||'')))}catch(e){}return mdInl(t)};
-const pct=x=>x==null?'–':(x*100).toFixed(1).replace('.',',')+' %';
+const pct=x=>x==null?'–':(x*100).toFixed(1).replace('.',',')+'\u00a0%';
 const eur=x=>Math.round(x).toLocaleString('de-DE')+' €';
 let D=null;
 
@@ -775,6 +775,7 @@ function route(){
   if(!isW)document.title='Analyst-Desk';
   if(isW){try{const [wt,ws]=h.slice(5).toUpperCase().split('/');wert(wt,undefined,ws)}catch(e){$('#wert').innerHTML='<p class="mut">Ansicht nicht verfügbar: '+esc(e.message)+'</p>'}}
   document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v)&&a.setAttribute('aria-current','page'));
+  {const cur=document.querySelector('#nav a[aria-current]'),sd=cur&&cur.closest('.side');if(sd&&sd.scrollWidth>sd.clientWidth+4){const r=cur.getBoundingClientRect(),rs=sd.getBoundingClientRect();if(r.left<rs.left+8||r.right>rs.right-8)sd.scrollLeft+=r.left-rs.left-(rs.width-r.width)/2}}
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
@@ -978,7 +979,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.buyidea');if(!b
 /* ---------- Quant: Empfehlungen, Makro, Daten ---------- */
 const Q=()=>D.quant||{};
 const sgn=x=>x==null||isNaN(x)?'–':(x>=0?'+':'')+pct(x);
-const usd=x=>x==null||isNaN(x)?'–':Math.abs(x)>=1e9?(x/1e9).toFixed(1).replace('.',',')+' Mrd. $':Math.abs(x)>=1e6?(x/1e6).toFixed(1).replace('.',',')+' Mio. $':Math.round(x/1e3).toLocaleString('de-DE')+' Tsd. $';
+const usd=x=>x==null||isNaN(x)?'–':Math.abs(x)>=1e9?(x/1e9).toFixed(1).replace('.',',')+'\u00a0Mrd.\u00a0$':Math.abs(x)>=1e6?(x/1e6).toFixed(1).replace('.',',')+'\u00a0Mio.\u00a0$':Math.round(x/1e3).toLocaleString('de-DE')+'\u00a0Tsd.\u00a0$';
 const colv=c=>c==='grün'?'var(--moss)':c==='gelb'?'var(--ochre)':c==='rot'?'var(--brick)':'var(--mut)';
 function quantCtx(){
   const q=Q(),rg=q.regime||{};
@@ -1161,7 +1162,7 @@ function wert(t,K0,sub){
     if(PM.length){const p=PM[0];x+=box('Letzte Pressemitteilung '+String(p.accepted_utc).slice(0,10),'<a href="'+esc(p.ex99_url||'')+'" target="_blank" rel="noopener">SEC 8-K Anlage 99</a> · automatisch gelesen',
       (()=>{const at=new Date(p.accepted_utc),qe=F.quartal_ende?new Date(F.quartal_ende):null,same=qe&&at-qe>4*864e5&&at-qe<76*864e5;
         return same?'<div class="num" style="font-size:18px">Umsatz '+sgn(F.umsatz_yoy)+' J/J · EPS '+(F.eps_verwaessert_q!=null?fmt(F.eps_verwaessert_q):(p.eps!=null?fmt(p.eps)+' (Text)':'–'))+'</div><div class="mut" style="font-size:12px">Zahlen aus SEC XBRL (Quartal bis '+esc(F.quartal_ende)+')</div>'
-          :'<div class="num" style="font-size:18px">Umsatz '+(p.umsatz_yoy!=null?(p.umsatz_yoy>0?'+':'')+fmt(p.umsatz_yoy,1)+' % J/J':'–')+' · EPS '+(p.eps!=null?fmt(p.eps):'–')+'</div><div class="mut" style="font-size:12px">aus dem Text gelesen – Trefferquote s. docs/desk/pruefung_8k.md</div>'})()+'<div>Prognose: <b>'+esc(p.prognose||'–')+'</b></div>'+(p.kernsaetze?'<div class="mut" style="font-size:13px;margin-top:4px">'+esc(String(p.kernsaetze).split(' | ')[0].slice(0,240))+'</div>':''))}
+          :'<div class="num" style="font-size:18px">Umsatz '+(p.umsatz_yoy!=null?(p.umsatz_yoy>0?'+':'')+fmt(p.umsatz_yoy,1)+' % J/J':'–')+' · EPS '+(p.eps!=null?fmt(p.eps):'–')+'</div><div class="mut" style="font-size:12px">aus dem Text gelesen – Trefferquote s. docs/desk/pruefung_8k.md</div>'})()+'<div>Prognose: <b>'+esc(p.prognose||'–')+'</b></div>'+(()=>{/* Kernsatz ohne Kopfzeilen der Anlage (Dateiname, Kontakte, E-Mail) */const ks=String(p.kernsaetze||'').split(' | ').map(t=>t.replace(/^.*?For Immediate Release\s*/i,'').trim()).find(t=>t.length>40&&!/EX-99|@|Contact:|\.htm\b|\d{3}\.\d{3}\.\d{4}/i.test(t));return ks?'<div class="mut" style="font-size:13px;margin-top:4px">'+esc(ks.slice(0,240))+(ks.length>240?' …':'')+'</div>':''})())}
     if(SH)x+=box('Leerverkaufsvolumen','FINRA Reg SHO Tagesvolumen · Anteil am gemeldeten Volumen, nicht Short Interest',
       '<div class="num" style="font-size:18px">'+pct(SH.anteil)+' <span class="mut" style="font-size:14px">(20 T '+pct(SH.mittel20)+')</span></div><div>Abweichung 5 T: <b class="num">'+(SH.z5!=null?fmt(SH.z5,2)+' σ':'–')+'</b> <span class="mut">(Stand '+esc(SH.stand)+')</span></div>');
     if(IS)x+=box('Institutionen (13F) zum '+esc(IS.stichtag),'SEC Form 13F Data Sets · erscheint bis 45 Tage nach Quartalsende',
@@ -1264,12 +1265,12 @@ function arxv(){
 /* Monitor (Terminal-Richtung Punkt 3, 10.12.2026): 1 Tag / 1 Woche / 1 Monat als Farbtabelle */
 function monitorView(){
   const G=Q().monitor||[];if(!G.length){$('#m-mon').innerHTML='<p class="mut" style="padding:10px 4px">Monitor-Daten fehlen.</p>';return}
-  const cell=(v,pp)=>{if(v==null)return '<td class="r num mut">–</td>';const x=pp?v/0.25:v/0.04,a=Math.min(1,Math.abs(x));
-    const bg=v===0?'transparent':(v>0?'rgba(22,163,74,':'rgba(214,60,60,')+(0.08+0.32*a).toFixed(2)+')';return '<td class="r num" style="background:'+bg+'">'+(pp?(v>0?'+':'')+fmt(v,2):sgn(v))+'</td>'};
+  const cell=(v,pp,l)=>{if(v==null)return '<td class="r num mut" data-l="'+l+'">–</td>';const x=pp?v/0.25:v/0.04,a=Math.min(1,Math.abs(x));
+    const bg=v===0?'transparent':(v>0?'rgba(22,163,74,':'rgba(214,60,60,')+(0.08+0.32*a).toFixed(2)+')';return '<td class="r num" data-l="'+l+'" style="background:'+bg+'">'+(pp?(v>0?'+':'')+fmt(v,2):sgn(v))+'</td>'};
   $('#m-mon').innerHTML='<div class="sech" style="padding-top:12px"><h2>Monitor</h2><span class="mut" style="font-size:13px">Befehl MON · Veränderung 1 Tag / 1 Woche / 1 Monat · Zinsen in Prozentpunkten · grün steigt, rot fällt (beim VIX und den Aufschlägen heißt grün: mehr Stress)</span></div>'+
     '<div class="scroll"><table class="t stack"><thead><tr><th>Markt</th><th class="r">Stand</th><th class="r">1 T</th><th class="r">1 W</th><th class="r">1 M</th><th>Datum · Quelle</th></tr></thead><tbody>'+
     G.map(g=>'<tr><td colspan="6" style="padding-top:14px"><b>'+esc(g.gruppe)+'</b></td></tr>'+g.zeilen.map(r=>r.fehlt?'<tr><td data-l="Markt">'+esc(r.name)+'</td><td colspan="5" class="mut">'+esc(r.fehlt)+'</td></tr>':
-      '<tr><td data-l="Markt">'+esc(r.name)+'</td><td class="r num" data-l="Stand">'+fmt(r.wert,r.wert<10?2:r.wert<1000?2:0)+(r.einheit==='Pp.'?' %':'')+'</td>'+cell(r.d1,r.einheit==='Pp.')+cell(r.w1,r.einheit==='Pp.')+cell(r.m1,r.einheit==='Pp.')+'<td class="mut num" data-l="Quelle" style="font-size:13px">'+esc(r.stand)+' · '+esc(r.quelle)+'</td></tr>').join('')).join('')+
+      '<tr><td data-l="Markt">'+esc(r.name)+'</td><td class="r num" data-l="Stand">'+fmt(r.wert,r.wert<10?2:r.wert<1000?2:0)+(r.einheit==='Pp.'?' %':'')+'</td>'+cell(r.d1,r.einheit==='Pp.','1 Tag')+cell(r.w1,r.einheit==='Pp.','1 Woche')+cell(r.m1,r.einheit==='Pp.','1 Monat')+'<td class="mut num" data-l="Quelle" style="font-size:13px">'+esc(r.stand)+' · '+esc(r.quelle)+'</td></tr>').join('')).join('')+
     '</tbody></table></div><p class="dnote" style="padding-bottom:10px">Indizes und ETFs: Yahoo-Tagesschluss (Europa-ETFs in €). Zinsen, Dollar, Öl: FRED (teils mit Verzug). Gold und Bitcoin: keine freie Tagesreihe im Desk – bewusst leer statt geschätzt.</p>';
 }
 function posView(){
@@ -1670,14 +1671,14 @@ fetch('data.json').then(r=>r.json()).then(d=>{D=d;window.D=d;render();window.dis
 .kpi.g .v{color:var(--moss)}.kpi.r .v{color:var(--brick)}
 .mchart svg{width:100%;height:auto;display:block}
 .mchart text{font-size:11px;fill:var(--mut);font-variant-numeric:tabular-nums}
-@media(max-width:600px){.mchart text{font-size:20px}}
+
 .korr{overflow:auto}.korr table{border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
 .korr td,.korr th{padding:0;text-align:center}.korr th{font-weight:600;color:var(--mut);padding:2px 4px;white-space:nowrap}
 .korr td div{width:38px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:3px;margin:1px}
 .korr th.rot{writing-mode:vertical-rl;transform:rotate(180deg);height:56px}
-.ernv .mchart text,.ernv text{font-size:14px}
-.ernv{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:18px;align-items:center;margin:4px 0 8px}
-@media(max-width:700px){.ernv{grid-template-columns:minmax(0,1fr)}}
+.ernv .mchart text,.ernv text{font-size:13px}@media(max-width:600px){.ernv text{font-size:12px}}
+.ernv{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:center;margin:4px 0 8px}.ernv>div:last-child svg{max-width:170px;margin:0 auto}
+
 .smm{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
 .smm .sm{background:var(--pan2);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
 .smm .sm b{font-size:13px}.smm .sm .mut{font-size:12px}
@@ -1689,8 +1690,11 @@ fetch('data.json').then(r=>r.json()).then(d=>{D=d;window.D=d;render();window.dis
 (function(){
 const DD=()=>window.D||null;const Qd=()=>(DD()&&DD().quant)||{};
 const fmtN=(x,d=1)=>x==null||isNaN(x)?'–':Number(x).toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d});
-const pc=(x,d=1)=>x==null||isNaN(x)?'–':(x>=0?'+':'')+fmtN(x*100,d)+' %';
+const pc=(x,d=1)=>x==null||isNaN(x)?'–':(x>=0?'+':'')+fmtN(x*100,d)+'\u00a0%';
 const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* Diagrammbreite in echten Pixeln, wenn der Platz schmaler ist als die Vorgabe (Handy) – so bleibt Schrift lesbar statt mitzuschrumpfen */
+const fitW=(el,d,pad)=>{const w=el?el.clientWidth-(pad||0):0;return w>=240&&w<d?Math.round(w):d};
+const scrW=(d,pad)=>innerWidth-pad<d?Math.max(260,innerWidth-pad):d;
 /* Farbskala Rendite: rot – grau – grün, symmetrisch um 0 */
 function rcol(v,lim){if(v==null||isNaN(v))return '#6b6f76';const t=Math.max(-1,Math.min(1,v/lim));const a=[107,111,118],g=[31,138,76],r=[180,35,42];const b=t>=0?g:r,k=Math.abs(t);return 'rgb('+a.map((x,i)=>Math.round(x+(b[i]-x)*k)).join(',')+')'}
 /* Squarified Treemap (Bruls et al.) */
@@ -1729,15 +1733,15 @@ function rechner(){const el=document.getElementById('m-rechner');if(!el)return;c
   /* Ergebnisverteilung exakt: Anzahl Treffer k unter 40 Ideen ~ Binomial(40, p) → Ø netto je Idee */
   const n=40,lnf=[0];for(let i=1;i<=n;i++)lnf[i]=lnf[i-1]+Math.log(i);
   const dist=[];for(let k=0;k<=n;k++){const pr=Math.exp(lnf[n]-lnf[k]-lnf[n-k]+k*Math.log(Math.max(p,1e-9))+(n-k)*Math.log(Math.max(1-p,1e-9)));dist.push({k,v:(k*T-(n-k)*S)/n-c,pr})}
-  const show=dist.filter(d=>d.pr>0.0005),mx=Math.max(...show.map(d=>d.pr)),Wc=600,Hc=170,bw=Wc/show.length,lo=show[0].v,hi=show[show.length-1].v;
+  const show=dist.filter(d=>d.pr>0.0005),mx=Math.max(...show.map(d=>d.pr)),Wc=fitW(el,600,40),Hc=Wc<480?140:170,bw=Wc/show.length,lo=show[0].v,hi=show[show.length-1].v;
   const zx=lo<0&&hi>0?(0-lo)/(hi-lo)*(Wc-bw)+bw/2:null;
   const hist='<svg viewBox="0 0 '+Wc+' '+(Hc+22)+'">'+show.map((d,i)=>{const h=d.pr/mx*(Hc-10);return '<rect x="'+(i*bw+1)+'" y="'+(Hc-h)+'" width="'+Math.max(1,bw-2)+'" height="'+h+'" rx="2" fill="'+(d.v>=0?'var(--moss)':'var(--brick)')+'" opacity=".85"><title>'+d.k+' Treffer: Ø '+pc(d.v)+' je Idee · Wahrscheinlichkeit '+fmtN(d.pr*100,1)+' %</title></rect>'}).join('')+
     (zx!=null?'<line x1="'+zx+'" x2="'+zx+'" y1="0" y2="'+Hc+'" stroke="var(--ink)" stroke-dasharray="3 3"/>':'')+
-    '<text x="0" y="'+(Hc+16)+'">'+pc(lo)+'</text><text x="'+Wc+'" y="'+(Hc+16)+'" text-anchor="end">'+pc(hi)+'</text><text x="'+(Wc/2)+'" y="'+(Hc+16)+'" text-anchor="middle">Ø netto je Idee nach 40 Ideen (exakte Verteilung)</text></svg>';
+    '<text x="0" y="'+(Hc+16)+'">'+pc(lo)+'</text><text x="'+Wc+'" y="'+(Hc+16)+'" text-anchor="end">'+pc(hi)+'</text><text x="'+(Wc/2)+'" y="'+(Hc+16)+'" text-anchor="middle">'+(Wc<480?'Ø netto je Idee':'Ø netto je Idee nach 40 Ideen (exakte Verteilung)')+'</text></svg>';
   const pPos=dist.filter(d=>d.v>0).reduce((s,d)=>s+d.pr,0);
   /* Preisleiter */
-  const lad=px?'<svg viewBox="0 0 600 70"><rect x="0" y="28" width="'+(600*S/(S+T))+'" height="14" rx="3" fill="var(--brick)" opacity=".35"/><rect x="'+(600*S/(S+T))+'" y="28" width="'+(600*T/(S+T))+'" height="14" rx="3" fill="var(--moss)" opacity=".35"/>'+
-    '<line x1="'+(600*S/(S+T))+'" x2="'+(600*S/(S+T))+'" y1="18" y2="52" stroke="var(--ink)" stroke-width="2"/><text x="2" y="14">Stop '+fmtN(px*(1-S),2)+'</text><text x="'+(600*S/(S+T))+'" y="66" text-anchor="middle">Einstieg ≈ '+fmtN(px,2)+'</text><text x="598" y="14" text-anchor="end">Ziel '+fmtN(px*(1+T),2)+'</text></svg>':'';
+  const LW=Wc,lx=LW*S/(S+T),lad=px?'<svg viewBox="0 0 '+LW+' 70"><rect x="0" y="28" width="'+lx+'" height="14" rx="3" fill="var(--brick)" opacity=".35"/><rect x="'+lx+'" y="28" width="'+(LW-lx)+'" height="14" rx="3" fill="var(--moss)" opacity=".35"/>'+
+    '<line x1="'+lx+'" x2="'+lx+'" y1="18" y2="52" stroke="var(--ink)" stroke-width="2"/><text x="2" y="14">Stop '+fmtN(px*(1-S),2)+'</text><text x="'+Math.min(Math.max(lx,70),LW-70)+'" y="66" text-anchor="middle">Einstieg ≈ '+fmtN(px,2)+'</text><text x="'+(LW-2)+'" y="14" text-anchor="end">Ziel '+fmtN(px*(1+T),2)+'</text></svg>':'';
   el.innerHTML='<h3>Ideen-Rechner</h3><p class="sub">Was eine Idee nach Kosten erwarten lässt – Stop, Ziel und Trefferquote verschieben, Werte aus dem Radar vorbelegt. Modell: Ziel oder Stop wird erreicht (Zeitausstiege vereinfacht), Kosten je Runde '+pc(c)+'.</p>'+
     '<div class="mgr"><div class="ctl"><label>Wert (Radar-Rang)<select id="rc-tk">'+opt+'</select></label>'+
     sl('rc-s','Stop',S,0.01,0.2,0.0025,v=>'−'+fmtN(v*100,1)+' %')+sl('rc-t','Ziel',T,0.01,0.4,0.0025,v=>'+'+fmtN(v*100,1)+' %')+sl('rc-p','Trefferquote (Ziel zuerst)',p,0.05,0.95,0.01,v=>fmtN(v*100,0)+' %')+
@@ -1760,7 +1764,7 @@ function montecarlo(){const el=document.getElementById('m-mc');if(!el)return;con
   for(let k=0;k<N;k++){let cum=0,g=0,l=0;const pa=[0];for(let i=0;i<n;i++){const g1=Math.sqrt(-2*Math.log(rnd()||1e-9))*Math.cos(2*Math.PI*rnd()),net=(rnd()<p?ziel:-stop)-kost+0.012*g1,ex=net-markt*(0.6+0.8*rnd());cum+=ex;if(net>0)g+=net;else l-=net;pa.push(cum)}
     const avg=cum/n,pf=l?g/l:Infinity;avgs.push(avg);if(avg>0.005&&pf>=1.3)res.best++;else if(avg<=0)res.abb++;else res.mitte++;if(k<N)paths.push(pa)}
   const qs=[0.05,0.25,0.5,0.75,0.95],band=qs.map(()=>[]);for(let i=0;i<=n;i++){const col=paths.map(pa=>pa[i]).sort((a,b)=>a-b);qs.forEach((q,j)=>band[j].push(col[Math.floor(q*(col.length-1))]))}
-  const all=band.flat(),lo=Math.min(...all,0),hi=Math.max(...all,0),W=640,H=260,X=i=>40+i*(W-50)/n,Y=v=>10+(hi-v)/(hi-lo||1)*(H-30);
+  const all=band.flat(),lo=Math.min(...all,0),hi=Math.max(...all,0),W=fitW(el,640,40),H=W<480?220:260,X=i=>40+i*(W-50)/n,Y=v=>10+(hi-v)/(hi-lo||1)*(H-30);
   const area=(a,b)=>a.map((v,i)=>X(i)+','+Y(v)).join(' ')+' '+b.map((v,i)=>X(b.length-1-i)+','+Y(b[b.length-1-i])).join(' ');
   const ex=[0,1,2].map(j=>paths[j]);
   const svg='<svg viewBox="0 0 '+W+' '+H+'"><line x1="40" x2="'+(W-10)+'" y1="'+Y(0)+'" y2="'+Y(0)+'" stroke="var(--line)"/>'+
@@ -1795,43 +1799,44 @@ function depotChart(){const box=document.getElementById('pp-chart');const P=Qd()
 
 const runAll=()=>{try{heatmap();rotation()}catch(e){console.error(e)}try{cotSmall();if(location.hash==='#makro')zinsChart()}catch(e){console.error(e)}try{radarMap()}catch(e){console.error(e)}try{rechner();montecarlo();korr()}catch(e){console.error(e)}if(location.hash==='#papier')depotChart()};
 window.addEventListener('desk-data',()=>setTimeout(runAll,30));
+let rzW=innerWidth,rzT=0;window.addEventListener('resize',()=>{if(Math.abs(innerWidth-rzW)<40)return;clearTimeout(rzT);rzT=setTimeout(()=>{rzW=innerWidth;runAll();if(location.hash.startsWith('#wert/'))window.dispatchEvent(new HashChangeEvent('hashchange'))},250)});
 if(window.D)setTimeout(runAll,30);
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h==='papier')setTimeout(depotChart,30);if(h===''||h==='heute')setTimeout(heatmap,30);if(h==='modelle')setTimeout(()=>{rechner();montecarlo();korr()},30);if(h==='empfehlungen')setTimeout(radarMap,30);if(h==='makro')setTimeout(()=>{zinsChart();cotSmall()},30)});
 /* ---- Radar-Landkarte (Streudiagramm) ---- */
 function radarMap(){const el=document.getElementById('e-map');if(!el)return;const R=(Qd().radar||[]).filter(r=>r.rs_3m!=null&&r.abst_hoch!=null);if(!R.length){el.innerHTML='<p class="mut">Keine Daten.</p>';return}
-  const W=900,H=380,L=48,B=34,xs=R.map(r=>r.abst_hoch),ys=R.map(r=>r.rs_3m),x0=Math.min(...xs,-0.6),x1=0.02,y0=Math.min(...ys),y1=Math.max(...ys);
+  const W=fitW(el,900),H=W<520?300:380,L=48,B=34,xs=R.map(r=>r.abst_hoch),ys=R.map(r=>r.rs_3m),x0=Math.min(...xs,-0.6),x1=0.02,y0=Math.min(...ys),y1=Math.max(...ys);
   const X=v=>L+(v-x0)/(x1-x0)*(W-L-16),Y=v=>18+(y1-v)/(y1-y0||1)*(H-B-26);
   const col=r=>r.ueber_sma50&&r.ueber_sma200?'var(--moss)':(!r.ueber_sma50&&!r.ueber_sma200?'var(--brick)':'var(--ochre)');
   const gx=[-0.6,-0.4,-0.2,0].filter(v=>v>=x0),gy=[-0.4,-0.2,0,0.2,0.4].filter(v=>v>=y0&&v<=y1);
-  const lab=[];R.slice().sort((a,b)=>(b.score||0)-(a.score||0)).forEach(r=>{if(lab.length>=10)return;const x=X(r.abst_hoch),y=Y(r.rs_3m);if(lab.every(l=>Math.abs(l.x-x)>44||Math.abs(l.y-y)>15))lab.push({t:r.ticker,x,y})});const labT=new Set(lab.map(l=>l.t));
-  const dots=R.slice().sort((a,b)=>(a.score||0)-(b.score||0)).map(r=>{const rad=3+9*(r.score||0);return '<a href="#wert/'+encodeURIComponent(r.ticker)+'"><circle cx="'+X(r.abst_hoch).toFixed(1)+'" cy="'+Y(r.rs_3m).toFixed(1)+'" r="'+rad.toFixed(1)+'" fill="'+col(r)+'" fill-opacity=".55" stroke="'+col(r)+'" stroke-width="1"><title>'+E(r.ticker+' · '+r.name+' · RS 3M '+pc(r.rs_3m)+' · '+pc(r.abst_hoch)+' vom Hoch · Radar '+Math.round((r.score||0)*100)+(r.sperre?' · gesperrt':''))+'</title></circle>'+(labT.has(r.ticker)?'<text x="'+(X(r.abst_hoch)+rad+2).toFixed(1)+'" y="'+(Y(r.rs_3m)+4).toFixed(1)+'" style="fill:var(--ink)">'+E(r.ticker)+'</text>':'')+'</a>'}).join('');
+  const lab=[];R.slice().sort((a,b)=>(b.score||0)-(a.score||0)).forEach(r=>{if(lab.length>=(W<520?6:10))return;const x=X(r.abst_hoch),y=Y(r.rs_3m);if(y<36&&x>W-170)return;if(lab.every(l=>Math.abs(l.x-x)>44||Math.abs(l.y-y)>15))lab.push({t:r.ticker,x,y})});const labT=new Set(lab.map(l=>l.t));
+  const dots=R.slice().sort((a,b)=>(a.score||0)-(b.score||0)).map(r=>{const rad=3+9*(r.score||0);return '<a href="#wert/'+encodeURIComponent(r.ticker)+'"><circle cx="'+X(r.abst_hoch).toFixed(1)+'" cy="'+Y(r.rs_3m).toFixed(1)+'" r="'+rad.toFixed(1)+'" fill="'+col(r)+'" fill-opacity=".55" stroke="'+col(r)+'" stroke-width="1"><title>'+E(r.ticker+' · '+r.name+' · RS 3M '+pc(r.rs_3m)+' · '+pc(r.abst_hoch)+' vom Hoch · Radar '+Math.round((r.score||0)*100)+(r.sperre?' · gesperrt':''))+'</title></circle>'+(labT.has(r.ticker)?'<text x="'+(X(r.abst_hoch)+rad+2+r.ticker.length*7>W-4?X(r.abst_hoch)-rad-2:X(r.abst_hoch)+rad+2).toFixed(1)+'" y="'+(Y(r.rs_3m)+4).toFixed(1)+'"'+(X(r.abst_hoch)+rad+2+r.ticker.length*7>W-4?' text-anchor="end"':'')+' style="fill:var(--ink)">'+E(r.ticker)+'</text>':'')+'</a>'}).join('');
   el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Radar-Landkarte">'+gx.map(v=>'<line x1="'+X(v)+'" x2="'+X(v)+'" y1="12" y2="'+(H-B)+'" stroke="var(--line)"/><text x="'+X(v)+'" y="'+(H-B+16)+'" text-anchor="middle">'+pc(v,0)+'</text>').join('')+
     gy.map(v=>'<line x1="'+L+'" x2="'+(W-12)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--line)"'+(v===0?' stroke-width="2"':'')+'/><text x="'+(L-6)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+pc(v,0)+'</text>').join('')+
     '<text x="'+(W-14)+'" y="26" text-anchor="end">stark &amp; nahe Hoch ↗</text><text x="'+(L+6)+'" y="'+(H-B-8)+'">schwach &amp; weit unter Hoch</text>'+dots+'</svg><p class="dnote">Grün = über 50T und 200T, gelb = gemischt, rot = unter beiden. Beschriftet: die stärksten Radarwerte (ohne Überlappung); Maus über einen Punkt zeigt Details. Nur Lagebild – Ideen entstehen nach der Annahme-Regel und dem Team-Raster.</p>'}
 /* ---- Wertpapier: Überraschungs-Balken + Analysten-Ring ---- */
 function ernViz(F){const q4=F.quartale||[],E2=F.empfehlung;let bars='';
-  if(q4.length){const W=760,H=170,vals=q4.flatMap(x=>[x.actual||0,x.estimate||0]),lo=Math.min(0,...vals),hi=Math.max(0,...vals),bw=W/q4.length,Y=v=>22+(hi-v)/(hi-lo||1)*(H-30),Z=Y(0);
-    bars='<svg viewBox="0 0 '+W+' '+(H+18)+'"><line x1="0" x2="'+W+'" y1="'+Z+'" y2="'+Z+'" stroke="var(--line)"/>'+q4.map((x,i)=>{const cx=i*bw+bw/2,a=x.actual,e=x.estimate,up=(x.surprisePercent||0)>=0;
+  if(q4.length){const W=scrW(480,76),nar=W<520,H=nar?150:170,vals=q4.flatMap(x=>[x.actual||0,x.estimate||0]),lo=Math.min(0,...vals),hi=Math.max(0,...vals),bw=W/q4.length,Y=v=>22+(hi-v)/(hi-lo||1)*(H-30),Z=Y(0);
+    bars='<svg viewBox="0 0 '+W+' '+(H+(nar?32:18))+'"><line x1="0" x2="'+W+'" y1="'+Z+'" y2="'+Z+'" stroke="var(--line)"/>'+q4.map((x,i)=>{const cx=i*bw+bw/2,a=x.actual,e=x.estimate,up=(x.surprisePercent||0)>=0;
       return '<rect x="'+(cx-30)+'" y="'+Math.min(Y(e),Z)+'" width="28" height="'+Math.abs(Y(e)-Z)+'" fill="var(--mut)" opacity=".35" rx="3"><title>Konsens '+fmtN(e,2)+'</title></rect>'+
         '<rect x="'+(cx+2)+'" y="'+Math.min(Y(a),Z)+'" width="28" height="'+Math.abs(Y(a)-Z)+'" fill="'+(up?'var(--moss)':'var(--brick)')+'" rx="3"><title>Ist '+fmtN(a,2)+' ('+(x.surprisePercent==null?'–':(up?'+':'')+fmtN(x.surprisePercent,1)+' %')+')</title></rect>'+
-        '<text x="'+cx+'" y="'+(H+14)+'" text-anchor="middle">'+E(String(x.period).slice(0,7))+' · '+fmtN(a,2)+'</text><text x="'+cx+'" y="14" text-anchor="middle" style="fill:'+(up?'var(--moss)':'var(--brick)')+';font-weight:700">'+(x.surprisePercent==null?'':(up?'+':'')+fmtN(x.surprisePercent,0)+' %')+'</text>'}).join('')+'</svg>'}
+        '<text x="'+cx+'" y="'+(H+14)+'" text-anchor="middle">'+(nar?'<tspan x="'+cx+'">'+E(String(x.period).slice(0,7))+'</tspan><tspan x="'+cx+'" dy="14">'+fmtN(a,2)+'</tspan>':E(String(x.period).slice(0,7))+' · '+fmtN(a,2))+'</text><text x="'+cx+'" y="14" text-anchor="middle" style="fill:'+(up?'var(--moss)':'var(--brick)')+';font-weight:700">'+(x.surprisePercent==null?'':(up?'+':'')+fmtN(x.surprisePercent,0)+' %')+'</text>'}).join('')+'</svg>'}
   let ring='';if(E2&&E2.n){const R=54,C=2*Math.PI*R,seg=[[E2.kaufen,'var(--moss)','Kaufen'],[E2.halten,'var(--ochre)','Halten'],[E2.verkaufen,'var(--brick)','Verkaufen']];let off=0;
     ring='<svg viewBox="0 0 160 160"><g transform="rotate(-90 80 80)">'+seg.map(([v,c,l])=>{const len=C*v/E2.n,el='<circle cx="80" cy="80" r="'+R+'" fill="none" stroke="'+c+'" stroke-width="18" stroke-dasharray="'+len+' '+(C-len)+'" stroke-dashoffset="'+(-off)+'"><title>'+l+': '+v+'</title></circle>';off+=len;return el}).join('')+
       '</g><text x="80" y="80" text-anchor="middle" style="font-size:26px;font-weight:800;fill:var(--ink)">'+Math.round(E2.kaufen/E2.n*100)+' %</text><text x="80" y="100" text-anchor="middle" style="font-size:11px">Kaufen · n = '+E2.n+'</text></svg>'}
   return (bars||ring)?'<div class="ernv mchart"><div>'+bars+'<p class="dnote" style="margin:2px 0 0">grau = Konsens, farbig = Ist (EPS, meist bereinigt)</p></div><div>'+ring+'</div></div>':''}
 /* ---- Bewertung gegenüber Vergleichswerten ---- */
 function peerViz(t,B){const F=Qd().finnhub||{},ps=[t].concat(String(B.vergleich||'').split(' ').filter(Boolean)).filter(x=>F[x]&&F[x].bewertung&&F[x].bewertung.kgv_erwartet!=null&&F[x].bewertung.kgv_erwartet>0&&F[x].bewertung.kgv_erwartet<200);
-  if(ps.length<2)return '';const v=ps.map(x=>[x,+F[x].bewertung.kgv_erwartet]).sort((a,b)=>a[1]-b[1]),mx=Math.max(...v.map(x=>x[1])),W=520,rh=22,H=v.length*rh+8;
+  if(ps.length<2)return '';const v=ps.map(x=>[x,+F[x].bewertung.kgv_erwartet]).sort((a,b)=>a[1]-b[1]),mx=Math.max(...v.map(x=>x[1])),W=scrW(520,76),rh=22,H=v.length*rh+8;
   return '<div class="mchart" style="margin-top:12px"><div class="lbl" style="font-size:12px;color:var(--mut);margin-bottom:4px">KGV erwartet gegenüber Vergleichswerten im Universum (Finnhub)</div><svg viewBox="0 0 '+W+' '+H+'">'+v.map(([x,k],i)=>'<text x="58" y="'+(i*rh+16)+'" text-anchor="end" style="'+(x===t?'fill:var(--ink);font-weight:800':'')+'">'+E(x)+'</text><rect x="64" y="'+(i*rh+5)+'" width="'+((W-130)*k/mx)+'" height="14" rx="3" fill="'+(x===t?'var(--ink)':'var(--mut)')+'" opacity="'+(x===t?.9:.35)+'"/><text x="'+(70+(W-130)*k/mx)+'" y="'+(i*rh+16)+'">'+fmtN(k,1)+'</text>').join('')+'</svg></div>'}
 /* ---- Sektor-Rotation ---- */
 let HMSEK=null;
 function rotation(){const el=document.getElementById('rot');if(!el)return;const R=Qd().radar||[],g={};R.forEach(r=>{const k=r.sektor||'Sonstige';(g[k]=g[k]||[]).push(r)});
   const rows=Object.entries(g).filter(([k,a])=>a.length>=2).map(([k,a])=>{const m=key=>{const v=a.map(r=>r[key]).filter(x=>x!=null);return v.length?v.reduce((s,x)=>s+x,0)/v.length:null};return {k,n:a.length,m1:m('r_1m'),m3:m('r_3m')}}).sort((a,b)=>(b.m1||0)-(a.m1||0));
-  const lim=Math.max(...rows.flatMap(r=>[Math.abs(r.m1||0),Math.abs(r.m3||0)]),0.02),W=760,rh=26,L=150,H=rows.length*rh+24,X0=L+(W-L-60)/2,sc=v=>(W-L-60)/2*v/lim;
+  const lim=Math.max(...rows.flatMap(r=>[Math.abs(r.m1||0),Math.abs(r.m3||0)]),0.02),W=fitW(el,760),nar=W<520,rh=26,L=nar?120:150,RC=nar?54:120,H=rows.length*rh+24,X0=L+(W-L-RC)/2,sc=v=>(W-L-RC-8)/2*v/lim;
   el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'"><line x1="'+X0+'" x2="'+X0+'" y1="0" y2="'+(H-20)+'" stroke="var(--line)"/>'+rows.map((r,i)=>{const y=i*rh+4;return '<g style="cursor:pointer" data-k="'+E(r.k)+'"><rect x="0" y="'+y+'" width="'+W+'" height="'+(rh-2)+'" fill="'+(HMSEK===r.k?'var(--pan2)':'transparent')+'"/><text x="'+(L-8)+'" y="'+(y+16)+'" text-anchor="end" style="fill:var(--ink)">'+E(r.k)+' ('+r.n+')</text>'+
     '<rect x="'+Math.min(X0,X0+sc(r.m3||0))+'" y="'+(y+3)+'" width="'+Math.abs(sc(r.m3||0))+'" height="7" rx="2" fill="'+((r.m3||0)>=0?'var(--moss)':'var(--brick)')+'" opacity=".4"><title>3 M '+pc(r.m3)+'</title></rect>'+
-    '<rect x="'+Math.min(X0,X0+sc(r.m1||0))+'" y="'+(y+11)+'" width="'+Math.abs(sc(r.m1||0))+'" height="10" rx="2" fill="'+((r.m1||0)>=0?'var(--moss)':'var(--brick)')+'"><title>1 M '+pc(r.m1)+'</title></rect><text x="'+(W-4)+'" y="'+(y+16)+'" text-anchor="end">'+pc(r.m1)+' / '+pc(r.m3)+'</text></g>'}).join('')+
-    '<text x="'+X0+'" y="'+(H-4)+'" text-anchor="middle">0</text><text x="'+(L)+'" y="'+(H-4)+'">'+pc(-lim,0)+'</text><text x="'+(W-60)+'" y="'+(H-4)+'" text-anchor="end">'+pc(lim,0)+'</text></svg><p class="dnote">Dicker Balken = 1 Monat, dünner heller Balken = 3 Monate. Rechts: 1 M / 3 M.</p>';
+    '<rect x="'+Math.min(X0,X0+sc(r.m1||0))+'" y="'+(y+11)+'" width="'+Math.abs(sc(r.m1||0))+'" height="10" rx="2" fill="'+((r.m1||0)>=0?'var(--moss)':'var(--brick)')+'"><title>1 M '+pc(r.m1)+'</title></rect><text x="'+(W-4)+'" y="'+(y+16)+'" text-anchor="end">'+pc(r.m1)+(nar?'':' / '+pc(r.m3))+'</text></g>'}).join('')+
+    '<text x="'+X0+'" y="'+(H-4)+'" text-anchor="middle">0</text><text x="'+(L)+'" y="'+(H-4)+'">'+pc(-lim,0)+'</text><text x="'+(W-RC)+'" y="'+(H-4)+'" text-anchor="end">'+pc(lim,0)+'</text></svg><p class="dnote">Dicker Balken = 1 Monat, dünner heller Balken = 3 Monate. Rechts: '+(nar?'1 M':'1 M / 3 M')+'.</p>';
   el.querySelectorAll('g[data-k]').forEach(gg=>gg.onclick=()=>{HMSEK=HMSEK===gg.dataset.k?null:gg.dataset.k;rotation();dimHeat()})}
 function dimHeat(){const R=Qd().radar||[],sek={};R.forEach(r=>sek[r.ticker]=r.sektor);document.querySelectorAll('#hm .hc').forEach(d=>d.classList.toggle('dim',!!HMSEK&&sek[d.dataset.t]!==HMSEK))}
 /* ---- Makro: Zinsen (Lightweight Charts) und COT-Kleindiagramme ---- */

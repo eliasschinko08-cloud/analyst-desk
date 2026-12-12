@@ -1154,6 +1154,26 @@ function wert(t,K0,sub){
   window.scrollTo(0,0);
 }
 /* GP: Kurs gegen SPY, Zeitraum wählbar (beide auf 0 % zum Start des Zeitraums) */
+/* Kerzenchart (12.12.2026): TradingView Lightweight Charts v5.0.8, lädt erst bei Bedarf */
+let LWC=null;
+function lwcLoad(){return LWC||(LWC=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/lightweight-charts@5.0.8/dist/lightweight-charts.standalone.production.js';sc.onload=()=>ok(window.LightweightCharts);sc.onerror=no;document.head.appendChild(sc)}))}
+function lwcMount(t,A){
+  const el=document.getElementById('lwc');if(!el)return;
+  if(!A.length||A[0].length<7){el.innerHTML='<p class="mut">Keine Eröffnungs-/Hoch-/Tiefkurse für '+esc(t)+'.</p>';return}
+  lwcLoad().then(L=>{
+    if(!document.body.contains(el))return;el.innerHTML='';
+    const cs=getComputedStyle(document.documentElement),v=n=>cs.getPropertyValue(n).trim()||undefined;
+    const ch=L.createChart(el,{autoSize:true,layout:{background:{color:'transparent'},textColor:v('--mut'),fontFamily:'inherit'},grid:{vertLines:{color:v('--line')},horzLines:{color:v('--line')}},rightPriceScale:{borderColor:v('--line')},timeScale:{borderColor:v('--line')},localization:{locale:'de-DE'}});
+    const c=ch.addSeries(L.CandlestickSeries,{upColor:v('--moss')||'#2e7d4f',downColor:v('--brick')||'#c0392b',borderVisible:false,wickUpColor:v('--moss')||'#2e7d4f',wickDownColor:v('--brick')||'#c0392b'});
+    c.setData(A.filter(k=>k[4]!=null).map(k=>({time:k[0],open:k[4],high:k[5],low:k[6],close:k[1]})));
+    [[2,'--ochre','50 T'],[3,'--mut','200 T']].forEach(([i,col,ti])=>{const ln=ch.addSeries(L.LineSeries,{color:v(col)||'#999',lineWidth:1,priceLineVisible:false,lastValueVisible:false,title:ti});ln.setData(A.filter(k=>k[i]!=null).map(k=>({time:k[0],value:k[i]})))});
+    D.signals.filter(x=>x.ticker===t&&(x.eval||{}).status!=='closed'&&x.mtm&&x.mtm.stop_px).forEach(x=>{
+      c.createPriceLine({price:x.mtm.stop_px,color:v('--brick')||'red',lineWidth:1,lineStyle:2,axisLabelVisible:true,title:'Stop '+x.id});
+      c.createPriceLine({price:x.mtm.ziel_px,color:v('--moss')||'green',lineWidth:1,lineStyle:2,axisLabelVisible:true,title:'Ziel '+x.id});
+      if(x.mtm.entry_px)c.createPriceLine({price:x.mtm.entry_px,color:v('--ink')||'#333',lineWidth:1,lineStyle:1,axisLabelVisible:true,title:'Einstieg'})});
+    ch.timeScale().fitContent();
+  }).catch(()=>{el.innerHTML='<p class="mut">Chart-Bibliothek nicht erreichbar (cdn.jsdelivr.net) – Vergleichschart unten bleibt verfügbar.</p>'});
+}
 function gpView(t,u,K){
   const n={'1M':21,'3M':63,'6M':126,'1J':260}[GPR]||260,S=KC.SPY||[];
   if(!S.length&&t!=='SPY'){fetch('kurse/SPY.json').then(r=>r.json()).then(k=>{KC.SPY=k;const hh=decodeURIComponent(location.hash.slice(1)).toUpperCase();if(hh==='WERT/'+t+'/GP')wert(t,undefined,'GP')}).catch(()=>{})}
@@ -1165,7 +1185,9 @@ function gpView(t,u,K){
   const X=i=>P+i*(W-2*P)/(A.length-1),Y=v=>P+(hi-v)/(hi-lo||1)*(H-2*P);
   const pl=(v,col,w)=>{const pts=v.map((x,i)=>x==null?null:X(i).toFixed(1)+','+Y(x).toFixed(1)).filter(Boolean);return pts.length>1?'<polyline fill="none" stroke="'+col+'" stroke-width="'+w+'" vector-effect="non-scaling-stroke" points="'+pts.join(' ')+'"/>':''};
   const la=a[a.length-1],lb=b.length?b[b.length-1]:null;
-  return '<div class="pan" style="padding:16px 18px;margin-bottom:18px"><div class="sech"><h2>'+esc(t)+' gegen SPY</h2><span class="mut" style="font-variant-numeric:tabular-nums">'+esc(d0)+' – '+esc(A[A.length-1][0])+' · '+esc(t)+' '+sgn(la)+(lb!=null?' · SPY '+sgn(lb)+' · Differenz '+sgn(la-lb):'')+'</span></div>'+btn+
+  setTimeout(()=>lwcMount(t,A),0);
+  return '<div class="pan" style="padding:16px 18px;margin-bottom:18px"><div class="sech"><h2>'+esc(t)+' · Kerzen</h2><span class="mut" style="font-size:13px">Tageskerzen, 50/200-Tage-Linie'+(D.signals.some(x=>x.ticker===t&&(x.eval||{}).status!=='closed')?', Stop/Ziel der offenen Idee':'')+' · Mausrad zoomt</span></div><div id="lwc" style="height:340px"></div><p class="dnote" style="margin:6px 0 0">Charts: <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a> Lightweight Charts™ (Apache-2.0)</p></div>'+
+  '<div class="pan" style="padding:16px 18px;margin-bottom:18px"><div class="sech"><h2>'+esc(t)+' gegen SPY</h2><span class="mut" style="font-variant-numeric:tabular-nums">'+esc(d0)+' – '+esc(A[A.length-1][0])+' · '+esc(t)+' '+sgn(la)+(lb!=null?' · SPY '+sgn(lb)+' · Differenz '+sgn(la-lb):'')+'</span></div>'+btn+
     '<div class="chart"><svg class="cmp" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="Kurs gegen SPY"><line x1="0" x2="'+W+'" y1="'+Y(0).toFixed(1)+'" y2="'+Y(0).toFixed(1)+'" stroke="var(--mut)" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>'+pl(b,'var(--ochre)',1.4)+pl(a,'var(--ink)',2)+'</svg></div>'+
     '<div class="leg"><span><i style="border-color:var(--ink)"></i>'+esc(t)+' (Schluss)</span><span><i style="border-color:var(--ochre)"></i>SPY (S&amp;P 500)</span><span>beide auf 0 % zum ersten Tag des Zeitraums · Quelle Yahoo-Tageskurse im Desk</span></div></div>';
 }

@@ -13,7 +13,7 @@ Interface und Datenquellen; Quellen mit Anmeldung schicken.“ Ergänzt `docs/de
 ## Oberfläche – Vorschläge (nächste Aufbau-Schritte)
 | # | Projekt | Nutzen | Lizenz | Empfehlung |
 |---|---|---|---|---|
-| 1 | [TradingView Lightweight Charts](https://www.tradingview.com/lightweight-charts/) (npm `lightweight-charts`, v5) | Echte Kerzencharts mit Zoom, Stop/Ziel als Linien, Volumen – ersetzt die eigenen SVG-Linien auf der Wertpapier-Seite | Apache-2.0, **Namensnennung TradingView Pflicht** | **Einbauen** (Wertpapier-Seite GP), Hinweis im Fuß der App |
+| 1 | [TradingView Lightweight Charts](https://www.tradingview.com/lightweight-charts/) (npm `lightweight-charts`, v5) | Echte Kerzencharts mit Zoom, Stop/Ziel als Linien, Volumen – ersetzt die eigenen SVG-Linien auf der Wertpapier-Seite | Apache-2.0, **Namensnennung TradingView Pflicht** | **Umgesetzt 12.12.** – Wertpapier-Seite „GP“: Kerzen, 50/200-Tage-Linie, Einstieg/Stop/Ziel offener Ideen; lädt v5.0.8 von cdn.jsdelivr.net erst bei Bedarf, Namensnennung unter dem Chart |
 | 2 | [OpenBB](https://techcrunch.com/2024/10/07/fintech-openbb-aims-to-be-more-than-an-open-source-bloomberg-terminal/) Workspace-Ideen | Widgets frei anordnen, Befehlsleiste – Muster für unsere Startseite | laut Repo prüfen | Nur Ideen übernehmen |
 | 3 | [Equibles](https://github.com/daniel3303/equibles), [OpenTerminalUI](https://github.com/Hitheshkaranth/OpenTerminalUI), [openterm](https://github.com/cartmanny/openterm), [Gloomberb](https://openalternative.co/gloomberb) | „Mini-Bloomberg“ auf freien Daten (SEC, Insider, 13F, Kongress, Short) – Vorbild für Ansichten (Peers-Vergleich, Leerverkauf-Historie) | Equibles AGPL-3.0 (kein Code übernehmen), übrige prüfen | Ansichten als Vorbild, kein Code |
 

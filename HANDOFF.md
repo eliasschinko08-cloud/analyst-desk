@@ -1,4 +1,9 @@
 # HANDOFF
+> **12.12.2026 ≈ 13:30 Berlin – Läufer (Nutzer: Prompts selbst ausbauen, GitHub/Web nach Bausteinen absuchen):** Arbeitsweise in CLAUDE.md
+> festgehalten. **Neu:** CFTC-Positionierung (COT, 9 Kontrakte, 3-J-Perzentil) + EZB-Zinskurve (`tools/desk_positionierung.py`, Hosts
+> freigegeben, Tageslauf, App „Markt & Makro“); **Kerzenchart** (TradingView Lightweight Charts, Apache-2.0) auf der Wertpapier-Seite mit
+> Stop/Ziel; Kursdateien der App jetzt mit Eröffnung/Hoch/Tief. Recherche `docs/desk/recherche_2026-12-12_app_daten.md`. Offen beim Nutzer:
+> Freigabe kostenloser API-Schlüssel (Finnhub u. a.) – nur über das sichere Formular, keine Passwörter.
 > **12.12.2026 ≈ 12:45 Berlin – Läufer, Verbesserungsliste 12.12. (Nutzer: „passt alles“, Krypto „starten, spread passt“):**
 > **Krypto-ETPs freigegeben** (KONZEPT-Nachtrag 12.12.; A3GPMN/BITC.AS, A3GMKD/ZETH.DE, A3GSS0/ASOL.DE; Kosten weiter 2 % je Runde; Radar 12.12. alle drei
 > Score 0, Abwärtstrend). **Messungen neu (nur Messung):** B9-Vorwärtsmessung (`tools/desk_b9.py`, trägt Schattenzeilen automatisch ein) und

@@ -348,6 +348,15 @@ def _radar_log(pdir: Path) -> dict:
 KURSE_DIR = ROOT / "app" / "desk" / "kurse"
 
 
+def _reihe(d, c, s50, s200, k, r) -> list:
+    """[Datum, Schluss, SMA50, SMA200, Eröffnung, Hoch, Tief] je Tag – die ersten vier Felder unverändert (bestehende Leser),
+    Eröffnung/Hoch/Tief seit 12.12.2026 für den Kerzenchart (Lightweight Charts)."""
+    o = d["open"] if "open" in d else c
+    h = d["high"] if "high" in d else c
+    lo = d["low"] if "low" in d else c
+    return [[str(d.at[i, "date"]), r(c[i]), r(s50[i]), r(s200[i]), r(o[i]), r(h[i]), r(lo[i])] for i in k]
+
+
 def _werte(pdir: Path) -> dict:
     """Je Ticker für die Wertpapier-Ansicht: Schlusskurse (bis 260 Tage) mit 50/200-Tage-Linie, Insider-Geschäfte
     (Kauf/Verkauf, 365 Tage, höchstens 20) und die letzten Ergebnismeldungen (SEC 8-K 2.02)."""
@@ -362,7 +371,7 @@ def _werte(pdir: Path) -> dict:
         r = lambda v: None if pd.isna(v) else round(float(v), 4)
         # Kursreihen liegen je Wert in app/desk/kurse/<TICKER>.json (lädt erst beim Öffnen der Wertpapier-Ansicht)
         KURSE_DIR.mkdir(parents=True, exist_ok=True)
-        (KURSE_DIR / f"{f.stem}.json").write_text(json.dumps([[str(d.at[i, "date"]), r(c[i]), r(s50[i]), r(s200[i])] for i in k]),
+        (KURSE_DIR / f"{f.stem}.json").write_text(json.dumps(_reihe(d, c, s50, s200, k, r)),
                                                  encoding="utf-8")
         out.setdefault(f.stem, {})["kurse_tage"] = len(k)
     # Scout-Werte außerhalb des Universums (12.12.2026): Kursreihe der 20 besten handelbaren Kandidaten für die Wertpapier-Seite
@@ -382,7 +391,7 @@ def _werte(pdir: Path) -> dict:
                 s50, s200 = c.rolling(50).mean(), c.rolling(200).mean()
                 k = d.tail(260).index
                 r = lambda v: None if pd.isna(v) else round(float(v), 4)
-                (KURSE_DIR / f"{t}.json").write_text(json.dumps([[str(d.at[i, "date"]), r(c[i]), r(s50[i]), r(s200[i])] for i in k]),
+                (KURSE_DIR / f"{t}.json").write_text(json.dumps(_reihe(d, c, s50, s200, k, r)),
                                                     encoding="utf-8")
                 out.setdefault(t, {})["kurse_tage"] = len(k)
                 out[t]["scout"] = True

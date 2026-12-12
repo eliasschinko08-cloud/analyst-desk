@@ -48,6 +48,18 @@ def step(name, f):
         ERGEBNIS.append((name, False, str(e)[:120]))
 
 
+def parallel(gruppen) -> None:
+    """Gruppen von Schritten gleichzeitig ausführen (je Gruppe ein Faden); Fehler bleiben in step() gefangen."""
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=len(gruppen)) as ex:
+        for f in [ex.submit(g) for g in gruppen]:
+            try:
+                f.result()
+            except Exception as e:                    # sollte nicht vorkommen (step fängt), aber nichts blockiert den Rest
+                print(f"✗ Gruppe: {str(e)[:200]}")
+                ERGEBNIS.append(("Gruppe", False, str(e)[:120]))
+
+
 def lauf_art(now_berlin) -> str:
     """Welcher geplante Lauf das vermutlich ist (nach Uhrzeit Berlin); nur zur Anzeige."""
     h = now_berlin.hour
@@ -107,29 +119,38 @@ def main(argv=None):
     if not a.offline and not a.kein_protokoll:
         log_start(start, a.art)
     if not a.offline:
-        step("FRED-Makro", lambda: sum(1 for v in desk_sources.fetch_macro().values() if v[0] != "fehler"))
-        step("Kurse (Yahoo, 1 Monat, nur neue Tage)", lambda: sum(1 for v in desk_sources.fetch_prices(rng="1mo").values()
-                                                               if str(v).startswith("+")))
-        step("SEC Form 4", lambda: {k: v for k, v in desk_sources.fetch_insider().items() if k != "je_ticker"})
-        step("SEC 8-K Ergebnismeldungen", lambda: sum(v for v in desk_sources.fetch_earnings_8k().values() if isinstance(v, int)))
-        step("SEC 6-K Ergebnismeldungen Europa (SAP, FME, Qiagen)", desk_sources.fetch_earnings_6k)
-        step("SEC 424B4: neue Börsengänge", lambda: (lambda m: {**m.fetch(), "kurstage": m.kurse_laden()})(__import__("tools.desk_ipo", fromlist=["fetch"])))
-        step("Insider-Einstufung (Routine/opportunistisch)", lambda: len(desk_sources.classify_insiders()))
-        step("Indizes (Yahoo, nur Indikatoren)", lambda: desk_instruments.fetch_indices(rng="1mo"))
-        # Zusatzquellen (07.12.2026, nur Information – keine Regeländerung, KONZEPT-Nachtrag 07.12.2026)
-        step("8-K Pressemitteilungen lesen (Umsatz, EPS, Prognose)", lambda: desk_8k.fetch())
-        step("Geopolitik-Index GPR (Caldara/Iacoviello)", desk_geo.fetch_gpr)
-        step("B6-Prüfung (GPR-Spitze, nur Schattenbuch)", lambda: (lambda b: b and {k: b[k] for k in ("stand", "ma7", "schwelle", "letzte_kreuzung", "signal")})(desk_geo.b6_status()))
-        step("GDELT Nachrichtenlage (höchstens 3 min)", lambda: desk_geo.fetch_gdelt(budget_s=180))
-        step("Notenbanken Fed/EZB", desk_cb.fetch_notenbanken)
-        step("arXiv-Neuerscheinungen (q-fin)", desk_cb.fetch_arxiv)
-        step("FINRA Leerverkaufsvolumen", lambda: desk_finra.fetch(days=10))
-        ip = ROOT / "data" / "desk" / "inst_13f.csv"
-        if not ip.exists() or time.time() - ip.stat().st_mtime > 30 * 86400:
-            step("SEC 13F Institutionen (monatlich geprüft)", desk_13f.build)
-        fp = ROOT / "data" / "desk" / "fundamentals.csv"
-        if not fp.exists() or time.time() - fp.stat().st_mtime > 7 * 86400:
-            step("SEC-Quartalszahlen", lambda: len(desk_sources.fetch_fundamentals()))
+        # seit 12.12.2026: drei unabhängige Gruppen parallel (Yahoo | SEC | übrige Quellen) – spart Minuten je Lauf.
+        # Innerhalb einer Gruppe bleibt die Reihenfolge (Abhängigkeiten, Abruf-Grenzen je Host: SEC ≤ 10/s).
+        def g_yahoo():
+            step("Kurse (Yahoo, 1 Monat, nur neue Tage)", lambda: sum(1 for v in desk_sources.fetch_prices(rng="1mo").values()
+                                                                   if str(v).startswith("+")))
+            step("Indizes (Yahoo, nur Indikatoren)", lambda: desk_instruments.fetch_indices(rng="1mo"))
+
+        def g_sec():
+            step("SEC Form 4", lambda: {k: v for k, v in desk_sources.fetch_insider().items() if k != "je_ticker"})
+            step("SEC 8-K Ergebnismeldungen", lambda: sum(v for v in desk_sources.fetch_earnings_8k().values() if isinstance(v, int)))
+            step("SEC 6-K Ergebnismeldungen Europa (SAP, FME, Qiagen)", desk_sources.fetch_earnings_6k)
+            step("SEC 424B4: neue Börsengänge", lambda: (lambda m: {**m.fetch(), "kurstage": m.kurse_laden()})(__import__("tools.desk_ipo", fromlist=["fetch"])))
+            step("Insider-Einstufung (Routine/opportunistisch)", lambda: len(desk_sources.classify_insiders()))
+            # Zusatzquellen (07.12.2026, nur Information – keine Regeländerung, KONZEPT-Nachtrag 07.12.2026)
+            step("8-K Pressemitteilungen lesen (Umsatz, EPS, Prognose)", lambda: desk_8k.fetch())
+            ip = ROOT / "data" / "desk" / "inst_13f.csv"
+            if not ip.exists() or time.time() - ip.stat().st_mtime > 30 * 86400:
+                step("SEC 13F Institutionen (monatlich geprüft)", desk_13f.build)
+            fp = ROOT / "data" / "desk" / "fundamentals.csv"
+            if not fp.exists() or time.time() - fp.stat().st_mtime > 7 * 86400:
+                step("SEC-Quartalszahlen", lambda: len(desk_sources.fetch_fundamentals()))
+
+        def g_rest():
+            step("FRED-Makro", lambda: sum(1 for v in desk_sources.fetch_macro().values() if v[0] != "fehler"))
+            step("Geopolitik-Index GPR (Caldara/Iacoviello)", desk_geo.fetch_gpr)
+            step("B6-Prüfung (GPR-Spitze, nur Schattenbuch)", lambda: (lambda b: b and {k: b[k] for k in ("stand", "ma7", "schwelle", "letzte_kreuzung", "signal")})(desk_geo.b6_status()))
+            step("GDELT Nachrichtenlage (höchstens 3 min)", lambda: desk_geo.fetch_gdelt(budget_s=180))
+            step("Notenbanken Fed/EZB", desk_cb.fetch_notenbanken)
+            step("arXiv-Neuerscheinungen (q-fin)", desk_cb.fetch_arxiv)
+            step("FINRA Leerverkaufsvolumen", lambda: desk_finra.fetch(days=10))
+
+        parallel([g_yahoo, g_sec, g_rest])
         # Scout (10.12.2026): marktweite Kandidaten aus SEC-Primärquellen – keine Ideen, nur Vorauswahl fürs Team.
         # Dauert bis ≈ 20 min → nicht in der Tagesanalyse (Papierdepot-Idee muss vor 15:25 gepusht sein); Aufbau (10:47)
         # und Abendanalyse holen die Daten, die Tagesanalyse liest sie.

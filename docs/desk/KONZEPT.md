@@ -107,7 +107,7 @@ Vorab festgelegt, bevor es eine einzige Nicht-US-Idee gibt (umgesetzt in `tools/
 | US | US-Eröffnung, wenn vor 09:25 New York committet, sonst nächster Handelstag (unverändert) | SPY | 0,40 % | ja |
 | XETRA | Xetra-Eröffnung (09:00 Berlin), wenn vor **08:55 Berlin** committet, sonst nächster Handelstag | iShares Core DAX (`EXS1.DE`) | 0,40 % | ja |
 | EU | Eröffnung der Heimatbörse (09:00 MEZ), wenn vor **08:55 Berlin** committet, sonst nächster Handelstag | iShares Core EURO STOXX 50 (`EXW1.DE`) | 0,40 % | ja |
-| KRYPTO-ETP | wie XETRA | keiner (nur Placebo und Netto) – eigene Auswertungsspalte `markt` | **2,0 %** (konservativ; Spread/Gebühr bei Scalable noch nicht belegt) | **nein** – erst nach Beleg der Kosten aus einer Primärquelle (Scalable-Preisverzeichnis) |
+| KRYPTO-ETP | wie XETRA | keiner (nur Placebo und Netto) – eigene Auswertungsspalte `markt` | **2,0 %** (konservativ; Spread/Gebühr bei Scalable noch nicht belegt) | **ja seit 12.12.2026** (Nachtrag 12.12.); vorher nein – erst nach Beleg der Kosten aus einer Primärquelle (Scalable-Preisverzeichnis) |
 - Kurse der Heimatbörse in Euro, Tageskerzen; Stop/Ziel/Zeit wie bisher. Kursdatei `data/desk/prices/<TICKER>.csv` mit dem
   Universum-Ticker (z. B. `SAP.DE`). Alpha-Vantage-Symbol per SYMBOL_SEARCH ermitteln (Xetra = Endung `.DEX`; belegt für EXS1:
   „EXS1.DEX, iShares Core DAX UCITS ETF (DE) EUR (Acc), XETRA“, Abfrage 05.12.2026). **Vor der ersten XETRA-/EU-Idee** muss die
@@ -165,6 +165,19 @@ Forschung, Leerverkäufe, Institutionen, Telefonkonferenzen). Alle Quellen sind 
 - **Auswertung nach Herkunft:** Das Papierdepot zeigt Treffer und Ø netto getrennt für übernommene Desk-Ideen und
   Radar-Ideen (feste Regel). Ein Urteil gibt es weiterhin erst nach 40 abgeschlossenen Trades je Buch.
 
+
+## Nachtrag 12.12.2026 – Krypto-ETPs freigegeben (Nutzer 12.12.2026: „krypto kannst du schon starten, spread passt“; gilt vorwärts)
+- **Freigabe:** `KRYPTO-ETP` ist ab diesem Commit ein freigegebener Markt (`tools/desk_check.FREIGEGEBENE_MAERKTE`); die drei ETPs im
+  Universum (A3GPMN CoinShares Physical Bitcoin, A3GMKD Bitwise Physical Ethereum, A3GSS0 21Shares Solana Staking) stehen auf `aktiv`.
+- **Kosten bleiben konservativ 2,0 % je Runde** (Tabelle Nachtrag 05.12. 10:57, unverändert). Der Nutzer hat den Spread bei Scalable
+  als passend bestätigt, aber keine Zahl genannt; die Watchlist-Regel nennt einen Krypto-Aufschlag von 0,99 % je Seite im FREE-Tarif –
+  2 % je Runde deckt das ab. Papierdepot: 1 % je Seite + Ordergebühr (`desk_paper.KRYPTO_SEITE`). Eine Senkung nur per neuem Nachtrag
+  mit Zahl aus der Scalable-App.
+- **Kurse:** Yahoo-Tageskerzen in EUR, Symbol je ETP in `desk_sources.YAHOO_SYMBOL` (BITC.AS = Euronext Amsterdam, gleiche ISIN
+  GB00BLD4ZL17; ZETH.DE, ASOL.DE = Xetra). Einstieg wie XETRA (vor 08:55 Berlin committet → Eröffnung). Kein Vergleichsmaßstab
+  (nur Placebo und Netto, wie 05.12. festgelegt); Radar-RS rechnet ersatzweise gegen SPY und ist bei Krypto nur grob.
+- **Unverändert:** Annahme-Regel, Basisrate ≥ Break-even, Positionsgröße (0,75-%-Regel, Stop ≈ 2 ATR), kein Hebel. Bitcoin-Ideen
+  weiter nur nach den Watchlist-Bedingungen (4/4), dann aber regulär in `desk/signals.csv` auf A3GPMN.
 
 ## Nachtrag 08.12.2026 – Europa-Zahlentermine über SEC 6-K, B6-Prüfung (ändert keine Annahme-Regel, keine Auswahlregel)
 - **Datenquelle Zahlentermine:** Für SAP, Fresenius Medical Care und Qiagen liest der Tageslauf ab jetzt die Ergebnis-Mitteilungen

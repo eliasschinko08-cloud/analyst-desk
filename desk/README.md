@@ -132,3 +132,8 @@ Gratis-Kontingent: höchstens ~20 Abfragen je Sitzung, nacheinander; Kurse nur f
   Abschlusszeile, zeigt `desk_health` „abgebrochen“. Der Tageslauf druckt „Gesundheit der geplanten Läufe“; steht dort etwas anderes als
   „alle pünktlich“, beginnt die Push-Nachricht mit einer Zeile „Ausfall: <Lauf> <Zustand>“. Bricht der eigene Lauf ab: Zwischenstand
   committen (inkl. `laeufe.csv`) und den Rest offline nachholen.
+
+## Krypto-ETPs (seit 12.12.2026, KONZEPT-Nachtrag 12.12.)
+- A3GPMN (Bitcoin, Kurse BITC.AS), A3GMKD (Ethereum, ZETH.DE), A3GSS0 (Solana, ASOL.DE) sind freigegeben und `aktiv`; Kurse holt der
+  Tageslauf mit (`desk_sources.YAHOO_SYMBOL`). Kosten 2 % je Runde (Auswertung und Papierdepot), kein Vergleichsmaßstab, keine Zahlensperre.
+- Bitcoin-Ideen nur nach den Watchlist-Bedingungen (4/4); Radar-Score zeigt den Trend (12.12.: alle drei unter 50T/200T, Score 0).

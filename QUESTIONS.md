@@ -1,6 +1,11 @@
 # QUESTIONS – Nutzer-Entscheidungen und offene Fragen (neueste gehen vor)
 
-## 12.12.2026 – Vorschlag: B9 als Vorwärtsmessung im Schattenbuch (❓, keine Eile)
+## 12.12.2026 – Nutzer-Entscheidungen (Chat ≈ 15:00)
+- Verbesserungsliste 12.12. (8 Punkte, Reihenfolge 1 → 5 → 2 → 3 → 6 → 4 → 7 → 8): **„passt alles“** → wird abgearbeitet (FIRMA §5).
+- **B9-Vorwärtsmessung im Schattenbuch: ja.** **FOMC-/CPI-Folgetag-Messung (Wochenbericht 06.12.): ja.** Beides nur Messung.
+- **Krypto: freigegeben** („krypto kannst du schon starten, spread passt“) → KONZEPT-Nachtrag 12.12.; Kosten bleiben 2 % je Runde.
+
+## 12.12.2026 – Vorschlag: B9 als Vorwärtsmessung im Schattenbuch (✅ Nutzer 12.12.: ja)
 Test B9 (Kauf am Tag nach einer starken positiven Reaktion auf Quartalszahlen, ≥ 2 ATR) ist **knapp nicht bestanden**: OOS Ø +2,20 % netto je Trade gegen
 Zufall +1,00 % (Hürde 95 %: +2,25 %), Bericht `docs/desk/backtest_b9.md`. Historische Daten mit heutigen Großwerten sind geschönt – klären kann das nur die
 Zukunft. **Vorschlag:** Solche Fälle im Universum ab jetzt automatisch als Schatteneintrag „B9“ protokollieren (nur Messung, wie B6; keine Desk-Idee,
@@ -40,7 +45,7 @@ kein zweites Sprachmodell angebunden. Der Grundsatz „nichts was Geld kostet“
 - Erledigt 05.12.: Bot-Sitzungen 12:00/21:41 pausiert; eigene Desk-Abendanalyse Mo–Fr 22:41 angelegt; Wochenbericht auf Desk
   umgestellt (Nutzer 11:42 „Wochenbericht umstellen“).
 
-## Analyst-Desk: Krypto-ETP-Kosten bei Scalable (Info/Bitte, 05.12.2026, keine Eile)
+## Analyst-Desk: Krypto-ETP-Kosten bei Scalable (Info/Bitte, 05.12.2026 – ✅ erledigt 12.12.: Nutzer „spread passt“, freigegeben)
 Krypto-ETPs sind im Desk-Universum, aber für Ideen **gesperrt**, bis die Handelskosten belegt sind (KONZEPT-Nachtrag 05.12. 10:57;
 bis dahin rechnet die Auswertung konservativ mit 2 % je Runde). Die Scalable-Webseite nennt nur Produkte und TER, keine Spreads/Aufschläge.
 Falls du magst: in der Scalable-App bei einem Krypto-ETP (z. B. CoinShares Physical Bitcoin, ISIN GB00BLD4ZL17) Ordergebühr und
@@ -57,7 +62,7 @@ sind gehäufte Insider-Käufe. Der Desk nutzt Zahlen daher ab jetzt nur noch als
 (Insider-Käufe oder Branchenstärke) – das steht so auf der Watchlist. Die feste Annahme-Regel bleibt unverändert; falls sich das
 bewährt, folgt ein datierter KONZEPT-Nachtrag. Wenn du lieber weiter reine Zahlen-Ideen sehen willst: hier kurz eintragen.
 
-## Analyst-Desk: Wochenbericht 06.12.2026 – Vorschlag FOMC-/CPI-Filter (❓, keine Eile)
+## Analyst-Desk: Wochenbericht 06.12.2026 – Vorschlag FOMC-/CPI-Filter (✅ Nutzer 12.12.: ja)
 Bericht: `docs/desk/wochenberichte/2026-12-06.md`. Vorschlag: Ideen mit Einstieg an einem FOMC- oder CPI-Tag zusätzlich mit
 „Einstieg am Folgetag“ im Schattenbuch führen (nur Messung, keine Regeländerung); nach 40 Fällen entscheiden. Grundlage: Knox &
 Vissing-Jorgensen (FEDS 2026-023), `desk/research/2026-12-06.md`. ❓ Einverstanden? (Antwort hier eintragen.)

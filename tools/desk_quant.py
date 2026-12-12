@@ -305,7 +305,7 @@ def radar(prices: Path = PRICES, universe: Path = ROOT / "desk" / "universe.csv"
             sperre = f"Zahlen {nas[t]['datum']} ({nas[t]['zeit']}, Alpha-Vantage-Kalender)"
         elif not ed and not nas.get(t) and est.get(t) and today - pd.Timedelta(days=7) <= pd.Timestamp(est[t]) <= today + pd.offsets.BDay(21):
             sperre = f"Zahlen ≈ {est[t]} (geschätzt aus SEC 8-K)"
-        elif mk != "US" and not (ed and pd.Timestamp(ed) >= today):
+        elif mk not in ("US", "KRYPTO-ETP") and not (ed and pd.Timestamp(ed) >= today):   # Krypto-ETP ohne Zahlen (12.12.2026)
             sperre = "Zahlentermin unbekannt (keine SEC-Meldungen) – erst im Kalender eintragen"   # seit 06.12.2026 spät
         lv = suggest_levels(px)
         rows.append({"ticker": t, "name": uni.loc[t, "name"], "sektor": uni.loc[t, "sector"], "markt": uni.loc[t, "markt"],

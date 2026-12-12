@@ -149,9 +149,14 @@ def _fx_at(fx: pd.Series, d) -> float | None:
     return float(fx.iloc[i]) if i >= 0 else float(fx.iloc[0])
 
 
-def _costs(cfg: dict, value: float, turnover: float | None) -> float:
-    """Gebühr + halber Spread einer Seite in EUR (wie Ordervorschau)."""
+KRYPTO_SEITE = 0.01   # Krypto-ETP: 1 % je Seite = 2 % je Runde wie desk_eval (KONZEPT 05.12. 10:57, konservativ; Nachtrag 12.12.)
+
+
+def _costs(cfg: dict, value: float, turnover: float | None, markt: str = "") -> float:
+    """Gebühr + halber Spread einer Seite in EUR (wie Ordervorschau); Krypto-ETP pauschal konservativ."""
     fee = float(cfg["gebuehr_je_order_eur"].get(cfg["handelsplatz_standard"], 0.99))
+    if markt == "KRYPTO-ETP":
+        return fee + value * KRYPTO_SEITE
     return fee + value * cfg["spread_je_seite"][O.liquidity_tier(turnover)]
 
 
@@ -172,7 +177,7 @@ def simulate_book(book_path: Path = BOOK, prices: Path = PRICES, cfg: dict | Non
         px = pxs.get(t)
         if px is None:
             px = pxs[t] = E.load_prices(prices / f"{t}.csv")
-        p = {**r, "markt": markt, "status": "wartet auf Einstieg", "waehrung": "EUR" if "." in t else "USD"}
+        p = {**r, "markt": markt, "status": "wartet auf Einstieg", "waehrung": "EUR" if ("." in t or markt == "KRYPTO-ETP") else "USD"}
         if px is None or not len(px):
             p["status"] = "keine Kurse"
             plan.append(p)
@@ -233,14 +238,14 @@ def simulate_book(book_path: Path = BOOK, prices: Path = PRICES, cfg: dict | Non
                 p["status"] = "abgelehnt: zu wenig Bargeld"
                 continue
             val = n * px_eur
-            c_in = _costs(cfg, val, p["turnover"])
+            c_in = _costs(cfg, val, p["turnover"], p["markt"])
             cash -= val + c_in
             p.update(stueck=n, fx=f, wert_ein=round(val, 2), kosten=c_in, status="offen")
             open_pos[k] = True
         elif k in open_pos:
             p["fx_aus"] = fxd(p, d)
             val = p["stueck"] * p["exit_px"] / p["fx_aus"]
-            c_out = _costs(cfg, val, p["turnover"])
+            c_out = _costs(cfg, val, p["turnover"], p["markt"])
             cash += val - c_out
             p["kosten"] += c_out
             p.update(status="geschlossen", wert_aus=round(val, 2),
@@ -268,9 +273,9 @@ def simulate_book(book_path: Path = BOOK, prices: Path = PRICES, cfg: dict | Non
                 _, kind, k = evs[ei]
                 p = plan[k]
                 if kind == 1:
-                    cash_t -= p["wert_ein"] + _costs(cfg, p["wert_ein"], p["turnover"]); held.add(k)
+                    cash_t -= p["wert_ein"] + _costs(cfg, p["wert_ein"], p["turnover"], p["markt"]); held.add(k)
                 else:
-                    cash_t += p["wert_aus"] - (p["kosten"] - _costs(cfg, p["wert_ein"], p["turnover"])); held.discard(k)
+                    cash_t += p["wert_aus"] - (p["kosten"] - _costs(cfg, p["wert_ein"], p["turnover"], p["markt"])); held.discard(k)
                 ei += 1
             v = cash_t
             for k in held:

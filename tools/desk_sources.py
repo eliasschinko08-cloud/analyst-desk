@@ -518,10 +518,16 @@ YAHOO = "https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range={rng}&int
 YAHOO_HOSTS = ("query1",)   # query2 ist in der Cloud-Umgebung nicht freigegeben (Proxy 403, 10.12.2026) – nur query1 mit Wartezeit
 
 
+# Universum-Ticker (WKN) → Yahoo-Symbol für Krypto-ETPs (12.12.2026; ISIN-Abgleich: BITC an Euronext Amsterdam
+# = GB00BLD4ZL17 laut Borsa-Italiana-Seite GB00BLD4ZL17-XAMS und CoinShares-Factsheet; ZETH.DE/ASOL.DE Xetra laut Yahoo-Suche nach ISIN).
+YAHOO_SYMBOL = {"A3GPMN": "BITC.AS", "A3GMKD": "ZETH.DE", "A3GSS0": "ASOL.DE"}
+
+
 def yahoo_get(sym: str, rng: str, tries: int = 3, wait: float = 8.0, sleep=time.sleep, get=None):
     """Yahoo-Abruf mit Ausweichen bei Drosselung (seit 10.12.2026): bei HTTP 429 (oder 5xx) wartend erneut versuchen,
     über query1 (query2 ist in der Umgebung gesperrt), Wartezeit wächst (8 s, 16 s …). Gibt die letzte Antwort zurück."""
     get = get or (lambda u: requests.get(u, headers=UA, timeout=30))
+    sym = YAHOO_SYMBOL.get(sym, sym)
     r = None
     for i in range(tries):
         url = YAHOO.format(sym=sym, rng=rng).replace("query1", YAHOO_HOSTS[i % len(YAHOO_HOSTS)])
@@ -570,7 +576,7 @@ def fetch_prices(tickers: list[str] | None = None, rng: str = "2y", base: Path =
     from tools import desk_data as DD
     uni = pd.read_csv(ROOT / "desk" / "universe.csv")
     if tickers is None:
-        tickers = uni[uni["markt"].isin(["US", "US-ETF", "XETRA", "EU", "ETF"])]["ticker"].tolist()
+        tickers = uni[uni["markt"].isin(["US", "US-ETF", "XETRA", "EU", "ETF", "KRYPTO-ETP"])]["ticker"].tolist()
     stat, src = {}, []
     prev = pd.read_csv(KURSQUELLEN).set_index("ticker")["quelle"].to_dict() if KURSQUELLEN.exists() else {}
     t_end = time.time() + budget_s

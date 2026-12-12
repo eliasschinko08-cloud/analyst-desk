@@ -61,7 +61,8 @@ def test_real_universe_schema():
     assert set(u["status"]) <= {"aktiv", "pruefen", "benchmark"}
 
 
-def test_crypto_market_still_blocked():
+def test_crypto_market_released_since_2026_12_12():
+    """KONZEPT-Nachtrag 12.12.2026: KRYPTO-ETP freigegeben (vorher gesperrt)."""
     uni = pd.DataFrame({"ticker": ["A3GPMN"], "sector": ["Krypto"], "markt": ["KRYPTO-ETP"], "status": ["aktiv"]})
-    e = C.check_rows(pd.DataFrame([_row(1, "2026-12-07T07:00:00Z", ticker="A3GPMN")]), uni)
-    assert any("KRYPTO-ETP" in x for x in e)
+    e = C.check_rows(pd.DataFrame([_row(1, "2026-12-14T07:00:00Z", ticker="A3GPMN")]), uni)
+    assert not any("KRYPTO-ETP" in x for x in e)

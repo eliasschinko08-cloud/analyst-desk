@@ -147,6 +147,6 @@ VVSM.DE,VanEck Semiconductor,ETF,Thema Halbleiter,ETF,pruefen,
 IQQH.DE,iShares Global Clean Energy,ETF,Thema saubere Energie,ETF,pruefen,
 EXV1.DE,iShares STOXX Europe 600 Banks,ETF,Sektor Banken Europa,ETF,pruefen,
 XDWT.DE,Xtrackers MSCI World Information Technology,ETF,Sektor Technologie Welt,ETF,pruefen,
-A3GPMN,CoinShares Physical Bitcoin,Krypto,Bitcoin,KRYPTO-ETP,pruefen,GB00BLD4ZL17
-A3GMKD,Bitwise Physical Ethereum,Krypto,Ethereum,KRYPTO-ETP,pruefen,DE000A3GMKD7
-A3GSS0,21Shares Solana Staking,Krypto,Solana,KRYPTO-ETP,pruefen,CH1114873776
+A3GPMN,CoinShares Physical Bitcoin,Krypto,Bitcoin,KRYPTO-ETP,aktiv,GB00BLD4ZL17
+A3GMKD,Bitwise Physical Ethereum,Krypto,Ethereum,KRYPTO-ETP,aktiv,DE000A3GMKD7
+A3GSS0,21Shares Solana Staking,Krypto,Solana,KRYPTO-ETP,aktiv,CH1114873776

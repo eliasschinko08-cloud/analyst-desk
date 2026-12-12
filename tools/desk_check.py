@@ -28,7 +28,7 @@ COLS = ["id", "published_utc", "ticker", "name", "direction", "stop_pct", "targe
 CATS = {"earnings", "news", "macro", "flow", "other"}
 # Märkte, für die Einstieg/Kosten/Vergleichsmaßstab in tools.desk_eval festgelegt sind (KONZEPT-Nachträge 05.12. 10:55 und 10:57).
 # Erweiterung nur zusammen mit dem Auswertungs-Nachtrag (FIRMA-Aufbauplan „Auswertung für Nicht-US-Märkte“).
-FREIGEGEBENE_MAERKTE = {"US", "XETRA", "EU"}          # KRYPTO-ETP erst nach Kostenbeleg (Nachtrag 10:57)
+FREIGEGEBENE_MAERKTE = {"US", "XETRA", "EU", "KRYPTO-ETP"}   # KRYPTO-ETP seit 12.12.2026 (Nutzer-Freigabe, KONZEPT-Nachtrag 12.12.)
 
 
 def check_rows(sig: pd.DataFrame, universe: pd.DataFrame) -> list[str]:

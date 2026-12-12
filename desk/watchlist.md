@@ -27,8 +27,8 @@ Push-Nachricht der Sitzung unter „Neu auf der Watchlist“.
 - Täglich in der Tagesanalyse eine Zeile im Journal: Kurs, Tief seit 04.12., ETF-Fluss Vortag, Liquidationen, erfüllte Bedingungen x/4.
 - Sind alle 4 erfüllt: Krypto-Idee nach KONZEPT vorbereiten. Instrument vorher klären: welcher Bitcoin-ETP bei Scalable,
   tatsächliche Kosten (Krypto-Aufschlag 0,99 % je Seite im FREE-Tarif), Handelsplatz; Stop ≈ 2 ATR, Positionsgröße nach
-  0,75-%-Regel. Auswertung erst, wenn die Krypto-Auswertung (Aufbauplan) gebaut ist – bis dahin als Idee mit Kategorie `macro`
-  nur im Journal und Schattenbuch, nicht in signals.csv.
+  0,75-%-Regel. ~~Auswertung erst, wenn die Krypto-Auswertung gebaut ist~~ **Seit 12.12.2026 freigegeben** (KONZEPT-Nachtrag 12.12.):
+  Instrument A3GPMN (CoinShares Physical Bitcoin, Kurse BITC.AS in EUR), Kosten 2 % je Runde; bei 4/4 reguläre Idee in signals.csv.
 - Push an den Nutzer, sobald 3 von 4 Bedingungen erfüllt sind („Bitcoin nähert sich Einstiegsbedingungen“).
 - Neue Lage (z. B. echter Quanten-Durchbruch, Protokoll-Upgrade beschlossen, ETF-Wende) → Bedingungen datiert überprüfen.
 

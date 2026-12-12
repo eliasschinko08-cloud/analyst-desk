@@ -140,7 +140,7 @@ datiert und vorwärts, nichts was Geld kostet, keine Trades/Konten. Jede Umsetzu
   - [x] 1 B10 Rückkauf/Verwässerung – 12.12.: nicht bestanden (`docs/desk/backtest_b10.md`), Scout-Bonus 0,5 → 0,25
   - [x] 5 Kurslücken erkennen und gezielt nachladen – 12.12.: `tools/desk_luecken.py`, Tageslauf-Schritt nach den Kursen (12.12.: 0 Lücken)
   - [x] 2 Scout-Merkmale vorwärts messen – 12.12.: `desk_scout.nach_merkmal` (9 Merkmale aus dem Protokolltext), App-Tabelle im Scout; Urteil je Merkmal ab 40 fertigen Fällen
-  - [ ] 3 Ausgangs-Anzeige offener Ideen (Abstand Stop/Ziel in ATR, Resttage) + automatische Post-Mortem-Vorlage
+  - [x] 3 Ausgangs-Anzeige – 12.12.: Abstand Stop/Ziel in ATR + Hinweise (nahe Stop/Ziel, Zeitausstieg ≤ 3 T) in Auswertung und Ideen-Karte; Post-Mortem-Vorlage legt der Tageslauf jetzt automatisch an (überschreibt nie)
   - [ ] 6 Wirtschaftskalender mit Erwartung/Ist und Marktreaktion
   - [ ] 4 edgartools-Gegenprobe (wöchentlich)
   - [ ] 7 Akten fürs Universum (5 je Aufbau), Kalender 6 Wochen lückenlos
@@ -197,7 +197,7 @@ datiert und vorwärts, nichts was Geld kostet, keine Trades/Konten. Jede Umsetzu
       Ab jetzt: Aufträge an Unter-Agenten verbieten Alpha Vantage ausdrücklich (nur Websuche/Webseiten); Kurse/Termine holt die
       Hauptsitzung selbst und gibt sie mit. Die Coverage-Arbeit wird parallel an Unter-Agenten verteilt (je 2 Werte), Hauptsitzung prüft
       Stichproben (06.12.: NFLX, GS, LULU, ADBE gegen Quellenangaben gelesen).
-- [ ] Offene Ideen: Mark-to-Market-Übersicht und automatische Post-Mortem-Vorlagen in `tools/desk_eval.py`
+- [x] Offene Ideen: Mark-to-Market-Übersicht und automatische Post-Mortem-Vorlagen in `tools/desk_eval.py` (12.12.: im Tageslauf aktiv)
 - [ ] Dashboard-Seite (Performance, offene Ideen, Ampel-Verlauf) als Artifact
 - [x] (erledigt 06.12.: `desk/research/` – README mit Checkliste + 5 Themendateien, Belege [P]/[S]/[R]/[H]/[NG]; Befund: PEAD und
       Revisionen bei Großwerten nach Kosten kaum noch belegt → nur Filter; Insider-Cluster-Käufe vorn) Research-Bibliothek: Grundlagen-Paper zusammenfassen (PEAD, Analysten-Revisionen, Insider-Käufe, 52-Wochen-Hoch,

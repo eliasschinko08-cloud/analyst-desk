@@ -264,8 +264,21 @@ def mark_to_market(signals: Path, prices: Path, universe: Path | None = None) ->
         rows.append({**base, "status": "offen", "entry": str(px["date"][idx]), "entry_px": e,
                      "last_date": str(px["date"].iloc[-1]), "last_close": c,
                      "unreal_net": c / e - 1 - MARKETS[markt].cost, "stop_px": stop, "ziel_px": tgt,
-                     "zum_stop": c / stop - 1, "zum_ziel": tgt / c - 1, "tage": n, "rest": int(s["max_days"]) - n})
+                     "zum_stop": c / stop - 1, "zum_ziel": tgt / c - 1, "tage": n, "rest": int(s["max_days"]) - n,
+                     **_atr_abstand(px, c, stop, tgt, int(s["max_days"]) - n)})
     return pd.DataFrame(rows)
+
+
+def _atr_abstand(px: pd.DataFrame, c: float, stop: float, tgt: float, rest: int) -> dict:
+    """Abstand zu Stop/Ziel in ATR(14) und ein Hinweis (12.12.2026, Verbesserungsliste Punkt 3; nur Anzeige)."""
+    h, l, cl = (px[k].to_numpy(float) for k in ("high", "low", "close"))
+    tr = np.maximum(h[1:] - l[1:], np.maximum(abs(h[1:] - cl[:-1]), abs(l[1:] - cl[:-1])))
+    a = float(pd.Series(tr).ewm(alpha=1 / 14, adjust=False).mean().iloc[-1]) if len(tr) >= 14 else float("nan")
+    if not np.isfinite(a) or a <= 0:
+        return {"atr": None, "stop_atr": None, "ziel_atr": None, "hinweis": ""}
+    sa, za = (c - stop) / a, (tgt - c) / a
+    hw = [x for x, ok in (("nahe Stop (< 1 ATR)", sa < 1), ("nahe Ziel (< 1 ATR)", za < 1), ("Zeitausstieg in ≤ 3 Tagen", rest <= 3)) if ok]
+    return {"atr": a, "stop_atr": round(sa, 2), "ziel_atr": round(za, 2), "hinweis": " · ".join(hw)}
 
 
 PM_DIR = ROOT / "desk" / "postmortem"

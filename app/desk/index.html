@@ -629,6 +629,7 @@ function kzGrid(t,o){
   if(o.einstieg!=null){out.push(cell('Stop −'+pct(o.st),px(o.einstieg*(1-o.st)),'dn'));out.push(cell('Ziel +'+pct(o.tg),px(o.einstieg*(1+o.tg)),'up'))}
   else{out.push(cell('Stop','−'+pct(o.st),'dn'));out.push(cell('Ziel','+'+pct(o.tg),'up'))}
   out.push(cell('Chance : Risiko',fmt(o.tg/o.st,1)+' : 1'));
+  if(o.stopAtr!=null)out.push(cell('Abstand Stop / Ziel',fmt(o.stopAtr,1)+' / '+fmt(o.zielAtr,1)+' ATR',o.stopAtr<1?'dn':o.zielAtr<1?'up':'',(o.hinweis||'Abstand vom letzten Schluss in Tagesschwankungen (ATR 14)')));
   if(o.p!=null)out.push(cell('Basisrate / Break-even',pct(o.p)+' / '+pct(o.be),o.p<o.be?'dn':'up','Anteil historisch ähnlicher Fälle, die zuerst das Ziel erreichten, gegen nötige Trefferquote nach Kosten'));
   if(o.pos!=null)out.push(cell('Position',eur(o.pos)));
   out.push(cell('Haltedauer max.',(o.tage||20)+' Tage'+(o.rest!=null?' · noch '+o.rest:'')));
@@ -654,7 +655,7 @@ function ladders(){
     return '<div class="pan icard"><div class="h"><div><span class="ityp d">Desk-Idee</span> <span class="t">'+esc(s.ticker)+'</span> <span class="mut">'+esc(s.name)+' · '+(s.direction==='long'?'Kauf':'Leerverkauf')+'</span></div>'+
       '<div class="mut" style="font-size:13px;font-family:var(--mono)">'+esc(s.id)+' · Überzeugung '+esc(s.conviction)+'/3 · '+esc(st8)+'</div></div>'+
       track(st,tg,r)+
-      kzGrid(s.ticker,{letzter:m.last_close??(s.last||{}).close,ldat:m.last_date??(s.last||{}).date,einstieg:m.entry_px,st,tg,p:L.p_basis,be:L.be_p,pos:s.position_eur,tage:s.max_days,rest:m.rest})+
+      kzGrid(s.ticker,{letzter:m.last_close??(s.last||{}).close,ldat:m.last_date??(s.last||{}).date,einstieg:m.entry_px,st,tg,p:L.p_basis,be:L.be_p,pos:s.position_eur,tage:s.max_days,rest:m.rest,stopAtr:m.stop_atr,zielAtr:m.ziel_atr,hinweis:m.hinweis})+
       '<div class="why"><b>Begründung</b> '+esc(s.thesis)+'</div><div class="risk">Quellen: '+esc(s.sources||'–')+'</div>'+ideaDetail(s)+
       '<div class="spark" data-t="'+esc(s.ticker)+'" data-id="'+esc(s.id)+'"></div>'+
       '<button type="button" class="btn ghost buyidea" data-id="'+esc(s.id)+'" style="margin-top:6px;min-height:38px">Gekauft? Im Depot eintragen</button></div>';

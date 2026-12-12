@@ -54,6 +54,25 @@ def lauf_art(now_berlin) -> str:
     return "Aufbau" if h < 12 else "Tagesanalyse" if h < 18 else "Abendanalyse"
 
 
+def log_start(start_utc: str, art: str | None = None, path: Path = LAEUFE) -> dict:
+    """Startzeile (seit 12.12.2026): Am 11.12. brach der Abendlauf nach ≈ 30 min ab – das Protokoll zeigte nur den späteren
+    Offline-Lauf als „ok“. Jetzt steht beim Start eine Zeile mit `ende_utc` leer und modus „online-start“; kommt keine
+    Abschlusszeile mit derselben Startzeit, meldet desk_health den Lauf als „abgebrochen“."""
+    import csv
+    import pandas as pd
+    now = pd.Timestamp.now("UTC")
+    row = {"start_utc": start_utc, "ende_utc": "", "art": art or lauf_art(now.tz_convert("Europe/Berlin")),
+           "modus": "online-start", "schritte_ok": "", "schritte_fehler": "", "fehler": ""}
+    new = not path.exists()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "a", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(row))
+        if new:
+            w.writeheader()
+        w.writerow(row)
+    return row
+
+
 def log_lauf(start_utc: str, offline: bool, art: str | None = None, path: Path = LAEUFE) -> dict:
     """Gesundheitsprotokoll (07.12.2026): eine Zeile je Tageslauf, nur anhängen. Die App zeigt daraus, ob die
     geplanten Läufe pünktlich kommen – fehlt ein Lauf im Repo, ist er entweder ausgefallen oder sein Push misslang."""
@@ -85,6 +104,8 @@ def main(argv=None):
     a = ap.parse_args(argv)
     ERGEBNIS.clear()
     start = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    if not a.offline and not a.kein_protokoll:
+        log_start(start, a.art)
     if not a.offline:
         step("FRED-Makro", lambda: sum(1 for v in desk_sources.fetch_macro().values() if v[0] != "fehler"))
         step("Kurse (Yahoo, 1 Monat, nur neue Tage)", lambda: sum(1 for v in desk_sources.fetch_prices(rng="1mo").values()
@@ -184,6 +205,16 @@ def main(argv=None):
         print(desk_earnings.report(3))
     except Exception as e:
         print(f"- Vorlage nicht verfügbar: {str(e)[:100]}")
+    # seit 12.12.2026: Ausfall-Alarm – fehlende/abgebrochene Läufe gehören oben in die Push-Nachricht
+    try:
+        from tools import desk_health
+        hs = desk_health.status()
+        schlecht = [r for r in hs["laeufe"] if r["zustand"] not in ("ok", "noch nicht fällig")]
+        print("\nGesundheit der geplanten Läufe: " + hs["gesamt"].upper()
+              + ("".join(f"\n- {r['lauf']} (soll {r['soll']}): {r['zustand']}" for r in schlecht)
+                 + "\n→ oben in die Push-Nachricht: „Ausfall: …“" if schlecht else " (alle pünktlich)"))
+    except Exception as e:
+        print(f"\nGesundheit der geplanten Läufe: nicht prüfbar ({str(e)[:100]})")
     # seit 11.12.2026 (Nutzer-Entscheidung): starke Scout-Funde als eigene Push-Zeile; Abendanalyse voll oder kurz
     print("\nStarke Scout-Funde (eigene Zeile in der Push-Nachricht, `desk_scout.starke_funde`; Hinweis, keine Idee):")
     try:

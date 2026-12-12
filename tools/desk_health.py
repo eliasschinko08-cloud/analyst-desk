@@ -48,6 +48,14 @@ def status(laeufe: pd.DataFrame | None = None, now: pd.Timestamp | None = None, 
     if laeufe is None:
         laeufe = pd.read_csv(LAEUFE) if LAEUFE.exists() else pd.DataFrame(columns=["start_utc", "modus", "schritte_fehler"])
     d = laeufe.copy()
+    # Startzeilen (seit 12.12.2026): mit Abschlusszeile gleicher Startzeit → weg; ohne → „abgebrochen“ (oder „läuft“ < 1 h)
+    abgebrochen = pd.DataFrame(columns=d.columns)
+    if "modus" in d and (d["modus"] == "online-start").any():
+        st = d["modus"] == "online-start"
+        fertig = set(d.loc[~st, "start_utc"])
+        offen = d[st & ~d["start_utc"].isin(fertig)]
+        abgebrochen = offen[pd.to_datetime(offen["start_utc"], utc=True) < now.tz_convert("UTC") - pd.Timedelta(hours=1)]
+        d = d[~st].copy()
     d["t"] = pd.to_datetime(d["start_utc"], utc=True).dt.tz_convert(TZ)
     # Ausdrücklich angegebene Art (desk_daily --art) geht vor; sonst Zuordnung nach Uhrzeit (seit 10.12.2026)
     auto = d["t"].map(art_von)
@@ -67,7 +75,11 @@ def status(laeufe: pd.DataFrame | None = None, now: pd.Timestamp | None = None, 
         else:
             puenktlich = mine[(mine["t"] >= soll - pd.Timedelta(minutes=30)) & (mine["t"] <= soll + KULANZ)]
             spaeter = mine[mine["t"] > soll + KULANZ]
-            if len(puenktlich):
+            ab = abgebrochen[abgebrochen["start_utc"].map(lambda x: art_von(pd.Timestamp(x).tz_convert(TZ)) == name
+                                                          and soll - pd.Timedelta(minutes=30) <= pd.Timestamp(x).tz_convert(TZ) <= soll + KULANZ)] if len(abgebrochen) else abgebrochen
+            if len(ab):
+                zustand = ("abgebrochen, offline nachgeholt" if len(puenktlich) else "abgebrochen")
+            elif len(puenktlich):
                 fehl = int(puenktlich["schritte_fehler"].fillna(0).max())
                 zustand = "ok" if fehl == 0 else f"ok, {fehl} Schritt(e) mit Fehler"
             elif len(spaeter):      # Lauf kam, aber erst nach der Kulanz (Ausfall + Nachholung, z. B. 09.12.2026)
@@ -76,8 +88,8 @@ def status(laeufe: pd.DataFrame | None = None, now: pd.Timestamp | None = None, 
                 zustand = "fehlt"
         rows.append({"lauf": name, "soll": soll.strftime("%d.%m. %H:%M") if soll is not None else None,
                      "letzter": last.strftime("%d.%m. %H:%M") if last is not None else None, "zustand": zustand})
-    gesamt = ("rot" if any(r["zustand"] == "fehlt" for r in rows)
-              else "gelb" if any("Fehler" in r["zustand"] or "verspätet" in r["zustand"] for r in rows) else "grün")
+    gesamt = ("rot" if any(r["zustand"] in ("fehlt", "abgebrochen") for r in rows)
+              else "gelb" if any(k in r["zustand"] for r in rows for k in ("Fehler", "verspätet", "abgebrochen")) else "grün")
     return {"gesamt": gesamt, "laeufe": rows, "stand": now.strftime("%d.%m.%Y %H:%M"),
             "letzte": d.sort_values("t").tail(12).drop(columns=["t"]).astype(object).where(lambda x: x.notna(), None).to_dict("records")}
 

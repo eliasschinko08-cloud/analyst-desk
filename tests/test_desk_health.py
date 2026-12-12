@@ -37,3 +37,21 @@ def test_late_catchup_is_verspaetet_not_ok():
     z = {r["lauf"]: r["zustand"] for r in s["laeufe"]}
     assert z["Abendanalyse"].startswith("verspätet")
     assert z["Aufbau"] == "fehlt"            # 09.12. 10:47 fehlt; der 10.12.-Lauf ist ausdrücklich Abendanalyse
+
+
+def test_abgebrochener_lauf():
+    log = pd.DataFrame([
+        {"start_utc": "2026-12-11T09:50:00Z", "modus": "online-start", "schritte_fehler": None},
+        {"start_utc": "2026-12-11T09:50:00Z", "modus": "online", "schritte_fehler": 0},          # Aufbau fertig
+        {"start_utc": "2026-12-11T12:40:00Z", "modus": "online", "schritte_fehler": 0},          # Tagesanalyse
+        {"start_utc": "2026-12-11T21:45:00Z", "modus": "online-start", "schritte_fehler": None},  # Abend abgebrochen
+        {"start_utc": "2026-12-11T22:24:00Z", "modus": "offline", "schritte_fehler": 0},          # offline nachgeholt
+    ])
+    s = H.status(log, _now("2026-12-12 09:00"), start_ab="2026-12-11 00:00")
+    z = {r["lauf"]: r["zustand"] for r in s["laeufe"]}
+    assert z["Aufbau"] == "ok"
+    assert z["Abendanalyse"] == "abgebrochen, offline nachgeholt"
+    assert s["gesamt"] == "gelb"
+    # Startzeile jünger als 1 h → läuft noch, kein Abbruch
+    s = H.status(log.iloc[:4], _now("2026-12-11 23:15"), start_ab="2026-12-11 00:00")
+    assert {r["lauf"]: r["zustand"] for r in s["laeufe"]}["Abendanalyse"] != "abgebrochen"

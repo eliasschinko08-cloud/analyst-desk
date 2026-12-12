@@ -128,3 +128,7 @@ Gratis-Kontingent: höchstens ~20 Abfragen je Sitzung, nacheinander; Kurse nur f
   (`desk_scout.starke_funde`, feste Regel: handelbar, über 200-Tage-Linie, 3 M ≥ 0 und ≥ 2 unabhängige Hauptsignale oder
   Insider-Cluster ≥ 3 Käufer inkl. CEO/CFO; je Ticker höchstens einmal in 30 Tagen, Protokoll `data/desk/scout/push_gemeldet.csv`).
   Jede Push-Nachricht bekommt dann eine eigene Zeile „Scout-Fund (Kandidat, keine Idee): …“ je Fund; ohne Fund entfällt die Zeile.
+- **Ausfall-Alarm (seit 12.12.2026):** Online-Tagesläufe schreiben beim Start eine Zeile `online-start` in `data/desk/laeufe.csv`; fehlt die
+  Abschlusszeile, zeigt `desk_health` „abgebrochen“. Der Tageslauf druckt „Gesundheit der geplanten Läufe“; steht dort etwas anderes als
+  „alle pünktlich“, beginnt die Push-Nachricht mit einer Zeile „Ausfall: <Lauf> <Zustand>“. Bricht der eigene Lauf ab: Zwischenstand
+  committen (inkl. `laeufe.csv`) und den Rest offline nachholen.

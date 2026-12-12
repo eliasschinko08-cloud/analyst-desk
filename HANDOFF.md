@@ -1,4 +1,7 @@
 # HANDOFF
+> **12.12.2026 21:50 Berlin – Läufer (Nutzer: „Mach weiter“):** Wertseite: **Firmenkopf** (Kurs/Tag, Börsenwert, KGV erw., nächste Zahlen
+> + letzte 8-K, Radar, Analysten) und **Vergleichs-Netz** (Finnhub-Peers im Kreis, Farbe 1 M, Größe Börsenwert, Linien = gegenseitige Peers).
+> Kursmonitor: **Schnellmenü** je Ticker (⋯ oder Rechtsklick → DES/GP/FA/ERN/HDS/CN). **Nächster Schritt:** Wochenbericht So; Abendanalyse Mo ORCL.
 > **12.12.2026 21:26 Berlin – Läufer (Nutzer: Quant-Ampel „anders lösen“, Referenzbilder/-video):** Markt-Ampel neu: Urteil des Teams vorn mit
 > wörtlicher Begründung, „seit“ und Anlass aus dem Journal (`desk_app.ampel_grund`, Test), darunter das Rechenmodell als Zählung (6 Messgrößen,
 > Balken, Abweichung zum Team); Makro-Seite zeigt Schwellen + Zählregel. Neue Seite **Kursmonitor** `#kurse` (Liste + Kerzenchart, folgt der Zeile;

@@ -1137,6 +1137,15 @@ function wert(t,K0,sub){
   const IN=(q.instrumente||[]).find(x=>x.ticker===t);if(IN)tags.push([IN.klasse+' · '+IN.region,''],['Liquidität '+IN.liquiditaet,IN.liquiditaet==='niedrig'?'y':''],['Scalable '+IN.scalable,IN.scalable==='bestätigt'?'g':'y']);
   let h='<div class="whead"><h2>'+esc(t)+'</h2><span style="font-size:20px">'+esc(u.name)+'</span><span class="mut">'+esc(u.sector)+' · '+esc(u.industry||'')+' · '+esc(u.markt)+'</span><a class="mut" href="javascript:history.back()" style="margin-inline-start:auto">← zurück</a></div>'+
     '<div class="tags" style="margin-bottom:12px">'+tags.map(([x,c])=>'<span class="tag '+c+'">'+esc(x)+'</span>').join('')+'</div>'+
+    (()=>{/* Firmenkopf (12.12.2026): das Wichtigste auf einen Blick, nur vorhandene Daten */const tg=W.tag||{},FB=((q.finnhub||{})[t]||{}),Bw=FB.bewertung||{},Em=FB.empfehlung,Tm=(q.termine||{})[t],Ml=(W.meldungen||[])[0],
+      I=(q.instrumente||[]).find(x=>x.ticker===t)||{},cc=I.waehrung==='EUR'?' €':I.waehrung==='USD'?' $':'',d1=tg.schluss&&tg.vortag?tg.schluss/tg.vortag-1:null,it=[];
+      if(tg.schluss!=null)it.push(['Letzter Kurs',fmt(tg.schluss)+cc,'<span class="'+(d1>=0?'up':'dn')+'">'+sgn(d1)+'</span> · Schluss '+dmy(tg.datum)]);
+      if(Bw.boersenwert_mio)it.push(['Börsenwert',fmt(Bw.boersenwert_mio/1000,1)+' Mrd.','Finnhub']);
+      if(Bw.kgv_erwartet)it.push(['KGV erwartet',fmt(+Bw.kgv_erwartet,1),Bw.kgv_ttm?'12 M: '+fmt(+Bw.kgv_ttm,1):'Finnhub']);
+      if(Tm||Ml)it.push(['Nächste Zahlen',Tm?dmy(Tm.datum)+String(Tm.datum).slice(0,4):'–',(Tm?esc(String(Tm.quelle||'').replace(/^Desk-Kalender /,''))+(Tm.eps_konsens!=null?' · EPS-Konsens '+fmt(Tm.eps_konsens):''):'')+(Ml?(Tm?' · ':'')+'zuletzt '+dmy(Ml.accepted_utc)+String(Ml.accepted_utc).slice(2,4)+' (SEC 8-K)':'')]);
+      if(R)it.push(['Radar',Math.round((R.score||0)*100)+' Punkte','RS 3 M '+sgn(R.rs_3m)]);
+      if(Em&&Em.n)it.push(['Analysten',Math.round(Em.kaufen/Em.n*100)+' % Kaufen','n = '+Em.n+' · Stimmungsbild']);
+      return it.length?'<div class="wkopf">'+it.map(([l,v,sub])=>'<div><span>'+l+'</span><b class="num">'+v+'</b><em>'+sub+'</em></div>').join('')+'</div>':''})()+
     '<div class="tags" style="margin-bottom:16px" aria-label="Unterseiten">'+Object.keys(WSUB).map(k=>'<a class="tag'+(k===sub?' g':'')+'" href="#wert/'+encodeURIComponent(t)+(k==='DES'?'':'/'+k)+'" title="'+esc(WSUB[k])+'"'+(k===sub?' aria-current="page"':'')+'><b class="num">'+k+'</b></a>').join('')+'<span class="mut" style="font-size:13px;align-self:center">Befehl: '+esc(t)+' GP · FA · ERN · HDS · CN</span></div><!--S:kopf-->';
   // Chart
   h+='<!--S:chart-->';
@@ -1154,7 +1163,7 @@ function wert(t,K0,sub){
     h+='<div class="pan" style="padding:14px 18px;margin-bottom:18px"><div class="sech"><h2>Bewertung</h2><span class="mut" style="font-size:13px">Finnhub-Kennzahlen (Sekundärquelle), Abruf '+esc(String(B.abruf_utc||'').slice(0,10))+'</span></div><div class="kz">'+
       c('KGV (12 M)',n(B.kgv_ttm))+c('KGV erwartet',n(B.kgv_erwartet))+c('EV/EBITDA',n(B.ev_ebitda))+c('EV/Umsatz',n(B.ev_umsatz))+c('Börsenwert',B.boersenwert_mio==null?'–':fmt(B.boersenwert_mio/1000,1)+' Mrd.')+
       c('Beta',n(B.beta,2),'Schwankung gegenüber dem Markt')+c('Dividendenrendite',n(B.dividende_pct,2,' %'))+c('Op. Marge (12 M)',n(B.op_marge_pct,1,' %'))+c('EPS-Wachstum (12 M)',n(B.eps_wachstum_pct,1,' %'))+'</div>'+
-      (window.deskUI&&deskUI.peerViz?deskUI.peerViz(t,B):'')+(B.vergleich?'<p class="dnote">Vergleichswerte: '+String(B.vergleich).split(' ').map(x=>'<a href="#wert/'+encodeURIComponent(x)+'">'+esc(x)+'</a>').join(' · ')+'</p>':'')+'</div>'}}
+      (window.deskUI&&deskUI.peerViz?deskUI.peerViz(t,B):'')+(B.vergleich?'<p class="dnote">Vergleichswerte: '+String(B.vergleich).split(' ').map(x=>'<a href="#wert/'+encodeURIComponent(x)+'">'+esc(x)+'</a>').join(' · ')+'</p>':'')+'</div>'+(window.deskUI&&deskUI.peerNet?deskUI.peerNet(t,B):'')}}
   const peers=(q.fundamentals||[]).filter(f=>{const v=(D.universe||[]).find(x=>x.ticker===f.ticker);return v&&v.sector===u.sector});
   const med=k=>{const v=peers.map(p=>p[k]).filter(x=>x!=null&&!isNaN(x)).sort((a,b)=>a-b);return v.length?(v.length%2?v[(v.length-1)/2]:(v[v.length/2-1]+v[v.length/2])/2):null};
   const cm=[['umsatz_yoy','Umsatz J/J',sgn],['op_marge','op. Marge',pct],['netto_marge','Netto-Marge',pct],['sue','SUE (Überraschung)',x=>fmt(x,1)],['aktien_yoy','Aktienzahl J/J',sgn]];
@@ -1587,6 +1596,11 @@ async function kurseLaden(t){if(KC[t])return KC[t];try{const r=await fetch('kurs
 let KMG='alle',KMT=null,KMS={k:'score',d:-1},KMR=126,KMC=null;
 function kmRows(){const q=Q(),W=q.werte||{};return (q.radar||[]).map(r=>{const tg=(W[r.ticker]||{}).tag||{};
   return {...r,d1:tg.schluss&&tg.vortag?tg.schluss/tg.vortag-1:null,vr:tg.vol20&&tg.volumen?tg.volumen/tg.vol20:r.vol_ratio,last:tg.schluss??r.schluss,ldat:tg.datum||r.datum}})}
+function tmenu(t,x,y){let m=document.getElementById('tmenu');if(!m){m=document.createElement('div');m.id='tmenu';m.setAttribute('role','menu');document.body.appendChild(m);
+    document.addEventListener('click',e=>{if(!e.target.closest('#tmenu,.km-m'))m.hidden=true});document.addEventListener('keydown',e=>{if(e.key==='Escape')m.hidden=true});window.addEventListener('scroll',()=>{m.hidden=true},{passive:true})}
+  const u=encodeURIComponent(t);m.innerHTML='<div class="tm-h">'+esc(t)+'</div>'+Object.entries(WSUB).map(([k,l])=>'<a role="menuitem" href="#wert/'+u+(k==='DES'?'':'/'+k)+'"><b class="num">'+k+'</b>'+esc(l.split(' (')[0])+'</a>').join('')+'<button type="button" role="menuitem" data-c="1"><b class="num">KM</b>Chart hier im Kursmonitor</button>';
+  m.hidden=false;const w=m.offsetWidth,h=m.offsetHeight;m.style.left=Math.max(8,Math.min(x,innerWidth-w-8))+'px';m.style.top=Math.max(8,Math.min(y,innerHeight-h-8))+'px';
+  m.querySelectorAll('a').forEach(a=>a.onclick=()=>{m.hidden=true});m.querySelector('[data-c]').onclick=()=>{m.hidden=true;const tr=document.querySelector('#km-t tr[data-t="'+CSS.escape(t)+'"]');if(tr)tr.click()};m.querySelector('a').focus()}
 function kmCcy(t){const I=(Q().instrumente||[]).find(x=>x.ticker===t)||{};return I.waehrung==='EUR'?' €':I.waehrung==='USD'?' $':''}
 function kurseView(){
   const el=$('#km-t');if(!el||!D)return;const q=Q(),all=kmRows();
@@ -1601,14 +1615,14 @@ function kurseView(){
   if(!KMT||!R.some(r=>r.ticker===KMT))KMT=(R[0]||{}).ticker||null;
   const th=(k,l,c)=>'<th class="'+(c||'')+'" data-k="'+k+'"'+(KMS.k===k?' aria-sort="'+(KMS.d>0?'ascending':'descending')+'"':'')+'>'+l+'</th>';
   const cl=v=>v==null?'':v>=0?'up':'dn';
-  el.innerHTML='<thead><tr>'+th('ticker','Wert')+th('last','Letzter','r')+th('d1','Tag','r')+th('r_1m','1 M','r km-y')+th('rs_3m','RS 3 M','r km-x')+th('vr','Vol. × Ø','r km-x')+th('score','Radar','r')+'</tr></thead><tbody>'+
+  el.innerHTML='<thead><tr>'+th('ticker','Wert')+th('last','Letzter','r')+th('d1','Tag','r')+th('r_1m','1 M','r km-x')+th('rs_3m','RS 3 M','r km-x')+th('vr','Vol. × Ø','r km-x')+th('score','Radar','r')+'<th class="km-mh" aria-label="Menü"></th></tr></thead><tbody>'+
     R.map(r=>'<tr tabindex="0" data-t="'+esc(r.ticker)+'"'+(r.ticker===KMT?' aria-selected="true"':'')+'><td><b>'+esc(r.ticker)+'</b>'+(desk.has(r.ticker)?' <span class="km-dot" title="Desk-Idee oder Papierdepot"></span>':'')+'<span class="km-nm">'+esc(r.name)+'</span></td>'+
-      '<td class="r num">'+(r.last!=null?fmt(r.last):'–')+'</td><td class="r num km-d '+cl(r.d1)+'" style="--a:'+(r.d1==null?0:Math.min(1,Math.abs(r.d1)/0.04)).toFixed(2)+'">'+sgn(r.d1)+'</td><td class="r num km-y '+cl(r.r_1m)+'">'+sgn(r.r_1m)+'</td><td class="r num km-x '+cl(r.rs_3m)+'">'+sgn(r.rs_3m)+'</td>'+
-      '<td class="r num km-x">'+(r.vr!=null?fmt(r.vr,1)+'×':'–')+'</td><td class="r num">'+(r.score!=null?Math.round(r.score*100):'–')+(r.sperre?'<span class="km-lock" title="gesperrt: '+esc(r.sperre)+'" aria-label="gesperrt"></span>':'')+'</td></tr>').join('')+'</tbody>';
+      '<td class="r num">'+(r.last!=null?fmt(r.last):'–')+'</td><td class="r num km-d '+cl(r.d1)+'" style="--a:'+(r.d1==null?0:Math.min(1,Math.abs(r.d1)/0.04)).toFixed(2)+'">'+sgn(r.d1)+'</td><td class="r num km-x '+cl(r.r_1m)+'">'+sgn(r.r_1m)+'</td><td class="r num km-x '+cl(r.rs_3m)+'">'+sgn(r.rs_3m)+'</td>'+
+      '<td class="r num km-x">'+(r.vr!=null?fmt(r.vr,1)+'×':'–')+'</td><td class="r num">'+(r.score!=null?Math.round(r.score*100):'–')+(r.sperre?'<span class="km-lock" title="gesperrt: '+esc(r.sperre)+'" aria-label="gesperrt"></span>':'')+'</td><td class="km-mc"><button type="button" class="km-m" aria-label="Menü für '+esc(r.ticker)+'" title="Menü">⋯</button></td></tr>').join('')+'</tbody>';
   $('#km-n').textContent=R.length+' Werte · Tagesschluss '+dmy((R[0]||{}).ldat||'')+' (keine Echtzeit) · Zeile anklicken: Chart folgt · ↑ ↓ blättern · rotes Kästchen = gesperrt';
-  el.querySelectorAll('th').forEach(h=>h.onclick=()=>{const k=h.dataset.k;KMS=KMS.k===k?{k,d:-KMS.d}:{k,d:k==='ticker'?1:-1};kurseView()});
+  el.querySelectorAll('th[data-k]').forEach(h=>h.onclick=()=>{const k=h.dataset.k;KMS=KMS.k===k?{k,d:-KMS.d}:{k,d:k==='ticker'?1:-1};kurseView()});
   const pick=(tr,scroll)=>{KMT=tr.dataset.t;el.querySelectorAll('tr[aria-selected]').forEach(x=>x.removeAttribute('aria-selected'));tr.setAttribute('aria-selected','true');kmDetail();if(scroll&&innerWidth<900)$('#km-r').scrollIntoView({behavior:'smooth',block:'start'})};
-  el.querySelectorAll('tbody tr').forEach(tr=>{tr.onclick=()=>pick(tr,true);tr.onkeydown=e=>{const n=e.key==='ArrowDown'?tr.nextElementSibling:e.key==='ArrowUp'?tr.previousElementSibling:null;if(n){e.preventDefault();n.focus();pick(n,false)}else if(e.key==='Enter')location.hash='#wert/'+encodeURIComponent(tr.dataset.t)}});
+  el.querySelectorAll('tbody tr').forEach(tr=>{tr.onclick=e=>{if(e.target.closest('.km-m')){const b=e.target.closest('.km-m').getBoundingClientRect();tmenu(tr.dataset.t,b.left-170,b.bottom+4);return}pick(tr,true)};tr.oncontextmenu=e=>{e.preventDefault();tmenu(tr.dataset.t,e.clientX,e.clientY)};tr.onkeydown=e=>{const n=e.key==='ArrowDown'?tr.nextElementSibling:e.key==='ArrowUp'?tr.previousElementSibling:null;if(n){e.preventDefault();n.focus();pick(n,false)}else if(e.key==='Enter')location.hash='#wert/'+encodeURIComponent(tr.dataset.t)}});
   kmDetail();
 }
 function kmDetail(){
@@ -1913,7 +1927,20 @@ details.ikz>summary::after{content:none}
 .amp-hist i{width:30px;height:8px;border-radius:999px;display:block}
 .amp-hist em{font-style:normal;font-size:10.5px;font-family:var(--mono)}
 @media(max-width:640px){.amp-rows li{grid-template-columns:10px minmax(0,1fr) auto}.amp-rows li .av{grid-column:2/-1;grid-row:2}.amp-rows li .d{grid-column:3;grid-row:1}.amp-rows li>i{grid-row:1}.amp-rows.full li{grid-template-columns:10px minmax(0,1fr) auto}.amp-rows em{grid-column:2/-1}}
+.wkopf{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin:4px 0 18px;box-shadow:var(--sh)}
+.wkopf>div{background:var(--pan);padding:14px 16px;display:grid;gap:3px;align-content:start}
+.wkopf span{font-size:11.5px;color:var(--mut);font-weight:500}.wkopf b{font-size:19px;font-weight:600;white-space:normal}.wkopf em{font-style:normal;font-size:12px;color:var(--mut)}
+@media(max-width:640px){.wkopf{grid-template-columns:repeat(2,minmax(0,1fr))}.wkopf b{font-size:16px}}
 /* Kursmonitor */
+#tmenu{position:fixed;z-index:50;min-width:230px;background:var(--pan);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px -8px rgb(0 0 0/.28);padding:6px;display:grid}
+#tmenu[hidden]{display:none}
+#tmenu .tm-h{font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--mut);padding:6px 10px 4px}
+#tmenu a,#tmenu button{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:13.5px;background:none;border:0;text-align:left;font-family:inherit}
+#tmenu a:hover,#tmenu a:focus,#tmenu button:hover{background:var(--pan2);outline:none}
+#tmenu b{font-size:10.5px;color:var(--acc);min-width:30px}
+.km-mc{width:30px;padding:0 4px!important;text-align:center}.km-mh{width:30px}
+.km-m{border:0;background:none;color:var(--mut);font-size:18px;line-height:1;width:26px;height:26px;border-radius:6px;opacity:.5}
+.km-t tr:hover .km-m,.km-t tr[aria-selected] .km-m{opacity:1}.km-m:hover{background:var(--pan2);color:var(--ink)}
 .km{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px;align-items:start}
 .km-l{padding:0;overflow:hidden}
 .km-tools{padding:16px 18px 12px;border-bottom:1px solid var(--line);display:grid;gap:12px}
@@ -2097,6 +2124,28 @@ function ernViz(F){const q4=F.quartale||[],E2=F.empfehlung;let bars='';
 function peerViz(t,B){const F=Qd().finnhub||{},ps=[t].concat(String(B.vergleich||'').split(' ').filter(Boolean)).filter(x=>F[x]&&F[x].bewertung&&F[x].bewertung.kgv_erwartet!=null&&F[x].bewertung.kgv_erwartet>0&&F[x].bewertung.kgv_erwartet<200);
   if(ps.length<2)return '';const v=ps.map(x=>[x,+F[x].bewertung.kgv_erwartet]).sort((a,b)=>a[1]-b[1]),mx=Math.max(...v.map(x=>x[1])),W=scrW(520,76),rh=22,H=v.length*rh+8;
   return '<div class="mchart" style="margin-top:14px;max-width:600px"><div class="lbl" style="font-size:12px;color:var(--mut);margin-bottom:4px">KGV erwartet gegenüber Vergleichswerten im Universum (Finnhub)</div><svg viewBox="0 0 '+W+' '+H+'">'+v.map(([x,k],i)=>'<text x="58" y="'+(i*rh+16)+'" text-anchor="end" style="'+(x===t?'fill:var(--ink);font-weight:800':'')+'">'+E(x)+'</text><rect x="64" y="'+(i*rh+5)+'" width="'+((W-130)*k/mx)+'" height="14" rx="3" fill="'+(x===t?'var(--ink)':'var(--mut)')+'" opacity="'+(x===t?.9:.35)+'"/><text x="'+(70+(W-130)*k/mx)+'" y="'+(i*rh+16)+'">'+fmtN(k,1)+'</text>').join('')+'</svg></div>'}
+/* ---- Vergleichs-Netz (12.12.2026): Firma in der Mitte, Finnhub-Vergleichswerte im Kreis; Linie zwischen zwei Vergleichswerten,
+   wenn Finnhub sie gegenseitig als Vergleich führt. Farbe = Rendite 1 M (Yahoo), Größe = Börsenwert (Finnhub) ---- */
+function peerNet(t,B){const F=Qd().finnhub||{},R={};(Qd().radar||[]).forEach(r=>R[r.ticker]=r);
+  const ps=String(B.vergleich||'').split(' ').filter(x=>x&&x!==t).slice(0,10);if(ps.length<2)return '';
+  const W=scrW(640,76),H=W<480?340:400,cx=W/2,cy=H/2,rad=Math.min(W,H)/2-56,all=[t].concat(ps);
+  const mw=x=>{const b=(F[x]||{}).bewertung;return b&&b.boersenwert_mio?b.boersenwert_mio:null},mx=Math.max(...all.map(mw).filter(Boolean),1);
+  const sz=x=>{const m=mw(x),v=m?10+22*Math.sqrt(m/mx):10;return x===t?Math.max(v,26):v};
+  const pos={};pos[t]=[cx,cy];ps.forEach((x,i)=>{const a=-Math.PI/2+i*2*Math.PI/ps.length;pos[x]=[cx+rad*Math.cos(a),cy+rad*Math.sin(a)]});
+  const vg=x=>new Set(String(((F[x]||{}).bewertung||{}).vergleich||'').split(' '));
+  let edges='';for(let i=0;i<ps.length;i++)for(let j=i+1;j<ps.length;j++){const a=ps[i],b=ps[j];if(vg(a).has(b)&&vg(b).has(a))edges+='<line x1="'+pos[a][0].toFixed(1)+'" y1="'+pos[a][1].toFixed(1)+'" x2="'+pos[b][0].toFixed(1)+'" y2="'+pos[b][1].toFixed(1)+'" stroke="var(--line)" stroke-width="1"/>'}
+  const spokes=ps.map(x=>'<line x1="'+cx+'" y1="'+cy+'" x2="'+pos[x][0].toFixed(1)+'" y2="'+pos[x][1].toFixed(1)+'" stroke="var(--mut)" stroke-opacity=".35" stroke-width="1.4"/>').join('');
+  const node=x=>{const [X,Y]=pos[x],r=R[x],v=r?r.r_1m:null,s=sz(x),me=x===t,b=(F[x]||{}).bewertung||{};
+    const tip=x+(r?' · '+r.name+' · 1 M '+pc(v)+' · RS 3 M '+pc(r.rs_3m):' · nicht im Universum (keine Kursdaten)')+(b.boersenwert_mio?' · Börsenwert '+fmtN(b.boersenwert_mio/1000,0)+' Mrd.':'')+(b.kgv_erwartet?' · KGV erw. '+fmtN(b.kgv_erwartet,1):'');
+    const below=Y>=cy-1;
+    return '<a href="#wert/'+encodeURIComponent(x)+'"><circle cx="'+X.toFixed(1)+'" cy="'+Y.toFixed(1)+'" r="'+s.toFixed(1)+'" fill="'+(r?rcol(v,0.15):'var(--pan2)')+'" stroke="'+(me?'var(--ink)':r?'var(--pan)':'var(--mut)')+'" stroke-width="'+(me?3:1.5)+'"'+(r?'':' stroke-dasharray="3 3"')+'><title>'+E(tip)+'</title></circle>'+
+      '<text x="'+X.toFixed(1)+'" y="'+(me?Y+4:below?Y+s+15:Y-s-19).toFixed(1)+'" text-anchor="middle" style="fill:'+(me?'#fff':'var(--ink)')+';font-weight:700;font-size:'+(me?13:12)+'px">'+E(x)+'</text>'+
+      (me?'':'<text x="'+X.toFixed(1)+'" y="'+(below?Y+s+29:Y-s-6).toFixed(1)+'" text-anchor="middle" style="font-size:11px;fill:'+(v==null?'var(--mut)':v>=0?'var(--moss)':'var(--brick)')+'">'+(r?pc(v):'kein Kurs')+'</text>')+'</a>'};
+  const me=R[t];
+  return '<div class="pan sec2" style="padding:16px 20px;margin-bottom:18px"><div class="sech"><h2>Vergleichs-Netz</h2><span class="mut" style="font-size:13px">Vergleichswerte laut Finnhub · Farbe = Rendite 1 Monat · Größe = Börsenwert · Linie zwischen zwei Werten = gegenseitig als Vergleich geführt · Klick öffnet den Wert</span></div>'+
+    '<div class="mchart pnet"><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Vergleichs-Netz '+E(t)+'">'+edges+spokes+ps.map(node).join('')+node(t)+'</svg></div>'+
+    '<div class="hmleg" style="margin-top:6px"><span class="mut" style="font-size:12px">−15 %</span><span style="display:inline-block;width:120px;height:8px;border-radius:999px;background:linear-gradient(90deg,'+rcol(-0.15,0.15)+','+rcol(0,0.15)+','+rcol(0.15,0.15)+');margin:0 8px;vertical-align:middle"></span><span class="mut" style="font-size:12px">+15 %</span>'+
+    (me?'<span class="mut" style="font-size:12px;margin-left:14px">'+E(t)+' selbst: 1 M '+pc(me.r_1m)+'</span>':'')+'<span class="mut" style="font-size:12px;margin-left:14px">gestrichelt = nicht im Universum</span></div></div>'}
 /* ---- Sektor-Rotation ---- */
 let HMSEK=null;
 function rotation(){const el=document.getElementById('rot');if(!el)return;const R=Qd().radar||[],g={};R.forEach(r=>{const k=r.sektor||'Sonstige';(g[k]=g[k]||[]).push(r)});
@@ -2119,7 +2168,7 @@ function cotSmall(){const el=document.getElementById('m-cot');if(!el)return;cons
   el.innerHTML=it.map(c=>{const V=c.verlauf,all=V.flatMap(x=>[x[1],x[2]]).filter(x=>x!=null),lo=Math.min(...all,0),hi=Math.max(...all,0),W=260,H=90,X=i=>i*(W-4)/(V.length-1)+2,Y=x=>6+(hi-x)/(hi-lo||1)*(H-18);
     const ln=(k,col)=>'<polyline fill="none" stroke="'+col+'" stroke-width="1.6" points="'+V.map((x,i)=>x[k]==null?'':X(i).toFixed(1)+','+Y(x[k]).toFixed(1)).filter(Boolean).join(' ')+'"/>';
     return '<div class="sm"><b>'+E(c.name)+'</b> <span class="mut">'+E(V[0][0].slice(0,7))+' – '+E(V[V.length-1][0].slice(0,7))+'</span><svg viewBox="0 0 '+W+' '+H+'"><line x1="0" x2="'+W+'" y1="'+Y(0)+'" y2="'+Y(0)+'" stroke="var(--line)"/>'+ln(1,'var(--moss)')+ln(2,'var(--ochre)')+'<text x="2" y="'+(H-2)+'">'+pc(lo,0)+' … '+pc(hi,0)+'</text></svg><span class="mut">zuletzt: Verwalter '+pc(V[V.length-1][1])+' · Hebel '+pc(V[V.length-1][2])+'</span></div>'}).join('')}
-window.deskUI={heatmap,rechner,montecarlo,korr,depotChart,radarMap,ernViz,peerViz,rotation,zinsChart,cotSmall};
+window.deskUI={heatmap,rechner,montecarlo,korr,depotChart,radarMap,ernViz,peerViz,peerNet,rotation,zinsChart,cotSmall};
 })();
 </script>
 

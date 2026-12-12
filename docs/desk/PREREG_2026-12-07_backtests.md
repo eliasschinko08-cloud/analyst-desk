@@ -126,3 +126,24 @@ IS (2016–2021) war positiv (B7 +0,73 %, B7c +0,97 % netto je Trade), OOS (ab 2
 (desk/research/insider.md). Survivorship: 160 der 500 Kürzel ohne Yahoo-Kurse (meist gestrichen) → wahres Ergebnis eher schlechter.
 Bericht `docs/desk/backtest_b7.md`. **Folge (datiert, vorwärts):** Scout-Gewicht für Insider-Cluster von 3–5 auf 1,5–2,5 gesenkt
 (tools/desk_scout.signale); Scout bleibt Vorauswahl zum Lesen. 9 gezählte Varianten, eine (B6) besteht.
+
+## Nachtrag 12.12.2026 – B8 13D-Erstmeldungen marktweit (vor dem ersten Lauf committet)
+Anlass: Scout (FIRMA §5) gewichtet neue 13D-Beteiligungen mit 1,5 Punkten (seit 10.12.), gestützt nur auf Literatur (aktivistische
+Investoren, z. B. Brav/Jiang/Partnoy/Thomas 2008: positive Ankündigungsrendite). Eigener Test, ob ein Kauf **nach** der Veröffentlichung nach Kosten
+und gegen Zufall etwas bringt. Ausführung, Kosten, IS/OOS-Grenze (31.12.2021 / 01.01.2022), Placebo (200 Ziehungen, Seed 7), Handelbarkeit
+(Kurs ≥ 5 $, Ø-Umsatz 60 T ≥ 5 Mio. $), Stichprobe (≤ 500 Kürzel, Seed 7) und Bestehens-Kriterien **wie B7, unverändert**.
+
+**Daten:** SEC EDGAR Full-Index `form.idx` je Quartal 2016Q1 bis zum letzten vollständigen Quartal; Formulartypen „SC 13D“ und „SCHEDULE 13D“
+(Erstmeldung, **keine** Änderungen /A). Kurse Yahoo 10 J. (wie B7).
+
+**Ereignis:** Jede Meldung (Dateiname) listet im Index alle beteiligten Parteien. **Zielfirma** = die einzige beteiligte CIK, die in der
+heutigen SEC-Tickerliste (`company_tickers.json`) ein Kürzel hat; haben null oder mehrere Parteien ein Kürzel → Meldung verworfen (Anteil wird
+berichtet). Ereignistag = Einreichungsdatum (Uhrzeit fehlt) → Einstieg Eröffnung des **nächsten** Handelstags, 20 Handelstage halten.
+Je Zielfirma erst wieder nach 28 Kalendertagen (Nicht-Überlappung wie B7).
+
+**Variante (genau eine):** B8 `dreizehn_d`. Zählt im Varianten-Zähler.
+
+**Grenzen, vorab benannt:** Survivorship doppelt – die Tickerliste ist von heute (übernommene/gestrichene Firmen fehlen ganz) und Yahoo kennt
+gestrichene Kürzel nicht → Ergebnis eher zu gut. Zielfirma per Kürzel-Regel geschätzt (Fehlzuordnung möglich, wenn der Melder selbst börsennotiert
+ist und die Zielfirma nicht mehr). Die Ankündigungsreaktion am Meldetag selbst ist bei Einreichung während der Handelszeit nicht Teil des Trades
+(konservativ). Kurse nicht dividendenbereinigt. Kein Einfluss auf die Annahme-Regel; Scout-Gewicht wird nur nach einem datierten Nachtrag geändert.

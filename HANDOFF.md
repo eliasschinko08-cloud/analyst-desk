@@ -1,4 +1,9 @@
 # HANDOFF
+> **12.12.2026 ≈ 15:50 Berlin – Läufer:** Finnhub zusätzlich Bewertung (KGV, EV/EBITDA …), Vergleichswerte, Firmennachrichten (App: Wertpapier-Seite).
+> Vorschau **MU** (Konsens 39,39 $ / 63,82 Mrd. $ **über** der eigenen Prognose-Oberkante) und **NKE** (0,38 $ / 11,22 Mrd. $; Finnhub-Datum 16.12. falsch,
+> bestätigt 17.12.) in den Akten. **Bitcoin B1/B4 automatisch** (`tools/desk_bitcoin.py`): 12.12. 0/4; Nachtrag: Schluss 09.12. 50.420 $ > 50.000 $.
+> Gegenprobe Finnhub-EPS vs. SEC verworfen (bereinigt vs. GAAP). Krypto-Flüsse: CoinGlass kostet Geld (ausgeschlossen), SoSoValue nur falls kostenlos.
+> **Nächster Schritt:** Wochenbericht So 13.12.; Abendanalyse Mo ORCL.
 > **12.12.2026 ≈ 15:20 Berlin – Läufer, Liste 12.12.(2):** (1+2) Finnhub Ist/Konsens (4 Quartale) + Analysten-Empfehlungen je US-Wert
 > (`tools/desk_finnhub.py`; Earnings-Vorlage zeigt „EPS Ist / Konsens“, App ERN; wöchentlich alle, sonst Werte mit frischen Zahlen). (3) Börsenkalender
 > begründet verworfen (Auswertung läuft schon auf echten Kurstagen). (4) Akten GE, ISRG, BA. (5) **B11 COT-Extreme: nicht bestanden** (OOS 35 Trades

@@ -9,7 +9,8 @@ Die Abfrage läuft über das Alpha-Vantage-Werkzeug der Sitzung; dieses Modul pl
 klein ist (25/Tag), fragt der Desk nur Werte ab, deren geschätzter Termin in den nächsten 35 Tagen liegt und für die noch
 kein exakter Termin vorliegt (bzw. der vorliegende älter als 14 Tage ist).
 Ein Versuch mit dem Nasdaq-Kalender (07.12.) wurde verworfen: Die Seite blockiert automatische Abrufe.
-**Seit 12.12.2026:** `fetch_nasdaq()` liest den Nasdaq-Ergebniskalender (api.nasdaq.com, frei, ohne Anmeldung) für die nächsten
+**Seit 12.12.2026:** `fetch_finnhub()` (Finnhub-Kalender mit EPS- und Umsatz-Konsens, kostenloser Schlüssel des Nutzers in der
+Umgebung) läuft im Tageslauf; `fetch_nasdaq()` liest den Nasdaq-Ergebniskalender (api.nasdaq.com, frei, ohne Anmeldung) für die nächsten
 Handelstage – Termin, Zeit, EPS-Konsens und Zahl der Schätzungen – ersetzt die Finnhub-Idee (Nutzer 12.12., kein Konto nötig).
 Reihenfolge im Desk (tools/desk_quant.next_earnings): desk/kalender.md (von Hand bestätigt) > Alpha Vantage > Schätzung.
 """
@@ -86,6 +87,36 @@ def fetch_nasdaq(tage: int = 30, out: Path = OUT, get=None, pause: float = 0.4, 
     new = pd.concat(frames) if frames else pd.DataFrame(columns=COLS)
     st = _merge(new, out)
     return {**st, "tage": tage, "fehler": fehler}
+
+
+FINNHUB = "https://finnhub.io/api/v1/calendar/earnings?from={a}&to={b}"
+FZEIT = {"bmo": "vor Börse", "amc": "nach Börse", "dmh": "während Börse"}
+
+
+def parse_finnhub(js: dict, now: str) -> pd.DataFrame:
+    rows = (js or {}).get("earningsCalendar") or []
+    def ume(v):
+        return f", Umsatz-Konsens {v / 1e9:.2f} Mrd." if isinstance(v, (int, float)) and v else ""
+    return pd.DataFrame([{"ticker": str(r.get("symbol", "")).upper(), "datum": r.get("date"), "zeit": FZEIT.get(r.get("hour"), "unbekannt"),
+                          "quartal_ende": f"Q{r.get('quarter')}/{r.get('year')}" if r.get("quarter") else "",
+                          "eps_konsens": r.get("epsEstimate"), "abgerufen_utc": now,
+                          "quelle": "Finnhub" + ume(r.get("revenueEstimate"))} for r in rows if r.get("date")], columns=COLS)
+
+
+def fetch_finnhub(tage: int = 45, out: Path = OUT, get=None) -> dict:
+    """Finnhub-Ergebniskalender (kostenloser Schlüssel des Nutzers, 12.12.2026; der Schlüssel liegt nur in der Umgebung und
+    wird vom Proxy eingesetzt – dieser Code sendet keinen). Ein Abruf für `tage` Kalendertage, nur Universumswerte."""
+    import requests
+    get = get or (lambda u: requests.get(u, timeout=60))
+    now = pd.Timestamp.now("UTC").strftime("%Y-%m-%dT%H:%M:%SZ")
+    a = pd.Timestamp.now().normalize()
+    r = get(FINNHUB.format(a=a.strftime("%Y-%m-%d"), b=(a + pd.Timedelta(days=tage)).strftime("%Y-%m-%d")))
+    if r.status_code != 200:
+        return {"fehler": f"HTTP {r.status_code}"}
+    uni = set(pd.read_csv(ROOT / "desk" / "universe.csv")["ticker"])
+    new = parse_finnhub(r.json(), now)
+    new = new[new["ticker"].isin(uni)]
+    return {**_merge(new, out), "tage": tage}
 
 
 def _merge(new: pd.DataFrame, out: Path) -> dict:

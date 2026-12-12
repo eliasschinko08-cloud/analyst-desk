@@ -148,3 +148,8 @@ Gratis-Kontingent: höchstens ~20 Abfragen je Sitzung, nacheinander; Kurse nur f
 - **Wirtschaftskalender** (seit 12.12.2026, `tools/desk_wirtschaft.py`, Termine `desk/wirtschaftskalender.csv`): App „Kalender“ zeigt
   Erwartung (nur mit Quelle von Hand eintragen, sonst leer), Ist (FRED) und SPY am Tag. Neue Fed-/BLS-/BEA-Termine mit Quelle nachtragen;
   FOMC- und CPI-Termine zusätzlich in `desk/makro_termine.csv` (Folgetag-Messung).
+- **Finnhub-Ergebniskalender** (seit 12.12.2026, kostenloser Schlüssel des Nutzers, nur in der Umgebung gespeichert): Tageslauf-Schritt
+  „Zahlentermine Finnhub“ schreibt Termin, Zeit, EPS- und Umsatz-Konsens nach `data/desk/termine.csv`. **Sekundärquelle** – Abgleich 12.12.:
+  NKE laut Finnhub 16.12., laut Nike bestätigt 17.12.; JPM „nach Börse“, laut JPM vorbörslich. Bestätigte Termine in `desk/kalender.md` gehen
+  vor; vor jeder Idee beim Unternehmen bestätigen. EPS-Konsens weicht je Quelle ab (ORCL: Finnhub 1,93 $, Nasdaq 1,56 $ – vermutlich bereinigt
+  vs. GAAP; vor Nutzung im Journal klären).

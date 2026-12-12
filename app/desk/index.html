@@ -90,7 +90,7 @@ a.tk{text-decoration:none;border-bottom:1px dotted var(--mut)}
 a.tk:hover{border-bottom-color:var(--ink)}
 </style>
 <header class="top"><div class="wrap">
-  <div class="bar"><a class="brand" href="#heute" style="text-decoration:none"><i id="dot"></i>Analyst-Desk</a><span class="ver" title="Version der App-Oberfläche">App 10.12.</span><button type="button" class="thm" id="thm" title="Hell/Dunkel umschalten (Taste T)">◐ Dunkel</button>
+  <div class="bar"><a class="brand" href="#heute" style="text-decoration:none"><i id="dot"></i>Analyst-Desk</a><span class="ver" title="Version der App-Oberfläche">App 12.12.</span><button type="button" class="thm" id="thm" title="Hell/Dunkel umschalten (Taste T)">◐ Dunkel</button>
     <div class="srch"><input id="q" type="search" placeholder="Wert oder Befehl … ( / , ? = Hilfe)" aria-label="Wertpapier suchen (Ticker oder Name)" autocomplete="off"><div id="qres" class="qres pan" role="listbox" hidden></div></div>
     <a class="stand" id="stand" href="#daten" title="Datenstand je Quelle – Details unter Daten">Lade Daten …</a><button class="btn ghost" id="inst" hidden>Als App installieren</button></div>
 </div><div class="tape" id="tape" aria-label="Marktzeile"></div><div class="tape nleiste" id="nleiste" aria-label="Nachrichten-Leiste"></div></header>
@@ -215,6 +215,7 @@ html[data-dense] .why{font-size:14px}
     <div class="pan" style="padding:6px 16px" id="neu"></div>
     <div class="pan" style="padding:16px 18px"><div class="sech"><h2>Watchlist</h2><a href="#watchlist" class="mut">alle Einträge</a></div><div id="wl-short"></div></div>
   </div>
+  <div class="sec" id="sc-home-sec"><div class="sech"><h2>Scout: stärkste Kandidaten</h2><a href="#scout" class="mut">ganzer US-Markt →</a></div><div id="sc-home"></div></div>
   <div class="sec"><div class="sech"><h2>Desk in Zahlen</h2></div><div class="figs" id="figs"></div></div>
   <div class="sec"><div class="sech"><h2>Lagebild</h2><span class="mut" style="font-size:13px" id="lage-n">jede Kachel führt zu den Details</span></div><div class="lage" id="lage"></div></div>
 
@@ -788,7 +789,7 @@ function render(){
   reader('#jl','#jr',D.journals,'name',j=>j.name.replace('_',' · '));
   reader('#rl','#rr',D.research,'name',r=>r.name==='README'?'Überblick & Checkliste':r.name);
   covers();team();ahist();sparks();perf();wcards();timeline();initDepot();recs();makro();daten();monat();
-  [scoutv,filterv,risikoPapier,tidee,papier,lage,idxv,instr,meld,testsv,geov,pmv,arxv,gesundv,neuv].forEach(f=>{try{f()}catch(e){console.error(f.name,e)}});
+  [scoutv,filterv,risikoPapier,tidee,papier,lage,idxv,instr,meld,testsv,geov,pmv,arxv,gesundv,neuv,scoutHome].forEach(f=>{try{f()}catch(e){console.error(f.name,e)}});
   standbar();linkify(document.querySelector('main'));search();route();
 }
 
@@ -1348,6 +1349,18 @@ document.addEventListener('click',e=>{const b=e.target.closest('.cpy');if(!b)ret
 
 /* Papierdepot: Tagesidee + simulierte Käufe (ohne Geld) */
 const PST=p=>p.status==='offen'?'simuliert gekauft':p.status;
+/* Startseite (12.12.2026): 3 stärkste handelbare Scout-Kandidaten – klar als Kandidat markiert, keine Idee */
+function scoutHome(){
+  const S=Q().scout,box=$('#sc-home');if(!box)return;
+  const K=((S&&S.kandidaten)||[]).filter(k=>k.handelbar===true||String(k.handelbar).toLowerCase()==='true').slice(0,3);
+  if(!K.length){$('#sc-home-sec').style.display='none';return}
+  box.innerHTML='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px">'+K.map(k=>'<a class="pan fig1" href="#scout" style="text-decoration:none;color:inherit;min-width:0;overflow-wrap:anywhere">'+
+    '<div class="mut" style="font-size:12px">KANDIDAT · '+fmt(k.punkte_gesamt,1)+' Punkte'+(k.im_universum?' · im Universum':'')+'</div>'+
+    '<div style="font-size:18px;font-weight:600">'+esc(k.ticker)+' <span class="mut" style="font-size:13px;font-weight:400">'+esc(String(k.firma||'').slice(0,28))+'</span></div>'+
+    '<div style="font-size:13px;margin-top:4px">'+esc(String(k.signale||'').split(' · ').slice(0,2).join(' · '))+'</div>'+
+    '<div class="mut num" style="font-size:12px;margin-top:4px">'+fmt(k.schluss,2)+' $ · 3 M '+(k.r_3m!=null?sgn(k.r_3m):'–')+' · '+esc(k.trend||'')+'</div></a>').join('')+'</div>'+
+    '<p class="dnote">Vorauswahl aus SEC-Daten (Insider, 13D, Wachstum). Kein Signal ist historisch belegt (B7, B8 nicht bestanden) – Kandidaten werden erst gelesen, dann ggf. ins Universum aufgenommen; nie direkt eine Idee.</p>';
+}
 /* Scout (10.12.2026): marktweite Kandidaten aus SEC-Daten – tools/desk_scout.py */
 function scoutv(){
   const S=Q().scout;const box=$('#sc-kand');if(!box)return;

@@ -38,3 +38,8 @@ Alle kostenlos. **A** = kann der Desk selbst umsetzen (ständige Erlaubnis FIRMA
 - Punkt 7 (BaFin): **ja** – Host-Freigabe `portal.mvp.bafin.de` beantragt; Abruf erst nach Freigabe und Prüfung der Nutzungsbedingungen/robots.txt.
 - Punkt 9 (Kurzlauf am Abend): **ja** – umgesetzt (`tools/desk_abend.py`, desk/README.md).
 - Punkt 14 (Push-Zeile Scout): **ja** – umgesetzt (`desk_scout.starke_funde`).
+
+## Umgesetzt (12.12.2026, Entwickler-Sitzung)
+- Punkt 10 Ausfall-Alarm: Startzeile im Laufprotokoll, `desk_health` meldet „abgebrochen“, Tageslauf druckt Hinweis für die Push-Nachricht.
+- Punkt 11 Tageslauf schneller: Quellen in drei Gruppen parallel (Yahoo | SEC | übrige).
+- Punkt 13 Startseite: Kachel „Scout: stärkste Kandidaten“ (3 handelbare, klar als Kandidat markiert).

@@ -415,6 +415,7 @@ table.t td.r,table.t th.r{text-align:right}
   <div class="pan" style="padding:16px 18px;margin-bottom:18px"><div class="sech"><h2>Quant-Ampel <span id="m-amp"></span></h2><span class="mut" style="font-size:13px">rechnerisch – die Ampel im Journal bleibt das Urteil des Makro-Teams</span></div><div class="rgrid" id="m-pts"></div></div>
   <div class="sec"><div class="sech"><h2>Indizes</h2><span class="mut" style="font-size:13px">Indikatoren, nicht handelbar · Yahoo Finance, Tagesschluss</span></div><div class="mgrid" id="m-idx"></div></div>
   <div id="m-groups"></div>
+  <div class="pan sec" style="padding:6px 14px" id="m-pos"></div>
   <div id="m-geo"></div>
 </section>
 <section class="view" id="v-daten">
@@ -1207,7 +1208,19 @@ function monitorView(){
       '<tr><td data-l="Markt">'+esc(r.name)+'</td><td class="r num" data-l="Stand">'+fmt(r.wert,r.wert<10?2:r.wert<1000?2:0)+(r.einheit==='Pp.'?' %':'')+'</td>'+cell(r.d1,r.einheit==='Pp.')+cell(r.w1,r.einheit==='Pp.')+cell(r.m1,r.einheit==='Pp.')+'<td class="mut num" data-l="Quelle" style="font-size:13px">'+esc(r.stand)+' · '+esc(r.quelle)+'</td></tr>').join('')).join('')+
     '</tbody></table></div><p class="dnote" style="padding-bottom:10px">Indizes und ETFs: Yahoo-Tagesschluss (Europa-ETFs in €). Zinsen, Dollar, Öl: FRED (teils mit Verzug). Gold und Bitcoin: keine freie Tagesreihe im Desk – bewusst leer statt geschätzt.</p>';
 }
+function posView(){
+  const P=Q().positionierung,el=$('#m-pos');if(!el)return;
+  if(!P){el.innerHTML='<p class="mut" style="padding:12px 0">Noch keine Positionierungsdaten (python -m tools.desk_positionierung).</p>';return}
+  const C=P.cot||{},E=P.ezb||{},pp=x=>x==null?'–':(x>=0?'+':'')+fmt(x*100,1)+' %',pc=v=>v?'<span class="'+(v.perzentil>=0.9||v.perzentil<=0.1?'tag r':'mut')+'">'+Math.round(v.perzentil*100)+'.</span>':'–';
+  el.innerHTML='<div class="sech" style="padding-top:12px"><h2>Positionierung (CFTC COT)</h2><span class="mut" style="font-size:13px">Netto-Position in % des offenen Interesses · Perzentil über 3 Jahre · Stichtag Dienstag, veröffentlicht Freitag · nur Information, kein Signal</span></div>'+
+    '<div class="scroll"><table class="t stack"><thead><tr><th>Kontrakt</th><th>Stand</th><th class="r">Vermögensverwalter</th><th class="r">Perz.</th><th class="r">Hebel-Fonds</th><th class="r">Perz.</th><th class="r">Δ Hebel 1 W</th></tr></thead><tbody>'+
+    Object.values(C).filter(v=>v.stand).map(v=>'<tr><td data-l="Kontrakt"><b>'+esc(v.name)+'</b></td><td class="num" data-l="Stand">'+dmy(v.stand)+'</td><td class="r num" data-l="Verwalter">'+pp((v.verwalter||{}).netto_anteil)+'</td><td class="r" data-l="Perz.">'+pc(v.verwalter)+'</td><td class="r num" data-l="Hebel">'+pp((v.hebel||{}).netto_anteil)+'</td><td class="r" data-l="Perz.">'+pc(v.hebel)+'</td><td class="r num" data-l="Δ 1 W">'+pp((v.hebel||{}).veraenderung_1w)+'</td></tr>').join('')+'</tbody></table></div>'+
+    '<p class="dnote">Quelle: '+esc(P.cot_quelle||'CFTC')+', Abruf '+esc(P.abruf||'')+'. Rot = oberstes/unterstes Zehntel der letzten 3 Jahre. Als Gegenindikator historisch nur schwach belegt – erst nach eigener Prüfung (PREREG) nutzbar.</p>'+
+    (E.stand?'<div class="sech" style="padding-top:8px"><h2>Euro-Zinsen (EZB)</h2><span class="mut" style="font-size:13px">'+esc(E.quelle)+'</span></div><div class="mgrid" style="margin-bottom:12px">'+
+      [['2 Jahre',E.rendite_2j,E.veraenderung_20t_2j_pp],['10 Jahre',E.rendite_10j,E.veraenderung_20t_10j_pp],['Steigung 10 J − 2 J',E.steigung,null]].map(([l,v,d])=>'<div class="pan mc"><div class="l">'+l+' · '+dmy(E.stand)+'</div><div class="v">'+fmt(v,2)+' %</div>'+(d!=null?'<div class="l">20 Handelstage: '+(d>=0?'+':'')+fmt(d,2)+' Pp.</div>':'')+'</div>').join('')+'</div>':'');
+}
 function makro(){
+  posView();
   const q=Q(),rg=q.regime||{},M=q.macro||{};
   try{monitorView()}catch(e){$('#m-mon').innerHTML='<p class="mut">Monitor nicht verfügbar: '+esc(e.message)+'</p>'}
   $('#m-amp').innerHTML=rg.ampel?'<span class="dot" style="background:'+colv(rg.ampel)+'"></span>'+esc(rg.ampel.toUpperCase()):'–';

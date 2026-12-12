@@ -1,4 +1,7 @@
 # HANDOFF
+> **12.12.2026 ≈ 21:45 Berlin – Läufer (Nutzer: „übersichtlicher, nicht gequetscht, wie eine bezahlte App“):** Gestaltungssystem `ds2` (Abstände, Karten,
+> Tabellen, Seitenleiste ohne Kürzel), Startseite neu geordnet (Ideen direkt unter Marktlage), Desk-Idee mit 4 großen Kernzahlen + aufklappbaren Details,
+> Papierdepot/Kandidaten als aufklappbare Zeilen. Kein Inhalt entfernt. Doku: Abschnitt „Gestaltung 2“ in `docs/desk/ui_pruefung_2026-12-12.md`.
 > **12.12.2026 ≈ 21:05 Berlin – Läufer (Nutzer: „ausführlicher und genauer am Interface“):** Gründliche Prüfung aller 22 Ansichten in Hell/Dunkel × 1300/390 px,
 > 12 Mängel behoben (Diagramme in echter Pixelbreite statt verkleinert, Handy-Tabellen, Navigation als eine wischbare Zeile, Ampel-Titel, ERN-Grafik, Radar-Karte,
 > Monte-Carlo-Achsen, geschützte Leerzeichen vor %/Einheit, Pressemitteilungs-Kopfzeilen, Ersatz-Markdown). Prüfliste mit Vorher/Nachher:

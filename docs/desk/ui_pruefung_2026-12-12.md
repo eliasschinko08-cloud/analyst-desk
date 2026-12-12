@@ -35,3 +35,22 @@ Ergebnis Schlusslauf (nach den Korrekturen): **4 × 22 Ansichten, 0 JS-Fehler, 0
 - `ui_pruefung/handy_start_vorher_nachher.png` – Sektor-Rotation und Ideen-Kacheln
 - `ui_pruefung/handy_wert_ern_vorher_nachher.png` – Ist gegen Konsens (ORCL)
 - `ui_pruefung/handy_radarkarte_vorher_nachher.png` – Radar-Landkarte
+
+## Gestaltung 2 (12.12.2026 abends, Nutzer: „übersichtlicher, nicht gequetscht, wie eine App, für die man zahlt“)
+
+Prinzip: eine klare Rangordnung je Seite, großzügige Abstände, wenige große Zahlen vorn, Details aufklappbar. **Kein Inhalt
+entfernt** – Quellen, Risiken, Kennzahlen und „noch keine Idee“-Hinweise stehen weiter auf der Seite, nur eine Ebene tiefer.
+
+- **Gestaltungssystem** (eigener Block `<style id="ds2">`): Abstände 4–60 px, Abschnitte deutlich getrennt, Karten mit 14 px Radius
+  und weichem Schatten, Überschriften ruhiger, Tabellenköpfe klein in Großbuchstaben, Zeilen mit mehr Luft, Hover-Hervorhebung.
+- **Startseite:** Reihenfolge Marktlage → **Ideen** → Heatmap → Rotation → Neu/Watchlist → Scout → Lagebild → Frag das Team.
+  „Desk in Zahlen“ entfällt hier (doppelt zum Lagebild; die Kennzahlen stehen weiter unter Desk-Ideen).
+- **Desk-Idee:** Kopf mit Status-Pille, **vier große Kernzahlen** (letzter Kurs, seit Einstieg, Stop, Ziel), schlanke Stop–Ziel-Leiste,
+  Begründung, Kursverlauf; alle übrigen 17 Kennzahlen, Quellen und Ordervorschau unter „Alle Kennzahlen …“ aufklappbar.
+- **Papierdepot und Kandidaten auf der Startseite:** statt je einer großen Karte eine **Zeile** (Art, Kürzel, Name, Mini-Leiste,
+  Ergebnis); ein Klick klappt die bisherige vollständige Karte auf.
+- **Seitenleiste:** ohne Terminal-Kürzel (die erscheinen im Kompakt-Modus weiter), abgerundete Auswahl, eigene Fläche über die ganze Höhe.
+- Wertseite: KGV-Vergleich auf 600 px begrenzt; Strategietests: Spalte „Strategie“ breiter; Papierdepot: Spalte „Warum“ breiter.
+
+Prüfung: 4 × 22 Ansichten (Hell/Dunkel × 1300/390 px) ohne JS-Fehler und ohne seitliches Scrollen; Tests 158 bestanden.
+Bild: `ui_pruefung/desktop_ideen_vorher_nachher.png`.

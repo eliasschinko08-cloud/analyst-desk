@@ -9,7 +9,7 @@ Zugangsdaten, nichts was Geld kostet. `desk/signals.csv`, `desk/forecasts.csv`, 
 (`python -m tools.desk_check` muss ok sein). Regeländerungen nur datiert und vorwärts gültig. Die Annahme-Regel nie aufweichen.
 
 Herkunft: bis 06.12.2026 im Repo `eliasschinko08-cloud/smc-gamma-bot` entwickelt (dort beweist der Git-Verlauf die
-Veröffentlichungszeit der Ideen D-20261205-1/-2). Der MT5-SwingBot bleibt dort und läuft unverändert weiter.
+Veröffentlichungszeit der Ideen D-20261205-1/-2). Der MT5-SwingBot bleibt dort; **Arbeit daran pausiert (Nutzer 12.12.2026)** – keine Sitzung und keine geplante Aufgabe fasst ihn an.
 
 Arbeitsweise (Nutzer 12.12.2026): Jede Projekt-Nachricht des Nutzers wird **zuerst** zu einem ausgearbeiteten Prompt ausgebaut
 (Rolle, Ziel, Kontext aus HANDOFF/QUESTIONS, Aufgaben, Grenzen aus diesen Regeln, Abnahmekriterien) und dem Nutzer kurz gezeigt,

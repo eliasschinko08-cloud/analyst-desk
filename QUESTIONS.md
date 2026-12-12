@@ -1,5 +1,11 @@
 # QUESTIONS – Nutzer-Entscheidungen und offene Fragen (neueste gehen vor)
 
+## 12.12.2026 – MT5-SwingBot pausieren (Chat ≈ 14:15)
+Nutzer: „Arbeit am MT5-Trading-Bot als geplante Aufgabe pausieren.“ Geprüft: Alle Bot-Aufgaben sind bereits deaktiviert
+(„SwingBot Wartung (Cloud, Mittag)“ seit 05.12.); aktiv sind nur die vier Desk-Läufe und „App veröffentlichen“; keine Sitzung arbeitet am Bot.
+Der Expert Advisor selbst läuft im MetaTrader auf dem Rechner des Nutzers (Pepperstone-Demokonto) – das kann nur der Nutzer dort stoppen
+(Algo-Trading-Knopf aus bzw. EA vom Chart entfernen). CLAUDE.md entsprechend angepasst.
+
 ## 12.12.2026 – Freigabe kostenloser API-Schlüssel (Chat ≈ 13:40)
 Nutzer: „der der am meisten bringt, gerne auch mehrere, hauptsache kostenlos“. Formulare geöffnet für **Finnhub** (finnhub.io, Header
 X-Finnhub-Token) und **Tiingo** (api.tiingo.com, „Authorization: Token“). Schlüssel liegen nur in der Umgebung (Proxy), nie im Repo.

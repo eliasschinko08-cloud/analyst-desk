@@ -6,7 +6,7 @@ Interface und Datenquellen; Quellen mit Anmeldung schicken.“ Ergänzt `docs/de
 ## Sofort umgesetzt (getestet, im Tageslauf)
 | Baustein | Quelle / Lizenz | Was der Desk jetzt hat |
 |---|---|---|
-| **CFTC Commitments of Traders (Traders in Financial Futures)** | [publicreporting.cftc.gov](https://www.cftc.gov/MarketReports/CommitmentsofTraders/ExplanatoryNotes/index.htm), US-Behörde, frei, ohne Schlüssel | `tools/desk_positionierung.py`: Netto-Position von Vermögensverwaltern/Hebel-Fonds in 9 Kontrakten (S&P 500, Nasdaq-100, Russell, US-Anleihen 2/10 J, Euro, Yen, VIX, Bitcoin), 3-Jahres-Perzentil, App „Markt & Makro“. 08.12.: Hebel-Fonds S&P/Nasdaq im obersten Zehntel (96./95.), Euro im untersten (1.). **Nur Information** – als Signal erst nach PREREG-Test. |
+| **CFTC Commitments of Traders (Traders in Financial Futures)** | [publicreporting.cftc.gov](https://www.cftc.gov/MarketReports/CommitmentsofTraders/ExplanatoryNotes/index.htm), US-Behörde, frei, ohne Schlüssel | `tools/desk_positionierung.py`: Netto-Position von Vermögensverwaltern/Hebel-Fonds in 9 Kontrakten (S&P 500, Nasdaq-100, Russell, US-Anleihen 2/10 J, Euro, Yen, VIX, Bitcoin), 3-Jahres-Perzentil, App „Markt & Makro“. 08.12.: Hebel-Fonds S&P/Nasdaq im obersten Zehntel (96./95.), Euro im untersten (1.). **Nur Information** – B11 (12.12.) nicht bestanden (`docs/desk/backtest_b11.md`). |
 | **EZB-Zinsstrukturkurve** | [EZB Data Portal API](https://data.ecb.europa.eu/help/api/overview) (SDMX, frei) | 2 J/10 J AAA-Euroraum, Steigung, 20-Tage-Veränderung (10.12.: 2,98 % / 3,20 %). |
 | Netzwerk | Umgebung | Hosts `publicreporting.cftc.gov`, `data-api.ecb.europa.eu` freigegeben (Nutzer-Bestätigung 12.12.). |
 

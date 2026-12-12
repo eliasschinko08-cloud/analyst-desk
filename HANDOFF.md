@@ -1,4 +1,8 @@
 # HANDOFF
+> **12.12.2026 ≈ 15:20 Berlin – Läufer, Liste 12.12.(2):** (1+2) Finnhub Ist/Konsens (4 Quartale) + Analysten-Empfehlungen je US-Wert
+> (`tools/desk_finnhub.py`; Earnings-Vorlage zeigt „EPS Ist / Konsens“, App ERN; wöchentlich alle, sonst Werte mit frischen Zahlen). (3) Börsenkalender
+> begründet verworfen (Auswertung läuft schon auf echten Kurstagen). (4) Akten GE, ISRG, BA. (5) **B11 COT-Extreme: nicht bestanden** (OOS 35 Trades
+> Ø +0,16 % < Placebo-95 % +1,99 %) → Positionierung bleibt Information; 13 Varianten. **Nächster Schritt:** Abendanalyse Mo ORCL (Messlatte in der Akte).
 > **12.12.2026 ≈ 14:45 Berlin – Läufer (Nutzer: „fang jetzt schon an weiterzuarbeiten“; MT5-Bot-Arbeit pausiert, Desk läuft):** Finnhub (Termine +
 > EPS/Umsatz-Konsens) und Tiingo (Kurs-Ersatz) aktiv; App „Kalender“ zeigt den Konsens je Termin, bestätigte Termine behalten Vorrang (Anbieter-
 > Abweichung wird markiert, z. B. NKE 16. vs. 17.12.). **ORCL Mo 14.12.:** Konsens Finnhub 1,93 $ (= Oberkante der eigenen non-GAAP-Prognose) / 21,75 Mrd. $;

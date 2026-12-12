@@ -207,7 +207,7 @@ def _bt_zusatz() -> list[dict]:
     """Kurzfassung der historischen Tests B7 (Insider), B8 (13D), B9 (Zahlen-Reaktion) für die App."""
     out = []
     for f, md in (("backtest_b7.json", "docs/desk/backtest_b7.md"), ("backtest_b8.json", "docs/desk/backtest_b8.md"),
-                  ("backtest_b9.json", "docs/desk/backtest_b9.md"), ("backtest_b10.json", "docs/desk/backtest_b10.md")):
+                  ("backtest_b9.json", "docs/desk/backtest_b9.md"), ("backtest_b10.json", "docs/desk/backtest_b10.md"), ("backtest_b11.json", "docs/desk/backtest_b11.md")):
         p = ROOT / "data" / "desk" / f
         if not p.exists():
             continue

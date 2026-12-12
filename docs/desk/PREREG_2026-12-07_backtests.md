@@ -244,3 +244,12 @@ je Wert keine Überlappung (strat_dates).
 
 **Grenzen, vorab benannt:** nur zwei Indizes → wenige Trades (Mindestzahl 40 im OOS möglicherweise verfehlt = nicht bestanden); Hebel-Fonds-Positionen enthalten
 Basis-/Arbitragegeschäfte (keine reine Meinung); Placebo zieht zufällige Tage in SPY/QQQ (stark korreliert). Kein Einfluss auf die Annahme-Regel.
+
+## Ergebnis 12.12.2026 15:17 – B11 (Lauf nach dem Nachtrag oben, Daten-Hash 5f3f3f1942af)
+| ID | OOS-Trades | Ø netto | PF | PF 1,5× | Placebo-95 % | Ø über SPY | Urteil |
+|---|---|---|---|---|---|---|---|
+| B11 `cot_hebel_tief` | 35 | +0,16 % | 1,08 | 0,98 | +1,99 % | +0,05 % | **nicht bestanden** (alle vier Kriterien verfehlt) |
+| `cot_hebel_hoch` (beschreibend, zählt nicht) | 16 | +0,39 % | 1,20 | 1,09 | +2,87 % | +0,30 % | – |
+
+COT-Historie 2010-06-15 bis 2026-12-08 (861 Wochen je Index). **Folgerung:** Positionierungs-Extreme bleiben in der App reine Information, kein Signal und kein
+Filter. 13 gezählte Varianten, eine (B6) besteht.

@@ -1,0 +1,158 @@
+{
+ "erstellt": "2026-12-12 15:17",
+ "prereg": "docs/desk/PREREG_2026-12-07_backtests.md",
+ "daten": "5f3f3f1942af",
+ "beginn": "2016-12-05",
+ "stand": "2026-12-04",
+ "oos_ab": "2022-01-01",
+ "cot": {
+  "SPY": {
+   "wochen": 861,
+   "von": "2010-06-15",
+   "bis": "2026-12-08",
+   "tief": 119,
+   "hoch": 108
+  },
+  "QQQ": {
+   "wochen": 861,
+   "von": "2010-06-15",
+   "bis": "2026-12-08",
+   "tief": 137,
+   "hoch": 75
+  }
+ },
+ "strategien": [
+  {
+   "id": "B11",
+   "name": "cot_hebel_tief",
+   "ereignisse": {
+    "SPY": 119,
+    "QQQ": 137
+   },
+   "is": {
+    "trades": 29,
+    "treffer": 0.7241379310344828,
+    "avg": 0.008164922722113676,
+    "median": 0.022543837229200264,
+    "pf": 1.4577856421490238,
+    "rendite": 0.02367827589412963,
+    "rendite_pa": 0.004623547138246309,
+    "vol_trade": 0.06753354486104425,
+    "max_dd": 0.026626809600692258,
+    "groesster_anteil": 0.44268609685054583,
+    "haltetage": 20.0,
+    "kosten_runde": 0.003979999999999999,
+    "jahre": 5.07,
+    "vol_pa": 0.016146408959749774
+   },
+   "oos": {
+    "trades": 35,
+    "treffer": 0.6,
+    "avg": 0.0016016753319811027,
+    "median": 0.011379741309620033,
+    "pf": 1.0804879139181824,
+    "rendite": 0.00560586366193383,
+    "rendite_pa": 0.0011362534686478742,
+    "vol_trade": 0.05262844181808169,
+    "max_dd": 0.0322550313755412,
+    "groesster_anteil": 1.6769544213238947,
+    "haltetage": 20.0,
+    "kosten_runde": 0.003980000000000001,
+    "jahre": 4.92,
+    "vol_pa": 0.014033138216806495
+   },
+   "oos_15": {
+    "trades": 35,
+    "treffer": 0.6,
+    "avg": -0.0003883246680189023,
+    "median": 0.009389741309620035,
+    "pf": 0.9812363437203565,
+    "rendite": -0.0013591363380661692,
+    "rendite_pa": -0.00027624782529800385,
+    "vol_trade": 0.05262844181808169,
+    "max_dd": 0.033648031375541176,
+    "groesster_anteil": null,
+    "haltetage": 20.0,
+    "kosten_runde": 0.00597,
+    "jahre": 4.92,
+    "vol_pa": 0.014033138216806455
+   },
+   "placebo": {
+    "mittel": 0.00731222297694604,
+    "p95": 0.01990804466204553
+   },
+   "ueber_spy_oos": 0.0005197845871445546,
+   "urteil": "nicht bestanden",
+   "gruende": [
+    "nur 35 OOS-Trades (< 40)",
+    "PF OOS bei 1,5× Kosten 0.98 (≤ 1,1)",
+    "Ø OOS +0.16% nicht über Placebo-95 % +1.99%",
+    "Nettogewinn ≤ 0 oder ein Trade > 50 % davon"
+   ]
+  }
+ ],
+ "beschreibend_hoch": {
+  "name": "cot_hebel_hoch (nur beschreibend)",
+  "is": {
+   "trades": 21,
+   "treffer": 0.5714285714285714,
+   "avg": 0.010459637297227578,
+   "median": 0.00716462879168765,
+   "pf": 1.8077637784583724,
+   "rendite": 0.02196523832417796,
+   "rendite_pa": 0.00429194791386589,
+   "vol_trade": 0.05883049303683969,
+   "max_dd": 0.01619571609601685,
+   "groesster_anteil": 0.9503082516163998,
+   "haltetage": 20.0,
+   "kosten_runde": 0.003979999999999999,
+   "jahre": 5.07,
+   "vol_pa": 0.012064995145905158
+  },
+  "oos": {
+   "trades": 16,
+   "treffer": 0.5,
+   "avg": 0.00393035559454348,
+   "median": 0.0028111141806888952,
+   "pf": 1.1954406100693444,
+   "rendite": 0.006288568951269502,
+   "rendite_pa": 0.0012742860959684688,
+   "vol_trade": 0.056059876485205315,
+   "max_dd": 0.01031146676765359,
+   "groesster_anteil": 1.8525913248593673,
+   "haltetage": 20.0,
+   "kosten_runde": 0.00398,
+   "jahre": 4.92,
+   "vol_pa": 0.01062053878875111
+  },
+  "oos_15": {
+   "trades": 16,
+   "treffer": 0.5,
+   "avg": 0.0019403555945434747,
+   "median": 0.0008211141806888957,
+   "pf": 1.0919371931242055,
+   "rendite": 0.0031045689512696484,
+   "rendite_pa": 0.0006298908679158721,
+   "vol_trade": 0.056059876485205315,
+   "max_dd": 0.010732308209099754,
+   "groesster_anteil": 3.6884825122725085,
+   "haltetage": 20.0,
+   "kosten_runde": 0.00597,
+   "jahre": 4.92,
+   "vol_pa": 0.010630127550669511
+  },
+  "placebo": {
+   "mittel": 0.008405054583496803,
+   "p95": 0.028721638418629257
+  },
+  "ueber_spy_oos": 0.0030475851341060928,
+  "urteil": "nicht bestanden",
+  "gruende": [
+   "nur 16 OOS-Trades (< 40)",
+   "PF OOS bei 1,5× Kosten 1.09 (≤ 1,1)",
+   "Ø OOS +0.39% nicht über Placebo-95 % +2.87%",
+   "Nettogewinn ≤ 0 oder ein Trade > 50 % davon"
+  ]
+ },
+ "varianten_gesamt": 13
+}

@@ -1,4 +1,8 @@
 # HANDOFF
+> **12.12.2026 ≈ 18:30 Berlin – Läufer (selbständig):** Datenqualität **0 Fehler** (A3GPMN-OHLC 21 Kerzen protokolliert korrigiert, Krypto-Kerzen beim Abruf
+> begrenzt; Monatsreihen; XBRL-Umsatz-Tag für CRWD/TJX). 8-K-Leser: Spannen nur mit to/–/between (MSFT-Fehltreffer behoben), Entwürfe neu erzeugt.
+> Thesen von Hand: MCD, PANW, LOW, META, DOCU, AMZN, AAPL, MSFT (+ HOOD/NVDA/CAT). Akten SAN.PA, OR.PA (Primärquellen). ZAL/QIA/HEN3/G24-Termine ohne
+> Firmenbestätigung → gesperrt. **Nächster Schritt:** Wochenbericht So; Abendanalyse Mo ORCL; OR.PA-Kauf Mo (Papierdepot).
 > **12.12.2026 ≈ 17:40 Berlin – Läufer (selbständig):** **ZS ist Übernahmeziel** (CRWD, 1,135 Aktien je ZS, 8-K 23.11.) → Universum-Status „pruefen“;
 > neuer **Übernahme-Wächter** im Tageslauf (SEC 425/14A/TO/S-4; 12.12.: CRWD, MRVL als Käufer, ZS als Ziel). 8-K-Leser: Kostenprognose gesenkt ≠ negativ
 > (HOOD war fälschlich „gesenkt“), zurückgezogene Prognose eigene Kategorie; 131 Mitteilungen neu gelesen. Thesen HOOD/NVDA/CAT von Hand.

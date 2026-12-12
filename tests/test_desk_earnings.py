@@ -33,3 +33,14 @@ def test_events_and_card(tmp_path):
     assert c["luecke"] > 0.03 and c["tag0_atr"] > 1
     assert c["watchlist"] is False           # nur im Archiv
     assert "AAA" in DE.markdown([c])
+
+
+def test_konsens_und_ueberraschung(tmp_path):
+    import pandas as pd
+    from tools import desk_earnings as D
+    (tmp_path / "t.csv").write_text("ticker,datum,zeit,quartal_ende,eps_konsens,abgerufen_utc,quelle\n"
+                                    "ORCL,2026-12-14,nach Börse,Q2/2027,1.9338,x,\"Finnhub, Umsatz-Konsens 21.75 Mrd.\"\n")
+    pd.DataFrame([{"ticker": "ORCL", "period": "2026-09-30", "actual": 1.92, "estimate": 1.77, "surprisePercent": 8.2},
+                  {"ticker": "ORCL", "period": "2026-12-31", "actual": 2.0, "estimate": 1.93, "surprisePercent": 3.6}]).to_csv(tmp_path / "f.csv", index=False)
+    k = D._konsens("ORCL", "2026-12-14T21:05:00Z", tmp_path / "t.csv", tmp_path / "f.csv")
+    assert k["konsens_eps"] == 1.9338 and k["konsens_umsatz_mrd"] == 21.75 and k["fh_ist"] == 2.0

@@ -14,6 +14,8 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
+import re
+
 import numpy as np
 import pandas as pd
 
@@ -49,6 +51,7 @@ def card(tk: str, ev: pd.Series, prices: Path = DATA / "prices", releases: Path 
             r = r.iloc[-1]
             out.update({k: (None if pd.isna(r[k]) else r[k]) for k in ("umsatz_yoy", "eps", "eps_vorjahr", "prognose")})
             out["ex99_url"] = r.get("ex99_url")
+    out.update(_konsens(tk, ev["accepted_utc"]))
     px = E.load_prices(prices / f"{tk}.csv")
     if px is None or len(px) < 30:
         out["hinweis"] = "keine ausreichenden Kurse"
@@ -75,6 +78,32 @@ def card(tk: str, ev: pd.Series, prices: Path = DATA / "prices", releases: Path 
     return out
 
 
+def _konsens(tk: str, accepted_utc: str, termine: Path = DATA / "termine.csv", fh: Path = DATA / "finnhub" / "ueberraschungen.csv") -> dict:
+    """Konsens zum Termin (Finnhub/AV in termine.csv, ±3 Tage um die Meldung) und – falls Finnhub schon nachgezogen hat – Ist und
+    Überraschung des passenden Quartals (Periode ±45 Tage um die Meldung). Sekundärquelle (seit 12.12.2026)."""
+    out: dict = {}
+    d = pd.Timestamp(accepted_utc).tz_convert(None) if pd.Timestamp(accepted_utc).tzinfo else pd.Timestamp(accepted_utc)
+    if termine.exists():
+        t = pd.read_csv(termine)
+        t = t[(t["ticker"] == tk) & (pd.to_datetime(t["datum"]).sub(d.normalize()).dt.days.abs() <= 3)]
+        if len(t):
+            r = t.iloc[-1]
+            if pd.notna(r["eps_konsens"]):
+                out["konsens_eps"] = float(r["eps_konsens"])
+            m = re.search(r"Umsatz-Konsens ([\d.]+) Mrd", str(r["quelle"]))
+            if m:
+                out["konsens_umsatz_mrd"] = float(m.group(1))
+            out["konsens_quelle"] = str(r["quelle"]).split(",")[0]
+    if fh.exists():
+        f = pd.read_csv(fh)
+        # Finnhub benennt Quartale nach Kalenderquartal (ORCL Q1 GJ27 gemeldet 10.09. = Periode 30.09.) → Periode ±45 Tage um die Meldung
+        f = f[(f["ticker"] == tk) & ((pd.to_datetime(f["period"]) - d).dt.days.abs() <= 45)]
+        if len(f) and pd.notna(f.iloc[-1]["actual"]):
+            r = f.sort_values("period").iloc[-1]
+            out.update(fh_ist=float(r["actual"]), fh_schaetzung=float(r["estimate"]), fh_ueberraschung_pct=float(r["surprisePercent"]))
+    return out
+
+
 def _pct(x, d=1):
     return "–" if x is None or (isinstance(x, float) and not np.isfinite(x)) else f"{x:+.{d}%}"
 
@@ -82,8 +111,8 @@ def _pct(x, d=1):
 def markdown(cards: list[dict]) -> str:
     if not cards:
         return "_Keine Ergebnis-Meldungen von Universumswerten im Zeitraum._"
-    lines = ["| Wert | Meldung (UTC) | Umsatz J/J | EPS (Vorjahr) | Prognose | Reaktion | Trend 50T/200T | Basisrate / Break-even | Watchlist |",
-             "|---|---|---|---|---|---|---|---|---|"]
+    lines = ["| Wert | Meldung (UTC) | Umsatz J/J | EPS (Vorjahr) | EPS Ist / Konsens (Finnhub) | Prognose | Reaktion | Trend 50T/200T | Basisrate / Break-even | Watchlist |",
+             "|---|---|---|---|---|---|---|---|---|---|"]
     for c in cards:
         rk = ("noch keine Kurse" if not c.get("reaktionstag") else
               f"{c['reaktionstag']}: Lücke {_pct(c['luecke'])}, Tag {_pct(c['tag0'])} = {c['tag0_atr']:+.1f} ATR")
@@ -91,7 +120,9 @@ def markdown(cards: list[dict]) -> str:
         u = c.get("umsatz_yoy")
         eps = "–" if c.get("eps") is None else f"{c['eps']} ({c.get('eps_vorjahr') if c.get('eps_vorjahr') is not None else '–'})"
         br = ("–" if c.get("p_basis") is None else f"{c['p_basis']:.3f} / {c['breakeven_p']:.3f}")
-        lines.append(f"| {c['ticker']} | {str(c['meldung_utc'])[:16]} | {'–' if u is None else f'{u:+.1f} %'} | {eps} | "
+        ko = (f"{c['fh_ist']:.2f} / {c['fh_schaetzung']:.2f} ({c['fh_ueberraschung_pct']:+.1f} %)" if c.get("fh_ist") is not None else
+              (f"– / {c['konsens_eps']:.2f}" + (f", Umsatz {c['konsens_umsatz_mrd']:.2f} Mrd." if c.get("konsens_umsatz_mrd") else "")) if c.get("konsens_eps") is not None else "–")
+        lines.append(f"| {c['ticker']} | {str(c['meldung_utc'])[:16]} | {'–' if u is None else f'{u:+.1f} %'} | {eps} | {ko} | "
                      f"{c.get('prognose') or '–'} | {rk} | {tr} | {br} | {'ja' if c.get('watchlist') else 'nein'} |")
     lines.append("")
     lines.append("Quelle: SEC 8-K/6-K (Links in `data/desk/earnings_8k.csv`), Textmuster-Auslesung → Kennzahlen an der Primärquelle prüfen; "

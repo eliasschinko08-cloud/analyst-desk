@@ -156,3 +156,6 @@ Gratis-Kontingent: höchstens ~20 Abfragen je Sitzung, nacheinander; Kurse nur f
 - **Tiingo als Kurs-Ersatz** (seit 12.12.2026, kostenloser Schlüssel des Nutzers, nur in der Umgebung): Liefert Yahoo einen US-Wert nicht
   (Drosselung, Fehler, Zeitbudget), holt `fetch_prices` die letzten 45 Tage von Tiingo – mit Plausibilitätsprüfung, Quelle in
   `data/desk/kursquellen.csv` („Yahoo + Tiingo (Ersatz)“). Abgleich 12.12.: S 08.–11.12. identisch mit Yahoo.
+- **Finnhub Ist/Konsens + Empfehlungen** (seit 12.12.2026, `tools/desk_finnhub.py`): wöchentlich alle US-Werte, sonst nach frischen Zahlen
+  nur die betroffenen Werte. Earnings-Vorlage zeigt „EPS Ist / Konsens“, die Wertpapier-Seite (ERN) die letzten 4 Quartale und das
+  Empfehlungsbild. **Sekundärquelle, meist bereinigtes EPS** – in der Abendanalyse gegen die Pressemitteilung prüfen.

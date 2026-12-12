@@ -171,6 +171,14 @@ def main(argv=None):
         step("Scout: Kurse der protokollierten Werte (Vorwärtstest)", desk_scout.kurse_nachfuehren)
         step("Scout: Steckbriefe der ersten 5 Kandidaten", desk_scout.steckbriefe)
         # seit 12.12.2026: wöchentliche Gegenprobe der eigenen SEC-Leser mit edgartools (Stichprobe, nur Datenqualität)
+        # seit 12.12.2026: Finnhub Ist/Konsens + Empfehlungen – wöchentlich alle US-Werte, sonst nur Werte mit Zahlen der letzten 2 Tage
+        from tools import desk_finnhub, desk_earnings as _de
+        if desk_finnhub.faellig():
+            step("Finnhub: Ist/Konsens + Empfehlungen (alle US-Werte, wöchentlich)", desk_finnhub.lauf)
+        else:
+            _tk = sorted(set(_de.events(tage=2)["ticker"]))
+            if _tk:
+                step("Finnhub: Ist/Konsens der Werte mit frischen Zahlen", lambda: desk_finnhub.lauf(_tk))
         from tools import desk_gegenprobe
         if desk_gegenprobe.faellig():
             step("Gegenprobe SEC-Leser mit edgartools (wöchentlich)", desk_gegenprobe.lauf)

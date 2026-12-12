@@ -191,3 +191,25 @@ spricht dafür, dass das wahre Ergebnis schlechter ist. **Folgerung (keine Regel
 verschoben. (2) Die Desk-Regel „Lücke > 2 ATR → nicht hinterherlaufen“ (`desk/research/pead.md`) wird von diesen Daten **nicht gestützt** – Käufe nach
 starker positiver Reaktion waren nicht schlechter als Zufall, eher besser; Käufe nach starker negativer Reaktion („Gegenbewegung“) brachten nichts.
 Eine Änderung dieser Regel nur mit eigenem Vorwärtstest (Vorschlag in QUESTIONS.md). 11 gezählte Varianten, eine (B6) besteht.
+
+## Nachtrag 12.12.2026 abends – B10 Rückkauf/Verwässerung (vor dem ersten Lauf committet)
+Anlass: Verbesserungsliste 12.12. Punkt 1 (Nutzer „passt alles“); Scout und Akten nutzen Rückkäufe (z. B. RELY, NFLX, AVGO) als Pluspunkt –
+bisher ohne eigenen Beleg. Ausführung, Kosten, IS/OOS-Grenze (31.12.2021 / 01.01.2022), Placebo (200 Ziehungen, Seed 7), Handelbarkeit und
+Bestehens-Kriterien **wie oben, unverändert**.
+
+**Daten:** SEC XBRL companyfacts (`dei:EntityCommonStockSharesOutstanding`, Deckblatt-Aktienzahl) der aktiven US-Einzelaktien des Universums,
+nur Formulare 10-Q und 10-K (inkl. /A nicht), je Meldung (Aktenzeichen `accn`) die Summe über alle Aktiengattungen; Datum = SEC-Feld `filed`.
+Kurse Yahoo 10 J. (`data/desk/history/`, wie B1–B9).
+
+**Ereignis:** Aktienzahl-Veränderung = Aktienzahl dieser Meldung / Aktienzahl der Meldung desselben Werts, deren `filed` 300–430 Tage
+früher liegt (die mit dem Abstand am nächsten an 365 Tagen) − 1. Ausgeschlossen: |Veränderung| > 40 % (Aktiensplit/Fusion, kein Rückkauf).
+**Signal, wenn Veränderung ≤ −2 %** (Netto-Rückkauf über 12 Monate). Einstieg Eröffnung des **zweiten** Handelstags nach `filed`
+(Uhrzeit der Meldung unbekannt → konservativ), 20 Handelstage halten; je Wert keine Überlappung (wie strat_dates).
+
+**Variante (genau eine):** B10 `rueckkauf`. Zählt im Varianten-Zähler (danach 12).
+
+**Zusätzlich berichtet (kein Bestehens-Kriterium):** Veränderung ≥ +3 % (Verwässerung) mit derselben Rechnung – nur beschreibend, zählt nicht.
+
+**Grenzen, vorab benannt:** Survivorship stark (heutige Großwerte; Rückkäufer sind oft die Gewinner → eher zu gut). 20 Tage sind kurz für einen
+Rückkauf-Effekt (Literatur misst über Jahre, Ikenberry et al. 1995) – ein Durchfallen heißt nur „kein Swing-Signal“. Deckblatt-Zahl weicht je Firma
+im Stichtag ab; Kurse nicht dividendenbereinigt. Kein Einfluss auf die Annahme-Regel.

@@ -1,4 +1,8 @@
 # HANDOFF
+> **12.12.2026 21:26 Berlin – Läufer (Nutzer: Quant-Ampel „anders lösen“, Referenzbilder/-video):** Markt-Ampel neu: Urteil des Teams vorn mit
+> wörtlicher Begründung, „seit“ und Anlass aus dem Journal (`desk_app.ampel_grund`, Test), darunter das Rechenmodell als Zählung (6 Messgrößen,
+> Balken, Abweichung zum Team); Makro-Seite zeigt Schwellen + Zählregel. Neue Seite **Kursmonitor** `#kurse` (Liste + Kerzenchart, folgt der Zeile;
+> `quant.werte[T].tag` = Schluss/Vortag/Volumen). Vorbilder in `docs/desk/recherche_2026-12-12_app_daten.md`. **Offen:** Vergleichs-Netz auf der Wertseite.
 > **12.12.2026 21:16 Berlin – Läufer (Nutzer: „übersichtlicher, nicht gequetscht, wie eine bezahlte App“):** Gestaltungssystem `ds2` (Abstände, Karten,
 > Tabellen, Seitenleiste ohne Kürzel), Startseite neu geordnet (Ideen direkt unter Marktlage), Desk-Idee mit 4 großen Kernzahlen + aufklappbaren Details,
 > Papierdepot/Kandidaten als aufklappbare Zeilen. Kein Inhalt entfernt. Doku: Abschnitt „Gestaltung 2“ in `docs/desk/ui_pruefung_2026-12-12.md`.

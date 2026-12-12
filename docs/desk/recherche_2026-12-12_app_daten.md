@@ -43,3 +43,16 @@ CLAUDE.md verlangt „keine Zugangsdaten“ → nur mit ausdrücklicher Nutzer-F
   - [CoinGlass](https://coinglass.com/pricing): kein offizieller Gratis-Plan (ab 29 $/Monat) → **ausgeschlossen** (nichts, was Geld kostet).
   - [SoSoValue ETF-API](https://sosovalue.gitbook.io/soso-value-api-doc/api-document/get-etf-historical-inflow-chart): tägliche Netto-Zuflüsse der US-Bitcoin-ETFs,
     Schlüssel nötig; 2025 für die ersten Nutzer kostenlos, aktueller Preis unklar → nur, wenn der Nutzer beim Anlegen „kostenlos“ bestätigt.
+
+## Oberfläche: Vorbilder (Nutzer-Referenzen 12.12.2026 abends + Websuche)
+Nur **Muster** übernommen, kein Aussehen eines bestimmten Produkts nachgebaut.
+- Nutzer-Bilder (Fluere Terminal, TikTok): „Ticker anklicken → ganze Firma“ (Chart, Bewertung, Vergleichswerte, Nachrichten auf
+  einer Seite), Kursmonitor-Liste, bei der der Chart der gewählten Zeile folgt, Schnellmenü je Ticker.
+  → umgesetzt: **Kursmonitor** `#kurse` (Liste links, Kerzenchart rechts, ↑/↓, Sektor-Filter, Sortierung, Tages-Farbton).
+- Nutzer-Video (Bloomberg-artige Bildschirme): farbcodierte Markt-Matrix, Nachrichtenliste, Lieferketten-/Vergleichsnetz, Weltkarten.
+  → offen: Vergleichs-Netz auf der Wertseite (Finnhub-Peers liegen vor); Weltkarte nur sinnvoll mit mehr Länderindizes.
+- [OpenBB Workspace – verknüpfte Widgets](https://docs.openbb.co/workspace/analysts/widgets/overview): Widgets mit gleichem Ticker
+  aktualisieren sich gemeinsam (AGPL – nur Muster, kein Code).
+- [Gloomberb](https://alternativeto.net/software/gloomberb/about/) (MIT): Befehlszeile mit Kurzbefehlen, Kursmonitor, Rasterfenster.
+- [alphai-tui](https://docs.rs/alphai-tui): Kurszeile blendet bei schmaler Breite Felder aus, Kürzel und Kurs bleiben zuletzt
+  → so auch im Kursmonitor (Spalten fallen stufenweise weg).

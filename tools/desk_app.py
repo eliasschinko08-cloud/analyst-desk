@@ -110,6 +110,7 @@ def build() -> dict:
             d = pd.read_csv(p).sort_values("date").tail(90)
             series[t] = [[str(r.date), round(float(r.open), 4), round(float(r.close), 4)] for r in d.itertuples()]
     hist = [{"datum": j["name"], "ampel": ampel(j["text"])} for j in reversed(main) if ampel(j["text"])]
+    grund = ampel_grund(main, ampel(latest["text"]))
     # Schattenbuch mit Auswertung (für den Performance-Vergleich)
     shadow = _csv(ROOT / "desk" / "shadow.csv")
     try:
@@ -124,7 +125,7 @@ def build() -> dict:
     return {
         "quant": quant(pdir),
         "stand": pd.Timestamp.now(tz="Europe/Berlin").strftime("%d.%m.%Y %H:%M"),
-        "ampel": ampel(latest["text"]), "ampel_datum": latest["name"],
+        "ampel": ampel(latest["text"]), "ampel_datum": latest["name"], "ampel_grund": grund,
         "btc": btc_score(watch),
         "signals": sig, "series": series, "ampel_hist": hist, "shadow": shadow,
         "summary": summ, "verdict": verdict,
@@ -202,6 +203,40 @@ def quant(pdir: Path) -> dict:
         except Exception as e:  # ein fehlender Teil blockiert die App nicht
             out[k] = None
             out.setdefault("fehler", {})[k] = str(e)[:200]
+    return out
+
+
+def ampel_grund(journale: list, aktuell: str | None) -> dict | None:
+    """Begründung des Teams für die aktuelle Markt-Ampel, wörtlich aus dem Journal: die jüngste Klammer nach
+    „Ampel … **FARBE** (…)“ mit derselben Farbe wie heute (mind. 25 Zeichen, „unverändert“ allein zählt nicht).
+    Dazu: seit welchem Journal die Farbe gilt und welche Farbe davor galt. Nichts gefunden → None."""
+    if not aktuell:
+        return None
+    muster = re.compile(r"Ampel[^\n]*?\*\*(ROT-GELB|GELB-ROT|GRÜN-GELB|GELB-GRÜN|ROT|GELB|GRÜN)\*\*\s*\(([^)]{25,})\)")
+    out = {"text": None, "journal": None, "seit": None, "vorher": None}
+    for j in journale:   # neueste zuerst
+        treffer = [m for m in muster.finditer(j.get("text", "")) if m.group(1) == aktuell]
+        if treffer:
+            out["text"] = re.sub(r"\s+", " ", re.sub(r"\*\*", "", treffer[-1].group(2))).strip()
+            out["journal"] = j.get("name")
+            break
+    farben = [(j.get("name"), ampel(j.get("text", ""))) for j in journale]
+    for name, f in farben:
+        if f == aktuell:
+            out["seit"] = name
+        elif f:
+            out["vorher"] = f
+            break
+    # Anlass des Wechsels: erste begründete Nennung der Farbe im Journal, ab dem sie gilt
+    out["anlass"] = None
+    for j in journale:
+        if j.get("name") == out["seit"]:
+            t = [m for m in muster.finditer(j.get("text", "")) if m.group(1) == aktuell]
+            if t:
+                out["anlass"] = re.sub(r"\s+", " ", re.sub(r"\*\*", "", t[0].group(2))).strip()
+            break
+    if out["anlass"] == out["text"]:
+        out["anlass"] = None
     return out
 
 
@@ -409,6 +444,12 @@ def _werte(pdir: Path) -> dict:
         (KURSE_DIR / f"{f.stem}.json").write_text(json.dumps(_reihe(d, c, s50, s200, k, r)),
                                                  encoding="utf-8")
         out.setdefault(f.stem, {})["kurse_tage"] = len(k)
+        # Kursmonitor (12.12.2026): letzter Schluss, Vortag, Volumen gegen 20-Tage-Schnitt – nur Tagesschluss, keine Echtzeit
+        if len(c) >= 2:
+            v = d["volume"].astype(float) if "volume" in d else None
+            out[f.stem]["tag"] = {"datum": str(d["date"].iloc[-1]), "schluss": r(c.iloc[-1]), "vortag": r(c.iloc[-2]),
+                                  "volumen": r(v.iloc[-1]) if v is not None else None,
+                                  "vol20": r(v.tail(20).mean()) if v is not None else None}
     # Scout-Werte außerhalb des Universums (12.12.2026): Kursreihe der 20 besten handelbaren Kandidaten für die Wertpapier-Seite
     kp, sk = ROOT / "data" / "desk" / "scout" / "kandidaten.csv", ROOT / "data" / "desk" / "scout" / "kurse"
     if kp.exists():

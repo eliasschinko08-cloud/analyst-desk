@@ -136,9 +136,10 @@ datiert und vorwärts, nichts was Geld kostet, keine Trades/Konten. Jede Umsetzu
          2016–2026 **nicht bestanden** (OOS Ø −0,14 % netto, unter Placebo und SPY; IS positiv → Zerfall). **Nachtrag (datiert,
          vorwärts):** Scout-Gewicht Insider-Cluster 3–5 → 1,5–2,5, 13D 2 → 1,5; kein Scout-Signal gilt als belegt.
 - [ ] **GitHub-Recherche 12.12.2026 (Nutzer: „GitHub nach nützlichen Repos durchsuchen“)** – Bewertung in `docs/desk/github_recherche_2026-12-12.md`:
-  - [ ] `pandas_market_calendars` statt `BDay` (echte Börsenkalender US/Xetra/Euronext; vorher datierter KONZEPT-Nachtrag)
+  - [x] ~~`pandas_market_calendars` statt `BDay`~~ **geprüft 12.12., zurückgestellt:** Einstieg/Ausstieg rechnen bereits auf den echten Kurstagen der Kursdateien
+        (`desk_eval.entry_day` + `searchsorted`); `BDay` steckt nur in Anzeigen und Sperrfenstern (±1 Feiertag). Nutzen gering, keine neue Abhängigkeit.
   - [ ] `edgartools` als Gegenprobe zu unseren SEC-Lesern (Form 4, 8-K), Abweichungen in die Datenqualität
-  - [ ] PEAD-Methodik (Gow, far_book) in `desk/research/pead.md`, danach PREREG-Test
+  - [x] PEAD-Methodik (Gow, far_book) in `desk/research/pead.md` (12.12.); PREREG-Test folgt als eigene B-Nummer
   - [ ] ab Jan. 2027: `alphalens-reloaded` fürs Merkmals-Labor; Fama/French nur nach Klärung des Hosts
 - [ ] **Terminal-Richtung (Nutzer 08.12.2026: „der Desk soll perfekt werden, ähnlich wie ein Bloomberg-Terminal – in diese
       Richtung“).** Nur freie, erlaubte Quellen; kein Nachbau fremder Marken/Oberflächen, nur die Arbeitsweise. Reihenfolge

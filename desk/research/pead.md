@@ -24,3 +24,14 @@ Stand 06.12.2026 · Legende: **[P]** im Paper belegt (Abstract/Volltext geprüft
 3. Einstieg frühestens am Tag +1 nach Veröffentlichung (Day-0-Reaktion ist nicht handelbar); Gap > 2 ATR → nicht hinterherlaufen.
 4. Mid-/Small-Caps mit schwacher Liquidität: Spread + Impact explizit schätzen; liegt erwarteter Bruttoeffekt nicht ≥ 2× Kosten → verwerfen.
 5. Eigener Forward-Test (Shadow-Log) Pflicht, bevor PEAD-Ideen Gewicht bekommen.
+
+## Nachtrag 12.12.2026 – offene Methodik für die eigene Messung (GitHub-Recherche, `docs/desk/github_recherche_2026-12-12.md`)
+- **[P]** Gow, I. D., „Financial Accounting Research“ (offenes Lehrbuch), Kapitel „Post-earnings announcement drift“
+  ([iangow.github.io/far_book/pead.html](https://iangow.github.io/far_book/pead.html)) und eine Replikation von Ball & Brown (1968) mit Python/Polars
+  ([iangow.github.io/notes/published/bb68.html](https://iangow.github.io/notes/published/bb68.html), Aufbau nach Nichols & Wahlen 2004). Daten dort aus WRDS
+  (kostenpflichtig) → für den Desk **nur die Methode**: Überraschung als SUE (saisonaler Random Walk, haben wir aus SEC XBRL), Ereignistag = erster Handelstag
+  nach der Meldung, Portfolio nach Dezilen, kumulierte Überrendite Tag +1 bis +60 gegen Markt.
+- **[S]** Grégoire & Martineau, Code zum JAR-Aufsatz ([github.com/vgreg/earnings_news_jar](https://github.com/vgreg/earnings_news_jar)): Ankündigungszeitpunkte genau
+  bestimmen (vor/nach Börse) – wir haben die SEC-Annahmezeit, das genügt (`desk_quant.reaction_day`).
+- **Desk-Schritt [H]:** eigene PEAD-Messung als PREREG-Test (nächste B-Nummer) auf den Universumswerten mit `data/desk/pressemitteilungen_historie.csv` + XBRL-SUE;
+  erwartet nach Martineau (2022): kein Effekt bei Großwerten nach Kosten. Erst danach Gewicht für Earnings-Ideen ändern (datierter Nachtrag).

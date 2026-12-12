@@ -1,4 +1,7 @@
 # HANDOFF
+> **12.12.2026 ≈ 21:15 Berlin – Läufer, Interface Stufe 2:** Sektor-Rotation (Startseite), Wertpapier-Seite ERN mit Überraschungs-Balken + Analysten-Ring,
+> Bewertung gegenüber Vergleichswerten (KGV erw.), Makro: interaktiver Zins-Chart (US 2/10 J, EZB 2/10 J) und COT-Verläufe (3 J, `desk_positionierung.app_daten`
+> liefert jetzt Verläufe). Hell/Dunkel/390 px ohne JS-Fehler. **Nächster Schritt:** Wochenbericht So; Abendanalyse Mo ORCL.
 > **12.12.2026 ≈ 20:30 Berlin – Läufer (Nutzer: Interface professionell, Grafiken, interaktive Modelle):** Startseite **Markt-Heatmap** (Treemap, Klick → Wert);
 > neue Seite **Modelle** (`#modelle`, Kürzel MOD): Ideen-Rechner (EV, Break-even, Position, exakte Binomialverteilung nach 40 Ideen), **Monte-Carlo der Annahme-Regel**
 > (Fächer, Bestanden/Weiter/Abbruch), **Klumpenrisiko** (Korrelation 60 T, `desk_app._korrelation`); Papierdepot-Chart interaktiv; Radar-Landkarte. Daten-Ereignis

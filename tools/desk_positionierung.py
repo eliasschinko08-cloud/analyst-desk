@@ -114,7 +114,23 @@ def lauf(get_cot=None, get_ezb=None) -> dict:
 
 def app_daten() -> dict | None:
     p = OUT / "stand.json"
-    return json.loads(p.read_text()) if p.exists() else None
+    if not p.exists():
+        return None
+    d = json.loads(p.read_text())
+    # Verläufe für die App (12.12.2026): Netto-Anteile je Kontrakt (156 Wochen) und EZB-Kurve – aus den gespeicherten CSVs, kein Abruf
+    for code, v in (d.get("cot") or {}).items():
+        f = OUT / f"cot_{code.replace('+', 'p')}.csv"
+        if f.exists():
+            c = pd.read_csv(f).tail(WOCHEN)
+            oi = c["open_interest_all"].replace(0, np.nan)
+            v["verlauf"] = [[r.datum, round(float(a), 4) if pd.notna(a) else None, round(float(b), 4) if pd.notna(b) else None]
+                            for r, a, b in zip(c.itertuples(), (c["asset_mgr_positions_long"] - c["asset_mgr_positions_short"]) / oi,
+                                               (c["lev_money_positions_long"] - c["lev_money_positions_short"]) / oi)]
+    e = OUT / "ezb_kurve.csv"
+    if e.exists() and isinstance(d.get("ezb"), dict):
+        k = pd.read_csv(e)
+        d["ezb"]["verlauf"] = [[r.datum, round(float(r.SR_2Y), 3), round(float(r.SR_10Y), 3)] for r in k.itertuples()]
+    return d
 
 
 if __name__ == "__main__":

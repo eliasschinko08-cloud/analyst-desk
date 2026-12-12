@@ -34,3 +34,12 @@ Interface und Datenquellen; Quellen mit Anmeldung schicken.“ Ergänzt `docs/de
 Ablauf, falls gewünscht: Nutzer legt das Konto selbst an (eigene E-Mail), der Schlüssel wird über das **sichere Schlüssel-Formular** der
 Umgebung gespeichert (Proxy setzt ihn ein, er landet nie im Repo oder Chat). Passwörter oder E-Mail-Zugänge werden nie verwendet.
 CLAUDE.md verlangt „keine Zugangsdaten“ → nur mit ausdrücklicher Nutzer-Freigabe je Quelle.
+
+## Nachtrag 12.12.2026 nachmittags – Finnhub-Umfang und Krypto-Quellen
+- **Finnhub (kostenloser Schlüssel, geprüft):** frei = Ergebniskalender, Ist/Konsens (4 Quartale), Empfehlungen, Firmennachrichten, Insider-Stimmung,
+  Vergleichswerte, Bewertungskennzahlen (/stock/metric) → eingebaut (`tools/desk_finnhub.py`, App: Bewertung, Nachrichten, Ist gegen Konsens).
+  Kostenpflichtig (HTTP 403): Kursziele, Hoch-/Herabstufungen.
+- **Bitcoin-Bedingungen 2 und 3** (ETF-Zuflüsse, Liquidationen/Finanzierungssätze) sind seit Tagen „nicht belegt“:
+  - [CoinGlass](https://coinglass.com/pricing): kein offizieller Gratis-Plan (ab 29 $/Monat) → **ausgeschlossen** (nichts, was Geld kostet).
+  - [SoSoValue ETF-API](https://sosovalue.gitbook.io/soso-value-api-doc/api-document/get-etf-historical-inflow-chart): tägliche Netto-Zuflüsse der US-Bitcoin-ETFs,
+    Schlüssel nötig; 2025 für die ersten Nutzer kostenlos, aktueller Preis unklar → nur, wenn der Nutzer beim Anlegen „kostenlos“ bestätigt.

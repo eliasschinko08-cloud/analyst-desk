@@ -1092,6 +1092,11 @@ function wert(t,K0,sub){
   } else h+='<div class="pan" style="padding:16px 18px;margin-bottom:18px"><p class="mut" style="margin:0">Für '+esc(t)+' gibt es keine Tageskurse (bei Yahoo nicht verfügbar, z. B. Krypto-ETPs ohne Börsenkürzel).</p></div>';
   // Fundament vs. Branche
   h+='<!--S:fund-->';
+  {const B=((q.finnhub||{})[t]||{}).bewertung;if(B){const c=(l,v,ti)=>'<div'+(ti?' title="'+esc(ti)+'"':'')+'><span>'+esc(l)+'</span><b>'+v+'</b></div>',n=(x,d=1,suf='')=>x==null||x===''?'–':fmt(+x,d)+suf;
+    h+='<div class="pan" style="padding:14px 18px;margin-bottom:18px"><div class="sech"><h2>Bewertung</h2><span class="mut" style="font-size:13px">Finnhub-Kennzahlen (Sekundärquelle), Abruf '+esc(String(B.abruf_utc||'').slice(0,10))+'</span></div><div class="kz">'+
+      c('KGV (12 M)',n(B.kgv_ttm))+c('KGV erwartet',n(B.kgv_erwartet))+c('EV/EBITDA',n(B.ev_ebitda))+c('EV/Umsatz',n(B.ev_umsatz))+c('Börsenwert',B.boersenwert_mio==null?'–':fmt(B.boersenwert_mio/1000,1)+' Mrd.')+
+      c('Beta',n(B.beta,2),'Schwankung gegenüber dem Markt')+c('Dividendenrendite',n(B.dividende_pct,2,' %'))+c('Op. Marge (12 M)',n(B.op_marge_pct,1,' %'))+c('EPS-Wachstum (12 M)',n(B.eps_wachstum_pct,1,' %'))+'</div>'+
+      (B.vergleich?'<p class="dnote">Vergleichswerte: '+String(B.vergleich).split(' ').map(x=>'<a href="#wert/'+encodeURIComponent(x)+'">'+esc(x)+'</a>').join(' · ')+'</p>':'')+'</div>'}}
   const peers=(q.fundamentals||[]).filter(f=>{const v=(D.universe||[]).find(x=>x.ticker===f.ticker);return v&&v.sector===u.sector});
   const med=k=>{const v=peers.map(p=>p[k]).filter(x=>x!=null&&!isNaN(x)).sort((a,b)=>a-b);return v.length?(v.length%2?v[(v.length-1)/2]:(v[v.length/2-1]+v[v.length/2])/2):null};
   const cm=[['umsatz_yoy','Umsatz J/J',sgn],['op_marge','op. Marge',pct],['netto_marge','Netto-Marge',pct],['sue','SUE (Überraschung)',x=>fmt(x,1)],['aktien_yoy','Aktienzahl J/J',sgn]];
@@ -1116,6 +1121,8 @@ function wert(t,K0,sub){
     (M.length?'<p class="dnote">Letzte Ergebnismeldungen (8-K 2.02): '+M.map(m=>'<a href="'+esc(m.url)+'" target="_blank" rel="noopener">'+esc(String(m.accepted_utc).slice(0,10))+'</a>').join(' · ')+'</p>':'')+'<div style="height:12px"></div></div></div>';
   // Weitere Quellen (07.12.2026): Pressemitteilung, Leerverkaufsvolumen, 13F, Transkript
   h+='<!--S:quellen-->';
+  {const N=((q.finnhub||{})[t]||{}).nachrichten||[];if(N.length)h+='<div class="pan" style="padding:6px 14px;margin-bottom:18px"><div class="sech" style="padding-top:12px"><h2>Nachrichten</h2><span class="mut" style="font-size:13px">Finnhub-Firmennachrichten (Schlagzeilen, Quelle verlinkt) – vor Verwendung die Originalmeldung lesen</span></div><table class="t stack"><tbody>'+
+    N.map(x=>'<tr><td class="num" style="white-space:nowrap" data-l="Zeit">'+esc(String(x.zeit_utc).slice(5,16))+'</td><td data-l="Titel"><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.titel)+'</a> <span class="mut" style="font-size:12px">'+esc(x.quelle)+'</span></td></tr>').join('')+'</tbody></table><div style="height:8px"></div></div>'}
   const PM=W.pm||[],SH=W.short,IS=W.inst,TK=W.transkript;
   if(PM.length||SH||IS||TK){
     const box=(t2,src,body)=>'<div class="pan" style="padding:14px 16px"><div class="lbl">'+esc(t2)+'</div>'+body+'<div class="mut" style="font-size:12px;margin-top:6px">'+src+'</div></div>';

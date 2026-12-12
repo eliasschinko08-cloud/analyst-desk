@@ -23,3 +23,19 @@ def test_lauf_und_je_wert(tmp_path, monkeypatch):
     assert r["ueberraschungen"] == 2 and r["empfehlungen"] == 1
     j = F.je_wert()["ORCL"]
     assert j["serie_positiv"] == 1 and j["empfehlung"]["kaufen"] == 15 and j["empfehlung"]["n"] == 19
+
+
+def test_kennzahlen_und_nachrichten(tmp_path, monkeypatch):
+    monkeypatch.setattr(F, "OUT", tmp_path)
+
+    def get(u, p):
+        if u.endswith("stock/metric"):
+            return _R({"metric": {"peExclExtraTTM": 15.9, "forwardPE": 14.0, "beta": 1.88}})
+        if u.endswith("stock/peers"):
+            return _R(["ORCL", "MSFT", "NOW"])
+        return _R([{"datetime": 1797064200, "headline": "Titel", "source": "X", "url": "u", "id": 1}])
+    assert F.kennzahlen(["ORCL"], get=get, pause=0)["werte"] == 1
+    assert F.nachrichten(["ORCL"], get=get, pause=0)["meldungen"] == 1
+    j = F.je_wert()["ORCL"]
+    assert j["bewertung"]["kgv_erwartet"] == 14.0 and j["bewertung"]["vergleich"] == "MSFT NOW"
+    assert j["nachrichten"][0]["titel"] == "Titel"

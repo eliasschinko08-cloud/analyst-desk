@@ -175,10 +175,12 @@ def main(argv=None):
         from tools import desk_finnhub, desk_earnings as _de
         if desk_finnhub.faellig():
             step("Finnhub: Ist/Konsens + Empfehlungen (alle US-Werte, wöchentlich)", desk_finnhub.lauf)
+            step("Finnhub: Bewertung + Vergleichswerte (alle US-Werte, wöchentlich)", desk_finnhub.kennzahlen)
         else:
             _tk = sorted(set(_de.events(tage=2)["ticker"]))
             if _tk:
                 step("Finnhub: Ist/Konsens der Werte mit frischen Zahlen", lambda: desk_finnhub.lauf(_tk))
+        step("Finnhub: Nachrichten (Ideen, Watchlist, Zahlen)", lambda: desk_finnhub.nachrichten(desk_finnhub.wichtige_werte()))
         from tools import desk_gegenprobe
         if desk_gegenprobe.faellig():
             step("Gegenprobe SEC-Leser mit edgartools (wöchentlich)", desk_gegenprobe.lauf)

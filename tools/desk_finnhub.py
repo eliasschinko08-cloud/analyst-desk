@@ -5,6 +5,10 @@ sendet keinen). Sekundärquelle – vor Verwendung in einer Idee an der Primärq
   bereinigtes EPS – Abgleich ORCL Q1 GJ27: Finnhub-Ist 1,92 $ = Oracle non-GAAP 1,92 $). → `data/desk/finnhub/ueberraschungen.csv`
 - `empfehlungen()`: Analysten-Empfehlungen je Monat (/stock/recommendation: strongBuy … strongSell). → `…/empfehlungen.csv`
 - `fuer(ticker)`: frischer Abruf eines Werts (Abendanalyse direkt nach den Zahlen).
+- `kennzahlen()` (seit 12.12. nachmittags): Bewertung je Wert aus /stock/metric (KGV TTM/erwartet, EV/EBITDA, EV/Umsatz, Beta, Börsenwert,
+  Dividendenrendite, operative Marge, EPS-Wachstum) + Vergleichswerte (/stock/peers). → `kennzahlen.csv` (Stand überschrieben)
+- `nachrichten(tickers)`: Firmennachrichten der letzten Tage (/company-news) für offene Ideen, Watchlist und Werte mit Zahlen → `nachrichten.csv`.
+- Kostenpflichtig (403 im kostenlosen Plan, geprüft 12.12.): Kursziele, Hoch-/Herabstufungen.
 Kostenloses Kontingent laut Finnhub ≈ 60 Abrufe/Minute; je Wert 2 Abrufe → Pause 2,2 s (bei HTTP 429 einmal 30 s warten).
 
     python -m tools.desk_finnhub [alle|TICKER]
@@ -76,6 +80,71 @@ def lauf(tickers: list[str] | None = None, get=None, pause: float = 2.2) -> dict
             "empfehlungen": _speichern("empfehlungen", r, ["ticker", "period"]), "fehler": fehler[:10]}
 
 
+KZ = {"peExclExtraTTM": "kgv_ttm", "forwardPE": "kgv_erwartet", "evEbitdaTTM": "ev_ebitda", "evRevenueTTM": "ev_umsatz", "beta": "beta",
+      "marketCapitalization": "boersenwert_mio", "currentDividendYieldTTM": "dividende_pct", "operatingMarginTTM": "op_marge_pct",
+      "epsGrowthTTMYoy": "eps_wachstum_pct", "52WeekHigh": "hoch_52w", "52WeekLow": "tief_52w"}
+
+
+def kennzahlen(tickers: list[str] | None = None, get=None, pause: float = 2.2) -> dict:
+    rows, fehler = [], []
+    now = pd.Timestamp.now("UTC").strftime("%Y-%m-%dT%H:%M:%SZ")
+    for tk in tickers or _us():
+        try:
+            m = (_get("stock/metric", {"symbol": tk, "metric": "all"}, get) or {}).get("metric") or {}
+            peers = [x for x in (_get("stock/peers", {"symbol": tk}, get) or []) if x != tk][:8]
+            rows.append({"ticker": tk, **{v: m.get(k) for k, v in KZ.items()}, "vergleich": " ".join(peers), "abruf_utc": now})
+        except Exception as ex:
+            fehler.append(f"{tk}: {str(ex)[:30]}")
+        time.sleep(pause)
+    if rows:
+        OUT.mkdir(parents=True, exist_ok=True)
+        p = OUT / "kennzahlen.csv"
+        new = pd.DataFrame(rows)
+        if p.exists():
+            old = pd.read_csv(p)
+            new = pd.concat([old[~old["ticker"].isin(new["ticker"])], new])
+        new.sort_values("ticker").to_csv(p, index=False)
+    return {"werte": len(rows), "fehler": fehler[:10]}
+
+
+def nachrichten(tickers: list[str], tage: int = 3, get=None, pause: float = 1.1, je_wert_max: int = 8) -> dict:
+    a = (pd.Timestamp.now() - pd.Timedelta(days=tage)).strftime("%Y-%m-%d")
+    b = pd.Timestamp.now().strftime("%Y-%m-%d")
+    rows = []
+    for tk in tickers:
+        try:
+            for x in (_get("company-news", {"symbol": tk, "from": a, "to": b}, get) or [])[:je_wert_max]:
+                rows.append({"ticker": tk, "zeit_utc": pd.Timestamp(x.get("datetime", 0), unit="s").strftime("%Y-%m-%d %H:%M"),
+                             "titel": x.get("headline"), "quelle": x.get("source"), "url": x.get("url"), "id": x.get("id")})
+        except Exception:
+            pass
+        time.sleep(pause)
+    if rows:
+        OUT.mkdir(parents=True, exist_ok=True)
+        p = OUT / "nachrichten.csv"
+        new = pd.DataFrame(rows)
+        if p.exists():
+            new = pd.concat([pd.read_csv(p), new]).drop_duplicates(["ticker", "id"], keep="last")
+        new = new[pd.to_datetime(new["zeit_utc"]) >= pd.Timestamp.now() - pd.Timedelta(days=30)]   # 30 Tage behalten
+        new.sort_values(["ticker", "zeit_utc"]).to_csv(p, index=False)
+    return {"werte": len(tickers), "meldungen": len(rows)}
+
+
+def wichtige_werte() -> list[str]:
+    """Ideen, aktive Watchlist-Einträge im Universum, Werte mit Zahlen in den letzten 3 bzw. nächsten 4 Tagen."""
+    us = set(_us())
+    s = pd.read_csv(ROOT / "desk" / "signals.csv")["ticker"].tolist()
+    import re as _re
+    wl = (ROOT / "desk" / "watchlist.md").read_text(encoding="utf-8").split("## Archiv")[0]
+    w = _re.findall(r"^\| \*\*([A-Z][A-Z.]{0,6})\*\*", wl, flags=_re.M)
+    from tools import desk_earnings as DE
+    e = DE.events(tage=3)["ticker"].tolist()
+    from tools import desk_quant as Q
+    bald = pd.Timestamp.now() + pd.Timedelta(days=4)
+    k = [t for t, v in Q.next_earnings().items() if pd.Timestamp(v["datum"]) <= bald]   # Zahlen in den nächsten Tagen (z. B. ORCL)
+    return sorted({t for t in s + w + e + k if t in us})
+
+
 def faellig(tage: int = 7) -> bool:
     p = OUT / "ueberraschungen.csv"
     return not p.exists() or (pd.Timestamp.now() - pd.Timestamp(p.stat().st_mtime, unit="s")).days >= tage
@@ -98,6 +167,14 @@ def je_wert() -> dict:
                 pos += 1
             out.setdefault(tk, {})["quartale"] = q
             out[tk]["serie_positiv"] = pos
+    pk, pn = OUT / "kennzahlen.csv", OUT / "nachrichten.csv"
+    if pk.exists():
+        for r in pd.read_csv(pk).to_dict("records"):
+            out.setdefault(r["ticker"], {})["bewertung"] = {k: (None if pd.isna(v) else v) for k, v in r.items() if k != "ticker"}
+    if pn.exists():
+        n = pd.read_csv(pn).sort_values("zeit_utc", ascending=False)
+        for tk, g in n.groupby("ticker"):
+            out.setdefault(tk, {})["nachrichten"] = g.head(8)[["zeit_utc", "titel", "quelle", "url"]].fillna("").to_dict("records")
     if pr.exists():
         r = pd.read_csv(pr).sort_values("period")
         for tk, g in r.groupby("ticker"):

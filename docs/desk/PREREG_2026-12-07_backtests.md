@@ -159,3 +159,23 @@ Kursabruf/Lauf korrigiert (Test). Danach: 13.340 Meldungen, 5.645 ohne Kürzel, 
 IS (2016–2021, 68 Trades) +1,32 % netto, OOS negativ – Vorzeichenwechsel wie bei B7. 74 % der Ereignisse nicht handelbar (Kurs < 5 $ oder Umsatz < 5 Mio. $/Tag):
 13D-Ziele sind überwiegend kleine Werte. Survivorship → wahres Ergebnis eher schlechter. Bericht `docs/desk/backtest_b8.md`. **Folge (datiert, vorwärts):**
 Scout-Gewicht „13D neu“ von 1,5 auf 0,75 gesenkt (`tools/desk_scout.signale`). 10 gezählte Varianten, eine (B6) besteht.
+
+## Nachtrag 12.12.2026 nachmittags – B9 Drift nach starker Zahlen-Reaktion (vor dem ersten Lauf committet)
+Anlass: Earnings-Ideen des Desks (ULTA, S) kaufen nach einer starken Reaktion auf Zahlen; Research-Notiz `desk/research/pead.md` erwartet bei Großwerten
+**keinen** Drift nach Kosten (Martineau 2022), die Desk-Regel „Lücke > 2 ATR → nicht hinterherlaufen“ ist bisher nur Literatur. Eigener Test.
+Ausführung, Kosten, IS/OOS-Grenze (31.12.2021 / 01.01.2022), Placebo (200 Ziehungen, Seed 7), Handelbarkeit und Bestehens-Kriterien **wie oben, unverändert**.
+
+**Daten:** SEC 8-K mit Item 2.02 (`data/desk/earnings_8k.csv`, Annahmezeit der SEC) der US-Einzelaktien des Universums; Kurse Yahoo 10 J.
+(`data/desk/history/`, wie B1–B6).
+
+**Ereignis:** Reaktionstag i = erster Handelstag, dessen Handel die Meldung einschließt (`desk_quant.reaction_day`: Annahme vor 09:30 New York → derselbe Tag,
+sonst nächster). Überrendite am Reaktionstag AR = Schluss i / Schluss i−1 − SPY desselben Tages. Schwankungsmaß = ATR(14) bis einschließlich i−1 geteilt
+durch Schluss i−1. **Signal, wenn AR ≥ 2 × ATR-Anteil** (starke positive Reaktion). Einstieg Eröffnung i+1, 20 Handelstage halten.
+
+**Variante (genau eine):** B9 `ear_hoch`. Zählt im Varianten-Zähler.
+
+**Zusätzlich berichtet (kein Bestehens-Kriterium):** dieselbe Rechnung für AR ≤ −2 × ATR (Kauf nach starker negativer Reaktion, „Gegenbewegung“) – nur
+beschreibend, **zählt nicht** als Variante und darf nicht nachträglich zur Hauptregel werden.
+
+**Grenzen, vorab benannt:** Survivorship stark – das Universum sind die **heutigen** Großwerte (Gewinner der letzten 10 Jahre) → Ergebnis eher zu gut.
+Kurse nicht dividendenbereinigt. 8-K-Annahmezeiten der SEC können bei sehr alten Meldungen ungenau sein. Kein Einfluss auf die Annahme-Regel.

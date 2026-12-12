@@ -124,6 +124,9 @@ def main(argv=None):
         def g_yahoo():
             step("Kurse (Yahoo, 1 Monat, nur neue Tage)", lambda: sum(1 for v in desk_sources.fetch_prices(rng="1mo").values()
                                                                    if str(v).startswith("+")))
+            # seit 12.12.2026: fehlende/veraltete Tage gezielt nachladen statt still überspringen (desk_luecken)
+            step("Kurslücken nachladen (höchstens 5 min)", lambda: (lambda r: {k: v for k, v in r.items() if k != "abruf"})(
+                __import__("tools.desk_luecken", fromlist=["nachladen"]).nachladen()))
             step("Indizes (Yahoo, nur Indikatoren)", lambda: desk_instruments.fetch_indices(rng="1mo"))
 
         def g_sec():

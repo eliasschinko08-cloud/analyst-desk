@@ -1,0 +1,91 @@
+{
+ "erstellt": "2026-12-12 11:05",
+ "prereg": "docs/desk/PREREG_2026-12-07_backtests.md",
+ "daten": "2ba78c842979",
+ "beginn": "2016-12-12",
+ "stand": "2026-12-11",
+ "oos_ab": "2022-01-01",
+ "zuordnung": {
+  "meldungen": 13340,
+  "ohne_kuerzel": 5645,
+  "mehrdeutig": 341,
+  "ereignisse": 5790
+ },
+ "stichprobe": 500,
+ "mit_kursen": 442,
+ "strategien": [
+  {
+   "id": "B8",
+   "name": "dreizehn_d",
+   "ereignisse": {
+    "ereignisse": 853,
+    "ohne_kurse": 98,
+    "nicht_handelbar": 629
+   },
+   "is": {
+    "trades": 68,
+    "treffer": 0.5588235294117647,
+    "avg": 0.013228112808972105,
+    "median": 0.008366711474587991,
+    "pf": 1.328289857401016,
+    "rendite": 0.08995116710101025,
+    "rendite_pa": 0.01718832307153062,
+    "vol_trade": 0.1261376751396152,
+    "max_dd": 0.06681939658628944,
+    "groesster_anteil": 0.34738038070289773,
+    "haltetage": 20.0,
+    "kosten_runde": 0.006082941176470587,
+    "jahre": 5.05,
+    "vol_pa": 0.04901198610146206
+   },
+   "oos": {
+    "trades": 57,
+    "treffer": 0.3684210526315789,
+    "avg": -0.04232547707303336,
+    "median": -0.024907572606669107,
+    "pf": 0.37209532901752945,
+    "rendite": -0.24125521931629013,
+    "rendite_pa": -0.05433607881225877,
+    "vol_trade": 0.10920720837539862,
+    "max_dd": 0.2574329950439008,
+    "groesster_anteil": null,
+    "haltetage": 20.0,
+    "kosten_runde": 0.0064536842105263155,
+    "jahre": 4.94,
+    "vol_pa": 0.0370890101274554
+   },
+   "oos_15": {
+    "trades": 57,
+    "treffer": 0.3333333333333333,
+    "avg": -0.04555231917829652,
+    "median": -0.028397572606669107,
+    "pf": 0.34451667944703185,
+    "rendite": -0.2596482193162901,
+    "rendite_pa": -0.059020400708660214,
+    "vol_trade": 0.1092011877140705,
+    "max_dd": 0.27373415553539004,
+    "groesster_anteil": null,
+    "haltetage": 20.0,
+    "kosten_runde": 0.009680526315789474,
+    "jahre": 4.94,
+    "vol_pa": 0.037086965387256504
+   },
+   "placebo": {
+    "mittel": 0.005751392643969389,
+    "p95": 0.06743917910142341,
+    "n": 200,
+    "seed": 7
+   },
+   "ueber_spy_is": 0.006057090710951416,
+   "ueber_spy_oos": -0.03143379206663168,
+   "urteil": "nicht bestanden",
+   "gruende": [
+    "PF OOS bei 1,5× Kosten 0.34 (≤ 1,1)",
+    "Ø OOS -4.23% nicht über Placebo-95 % +6.74%",
+    "Nettogewinn ≤ 0 oder ein Trade > 50 % davon",
+    "IS und OOS mit unterschiedlichem Vorzeichen"
+   ]
+  }
+ ],
+ "varianten_gesamt": 10
+}

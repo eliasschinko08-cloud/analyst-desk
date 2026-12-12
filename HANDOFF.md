@@ -1,4 +1,9 @@
 # HANDOFF
+> **12.12.2026 ≈ 12:10 Berlin – Aufbau (Läufer):** **B8 13D-Erstmeldungen: nicht bestanden** (PREREG-Nachtrag vor dem Lauf, Umsetzungsvermerk zur
+> Aktenzeichen-Gruppierung vor dem Lauf; OOS 57 Trades Ø −4,23 %, unter Placebo und SPY; 74 % der Ereignisse nicht handelbar) → Scout-Gewicht 13D datiert
+> 1,5 → 0,75 (`docs/desk/backtest_b8.md`). **Universum +CHYM** (Chime, Akte aus SEC 8-K). GitHub-Liste: Börsenkalender geprüft und begründet zurückgestellt
+> (Einstieg rechnet schon auf echten Kurstagen), PEAD-Methodik in `desk/research/pead.md`. DDOG 11.12. OHLC-Widerspruch protokolliert korrigiert. 127 Tests grün.
+> **Nächster Schritt (Aufbau 13.12.):** eigene PEAD-Messung als PREREG-Test B9 (Universum, Pressemitteilungs-Historie + XBRL-SUE) – PREREG zuerst committen.
 > **11.12.2026 ≈ 16:30 Berlin – Entwickler-Sitzung (Nutzer: „ja ja ja“ zu den drei offenen Fragen):** (1) **Abendanalyse voll/kurz**
 > ab heute Abend: Tageslauf druckt „Abendanalyse: VOLL/KURZ“ (`tools/desk_abend.py`, feste Regel, desk/README.md) – **befolgen**.
 > (2) **Starke Scout-Funde** als eigene Push-Zeile (`desk_scout.starke_funde`, Protokoll `data/desk/scout/push_gemeldet.csv`). (3) BaFin-Host

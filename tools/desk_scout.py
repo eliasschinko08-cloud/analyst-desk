@@ -316,7 +316,7 @@ def signale(heute=None) -> pd.DataFrame:
     Test B7 (Insider-Cluster marktweit 2016–2026, docs/desk/backtest_b7.md) ist **nicht bestanden** (OOS Ø −0,14 % netto, unter
     Placebo und SPY). Kein Scout-Signal ist damit selbst belegt; alle Hauptsignale wiegen etwa gleich:
     Insider-Cluster ≥ 2 Käufer 1,5 P. (+0,5 mit CEO/CFO, +0,5 ab 1 Mio. $), einzelner Kauf ab 250 T$ 0,5 P. (+0,5 CEO/CFO);
-    neue 13D 1,5 P.; Umsatzwachstum ≥ 20 %, beschleunigt ≥ 5 Pp. und schon im Vorquartal ≥ 10 % 1,5 P. (dazu Gewinnwende 0,5 P.),
+    neue 13D 0,75 P. (seit 12.12.2026, vorher 1,5 – B8 nicht bestanden); Umsatzwachstum ≥ 20 %, beschleunigt ≥ 5 Pp. und schon im Vorquartal ≥ 10 % 1,5 P. (dazu Gewinnwende 0,5 P.),
     ≥ 20 % allein 0,5 P.; über 300 % zählt nicht (Einmaleffekt). Zusatzmerkmale nur für Werte mit Hauptsignal: Aktienzahl ≤ −3 %
     zum Vorjahr +0,5, ≥ +10 % −1; operative Marge +3 bis +30 Pp. +0,5. Kandidaten mit mehreren unabhängigen Signalen kommen so
     nach oben. Bis zur Bestätigung durch das Scout-Protokoll ist der Scout eine Vorauswahl zum Lesen, kein Vorteil."""
@@ -344,7 +344,8 @@ def signale(heute=None) -> pd.DataFrame:
         a = pd.read_csv(ap)
         seit = (pd.Timestamp(heute or pd.Timestamp.now()) - pd.Timedelta(days=30)).strftime("%Y-%m-%d")
         for t, g in a[a["datum"] >= seit].groupby("ticker"):            # mehrere 13D zählen einmal
-            add(t, g["firma"].iloc[0], 1.5, f"13D neu ({len(g)}×, zuletzt {g['datum'].max()}): {str(g['melder'].iloc[-1])[:50]}")
+            # seit 12.12.2026: 0,75 statt 1,5 – B8 (13D-Erstmeldungen 2016–2026, docs/desk/backtest_b8.md) nicht bestanden
+            add(t, g["firma"].iloc[0], 0.75, f"13D neu ({len(g)}×, zuletzt {g['datum'].max()}): {str(g['melder'].iloc[-1])[:50]}")
     wp = OUT / "wachstum.csv"
     if wp.exists():
         w = pd.read_csv(wp)

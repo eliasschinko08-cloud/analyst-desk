@@ -1,17 +1,16 @@
 # Datenqualität
 
-Stand: 11.12.2026 23:25 · Prüfregeln: `tools/desk_dq.py`
+Stand: 12.12.2026 11:05 · Prüfregeln: `tools/desk_dq.py`
 
-**1 Fehler · 4 Warnungen · 28 Hinweise**
+**0 Fehler · 4 Warnungen · 28 Hinweise**
 
 | stufe   | bereich        | datei                              | text                                                                                                          |
 |:--------|:---------------|:-----------------------------------|:--------------------------------------------------------------------------------------------------------------|
-| Fehler  | Kurse          | data/desk/prices/DDOG.csv          | 1 Kerzen mit OHLC-Widerspruch, z. B. 2026-12-11                                                               |
 | Warnung | Quartalszahlen | data/desk/fundamentals.csv         | CRWD: keine Umsatzreihe in XBRL (andere Tags?)                                                                |
 | Warnung | Quartalszahlen | data/desk/fundamentals.csv         | NVO: keine Umsatzreihe in XBRL (andere Tags?)                                                                 |
 | Warnung | Quartalszahlen | data/desk/fundamentals.csv         | SPOT: keine Umsatzreihe in XBRL (andere Tags?)                                                                |
 | Warnung | Quartalszahlen | data/desk/fundamentals.csv         | TJX: keine Umsatzreihe in XBRL (andere Tags?)                                                                 |
-| Hinweis | Insider        | data/desk/insider/form4.csv        | 195 gleichlautende Zeilen (oft echte Mehrfach-Teilgeschäfte, prüfen)                                          |
+| Hinweis | Insider        | data/desk/insider/form4.csv        | 197 gleichlautende Zeilen (oft echte Mehrfach-Teilgeschäfte, prüfen)                                          |
 | Hinweis | Kurse          | data/desk/prices/DDOG.csv          | Tagesbewegung 31% am 2026-05-07 (Zahlentag/Split? prüfen)                                                     |
 | Hinweis | Kurse          | data/desk/prices/DOCU.csv          | Tagesbewegung 28% am 2024-12-06 (Zahlentag/Split? prüfen)                                                     |
 | Hinweis | Kurse          | data/desk/prices/EUNL.DE.csv       | 2 Handelstage der Börse fehlen, z. B. 2025-10-24 (andere Börse/Feiertag möglich)                              |

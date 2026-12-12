@@ -1,6 +1,6 @@
 # Prüfung des Pressemitteilungs-Lesers (tools/desk_8k.py)
 
-Stand 11.12.2026. Vergleich der jüngsten gelesenen Ergebnis-Pressemitteilung je Wert mit den
+Stand 12.12.2026. Vergleich der jüngsten gelesenen Ergebnis-Pressemitteilung je Wert mit den
 strukturierten SEC-XBRL-Zahlen desselben Quartals (tools/desk_sources, `data/desk/fundamentals.csv`).
 Toleranz: Umsatz J/J ± 1,5 Prozentpunkte, verwässertes EPS ± 0,02 $ bzw. ± 2 %.
 

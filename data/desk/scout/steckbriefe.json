@@ -1,17 +1,17 @@
 {
- "erstellt": "11.12.2026 11:01",
+ "erstellt": "12.12.2026 11:03",
  "steckbriefe": [
   {
    "ticker": "RELY",
    "firma": "Remitly Global, Inc.",
    "signale": "Insider-Cluster 2 Käufer, 1.189 T$ (inkl. CEO/CFO) · Umsatz +22% CY2026Q3 · operative Marge +11 Pp. zum Vorjahresquartal",
-   "punkte": 5.0,
-   "schluss": 24.55,
-   "datum": "2026-12-09",
-   "trend": "über 200T",
-   "r_3m": 0.1194710442316462,
-   "abst_hoch": -0.1232142857142857,
-   "umsatz_usd_20d": 67571254.45,
+   "punkte": 5.5,
+   "schluss": 25.34,
+   "datum": "2026-12-11",
+   "trend": "über 200T, nahe Hoch",
+   "r_3m": 0.138876404494382,
+   "abst_hoch": -0.0949999999999999,
+   "umsatz_usd_20d": 70298809.039,
    "insider": [
     {
      "datum": "2026-11-30",
@@ -33,7 +33,7 @@
     }
    ],
    "kaufkurs_mittel": 21.862224183583407,
-   "seit_kauf": 0.12294155406360141,
+   "seit_kauf": 0.1590769441943649,
    "umsatz": {
     "quartal": "CY2026Q3",
     "umsatz": 509839000.0,
@@ -95,175 +95,131 @@
    ]
   },
   {
-   "ticker": "SEI",
-   "firma": "Solaris Energy Infrastructure, Inc.",
-   "signale": "Insider-Cluster 2 Käufer, 55 T$ · Umsatz +104% (Vq. +30%) CY2026Q3",
+   "ticker": "XRN",
+   "firma": "Chiron Real Estate Inc.",
+   "signale": "Insider-Cluster 4 Käufer, 1.534 T$ (inkl. CEO/CFO)",
    "punkte": 4.5,
-   "schluss": 68.9,
-   "datum": "2026-12-09",
-   "trend": "über 200T",
-   "r_3m": 0.074045206547155,
-   "abst_hoch": -0.200603318250377,
-   "umsatz_usd_20d": 142709080.05,
+   "schluss": 35.09,
+   "datum": "2026-12-11",
+   "trend": "über 200T, nahe Hoch",
+   "r_3m": -0.0325337744692583,
+   "abst_hoch": -0.0921086675291072,
+   "umsatz_usd_20d": 7657386.2475,
    "insider": [
     {
-     "datum": "2026-11-24",
-     "insider": "TEAGUE AJ",
-     "rolle": "Director",
-     "stueck": 180.0,
-     "kurs": 55.35,
-     "betrag": 9963.0,
-     "url": "https://www.sec.gov/Archives/edgar/data/1697500/0001628280-26-076084.txt"
+     "datum": "2026-12-02",
+     "insider": "Decker Mark Okey Jr",
+     "rolle": "Director/CEO and President",
+     "stueck": 3000.0,
+     "kurs": 32.1838,
+     "betrag": 96551.4,
+     "url": "https://www.sec.gov/Archives/edgar/data/1533615/0001628280-26-077478.txt"
     },
     {
-     "datum": "2026-11-25",
-     "insider": "TEAGUE AJ",
+     "datum": "2026-12-02",
+     "insider": "Fitzgerald Charles",
      "rolle": "Director",
-     "stueck": 400.0,
-     "kurs": 55.97,
-     "betrag": 22388.0,
-     "url": "https://www.sec.gov/Archives/edgar/data/1697500/0001628280-26-076084.txt"
+     "stueck": 30930.0,
+     "kurs": 32.4286,
+     "betrag": 1003016.6,
+     "url": "https://www.sec.gov/Archives/edgar/data/1533615/0001628280-26-077486.txt"
     },
     {
-     "datum": "2026-11-25",
-     "insider": "BURKE JAMES R",
+     "datum": "2026-12-02",
+     "insider": "Fitzgerald Charles",
      "rolle": "Director",
-     "stueck": 400.0,
-     "kurs": 55.97,
-     "betrag": 22388.0,
-     "url": "https://www.sec.gov/Archives/edgar/data/1697500/0001628280-26-076231.txt"
+     "stueck": 70.0,
+     "kurs": 31.64,
+     "betrag": 2214.8,
+     "url": "https://www.sec.gov/Archives/edgar/data/1533615/0001628280-26-077486.txt"
+    },
+    {
+     "datum": "2026-12-03",
+     "insider": "Fitzgerald Charles",
+     "rolle": "Director",
+     "stueck": 9125.0,
+     "kurs": 32.79,
+     "betrag": 299208.75,
+     "url": "https://www.sec.gov/Archives/edgar/data/1533615/0001628280-26-077486.txt"
+    },
+    {
+     "datum": "2026-12-03",
+     "insider": "HAWKINS PHILIP L",
+     "rolle": "Director",
+     "stueck": 3029.0,
+     "kurs": 32.8171,
+     "betrag": 99403.0,
+     "url": "https://www.sec.gov/Archives/edgar/data/1533615/0001628280-26-077715.txt"
+    },
+    {
+     "datum": "2026-12-04",
+     "insider": "Whitlock Matthew Fitzsimmons",
+     "rolle": "Chief Investment Officer",
+     "stueck": 1000.0,
+     "kurs": 33.53,
+     "betrag": 33530.0,
+     "url": "https://www.sec.gov/Archives/edgar/data/1533615/0001628280-26-077496.txt"
     }
    ],
-   "kaufkurs_mittel": 55.85612244897959,
-   "seit_kauf": 0.23352637059500547,
+   "kaufkurs_mittel": 32.53010455104551,
+   "seit_kauf": 0.07869312085786762,
    "umsatz": {
     "quartal": "CY2026Q3",
-    "umsatz": 341089000.0,
-    "wachstum": 1.0443710554233625,
-    "wachstum_vq": 0.300188711614342,
-    "ergebnis": 34600000.0,
-    "ergebnis_vj": 14550000.0
+    "umsatz": 6239000.0,
+    "wachstum": NaN,
+    "wachstum_vq": 0.0468276752087228,
+    "ergebnis": NaN,
+    "ergebnis_vj": NaN
    },
-   "sic": "Oil & Gas Field Machinery & Equipment",
+   "sic": "Real Estate Investment Trusts",
    "meldungen": [
     {
-     "form": "8-K/A",
-     "datum": "2026-11-16",
-     "items": "9.01",
-     "url": "https://www.sec.gov/Archives/edgar/data/1697500/000119312526463453/d194978d8ka.htm"
+     "form": "8-K",
+     "datum": "2026-12-11",
+     "items": "1.01,7.01,9.01",
+     "url": "https://www.sec.gov/Archives/edgar/data/1533615/000162828026078520/xrn-20261211.htm"
+    },
+    {
+     "form": "8-K",
+     "datum": "2026-12-08",
+     "items": "1.01,2.01,2.03,9.01",
+     "url": "https://www.sec.gov/Archives/edgar/data/1533615/000162828026077966/xrn-20261204.htm"
+    },
+    {
+     "form": "8-K",
+     "datum": "2026-12-01",
+     "items": "1.01",
+     "url": "https://www.sec.gov/Archives/edgar/data/1533615/000162828026076537/xrn-20261127.htm"
+    },
+    {
+     "form": "8-K",
+     "datum": "2026-11-25",
+     "items": "5.02",
+     "url": "https://www.sec.gov/Archives/edgar/data/1533615/000162828026075993/xrn-20261124.htm"
+    },
+    {
+     "form": "EFFECT",
+     "datum": "2026-11-10",
+     "items": ",,",
+     "url": "https://www.sec.gov/Archives/edgar/data/1533615/999999999526003493/xslEFFECTX01/primary_doc.xml"
     },
     {
      "form": "10-Q",
      "datum": "2026-11-06",
      "items": "",
-     "url": "https://www.sec.gov/Archives/edgar/data/1697500/000162828026071604/sei-20260930.htm"
+     "url": "https://www.sec.gov/Archives/edgar/data/1533615/000162828026071748/xrn-20260930.htm"
     },
     {
-     "form": "8-K",
-     "datum": "2026-11-04",
-     "items": "2.02,9.01",
-     "url": "https://www.sec.gov/Archives/edgar/data/1697500/000162828026070286/sei-20261104.htm"
-    },
-    {
-     "form": "8-K",
-     "datum": "2026-10-29",
-     "items": "8.01",
-     "url": "https://www.sec.gov/Archives/edgar/data/1697500/000119312526437755/d157948d8k.htm"
-    },
-    {
-     "form": "8-K",
-     "datum": "2026-10-01",
-     "items": "1.01,2.03,9.01",
-     "url": "https://www.sec.gov/Archives/edgar/data/1697500/000119312526410682/d567251d8k.htm"
-    },
-    {
-     "form": "8-K",
-     "datum": "2026-09-23",
-     "items": "1.01,8.01,9.01",
-     "url": "https://www.sec.gov/Archives/edgar/data/1697500/000119312526399432/d61421d8k.htm"
-    },
-    {
-     "form": "8-K",
-     "datum": "2026-09-22",
-     "items": "7.01,8.01,9.01",
-     "url": "https://www.sec.gov/Archives/edgar/data/1697500/000119312526397255/d182097d8k.htm"
-    },
-    {
-     "form": "8-K",
-     "datum": "2026-09-08",
-     "items": "1.01,2.01,3.02,7.01,9.01",
-     "url": "https://www.sec.gov/Archives/edgar/data/1697500/000119312526385257/d441137d8k.htm"
-    }
-   ]
-  },
-  {
-   "ticker": "CHYM",
-   "firma": "Chime Financial, Inc.",
-   "signale": "Umsatz +32% (Vq. +27%) CY2026Q3 · Gewinnwende (Vorjahresquartal Verlust) · operative Marge +17 Pp. zum Vorjahresquartal",
-   "punkte": 4.5,
-   "schluss": 36.74,
-   "datum": "2026-12-09",
-   "trend": "über 200T, nahe Hoch",
-   "r_3m": 0.1245791245791245,
-   "abst_hoch": -0.0054141851651324,
-   "umsatz_usd_20d": 303632086.15,
-   "umsatz": {
-    "quartal": "CY2026Q3",
-    "umsatz": 718001000.0,
-    "wachstum": 0.3210228161297028,
-    "wachstum_vq": 0.2681421341326027,
-    "ergebnis": 43724000.0,
-    "ergebnis_vj": -54722000.0
-   },
-   "sic": "Finance Services",
-   "meldungen": [
-    {
-     "form": "10-Q",
+     "form": "8-K/A",
      "datum": "2026-11-05",
-     "items": "",
-     "url": "https://www.sec.gov/Archives/edgar/data/1795586/000179558626000056/chym-20260930.htm"
+     "items": "2.01,8.01,9.01",
+     "url": "https://www.sec.gov/Archives/edgar/data/1533615/000162828026071172/xrn-20261001.htm"
     },
     {
      "form": "8-K",
      "datum": "2026-11-04",
      "items": "2.02,9.01",
-     "url": "https://www.sec.gov/Archives/edgar/data/1795586/000179558626000052/chym-20261104.htm"
-    },
-    {
-     "form": "8-K",
-     "datum": "2026-09-08",
-     "items": "1.01,7.01,9.01",
-     "url": "https://www.sec.gov/Archives/edgar/data/1795586/000119312526385383/d948605d8k.htm"
-    },
-    {
-     "form": "144/A",
-     "datum": "2026-08-28",
-     "items": "",
-     "url": "https://www.sec.gov/Archives/edgar/data/1795586/000195004726008831/xsl144X01/primary_doc.xml"
-    },
-    {
-     "form": "10-Q",
-     "datum": "2026-08-06",
-     "items": "",
-     "url": "https://www.sec.gov/Archives/edgar/data/1795586/000179558626000048/chym-20260630.htm"
-    },
-    {
-     "form": "8-K",
-     "datum": "2026-08-05",
-     "items": "2.02,2.05,5.02,9.01",
-     "url": "https://www.sec.gov/Archives/edgar/data/1795586/000179558626000046/chym-20260731.htm"
-    },
-    {
-     "form": "8-K",
-     "datum": "2026-06-04",
-     "items": "5.07",
-     "url": "https://www.sec.gov/Archives/edgar/data/1795586/000179558626000042/chme-20260602.htm"
-    },
-    {
-     "form": "10-Q",
-     "datum": "2026-05-07",
-     "items": "",
-     "url": "https://www.sec.gov/Archives/edgar/data/1795586/000179558626000038/chym-20260331.htm"
+     "url": "https://www.sec.gov/Archives/edgar/data/1533615/000162828026070231/xrn-20261104.htm"
     }
    ]
   },
@@ -272,12 +228,12 @@
    "firma": "GLAUKOS Corp",
    "signale": "Umsatz +58% (Vq. +50%) CY2026Q3 · Gewinnwende (Vorjahresquartal Verlust) · operative Marge +13 Pp. zum Vorjahresquartal",
    "punkte": 4.5,
-   "schluss": 250.89,
-   "datum": "2026-12-09",
+   "schluss": 255.85,
+   "datum": "2026-12-11",
    "trend": "über 200T, nahe Hoch",
-   "r_3m": 0.4725319873224556,
-   "abst_hoch": -0.0920638367169688,
-   "umsatz_usd_20d": 219748158.05,
+   "r_3m": 0.4954117715822081,
+   "abst_hoch": -0.0741142836463648,
+   "umsatz_usd_20d": 330891247.35,
    "umsatz": {
     "quartal": "CY2026Q3",
     "umsatz": 211030000.0,
@@ -339,95 +295,151 @@
    ]
   },
   {
-   "ticker": "FIVN",
-   "firma": "Five9, Inc.",
-   "signale": "Insider-Cluster 2 Käufer, 1.784 T$ (inkl. CEO/CFO) · Rückkauf: Aktienzahl -4% zum Vorjahr",
-   "punkte": 4.0,
-   "schluss": 26.14,
-   "datum": "2026-12-09",
-   "trend": "über 200T",
-   "r_3m": -0.1358677685950413,
-   "abst_hoch": -0.3465,
-   "umsatz_usd_20d": 45446293.8,
-   "insider": [
-    {
-     "datum": "2026-11-27",
-     "insider": "Mathradas Amit",
-     "rolle": "Chief Executive Officer",
-     "stueck": 61957.0,
-     "kurs": 24.13,
-     "betrag": 1495022.41,
-     "url": "https://www.sec.gov/Archives/edgar/data/1288847/0001770686-26-000012.txt"
-    },
-    {
-     "datum": "2026-12-02",
-     "insider": "Ramakrishna Sudhakar",
-     "rolle": "Director",
-     "stueck": 11000.0,
-     "kurs": 26.25,
-     "betrag": 288750.0,
-     "url": "https://www.sec.gov/Archives/edgar/data/1288847/0001504970-26-000006.txt"
-    }
-   ],
-   "kaufkurs_mittel": 24.44964033608838,
-   "seit_kauf": 0.06913638158581015,
+   "ticker": "CHYM",
+   "firma": "Chime Financial, Inc.",
+   "signale": "Umsatz +32% (Vq. +27%) CY2026Q3 · Gewinnwende (Vorjahresquartal Verlust) · operative Marge +17 Pp. zum Vorjahresquartal",
+   "punkte": 4.5,
+   "schluss": 33.84,
+   "datum": "2026-12-11",
+   "trend": "über 200T, nahe Hoch",
+   "r_3m": -0.0038269060936119,
+   "abst_hoch": -0.0839198700595559,
+   "umsatz_usd_20d": 322094275.078,
    "umsatz": {
     "quartal": "CY2026Q3",
-    "umsatz": 323303000.0,
-    "wachstum": 0.131094489070503,
-    "wachstum_vq": 0.1029939739258443,
-    "ergebnis": 14498000.0,
-    "ergebnis_vj": 17973000.0
+    "umsatz": 718001000.0,
+    "wachstum": 0.3210228161297028,
+    "wachstum_vq": 0.2681421341326027,
+    "ergebnis": 43724000.0,
+    "ergebnis_vj": -54722000.0
    },
-   "sic": "Services-Computer Processing & Data Preparation",
+   "sic": "Finance Services",
    "meldungen": [
     {
-     "form": "8-K",
-     "datum": "2026-11-24",
-     "items": "2.01,7.01,9.01",
-     "url": "https://www.sec.gov/Archives/edgar/data/1288847/000119312526475778/d433495d8k.htm"
-    },
-    {
      "form": "10-Q",
      "datum": "2026-11-05",
      "items": "",
-     "url": "https://www.sec.gov/Archives/edgar/data/1288847/000128884726000145/fivn-20260930.htm"
+     "url": "https://www.sec.gov/Archives/edgar/data/1795586/000179558626000056/chym-20260930.htm"
     },
     {
      "form": "8-K",
-     "datum": "2026-11-05",
+     "datum": "2026-11-04",
      "items": "2.02,9.01",
-     "url": "https://www.sec.gov/Archives/edgar/data/1288847/000128884726000143/fivn-20261105.htm"
+     "url": "https://www.sec.gov/Archives/edgar/data/1795586/000179558626000052/chym-20261104.htm"
     },
     {
      "form": "8-K",
-     "datum": "2026-11-05",
+     "datum": "2026-09-08",
      "items": "1.01,7.01,9.01",
-     "url": "https://www.sec.gov/Archives/edgar/data/1288847/000128884726000141/fivn-20261105.htm"
+     "url": "https://www.sec.gov/Archives/edgar/data/1795586/000119312526385383/d948605d8k.htm"
+    },
+    {
+     "form": "144/A",
+     "datum": "2026-08-28",
+     "items": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1795586/000195004726008831/xsl144X01/primary_doc.xml"
     },
     {
      "form": "10-Q",
      "datum": "2026-08-06",
      "items": "",
-     "url": "https://www.sec.gov/Archives/edgar/data/1288847/000128884726000123/fivn-20260630.htm"
+     "url": "https://www.sec.gov/Archives/edgar/data/1795586/000179558626000048/chym-20260630.htm"
     },
     {
      "form": "8-K",
-     "datum": "2026-08-06",
-     "items": "2.02,9.01",
-     "url": "https://www.sec.gov/Archives/edgar/data/1288847/000128884726000121/fivn-20260806.htm"
+     "datum": "2026-08-05",
+     "items": "2.02,2.05,5.02,9.01",
+     "url": "https://www.sec.gov/Archives/edgar/data/1795586/000179558626000046/chym-20260731.htm"
     },
     {
      "form": "8-K",
-     "datum": "2026-06-22",
-     "items": "5.02,9.01",
-     "url": "https://www.sec.gov/Archives/edgar/data/1288847/000128884726000110/fivn-20260615.htm"
+     "datum": "2026-06-04",
+     "items": "5.07",
+     "url": "https://www.sec.gov/Archives/edgar/data/1795586/000179558626000042/chme-20260602.htm"
     },
     {
-     "form": "S-8",
-     "datum": "2026-06-08",
+     "form": "10-Q",
+     "datum": "2026-05-07",
      "items": "",
-     "url": "https://www.sec.gov/Archives/edgar/data/1288847/000119312526259997/d70942dexfilingfees.htm"
+     "url": "https://www.sec.gov/Archives/edgar/data/1795586/000179558626000038/chym-20260331.htm"
+    }
+   ]
+  },
+  {
+   "ticker": "VNDA",
+   "firma": "Vanda Pharmaceuticals Inc.",
+   "signale": "13D neu (1×, zuletzt 2026-11-24): Polymeropoulos Mihael Hristos · Umsatz +24% CY2026Q3 · operative Marge +22 Pp. zum Vorjahresquartal",
+   "punkte": 4.0,
+   "schluss": 5.82,
+   "datum": "2026-12-11",
+   "trend": "über 200T",
+   "r_3m": 0.1300970873786406,
+   "abst_hoch": -0.414486921529175,
+   "umsatz_usd_20d": 14420460.968,
+   "aktivisten": [
+    {
+     "datum": "2026-11-24",
+     "melder": "Polymeropoulos Mihael Hristos",
+     "url": "https://www.sec.gov/Archives/edgar/data/1347178/0001193125-26-475804.txt"
+    }
+   ],
+   "umsatz": {
+    "quartal": "CY2026Q3",
+    "umsatz": 69815000.0,
+    "wachstum": 0.2409790607558035,
+    "wachstum_vq": -0.0391899600684541,
+    "ergebnis": -22562000.0,
+    "ergebnis_vj": -22586000.0
+   },
+   "sic": "Pharmaceutical Preparations",
+   "meldungen": [
+    {
+     "form": "8-A12B",
+     "datum": "2026-12-11",
+     "items": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1347178/000119312526493943/d192762d8a12b.htm"
+    },
+    {
+     "form": "8-K",
+     "datum": "2026-12-11",
+     "items": "1.01,3.03,5.03,8.01,9.01",
+     "url": "https://www.sec.gov/Archives/edgar/data/1347178/000119312526493922/d194220d8k.htm"
+    },
+    {
+     "form": "SCHEDULE 13D",
+     "datum": "2026-11-24",
+     "items": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1347178/000119312526475804/xslSCHEDULE_13D_X02/primary_doc.xml"
+    },
+    {
+     "form": "8-K",
+     "datum": "2026-11-20",
+     "items": "1.01",
+     "url": "https://www.sec.gov/Archives/edgar/data/1347178/000162828026075166/vnda-20261116.htm"
+    },
+    {
+     "form": "10-Q",
+     "datum": "2026-10-29",
+     "items": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1347178/000134717826000002/vnda-20260930.htm"
+    },
+    {
+     "form": "8-K",
+     "datum": "2026-10-28",
+     "items": "2.02,9.01",
+     "url": "https://www.sec.gov/Archives/edgar/data/1347178/000162828026067886/vnda-20261028.htm"
+    },
+    {
+     "form": "10-Q",
+     "datum": "2026-08-06",
+     "items": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1347178/000162828026053855/vnda-20260630.htm"
+    },
+    {
+     "form": "8-K",
+     "datum": "2026-08-05",
+     "items": "2.02,9.01",
+     "url": "https://www.sec.gov/Archives/edgar/data/1347178/000162828026053308/vnda-20260805.htm"
     }
    ]
   }

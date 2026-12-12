@@ -8,3 +8,4 @@ zeit,id,strategie,params,daten,n_is,pf_is,n_oos,pf_oos,pf_oos_15,urteil
 2026-12-07 19:41,B6,gpr_spitze,"{""hold"": 20, ""lag_bd"": 6, ""q"": 0.9, ""win"": 2520}",fa5c4be9b236,136,4.278,182,2.634,2.216,bestanden
 2026-12-10 21:54,B7,insider_cluster,"{""chef"": false, ""fenster"": 10, ""hold"": 20, ""min_kaeufer"": 2, ""min_usd"": 10000}",50c444210773,232,1.147,273,0.964,0.889,nicht bestanden
 2026-12-10 21:55,B7c,insider_cluster_chef,"{""chef"": true, ""fenster"": 10, ""hold"": 20, ""min_kaeufer"": 2, ""min_usd"": 10000}",50c444210773,122,1.189,147,0.913,0.845,nicht bestanden
+2026-12-12 11:05,B8,dreizehn_d,"{""form"": ""SC 13D|SCHEDULE 13D"", ""hold"": 20, ""sperre_tage"": 28}",2ba78c842979,68,1.328,57,0.372,0.345,nicht bestanden

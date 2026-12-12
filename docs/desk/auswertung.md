@@ -1,6 +1,6 @@
 # Analyst-Desk – Auswertung
 
-Stand: 11.12.2026 23:25
+Stand: 12.12.2026 11:05
 
 - ideen: 2
 - abgeschlossen: 1
@@ -43,7 +43,7 @@ Nach conviction:
 
 | id           | ticker   | status   | entry      |   entry_px | last_date   |   last_close |   unreal_net |   stop_px |   ziel_px |   zum_stop |   zum_ziel |   tage |   rest |
 |:-------------|:---------|:---------|:-----------|-----------:|:------------|-------------:|-------------:|----------:|----------:|-----------:|-----------:|-------:|-------:|
-| D-20261205-2 | S        | offen    | 2026-12-07 |    32.0000 | 2026-12-10  |      31.9200 |      -0.0065 |   29.1200 |   36.8000 |     0.0962 |     0.1529 |      4 |     16 |
+| D-20261205-2 | S        | offen    | 2026-12-07 |    32.0000 | 2026-12-11  |      31.0700 |      -0.0331 |   29.1200 |   36.8000 |     0.0670 |     0.1844 |      5 |     15 |
 
 ## Depot-Simulation 10.000 € (0,75 % Risiko je Idee, max. 15 % je Position)
 
@@ -79,7 +79,7 @@ Nach conviction:
 | X-20261208-1 | TGT      | US      | other      |            1 | closed   | 2026-12-08 | 2026-12-10 | stop_gap |  -0.0717823 |  -0.0266882 |  -0.0450941 |  0.004 |
 | X-20261209-1 | AVGO     | US      | earnings   |            1 | open     | 2026-12-10 |            |          | nan         | nan         | nan         |  0.004 |
 | X-20261210-1 | DIS      | US      | other      |            1 | open     | 2026-12-10 |            |          | nan         | nan         | nan         |  0.004 |
-| X-20261210-2 | COST     | US      | earnings   |            1 | open     |            |            |          | nan         | nan         | nan         |  0.004 |
+| X-20261210-2 | COST     | US      | earnings   |            1 | open     | 2026-12-11 |            |          | nan         | nan         | nan         |  0.004 |
 
 Ideen minus Schatten (Ø netto): +0.0078
 
@@ -113,8 +113,8 @@ Ideen minus Schatten (Ø netto): +0.0078
 | R-20261210-5 | HD       | US      | other      |            1 | open     | 2026-12-10 |            |          | nan         | nan         | nan         |  0.004 |
 | R-20261211-1 | OR.PA    | EU      | other      |            1 | open     |            |            |          | nan         | nan         | nan         |  0.004 |
 | R-20261211-2 | SAN.PA   | EU      | other      |            1 | open     |            |            |          | nan         | nan         | nan         |  0.004 |
-| R-20261211-3 | COST     | US      | other      |            1 | open     |            |            |          | nan         | nan         | nan         |  0.004 |
-| R-20261211-4 | V        | US      | other      |            1 | open     |            |            |          | nan         | nan         | nan         |  0.004 |
-| R-20261211-5 | MA       | US      | other      |            1 | open     |            |            |          | nan         | nan         | nan         |  0.004 |
+| R-20261211-3 | COST     | US      | other      |            1 | open     | 2026-12-11 |            |          | nan         | nan         | nan         |  0.004 |
+| R-20261211-4 | V        | US      | other      |            1 | open     | 2026-12-11 |            |          | nan         | nan         | nan         |  0.004 |
+| R-20261211-5 | MA       | US      | other      |            1 | open     | 2026-12-11 |            |          | nan         | nan         | nan         |  0.004 |
 
 Ideen minus Radar (Ø netto): +0.0044

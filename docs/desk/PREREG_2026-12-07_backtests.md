@@ -150,3 +150,12 @@ ist und die Zielfirma nicht mehr). Die Ankündigungsreaktion am Meldetag selbst 
 *Umsetzungsvermerk 12.12.2026 (vor dem ersten Lauf):* „Meldung“ = Aktenzeichen (Accession-Nummer). Der Index führt dieselbe Meldung je Partei unter
 `edgar/data/<CIK der Partei>/…` – die erste Fassung des Werkzeugs gruppierte nach vollem Pfad und fand so keine Mehrparteien-Meldungen; vor jedem
 Kursabruf/Lauf korrigiert (Test). Danach: 13.340 Meldungen, 5.645 ohne Kürzel, 341 mehrdeutig, 5.790 Ereignisse bei 3.351 Zielfirmen. Regel unverändert.
+
+## Ergebnis 12.12.2026 11:05 – B8 (Lauf nach dem Nachtrag oben, Daten-Hash 2ba78c842979)
+| ID | Ereignisse (Stichprobe) | ohne Kurse | nicht handelbar | OOS-Trades | Ø netto | PF 1,5× | Placebo-95 % | Ø über SPY | Urteil |
+|---|---|---|---|---|---|---|---|---|---|
+| B8 `dreizehn_d` | 853 | 98 | 629 | 57 | −4,23 % | 0,34 | +6,74 % | −3,14 % | nicht bestanden |
+
+IS (2016–2021, 68 Trades) +1,32 % netto, OOS negativ – Vorzeichenwechsel wie bei B7. 74 % der Ereignisse nicht handelbar (Kurs < 5 $ oder Umsatz < 5 Mio. $/Tag):
+13D-Ziele sind überwiegend kleine Werte. Survivorship → wahres Ergebnis eher schlechter. Bericht `docs/desk/backtest_b8.md`. **Folge (datiert, vorwärts):**
+Scout-Gewicht „13D neu“ von 1,5 auf 0,75 gesenkt (`tools/desk_scout.signale`). 10 gezählte Varianten, eine (B6) besteht.

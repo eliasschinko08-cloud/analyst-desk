@@ -52,7 +52,8 @@ Zusätzlich zu den bisherigen Teilen:
 ## Aufbau-Reihenfolge (ab 11.12., je Lauf so weit es geht; Haken in FIRMA §5)
 1. ~~Terminal Punkt 5: Nachrichten-Leiste~~ erledigt 11.12. (FIRMA §5).
 2. ~~B7 auswerten~~ erledigt 10.12. spät: **nicht bestanden**, Scout-Gewichte datiert gesenkt (FIRMA §5 Scout Punkt 7). Nächster Test:
-   B8 13D-Ereignisse (vorher PREREG-Nachtrag committen), dann B9 Rückkauf/Verwässerung mit Meldedatum aus dem Index.
+   ~~B8 13D-Ereignisse~~ erledigt 12.12.: **nicht bestanden** (OOS Ø −4,23 %, 57 Trades), Scout-Gewicht 13D datiert auf 0,75 gesenkt. Nächster Test:
+   B9 Rückkauf/Verwässerung mit Meldedatum aus dem Index (PREREG zuerst) oder eigene PEAD-Messung (desk/research/pead.md).
 3. **Scout-Kandidaten → Coverage:** 3–5 Akten je Lauf für die stärksten Scout-Werte (Primärquellen). 11.12.: RELY, GKOS (`desk/coverage/scout/`); **CHYM am 12.12. ins Universum aufgenommen** (Akte `desk/coverage/CHYM.md`); SEI/FIVN verworfen (Journal 11.12.).
 4. **Wirtschaftskalender mit Erwartung/Ist** (Terminal-Punkt, offen).
 5. Coverage-Akten für Universumswerte ohne Akte (bisher 14 Akten bei 150 Werten).

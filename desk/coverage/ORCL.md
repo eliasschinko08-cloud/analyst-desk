@@ -1,4 +1,4 @@
-# ORCL – Oracle (Technologie · Software/Cloud-Infrastruktur) · zuletzt aktualisiert: 2026-12-11
+# ORCL – Oracle (Technologie · Software/Cloud-Infrastruktur) · zuletzt aktualisiert: 2026-12-12
 
 ## These (Arbeitsthese, keine Idee)
 KI-Rechenzentrums-Ausbau (OCI +121 %, RPO 664 Mrd. $) gegen negativen FCF und steigende Verschuldung. Der Markt preist seit
@@ -45,3 +45,11 @@ keine
   (3) Cloud-Wachstum in der Spanne; (4) GJ27-Ziele bestätigt? Laut ValueAdd nennt Oracle OpenAI in 10-K/10-Q nicht namentlich ([S]).
 - Umfeld: KI-Ausverkauf seit 04.12., Fed +25 bp mit weiteren Erhöhungen, SPY −2,9 % am 10.12. Laut Research-Bibliothek nur Richtungsfilter – eine Idee
   bräuchte Überraschung + Prognose gleichgerichtet, Reaktion ≥ 1 ATR **und** ein zweites Muster.
+
+## Konsens-Abgleich 12.12.2026 (vor den Zahlen am Mo 14.12.)
+- **Finnhub** (Abruf 12.12., Sekundärquelle): EPS-Konsens **1,93 $**, Umsatz-Konsens **21,75 Mrd. $** – das EPS liegt am **oberen Ende der eigenen
+  Oracle-Prognose** (non-GAAP 1,85–1,93 $, Ex. 99.1 vom 10.09.) → Finnhub meint offenbar non-GAAP.
+- **Nasdaq/Barchart**: 1,56 $ (10 Schätzungen, Vorjahr 1,95 $) = exakt das **GAAP-EPS von Q1** (SEC XBRL, `data/desk/fundamentals.csv`) → vermutlich
+  GAAP-Basis oder veraltet; für den Vergleich mit Oracles non-GAAP-Zahlen **nicht** verwenden (Einschätzung vom 11.12. bestätigt).
+- Messlatte für die Abendanalyse damit: non-GAAP-EPS ≥ 1,93 $ und Umsatz ≥ 21,75 Mrd. $ = „über Konsens“; darunter, aber in der Spanne 1,85–1,93 $
+  = „im Rahmen der eigenen Prognose“. Konsens bleibt Sekundärquelle – im Journal so kennzeichnen.

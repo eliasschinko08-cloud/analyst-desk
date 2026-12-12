@@ -1,6 +1,6 @@
 # Analyst-Desk – Auswertung
 
-Stand: 12.12.2026 12:26
+Stand: 12.12.2026 15:02
 
 - ideen: 2
 - abgeschlossen: 1
@@ -41,9 +41,9 @@ Nach conviction:
 
 ## Offene Ideen zum letzten Schluss (Anzeige, nicht Teil der Annahme-Regel)
 
-| id           | ticker   | status   | entry      |   entry_px | last_date   |   last_close |   unreal_net |   stop_px |   ziel_px |   zum_stop |   zum_ziel |   tage |   rest |
-|:-------------|:---------|:---------|:-----------|-----------:|:------------|-------------:|-------------:|----------:|----------:|-----------:|-----------:|-------:|-------:|
-| D-20261205-2 | S        | offen    | 2026-12-07 |    32.0000 | 2026-12-11  |      31.0700 |      -0.0331 |   29.1200 |   36.8000 |     0.0670 |     0.1844 |      5 |     15 |
+| id           | ticker   | status   | entry      |   entry_px | last_date   |   last_close |   unreal_net |   stop_px |   ziel_px |   zum_stop |   zum_ziel |   tage |   rest |    atr |   stop_atr |   ziel_atr | hinweis   |
+|:-------------|:---------|:---------|:-----------|-----------:|:------------|-------------:|-------------:|----------:|----------:|-----------:|-----------:|-------:|-------:|-------:|-----------:|-----------:|:----------|
+| D-20261205-2 | S        | offen    | 2026-12-07 |    32.0000 | 2026-12-11  |      31.0700 |      -0.0331 |   29.1200 |   36.8000 |     0.0670 |     0.1844 |      5 |     15 | 1.7090 |     1.1400 |     3.3500 |           |
 
 ## Depot-Simulation 10.000 € (0,75 % Risiko je Idee, max. 15 % je Position)
 

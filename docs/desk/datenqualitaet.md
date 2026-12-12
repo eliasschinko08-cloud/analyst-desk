@@ -1,14 +1,16 @@
 # Datenqualität
 
-Stand: 12.12.2026 12:22 · Prüfregeln: `tools/desk_dq.py`
+Stand: 12.12.2026 15:02 · Prüfregeln: `tools/desk_dq.py`
 
-**1 Fehler · 6 Warnungen · 29 Hinweise**
+**1 Fehler · 8 Warnungen · 29 Hinweise**
 
 | stufe   | bereich        | datei                              | text                                                                                                          |
 |:--------|:---------------|:-----------------------------------|:--------------------------------------------------------------------------------------------------------------|
 | Fehler  | Kurse          | data/desk/prices/A3GPMN.csv        | 21 Kerzen mit OHLC-Widerspruch, z. B. 2026-01-12                                                              |
 | Warnung | Kurse          | data/desk/prices/A3GMKD.csv        | 12 Handelstage der Börse fehlen, z. B. 2024-12-24                                                             |
 | Warnung | Kurse          | data/desk/prices/A3GSS0.csv        | 12 Handelstage der Börse fehlen, z. B. 2024-12-24                                                             |
+| Warnung | Makro          | data/desk/macro/CPILFESL.csv       | letzter Wert 2026-11-01 (41 Tage, Grenze 7)                                                                   |
+| Warnung | Makro          | data/desk/macro/PAYEMS.csv         | letzter Wert 2026-11-01 (41 Tage, Grenze 7)                                                                   |
 | Warnung | Quartalszahlen | data/desk/fundamentals.csv         | CRWD: keine Umsatzreihe in XBRL (andere Tags?)                                                                |
 | Warnung | Quartalszahlen | data/desk/fundamentals.csv         | NVO: keine Umsatzreihe in XBRL (andere Tags?)                                                                 |
 | Warnung | Quartalszahlen | data/desk/fundamentals.csv         | SPOT: keine Umsatzreihe in XBRL (andere Tags?)                                                                |

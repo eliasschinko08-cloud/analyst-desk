@@ -1,4 +1,9 @@
 # HANDOFF
+> **12.12.2026 ≈ 14:45 Berlin – Läufer (Nutzer: „fang jetzt schon an weiterzuarbeiten“; MT5-Bot-Arbeit pausiert, Desk läuft):** Finnhub (Termine +
+> EPS/Umsatz-Konsens) und Tiingo (Kurs-Ersatz) aktiv; App „Kalender“ zeigt den Konsens je Termin, bestätigte Termine behalten Vorrang (Anbieter-
+> Abweichung wird markiert, z. B. NKE 16. vs. 17.12.). **ORCL Mo 14.12.:** Konsens Finnhub 1,93 $ (= Oberkante der eigenen non-GAAP-Prognose) / 21,75 Mrd. $;
+> Nasdaq 1,56 $ = GAAP-EPS Q1 → nicht verwenden (Akte). Neue Akten UNH, JNJ, INTC. **Nächster Schritt:** Abendanalyse Mo ORCL nach Messlatte in der Akte;
+> Aufbau: weitere Akten (Punkt 7), UNH/JNJ-Termine bestätigen.
 > **12.12.2026 ≈ 13:30 Berlin – Läufer (Nutzer: Prompts selbst ausbauen, GitHub/Web nach Bausteinen absuchen):** Arbeitsweise in CLAUDE.md
 > festgehalten. **Neu:** CFTC-Positionierung (COT, 9 Kontrakte, 3-J-Perzentil) + EZB-Zinskurve (`tools/desk_positionierung.py`, Hosts
 > freigegeben, Tageslauf, App „Markt & Makro“); **Kerzenchart** (TradingView Lightweight Charts, Apache-2.0) auf der Wertpapier-Seite mit

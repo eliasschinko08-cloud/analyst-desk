@@ -1,6 +1,6 @@
 # Quant-Werkbank (Information für das Team – keine Ideen, keine Regeländerung)
 
-Stand: 12.12.2026 12:22
+Stand: 12.12.2026 15:02
 
 ## Makro-Regime (FRED + SPY): **gelb**
 

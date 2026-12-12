@@ -461,11 +461,19 @@ def next_earnings(today=None) -> dict:
     from tools import desk_termine as TM
     td = (pd.Timestamp(today) if today is not None else pd.Timestamp.now()).normalize()
     out = {t: {"datum": d, "quelle": "geschätzt (SEC 8-K)", "zeit": ""} for t, d in next_earnings_estimate(today=today).items()}
-    for t, v in TM.upcoming(today=today).items():
-        out[t] = {"datum": v["datum"], "quelle": "Alpha-Vantage-Kalender", "zeit": v["zeit"], "eps_konsens": v["eps_konsens"]}
+    up = TM.upcoming(today=today)
+    for t, v in up.items():
+        q = str(v.get("quelle") or "Alpha Vantage")
+        name = "Finnhub-Kalender" if q.startswith("Finnhub") else "Nasdaq-Kalender" if q.startswith("Nasdaq") else "Alpha-Vantage-Kalender"
+        out[t] = {"datum": v["datum"], "quelle": name, "zeit": v["zeit"], "eps_konsens": v["eps_konsens"],
+                  "konsens_quelle": q}   # seit 12.12.2026: Herkunft genau (Finnhub inkl. Umsatz-Konsens)
     for t, d in earnings_dates().items():
         if pd.Timestamp(d) >= td:
-            out[t] = {"datum": d, "quelle": "Desk-Kalender (bestätigt)", "zeit": ""}
+            k = up.get(t) or {}
+            same = k.get("datum") == d
+            out[t] = {"datum": d, "quelle": "Desk-Kalender (bestätigt)", "zeit": "",   # Uhrzeit steht im Kalender (Anbieter lag bei JPM falsch)
+                      **({"eps_konsens": k.get("eps_konsens"), "konsens_quelle": k.get("quelle")} if k.get("eps_konsens") is not None else {}),
+                      **({} if same or not k else {"abweichung": f"{str(k.get('quelle') or 'Kalender').split(',')[0]}: {k.get('datum')}"})}
     return out
 
 

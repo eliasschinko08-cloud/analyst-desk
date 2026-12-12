@@ -148,7 +148,7 @@ def upcoming(path: Path = OUT, today=None) -> dict:
     d = pd.read_csv(path)
     today = (pd.Timestamp(today) if today is not None else pd.Timestamp.now()).strftime("%Y-%m-%d")
     d = d[d["datum"] >= today].sort_values("datum").drop_duplicates("ticker")
-    return {r["ticker"]: {k: (None if pd.isna(r[k]) else r[k]) for k in ("datum", "zeit", "eps_konsens", "abgerufen_utc")}
+    return {r["ticker"]: {k: (None if pd.isna(r.get(k)) else r.get(k)) for k in ("datum", "zeit", "eps_konsens", "abgerufen_utc", "quelle")}
             for r in d.to_dict("records")}
 
 

@@ -12,6 +12,7 @@ Ergebnis – falsch, wenn die Margen weiter fallen.
 Quellen: [8-K Ex. 99.1 Q3 2026](https://www.sec.gov/Archives/edgar/data/1058090/000105809026000103/cmg-20261028xex991.htm) (28.10.2026); SEC XBRL; Finnhub.
 
 ## Ausblick / Guidance (Quelle, Datum)
+Wortlaut Prognose (automatisch aus [Ex. 99 vom 2026-10-28](https://www.sec.gov/Archives/edgar/data/1058090/000105809026000103/cmg-20261028xex991.htm), englisch, gekürzt): „Around 80% of new company-owned restaurants will have a Chipotlane • An estimated underlying full year effective tax rate between 24% and 26% before discrete items For 2027, management is anticipating the following: • 340“
 2026 laut Mitteilung bestätigt („continues to anticipate“; Werte nicht ausgelesen).
 
 ## Bewertung (KGV erw., EV/Umsatz, gegenüber Historie/Peers)

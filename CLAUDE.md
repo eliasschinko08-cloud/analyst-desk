@@ -13,7 +13,7 @@ Veröffentlichungszeit der Ideen D-20261205-1/-2). Der MT5-SwingBot bleibt dort;
 
 Arbeitsweise (Nutzer 12.12.2026): Jede Projekt-Nachricht des Nutzers wird **zuerst** zu einem ausgearbeiteten Prompt ausgebaut
 (Rolle, Ziel, Kontext aus HANDOFF/QUESTIONS, Aufgaben, Grenzen aus diesen Regeln, Abnahmekriterien) und dem Nutzer kurz gezeigt,
-dann ausgeführt. Bei Unklarheit gilt die naheliegende Auslegung; nur echte Entscheidungen zurückfragen. Dazu laufend GitHub und Web
+dann ausgeführt. Bei Unklarheit gilt die naheliegende Auslegung; nur echte Entscheidungen zurückfragen. Selbständig arbeiten (Nutzer 12.12.: „selbständiger weiterarbeiten“): eigene Arbeitsliste führen, mehrere Punkte am Stück erledigen, erst am Ende einmal zusammenfassen. Dazu laufend GitHub und Web
 nach Bausteinen für App, Analyse und freie Datenquellen absuchen (Liste `docs/desk/recherche_*.md`), passende einbauen und testen.
 Zugangsdaten: nie Passwörter (nicht im Chat, nicht per E-Mail); kostenlose API-Schlüssel nur nach ausdrücklicher Freigabe über das
 sichere Schlüssel-Formular der Umgebung, nie im Repo.

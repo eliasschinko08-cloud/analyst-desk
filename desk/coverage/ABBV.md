@@ -12,6 +12,7 @@ Prognose zum wiederholten Mal angehoben (Ex. 99.1, 30.10.2026). Im Papierdepot (
 Quellen: [8-K Ex. 99.1 Q3 2026](https://www.sec.gov/Archives/edgar/data/1551152/000155115226000033/abbv-20260930xexhibit991.htm); SEC XBRL; Finnhub (12.12.).
 
 ## Ausblick / Guidance (Quelle, Datum)
+Wortlaut Prognose (automatisch aus [Ex. 99 vom 2026-10-30](https://www.sec.gov/Archives/edgar/data/1551152/000155115226000033/abbv-20260930xexhibit991.htm), englisch, gekürzt): „…bVie's therapeutic area expertise. 5 Full-Year 2026 Outlook AbbVie is raising its adjusted diluted EPS guidance for the full year 2026 from $13.76 - $13.96 to $13.95 - $13.99, which includes an unfavorable impact of $0.69 per share rela“
 Jahresprognose 2026 erneut angehoben, Quartalsdividende erhöht (Ex. 99.1, 30.10.; Zahlenspanne nicht ausgelesen – vor Verwendung lesen).
 
 ## Bewertung (KGV erw., EV/Umsatz, gegenüber Historie/Peers)

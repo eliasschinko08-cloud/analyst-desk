@@ -25,7 +25,7 @@ from tools.desk_sources import _get
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "desk"
 OUT = DATA / "pressemitteilungen.csv"
-COLS = ["ticker", "accepted_utc", "url", "ex99_url", "umsatz_yoy", "eps", "eps_vorjahr", "prognose", "kernsaetze"]
+COLS = ["ticker", "accepted_utc", "url", "ex99_url", "umsatz_yoy", "eps", "eps_vorjahr", "prognose", "kernsaetze", "prognose_zahlen"]
 
 _NUM = r"\$?\(?(-?\d{1,3}(?:,\d{3})*(?:\.\d+)?)\)?"
 
@@ -152,6 +152,26 @@ def strip_head(s: str) -> str:
     return HEAD.sub("", s)
 
 
+RANGE = re.compile(r"(?i)(\$\s?\d[\d,.]*\s*(?:billion|million|bn|b|m)?\s*(?:to|-|–|and)\s*\$?\s?\d[\d,.]*\s*(?:billion|million|bn|b|m)?"
+                   r"|\d[\d,.]*\s*%\s*(?:to|-|–|and)\s*\d[\d,.]*\s*%|\$\s?\d[\d,.]*\s*(?:billion|million)?\s*(?:±|\+/-|plus or minus)\s*\$?\s?\d[\d,.]*)")
+GKEY = re.compile(r"(?i)\b(outlook|guidance|expects?|expected|anticipates?|forecast|full[- ]year|fiscal (?:year )?20\d\d|for (?:the )?(?:first|second|third|fourth) quarter)\b")
+
+
+def prognose_zahlen(sents: list[str], n: int = 3) -> str:
+    """Bis zu `n` Sätze mit Prognose-Bezug **und** Zahlenspanne (12.12.2026: „$1.85 to $1.93“, „4.9% to 5.2%“, „$61.5 billion ± $1.5 billion“).
+    Nur Wortlaut aus der Primärquelle (gekürzt), keine Deutung."""
+    out = []
+    for s in sents:
+        if GKEY.search(s) and RANGE.search(s) and not re.search(r"(?i)forward-looking|safe harbor|prior year period", s):
+            t = strip_head(s).strip()
+            m = RANGE.search(t)
+            a = max(0, m.start() - 140)
+            out.append(("…" if a else "") + t[a:m.end() + 80].strip())
+        if len(out) >= n:
+            break
+    return " | ".join(dict.fromkeys(out))
+
+
 def parse_release(text: str) -> dict:
     ss = sentences(text)
     eps, eps0 = eps_pair(ss)
@@ -160,7 +180,7 @@ def parse_release(text: str) -> dict:
     ss_k = [strip_head(s) for s in ss]       # Dokumentkopf der Anlage weg
     kern = list(dict.fromkeys([s for s in ss_k if re.search(r"(?i)net sales|revenue|diluted|comparable", s)][:2] + gs))
     return {"umsatz_yoy": revenue_yoy(ss), "eps": eps, "eps_vorjahr": eps0, "prognose": sig,
-            "kernsaetze": " | ".join(k[:300] for k in kern[:4])}
+            "kernsaetze": " | ".join(k[:300] for k in kern[:4]), "prognose_zahlen": prognose_zahlen(ss)}
 
 
 def ex99_url(filing_url: str) -> str | None:

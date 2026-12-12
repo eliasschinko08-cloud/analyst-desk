@@ -12,6 +12,7 @@ Preisdruck (GLP-1-Preise, Medicare) oder Kapazitätsproblemen.
 Quellen: [8-K Ex. 99.1 Q3 2026](https://www.sec.gov/Archives/edgar/data/59478/000005947826000104/q326lillysalesandearningsp.htm) (29.10.2026, inkl. ≈ 0,9 Mrd. $ Einmaleffekte); SEC XBRL; Finnhub.
 
 ## Ausblick / Guidance (Quelle, Datum)
+Wortlaut Prognose (automatisch aus [Ex. 99 vom 2026-10-29](https://www.sec.gov/Archives/edgar/data/59478/000005947826000104/q326lillysalesandearningsp.htm), englisch, gekürzt): „• Increased the midpoint of our 2026 full-year revenue guidance by $5.5 billion to be in the range of $91.0 to $92.0 billion and raised underlying non-GAAP EPS guidance for the full year by $4.07 at the m“
 Jahresprognose 2026 angehoben (Ex. 99.1, 29.10.; Spanne nicht ausgelesen).
 
 ## Bewertung (KGV erw., EV/Umsatz, gegenüber Historie/Peers)

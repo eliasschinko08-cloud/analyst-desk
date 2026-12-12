@@ -13,6 +13,7 @@ Quellen: [8-K Ex. 99 Q3 2026](https://www.sec.gov/Archives/edgar/data/40545/0000
 SEC XBRL companyfacts; Finnhub (Abruf 12.12.).
 
 ## Ausblick / Guidance (Quelle, Datum)
+Wortlaut Prognose (automatisch aus [Ex. 99 vom 2026-10-20](https://www.sec.gov/Archives/edgar/data/40545/000004054526000063/ge3q2026earningsrelease.htm), englisch, gekürzt): „Operating profit is expected to be in the range of $10.5-$10.6 billion, up from our prior guide of $10.25-$10.35 billion, driven by higher services gr | In 2026, DPT continues to expect revenue growth of low double digits and operating profit of $1.6-$1.7 billion. *Non-GAAP Financial Measure 3 Financial Measures That Supplement GAAP We belie“
 2026-Prognose „across the board“ angehoben; 2027 kommerzielle Services „low-double-digits“ Wachstum, Service-Auftragsbestand > 170 Mrd. $ (Ex. 99, 20.10.).
 
 ## Bewertung (KGV erw., EV/Umsatz, gegenüber Historie/Peers)

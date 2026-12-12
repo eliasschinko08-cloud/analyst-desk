@@ -179,3 +179,15 @@ beschreibend, **zählt nicht** als Variante und darf nicht nachträglich zur Hau
 
 **Grenzen, vorab benannt:** Survivorship stark – das Universum sind die **heutigen** Großwerte (Gewinner der letzten 10 Jahre) → Ergebnis eher zu gut.
 Kurse nicht dividendenbereinigt. 8-K-Annahmezeiten der SEC können bei sehr alten Meldungen ungenau sein. Kein Einfluss auf die Annahme-Regel.
+
+## Ergebnis 12.12.2026 11:09 – B9 (Lauf nach dem Nachtrag oben, Daten-Hash 61de3c3ad4a5)
+| ID | Signale | OOS-Trades | Ø netto | PF | PF 1,5× | Placebo Ø / 95 % | Ø über SPY | Urteil |
+|---|---|---|---|---|---|---|---|---|
+| B9 `ear_hoch` | 379 | 236 | +2,20 % | 1,83 | 1,73 | +1,00 % / +2,25 % | +1,28 % | **nicht bestanden** (knapp: 0,05 Pp. unter der Placebo-Hürde) |
+| `ear_tief` (beschreibend, zählt nicht) | 349 | 241 | +0,25 % | 1,07 | 1,01 | +0,83 % / +2,01 % | −0,56 % | – |
+
+IS +2,86 % netto (136 Trades), OOS +2,20 % – gleiches Vorzeichen, aber nicht über 95 % des Zufalls in denselben Aktien; starke Survivorship (heutige Großwerte)
+spricht dafür, dass das wahre Ergebnis schlechter ist. **Folgerung (keine Regeländerung):** (1) Das Urteil bleibt „nicht bestanden“, die Hürde wird nicht
+verschoben. (2) Die Desk-Regel „Lücke > 2 ATR → nicht hinterherlaufen“ (`desk/research/pead.md`) wird von diesen Daten **nicht gestützt** – Käufe nach
+starker positiver Reaktion waren nicht schlechter als Zufall, eher besser; Käufe nach starker negativer Reaktion („Gegenbewegung“) brachten nichts.
+Eine Änderung dieser Regel nur mit eigenem Vorwärtstest (Vorschlag in QUESTIONS.md). 11 gezählte Varianten, eine (B6) besteht.

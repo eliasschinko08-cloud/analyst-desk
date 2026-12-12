@@ -224,3 +224,23 @@ Zeitangabe korrigiert: Der Nachtrag oben trägt im Titel „abends“, committet
 61 von 68 US-Werten mit Deckblatt-Aktienzahl (z. B. GOOGL ohne dei-Wert). IS +0,78 % (326 Trades), OOS +0,89 % – positiv, aber nicht besser als
 zufällige Tage in denselben Aktien. **Folgerung:** Scout-Bonus „Rückkauf“ datiert 0,5 → 0,25 (`tools/desk_scout.py`); der Malus „Verwässerung ≥ 10 %“
 bleibt (vorsichtig, die beschreibende Zeile zählt nicht und ist durch Survivorship geschönt). 12 gezählte Varianten, eine (B6) besteht.
+
+## Nachtrag 12.12.2026 (≈ 15:00 Berlin) – B11 Positionierungs-Extreme der Hebel-Fonds (vor dem ersten Lauf committet)
+Anlass: neue Quelle CFTC COT (`tools/desk_positionierung.py`, 12.12.); am 08.12. lagen Hebel-Fonds bei S&P 500/Nasdaq-100 im obersten Zehntel. Die App zeigt
+das nur als Information; ob Extreme etwas vorhersagen, wird hier geprüft. Ausführung, Kosten, IS/OOS-Grenze (31.12.2021 / 01.01.2022), Placebo (200 Ziehungen,
+Seed 7), Handelbarkeit und Bestehens-Kriterien **wie oben, unverändert**.
+
+**Daten:** CFTC Traders in Financial Futures (Socrata gpe5-46if), Kontrakte „S&P 500 Consolidated“ (13874+) → SPY und „NASDAQ-100 Consolidated“ (20974+) → QQQ,
+alle verfügbaren Wochen; Kurse Yahoo 10 J. (`data/desk/history/`). Stichtag Dienstag, Veröffentlichung Freitag 15:30 ET.
+
+**Ereignis:** Netto-Position der Hebel-Fonds (lev_money long − short) / offenes Interesse. Perzentil der aktuellen Woche innerhalb der **vorangehenden** 156 Wochen
+(ohne die aktuelle; mindestens 104 Wochen Historie). **Signal (Gegenposition, nur Kauf): Perzentil ≤ 10 %** (Hebel-Fonds extrem netto-short).
+Einstieg Eröffnung des ersten Handelstags **nach** dem Veröffentlichungs-Freitag (Stichtag + 4 Kalendertage, dann nächster Kurstag), 20 Handelstage halten;
+je Wert keine Überlappung (strat_dates).
+
+**Variante (genau eine):** B11 `cot_hebel_tief` (SPY und QQQ zusammen). Zählt im Varianten-Zähler (danach 13).
+
+**Zusätzlich berichtet (kein Bestehens-Kriterium):** Perzentil ≥ 90 % (Hebel-Fonds extrem netto-long) mit Kauf zur gleichen Ausführung – nur beschreibend.
+
+**Grenzen, vorab benannt:** nur zwei Indizes → wenige Trades (Mindestzahl 40 im OOS möglicherweise verfehlt = nicht bestanden); Hebel-Fonds-Positionen enthalten
+Basis-/Arbitragegeschäfte (keine reine Meinung); Placebo zieht zufällige Tage in SPY/QQQ (stark korreliert). Kein Einfluss auf die Annahme-Regel.

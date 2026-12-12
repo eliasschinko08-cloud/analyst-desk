@@ -33,6 +33,13 @@ button{font:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>/* Handy: kein waagrechter Überlauf (12.12.) */
+@media(max-width:560px){span.tag{white-space:normal;max-width:100%}.fig1 .n{white-space:normal;font-size:22px}}
+.md table,.reader table,.md table.t{display:block;max-width:100%;overflow-x:auto}
+.md li,.md p,.md code{overflow-wrap:anywhere}
+tr.kz-h{display:none!important}
+.kz-b{display:block;width:100%;margin:8px 0 4px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--pan);color:var(--acc);font:600 14px var(--sans,inherit);cursor:pointer}
+</style>
 </head>
 <body>
 
@@ -90,7 +97,7 @@ a.tk{text-decoration:none;border-bottom:1px dotted var(--mut)}
 a.tk:hover{border-bottom-color:var(--ink)}
 </style>
 <header class="top"><div class="wrap">
-  <div class="bar"><a class="brand" href="#heute" style="text-decoration:none"><i id="dot"></i>Analyst-Desk</a><span class="ver" title="Version der App-Oberfläche">App 12.12.</span><button type="button" class="thm" id="thm" title="Hell/Dunkel umschalten (Taste T)">◐ Dunkel</button>
+  <div class="bar"><a class="brand" href="#heute" style="text-decoration:none"><i id="dot"></i>Analyst-Desk</a><span class="ver" title="Version der App-Oberfläche">App 12.12. b</span><button type="button" class="thm" id="thm" title="Hell/Dunkel umschalten (Taste T)">◐ Dunkel</button>
     <div class="srch"><input id="q" type="search" placeholder="Wert oder Befehl … ( / , ? = Hilfe)" aria-label="Wertpapier suchen (Ticker oder Name)" autocomplete="off"><div id="qres" class="qres pan" role="listbox" hidden></div></div>
     <a class="stand" id="stand" href="#daten" title="Datenstand je Quelle – Details unter Daten">Lade Daten …</a><button class="btn ghost" id="inst" hidden>Als App installieren</button></div>
 </div><div class="tape" id="tape" aria-label="Marktzeile"></div><div class="tape nleiste" id="nleiste" aria-label="Nachrichten-Leiste"></div></header>
@@ -180,7 +187,8 @@ html[data-dense] .why{font-size:14px}
 .right{display:grid;gap:20px;align-content:start}
 .figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 @media(max-width:560px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.fig1{padding:12px 14px}
+.fig1{padding:12px 14px;min-width:0;overflow-wrap:anywhere}
+.reader a,.md a{overflow-wrap:anywhere}
 .fig1 .n{font:600 26px/1.15 var(--mono);letter-spacing:-.02em}
 .fig1 .l{font-size:13px;color:var(--mut)}
 .sec{margin-top:28px}
@@ -767,6 +775,17 @@ function route(){
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
+/* Handy: lange Tabellen auf 15 Zeilen kürzen, Rest per Knopf (12.12.) – blendet nur aus, ändert keine Daten */
+const KZ_N=15,kzMq=matchMedia('(max-width:600px)');
+function kurz(){if(!kzMq.matches)return;const v=document.querySelector('section.view.on');if(!v)return;
+  v.querySelectorAll('tbody').forEach(tb=>{const tr=[...tb.children].filter(r=>r.style.display!=='none');if(tr.length<=KZ_N+5||tb.dataset.kz)return;
+    tb.dataset.kz='1';tr.slice(KZ_N).forEach(r=>r.classList.add('kz-h'));
+    const t=tb.closest('table'),host=t.parentElement.classList.contains('tw')?t.parentElement:t;
+    const b=document.createElement('button');b.type='button';b.className='kz-b';b.textContent='alle '+tr.length+' Zeilen zeigen ('+(tr.length-KZ_N)+' weitere)';
+    b.onclick=()=>{tb.querySelectorAll('.kz-h').forEach(r=>r.classList.remove('kz-h'));b.remove()};host.after(b)})}
+function kurzAuf(v){v.querySelectorAll('.kz-h').forEach(r=>r.classList.remove('kz-h'));v.querySelectorAll('.kz-b').forEach(b=>b.remove());v.querySelectorAll('tbody[data-kz]').forEach(t=>delete t.dataset.kz)}
+['input','change'].forEach(ev=>document.addEventListener(ev,e=>{const v=e.target.closest&&e.target.closest('section.view');if(v){kurzAuf(v);setTimeout(kurz,60)}},true));
+window.addEventListener('hashchange',()=>setTimeout(kurz,80));setTimeout(kurz,1500);
 /* Tastenkürzel: 1–9 = Einträge der Seitenleiste von oben, K = Kompakt-Modus (gespeichert) */
 (function(){const setD=on=>{if(on)document.documentElement.dataset.dense='1';else delete document.documentElement.dataset.dense;const b=document.getElementById('dense');if(b)b.textContent=on?'▤ Normal':'▤ Kompakt';try{localStorage.setItem('desk-dense',on?'1':'')}catch(e){}};
   let d=false;try{d=localStorage.getItem('desk-dense')==='1'}catch(e){}setD(d);

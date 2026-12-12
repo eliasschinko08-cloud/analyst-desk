@@ -86,7 +86,10 @@ def ereignisse(m: pd.DataFrame, tick: dict, hold_tage: int = 28) -> tuple[pd.Dat
     """Zielfirma = die einzige beteiligte CIK mit Kürzel (heutige SEC-Liste); sonst verworfen. Nicht-Überlappung je Zielfirma."""
     st = {"meldungen": 0, "ohne_kuerzel": 0, "mehrdeutig": 0}
     out = []
-    for datei, g in m.groupby("datei"):
+    # Dieselbe Meldung steht je Partei unter edgar/data/<CIK der Partei>/<Aktenzeichen>.txt → nach Aktenzeichen gruppieren (12.12.2026,
+    # vor dem ersten Lauf korrigiert)
+    m = m.assign(akte=m["datei"].astype(str).str.rsplit("/", n=1).str[-1])
+    for datei, g in m.groupby("akte"):
         st["meldungen"] += 1
         mit = sorted({int(c) for c in g["cik"] if int(c) in tick})
         if not mit:

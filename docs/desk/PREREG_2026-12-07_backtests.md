@@ -147,3 +147,6 @@ Je Zielfirma erst wieder nach 28 Kalendertagen (Nicht-Überlappung wie B7).
 gestrichene Kürzel nicht → Ergebnis eher zu gut. Zielfirma per Kürzel-Regel geschätzt (Fehlzuordnung möglich, wenn der Melder selbst börsennotiert
 ist und die Zielfirma nicht mehr). Die Ankündigungsreaktion am Meldetag selbst ist bei Einreichung während der Handelszeit nicht Teil des Trades
 (konservativ). Kurse nicht dividendenbereinigt. Kein Einfluss auf die Annahme-Regel; Scout-Gewicht wird nur nach einem datierten Nachtrag geändert.
+*Umsetzungsvermerk 12.12.2026 (vor dem ersten Lauf):* „Meldung“ = Aktenzeichen (Accession-Nummer). Der Index führt dieselbe Meldung je Partei unter
+`edgar/data/<CIK der Partei>/…` – die erste Fassung des Werkzeugs gruppierte nach vollem Pfad und fand so keine Mehrparteien-Meldungen; vor jedem
+Kursabruf/Lauf korrigiert (Test). Danach: 13.340 Meldungen, 5.645 ohne Kürzel, 341 mehrdeutig, 5.790 Ereignisse bei 3.351 Zielfirmen. Regel unverändert.

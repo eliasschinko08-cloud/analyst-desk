@@ -18,10 +18,10 @@ def test_parse_idx_only_initial():
 
 def test_ereignisse_target_and_overlap():
     m = pd.DataFrame([
-        {"cik": 1111, "filed": "2026-09-17", "datei": "a"}, {"cik": 2222, "filed": "2026-09-17", "datei": "a"},
+        {"cik": 1111, "filed": "2026-09-17", "datei": "edgar/data/1111/a.txt"}, {"cik": 2222, "filed": "2026-09-17", "datei": "edgar/data/2222/a.txt"},
         {"cik": 1111, "filed": "2026-09-25", "datei": "b"},                     # innerhalb 28 Tagen → weg
         {"cik": 1111, "filed": "2026-11-01", "datei": "c"},
-        {"cik": 4444, "filed": "2026-09-01", "datei": "d"}, {"cik": 5555, "filed": "2026-09-01", "datei": "d"},  # mehrdeutig
+        {"cik": 4444, "filed": "2026-09-01", "datei": "edgar/data/4444/d.txt"}, {"cik": 5555, "filed": "2026-09-01", "datei": "edgar/data/5555/d.txt"},  # mehrdeutig
         {"cik": 9999, "filed": "2026-09-01", "datei": "e"},                     # ohne Kürzel
     ])
     ev, st = T.ereignisse(m, {1111: "ZZZ", 4444: "AAA", 5555: "BBB"})

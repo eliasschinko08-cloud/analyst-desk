@@ -370,6 +370,7 @@ table.t td.r,table.t th.r{text-align:right}
   <div class="pan" style="padding:6px 18px"><div class="tl" id="tl"></div></div>
   <div class="pan sec" style="padding:6px 14px"><div class="sech" style="padding-top:12px"><h2>Reaktion auf Quartalszahlen</h2><span class="mut" style="font-size:13px">gemessen ab SEC-Meldung (8-K Item 2.02) – Lücke, Tag 0, Volumen, Drift danach</span></div><div class="scroll"><table class="t stack" id="k-reak"></table></div><p class="dnote" style="padding-bottom:12px">Drift = ab Schluss des Reaktionstags. Laut Research ist die Drift nach Zahlen bei Großwerten seit 2006 kaum noch nachweisbar – diese Tabelle prüft das mit eigenen Daten.</p></div>
   <div class="pan sec" style="padding:6px 14px"><div class="sech" style="padding-top:12px"><h2>Nächste Termine (45 Tage)</h2><span class="mut" style="font-size:13px">Alpha-Vantage-Ergebniskalender, sonst geschätzt aus SEC 8-K (≈) · vor einer Idee beim Unternehmen bestätigen</span></div><div id="k-est" style="padding-bottom:12px"></div></div>
+  <div class="pan sec" style="padding:6px 14px"><div class="sech" style="padding-top:12px"><h2>Wirtschaftskalender</h2><span class="mut" style="font-size:13px">Fed, BLS, BEA · Ist aus FRED · Erwartung nur mit Quelle · SPY am Tag (Schluss zu Vortag)</span></div><div class="scroll"><table class="t stack" id="wk"></table></div><div style="height:10px"></div></div>
   <details class="pan sec" style="padding:14px 18px"><summary>Volltext mit Quellen</summary><div class="md" id="kal"></div></details>
 </section>
 
@@ -863,6 +864,8 @@ function wcards(){
 }
 /* Kalender als Zeitleiste */
 function timeline(){
+  {const W=Q().wirtschaftskalender||[];const el=$('#wk');if(el)el.innerHTML=W.length?'<thead><tr><th>Datum</th><th>Zeit (ET)</th><th>Ereignis</th><th>Erwartung</th><th>Ist</th><th class="r">SPY am Tag</th></tr></thead><tbody>'+W.map(r=>'<tr'+(r.vorbei?' class="mut"':'')+'><td class="num" data-l="Datum">'+dmy(r.datum)+r.datum.slice(0,4)+(r.vorbei?'':' <span class="mut">(in '+r.tage_bis+' T)</span>')+'</td><td class="num" data-l="Zeit">'+esc(r.zeit_et)+'</td><td data-l="Ereignis">'+(String(r.quelle).startsWith('http')?'<a href="'+esc(r.quelle)+'" target="_blank" rel="noopener">'+esc(r.ereignis)+'</a>':esc(r.ereignis))+'</td><td data-l="Erwartung">'+(r.erwartung?esc(r.erwartung)+(r.erwartung_quelle?' <span class="mut">('+esc(r.erwartung_quelle)+')</span>':''):'–')+'</td><td data-l="Ist">'+esc(r.ist||'–')+'</td><td class="r num '+((r.spy_tag||0)>=0?'up':'dn')+'" data-l="SPY">'+(r.spy_tag==null?'–':sgn(r.spy_tag))+'</td></tr>').join('')+'</tbody>':'<tbody><tr><td class="mut">Keine Termine.</td></tr></tbody>'}
+
   const rows=(D.kalender||'').split('\n').filter(l=>/^\|\s*(Mo|Di|Mi|Do|Fr|Sa|So|≈)/.test(l)).map(l=>l.split('|').slice(1,-1).map(c=>c.trim()));
   const key=d=>{const m=d.match(/(\d{2})\.(\d{2})\.(\d{4})/);return m?m[3]+m[2]+m[1]:d};
   rows.sort((a,b)=>key(a[0]).localeCompare(key(b[0])));

@@ -1,0 +1,11 @@
+datum,zeit_et,ereignis,kennzahl,erwartung,erwartung_quelle,quelle
+2026-12-09,14:00,FOMC-Zinsentscheid,DFF,,,Fed-Kalender; Desk-Journal 2026-12-09
+2026-12-10,08:30,CPI November 2026,CPIAUCSL,,,BLS-Veröffentlichungsplan; Desk-Journal 2026-12-10
+2027-01-08,08:30,Arbeitsmarktbericht Dezember 2026,PAYEMS,,,https://www.bls.gov/schedule/news_release/empsit.htm
+2027-01-13,08:30,CPI Dezember 2026,CPIAUCSL,,,https://www.bls.gov/schedule/news_release/cpi.htm
+2027-01-27,14:00,FOMC-Zinsentscheid,DFF,,,https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm
+2027-01-28,08:30,BIP Q4 2026 (erste Schätzung; Datum laut OMB-Tabelle – auf bea.gov bestätigen),,,,https://www.bea.gov/news/schedule
+2027-02-05,08:30,Arbeitsmarktbericht Januar 2027,PAYEMS,,,https://www.bls.gov/schedule/news_release/empsit.htm
+2027-02-11,08:30,CPI Januar 2027,CPIAUCSL,,,https://www.bls.gov/schedule/news_release/cpi.htm
+2027-03-10,08:30,CPI Februar 2027,CPIAUCSL,,,https://www.bls.gov/schedule/news_release/cpi.htm
+2027-03-17,14:00,FOMC-Zinsentscheid,DFF,,,https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm

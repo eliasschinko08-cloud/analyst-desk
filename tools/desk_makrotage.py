@@ -25,6 +25,7 @@ BUECHER = {"Idee": ROOT / "desk" / "signals.csv", "Schatten": ROOT / "desk" / "s
 
 def termine(path: Path = TERMINE) -> dict:
     t = pd.read_csv(path)
+    t = t[t["art"].isin(["FOMC", "CPI"])]          # nur die beiden vorab genannten Termine (Wochenbericht 06.12.)
     return {pd.Timestamp(d).date(): a for d, a in zip(t["datum"], t["art"])}
 
 

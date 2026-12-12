@@ -53,6 +53,9 @@ FRED = {
     "BAMLC0A0CM": ("Investment-Grade-Risikoaufschlag (ICE BofA)", "%", "Risiko"),
     "DTB3": ("US-Schatzwechsel 3 Monate", "%", "Zinsen"),
     "UMCSENT": ("Verbraucherstimmung (Uni Michigan)", "Index", "Konjunktur"),
+    # ergänzt 12.12.2026 (Wirtschaftskalender Ist-Werte): Beschäftigung außerhalb der Landwirtschaft, Kerninflation
+    "PAYEMS": ("Beschäftigte außerhalb der Landwirtschaft (Tsd.)", "Tsd.", "Konjunktur"),
+    "CPILFESL": ("Kern-Verbraucherpreise (CPI ohne Energie/Nahrung, Index)", "Index", "Inflation"),
 }
 FRED_START = "2015-01-01"
 

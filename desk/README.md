@@ -145,3 +145,6 @@ Gratis-Kontingent: höchstens ~20 Abfragen je Sitzung, nacheinander; Kurse nur f
 - **FOMC-/CPI-Folgetag** (`tools/desk_makrotage.py`, Termine `desk/makro_termine.csv` mit Quelle je Zeile): Ideen/Schatten mit
   Einstieg an einem Termintag werden zusätzlich mit Einstieg am Folgetag gerechnet; Abschnitt in `docs/desk/auswertung.md`.
   Neue Termine (2028) nachtragen, sobald Fed/BLS sie veröffentlichen. Urteil jeweils nach 40 Fällen.
+- **Wirtschaftskalender** (seit 12.12.2026, `tools/desk_wirtschaft.py`, Termine `desk/wirtschaftskalender.csv`): App „Kalender“ zeigt
+  Erwartung (nur mit Quelle von Hand eintragen, sonst leer), Ist (FRED) und SPY am Tag. Neue Fed-/BLS-/BEA-Termine mit Quelle nachtragen;
+  FOMC- und CPI-Termine zusätzlich in `desk/makro_termine.csv` (Folgetag-Messung).

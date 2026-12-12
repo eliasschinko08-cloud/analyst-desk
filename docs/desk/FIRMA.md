@@ -141,7 +141,7 @@ datiert und vorwärts, nichts was Geld kostet, keine Trades/Konten. Jede Umsetzu
   - [x] 5 Kurslücken erkennen und gezielt nachladen – 12.12.: `tools/desk_luecken.py`, Tageslauf-Schritt nach den Kursen (12.12.: 0 Lücken)
   - [x] 2 Scout-Merkmale vorwärts messen – 12.12.: `desk_scout.nach_merkmal` (9 Merkmale aus dem Protokolltext), App-Tabelle im Scout; Urteil je Merkmal ab 40 fertigen Fällen
   - [x] 3 Ausgangs-Anzeige – 12.12.: Abstand Stop/Ziel in ATR + Hinweise (nahe Stop/Ziel, Zeitausstieg ≤ 3 T) in Auswertung und Ideen-Karte; Post-Mortem-Vorlage legt der Tageslauf jetzt automatisch an (überschreibt nie)
-  - [ ] 6 Wirtschaftskalender mit Erwartung/Ist und Marktreaktion
+  - [x] 6 Wirtschaftskalender – 12.12.: `tools/desk_wirtschaft.py`, Termine mit Quelle (Fed/BLS/BEA), Ist aus FRED (+PAYEMS, CPILFESL), SPY am Tag, App „Kalender“
   - [ ] 4 edgartools-Gegenprobe (wöchentlich)
   - [ ] 7 Akten fürs Universum (5 je Aufbau), Kalender 6 Wochen lückenlos
   - [ ] 8 App: Watchlist-Karten, Bitcoin-Checkliste, Kalender-Zeitleiste, Monatsbilanz
@@ -173,7 +173,7 @@ datiert und vorwärts, nichts was Geld kostet, keine Trades/Konten. Jede Umsetzu
         (Momentum, Nahe Hoch, Überverkauft, Wachstum, Insider-Käufe, Frei & stark), sortierbar; kein KGV (nur letztes Quartal im Desk).
         Ursprünglicher Plan: Screener mit Befehl `EQS`-ähnlich, aber eigener Name `FILTER`: Universum nach Kennzahlen filtern (Radar-Score, RS, Abstand
         zum Hoch, KGV/Umsatzwachstum aus XBRL, Leerverkaufsanteil, Insider), Ergebnis als sortierbare Tabelle.
-  - [ ] Wirtschaftskalender mit Erwartung/Ist (BLS/BEA/Fed-Termine, FRED-Werte nach Veröffentlichung) und Marktreaktion.
+  - [x] Wirtschaftskalender mit Erwartung/Ist (BLS/BEA/Fed-Termine, FRED-Werte nach Veröffentlichung) und Marktreaktion. (12.12.2026)
   - [x] Korrelation/Risiko je Depot: Beta, Klumpenrisiko nach Sektor, Szenario „SPY −5 %“ für Papier- und eigenes Depot. (10.12., Entwickler-Sitzung: Ansichten PAPIER und DEPOT, Beta aus 120 Handelstagen gegen SPY, Schätzung.)
   - [x] Tastatur zuerst: Tastenkürzel für alle Ansichten, dichte Darstellung (Kompakt-Modus), dunkles Farbschema als Option. (10.12., Entwickler-Sitzung: Tasten 1–9, T = Farbschema, K = Kompakt-Modus, / = Befehlszeile.)
   - [x] Alarme (nur Hinweise, keine Orders): Watchlist-Bedingung erfüllt, Stop/Ziel einer Idee nahe → „Neu seit gestern“ und Push

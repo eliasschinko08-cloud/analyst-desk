@@ -56,7 +56,7 @@ Zusätzlich zu den bisherigen Teilen:
    ~~B10 Rückkauf/Verwässerung~~ erledigt 12.12.: **nicht bestanden** (OOS +0,89 % < Placebo-95 % +1,58 %), Scout-Bonus Rückkauf 0,5 → 0,25.
    Danach **Verbesserungsliste 12.12. in FIRMA §5** abarbeiten (Reihenfolge dort). Neue historische Tests nur mit neuem Anlass (Variantenzähler 12).
 3. **Scout-Kandidaten → Coverage:** 3–5 Akten je Lauf für die stärksten Scout-Werte (Primärquellen). 11.12.: RELY, GKOS (`desk/coverage/scout/`); **CHYM am 12.12. ins Universum aufgenommen** (Akte `desk/coverage/CHYM.md`); SEI/FIVN verworfen (Journal 11.12.).
-4. **Wirtschaftskalender mit Erwartung/Ist** (Terminal-Punkt, offen).
+4. ~~Wirtschaftskalender mit Erwartung/Ist~~ erledigt 12.12. – Termine in `desk/wirtschaftskalender.csv` pflegen, Erwartung nur mit Quelle.
 5. Coverage-Akten für Universumswerte ohne Akte (bisher 14 Akten bei 150 Werten).
 6. DAX/EU-Zahlentermine (IR-Seiten) – ohne Termin bleiben Nicht-US-Werte im Radar gesperrt. 11.12.: SAN.PA 28.01., OR.PA 11.02. bestätigt; MRK.DE/FRE.DE ohne bestätigten Termin; nächste QIA.DE, HEN3.DE, SHL.DE, IBE.MC.
 

@@ -174,6 +174,7 @@ def quant(pdir: Path) -> dict:
         "abdeckung": lambda: IN.coverage(IN.build()),
         "indizes": lambda: IN.index_overview(),
         "backtests": lambda: json.loads(BT.OUT_JSON.read_text()) if BT.OUT_JSON.exists() else None,
+        "wirtschaftskalender": lambda: __import__("tools.desk_wirtschaft", fromlist=["kalender"]).kalender(),   # 12.12.2026
         "backtests_zusatz": lambda: _bt_zusatz(),   # B7–B9 (eigene Werkzeuge, 12.12.2026)
         "orders": lambda: _orders(),
         "broker": lambda: {k: v for k, v in OR.load_cfg().items() if not k.startswith("_")},

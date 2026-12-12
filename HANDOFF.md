@@ -1,4 +1,12 @@
 # HANDOFF
+> **12.12.2026 ≈ 12:45 Berlin – Läufer, Verbesserungsliste 12.12. (Nutzer: „passt alles“, Krypto „starten, spread passt“):**
+> **Krypto-ETPs freigegeben** (KONZEPT-Nachtrag 12.12.; A3GPMN/BITC.AS, A3GMKD/ZETH.DE, A3GSS0/ASOL.DE; Kosten weiter 2 % je Runde; Radar 12.12. alle drei
+> Score 0, Abwärtstrend). **Messungen neu (nur Messung):** B9-Vorwärtsmessung (`tools/desk_b9.py`, trägt Schattenzeilen automatisch ein) und
+> FOMC-/CPI-Folgetag (`tools/desk_makrotage.py`, 2 laufende Fälle AVGO/DIS). **B10 Rückkauf: nicht bestanden** (OOS +0,89 % < Placebo-95 % +1,58 %),
+> Scout-Bonus Rückkauf 0,5 → 0,25; 12 Varianten. Neu: Kurslücken-Nachladen, Scout-Messung je Merkmal, ATR-Abstand offener Ideen (S: 1,14 ATR
+> über Stop, Schluss 31,07 $ am 11.12.) + automatische Post-Mortem-Vorlagen, Wirtschaftskalender (CPI Nov −0,1 % m/m, SPY −2,9 %), edgartools-Gegenprobe
+> (17/17 gleich; **frische Umgebung: `pip install -r requirements.txt`**), Akte MS, Kalender MS 14.01./Arbeitsmarkt 08.01. 147 Tests grün.
+> **Nächster Schritt:** Liste Punkt 7 fortsetzen (5 Akten je Aufbau; UNH/JNJ-Termine prüfen); Mo 14.12. ORCL nach Schluss (Abend voll).
 > **12.12.2026 ≈ 11:50 Berlin – Aufbau-Nachtrag (Läufer, Nutzer: „mache weiter, was sinnvoll ist“):** **B9 Zahlen-Reaktion (PEAD/EAR):
 > knapp nicht bestanden** – OOS 236 Trades Ø +2,20 % netto, PF 1,73 bei 1,5× Kosten, aber Placebo-95 % +2,25 % (Placebo-Mittel +1,00 %)
 > (`docs/desk/backtest_b9.md`). Vorschlag Vorwärtsmessung im Schattenbuch steht in QUESTIONS (12.12.) – **ohne Nutzer-Zustimmung nichts

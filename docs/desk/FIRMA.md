@@ -91,7 +91,7 @@ datiert und vorwärts, nichts was Geld kostet, keine Trades/Konten. Jede Umsetzu
       (Scalable-Aufschlag 0,99 % je Seite) und eigener Auswertungsspalte; Tests.
 - [x] **Desk-Cockpit** als Web-App (06.12., siehe 2b); Ausbau 06.12. abends: Mein Depot (Datenbank), Mini-Charts, Ampel-Verlauf
 - [x] Web-App 06.12.: Performance-Chart (Ideen kumuliert gegen SPY und Schattenbuch), Suche in Akten, „Desk-Idee gegen deinen Trade“
-- [ ] Web-App nächste Stufe: Watchlist als Karten mit Ablaufdatum/Bedingungs-Fortschritt, Bitcoin-Bedingungen als Ampel-Checkliste, Kalender als Zeitleiste, Monatsbilanz-Ansicht
+- [x] Web-App nächste Stufe (erledigt, zuletzt 12.12.): Watchlist als Karten mit Ablaufdatum/Bedingungs-Fortschritt, Bitcoin-Bedingungen als Ampel-Checkliste, Kalender als Zeitleiste, Monatsbilanz-Ansicht
 - [x] **Arbeitsliste 08.12.2026 (Aufbau):** (1) Läufe-Protokoll geprüft – erster Läufer-Eintrag 07.12. 21:41 (Abendanalyse,
       19 ok / 1 Fehler: `xlrd` fehlte, nachinstalliert). (2) *B6-Prüfung* `desk_geo.b6_status` + Schritt im Tageslauf + Test
       (Stand 07.12.: 7-T-Mittel 131,2 < Schwelle 185,6, letzte Kreuzung 24.07.2026 → kein Signal). (3) *Europa über SEC 6-K*:
@@ -144,7 +144,7 @@ datiert und vorwärts, nichts was Geld kostet, keine Trades/Konten. Jede Umsetzu
   - [x] 6 Wirtschaftskalender – 12.12.: `tools/desk_wirtschaft.py`, Termine mit Quelle (Fed/BLS/BEA), Ist aus FRED (+PAYEMS, CPILFESL), SPY am Tag, App „Kalender“
   - [x] 4 edgartools-Gegenprobe – 12.12.: `tools/desk_gegenprobe.py`, wöchentlich im Tageslauf (Aufbau/Abend); erster Lauf 17/17 gleich (12 Form 4, 5 8-K)
   - [ ] 7 Akten fürs Universum (5 je Aufbau), Kalender 6 Wochen lückenlos – **laufend**: 12.12. MS-Akte, Kalender MS 14.01. + Arbeitsmarkt 08.01. bestätigt (UNH/JNJ noch ohne Firmenmeldung); weiter je Aufbau
-  - [ ] 8 App: Watchlist-Karten, Bitcoin-Checkliste, Kalender-Zeitleiste, Monatsbilanz
+  - [x] 8 App – 12.12.: Karten/Zeitleiste/Monatsbilanz gab es schon; Fortschritt liest jetzt den **neuesten** Stand (vorher ältesten), Resttage bis Ablauf; Wirtschaftskalender, B7–B10 in Tests, Scout je Merkmal
 - [ ] **GitHub-Recherche 12.12.2026 (Nutzer: „GitHub nach nützlichen Repos durchsuchen“)** – Bewertung in `docs/desk/github_recherche_2026-12-12.md`:
   - [x] ~~`pandas_market_calendars` statt `BDay`~~ **geprüft 12.12., zurückgestellt:** Einstieg/Ausstieg rechnen bereits auf den echten Kurstagen der Kursdateien
         (`desk_eval.entry_day` + `searchsorted`); `BDay` steckt nur in Anzeigen und Sperrfenstern (±1 Feiertag). Nutzen gering, keine neue Abhängigkeit.

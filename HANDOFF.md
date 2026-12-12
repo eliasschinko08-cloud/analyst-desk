@@ -1,4 +1,9 @@
 # HANDOFF
+> **12.12.2026 ≈ 17:00 Berlin – Läufer (Nutzer: „selbständiger weiterarbeiten“, in CLAUDE.md vermerkt):** 8-K-Leser liest Prognose-Spannen im Wortlaut
+> (`prognose_zahlen`, 65 von 131 Mitteilungen); **Akten-Generator** `tools/desk_akte.py` → alle 69 US-Werte haben eine Akte (39 Entwürfe, These offen –
+> in Aufbau-Läufen von Hand ergänzen, Entwurf-Hinweis dann entfernen; NVDA/AMAT/DE: XBRL-Quartal älter als Mitteilung). Finnhub-Bewertung für alle 69 Werte
+> (eigener Wochenplan), Radar-Ansicht zeigt Ist>Konsens / Kaufanteil / KGV erw.; Scout-Top-5 mit Finnhub-Daten. EU-Werte: Finnhub kostenlos ohne Europa.
+> **Nächster Schritt:** Wochenbericht So; Abendanalyse Mo ORCL; Aufbau: Thesen für Entwürfe (zuerst Watchlist-Werte HOOD, NVDA, CAT).
 > **12.12.2026 ≈ 16:20 Berlin – Läufer:** Punkt 7 weiter: Akten für die stärksten Radarwerte ohne Akte – ABBV, LLY, CMG (alle im Papierdepot), DIS (Schatten),
 > WMT, HD, TGT, V, MA (SEC + Finnhub). Jetzt 31 Akten. SPOT fehlt (Auslandsemittent ohne XBRL). **Nächster Schritt:** Wochenbericht So; Abendanalyse Mo ORCL.
 > **12.12.2026 ≈ 15:50 Berlin – Läufer:** Finnhub zusätzlich Bewertung (KGV, EV/EBITDA …), Vergleichswerte, Firmennachrichten (App: Wertpapier-Seite).

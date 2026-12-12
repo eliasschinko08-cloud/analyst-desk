@@ -185,6 +185,16 @@ def main(argv=None):
         if desk_finnhub.faellig(datei="kennzahlen.csv"):
             step("Finnhub: Bewertung + Vergleichswerte (alle US-Werte, wöchentlich)", desk_finnhub.kennzahlen)
         step("Finnhub: Nachrichten (Ideen, Watchlist, Zahlen)", lambda: desk_finnhub.nachrichten(desk_finnhub.wichtige_werte()))
+        # Scout-Kandidaten (außerhalb des Universums): Ist/Konsens, Empfehlungen, Bewertung, Nachrichten der ersten 5 – für die Wertpapier-Seite
+        def _scout_fh():
+            kp = ROOT / "data" / "desk" / "scout" / "kandidaten.csv"
+            if not kp.exists():
+                return "keine Kandidaten"
+            import pandas as _p
+            k = _p.read_csv(kp)
+            tk = k[k["handelbar"].astype(str).str.lower().eq("true")]["ticker"].head(5).tolist() if "handelbar" in k else []
+            return {"werte": tk, **desk_finnhub.lauf(tk), "bewertung": desk_finnhub.kennzahlen(tk)["werte"], "nachrichten": desk_finnhub.nachrichten(tk)["meldungen"]}
+        step("Finnhub: Scout-Kandidaten (erste 5)", _scout_fh)
         from tools import desk_gegenprobe
         if desk_gegenprobe.faellig():
             step("Gegenprobe SEC-Leser mit edgartools (wöchentlich)", desk_gegenprobe.lauf)

@@ -1060,14 +1060,16 @@ function chart(K,lv){
 const KC={};
 function wert(t,K0,sub){
   sub=WSUB[sub]?sub:'DES';
-  const q=Q(),u=(D.universe||[]).find(x=>x.ticker===t);
+  const q=Q(),SK=(((q.scout||{}).kandidaten)||[]).find(x=>x.ticker===t);
+  // Scout-Werte außerhalb des Universums (12.12.2026): Kurschart + Scout-Signale, klar als „nicht im Universum“ markiert
+  const u=(D.universe||[]).find(x=>x.ticker===t)||(SK&&((q.werte||{})[t]||{}).scout?{ticker:t,name:SK.firma||t,sector:'Scout-Kandidat – nicht im Universum',industry:'keine Idee möglich ohne Aufnahme und Akte',markt:'US',scout:true}:null);
   if(!u){$('#wert').innerHTML='<p class="mut">'+esc(t)+' ist nicht im Universum (desk/universe.csv).</p>';return}
   const W=(q.werte||{})[t]||{},K=K0||KC[t]||[],F=(q.fundamentals||[]).find(x=>x.ticker===t)||{},R=(q.radar||[]).find(x=>x.ticker===t);
   const sig=D.signals.filter(x=>x.ticker===t),open=sig.filter(x=>(x.eval||{}).status!=='closed'),RL=((q.radar_log||{}).eintraege||[]).filter(x=>x.ticker===t);
   const wl=String(D.watchlist||'').includes(t),cov=(D.coverage||[]).find(c=>c.ticker===t),ins=(q.insider||[]).find(x=>x.ticker===t)||{};
   const est=(q.termine_geschaetzt||{})[t],kal=String(D.kalender||'').split('\n').filter(l=>/^\s*[|*-]/.test(l)&&new RegExp('(^|[^A-Za-z.])'+t+'([^A-Za-z]|$)').test(l)).slice(0,3);
   const tags=[open.length?['Desk-Idee offen','g']:null,sig.length&&!open.length?[sig.length+' Idee(n) abgeschlossen','']:null,wl?['Watchlist','y']:null,R?['Radar '+Math.round(R.score*100)+' Punkte',R.sperre?'r':'']:null,
-    R&&R.sperre?['gesperrt: '+R.sperre,'r']:null,ins.cluster?['Insider-Cluster','g']:null,ins.ceo_cfo_kauf?['CEO/CFO-Kauf','g']:null,cov?['Akte vorhanden','']:null].filter(Boolean);
+    R&&R.sperre?['gesperrt: '+R.sperre,'r']:null,u.scout?['Scout '+fmt(SK.punkte_gesamt,1)+' Punkte: '+String(SK.signale||'').split(' · ').slice(0,2).join(' · '),'y']:null,ins.cluster?['Insider-Cluster','g']:null,ins.ceo_cfo_kauf?['CEO/CFO-Kauf','g']:null,cov?['Akte vorhanden','']:null].filter(Boolean);
   const IN=(q.instrumente||[]).find(x=>x.ticker===t);if(IN)tags.push([IN.klasse+' · '+IN.region,''],['Liquidität '+IN.liquiditaet,IN.liquiditaet==='niedrig'?'y':''],['Scalable '+IN.scalable,IN.scalable==='bestätigt'?'g':'y']);
   let h='<div class="whead"><h2>'+esc(t)+'</h2><span style="font-size:20px">'+esc(u.name)+'</span><span class="mut">'+esc(u.sector)+' · '+esc(u.industry||'')+' · '+esc(u.markt)+'</span><a class="mut" href="javascript:history.back()" style="margin-inline-start:auto">← zurück</a></div>'+
     '<div class="tags" style="margin-bottom:12px">'+tags.map(([x,c])=>'<span class="tag '+c+'">'+esc(x)+'</span>').join('')+'</div>'+
@@ -1079,7 +1081,7 @@ function wert(t,K0,sub){
     if(m.entry_px){lv.push({y:m.entry_px,c:'var(--mut)'},{y:m.entry_px*(1-open[0].stop_pct),c:'var(--brick)'},{y:m.entry_px*(1+(+open[0].target_pct)),c:'var(--moss)'})}
     const ch=(a,b)=>b?sgn(a/b-1):'–',at=n=>K.length>n?K[K.length-1-n][1]:null;
     h+='<div class="pan" style="padding:16px 18px;margin-bottom:18px"><div class="sech"><h2 class="num">'+fmt(last[1])+(u.markt==='US'||u.markt==='US-ETF'?' $':' €')+'</h2><span class="mut" style="font-variant-numeric:tabular-nums">Schluss '+esc(last[0])+' · 1 M '+ch(last[1],at(21))+' · 3 M '+ch(last[1],at(63))+(K.length>250?' · 12 M '+ch(last[1],at(250)):'')+'</span></div>'+
-      chart(K,lv)+'<div class="leg"><span><i style="border-color:var(--ink)"></i>Schluss</span><span><i style="border-color:var(--moss)"></i>50 Tage</span>'+(K.some(k=>k[3]!=null)?'<span><i style="border-color:var(--ochre)"></i>200 Tage</span>':'<span>200-Tage-Linie ab 200 Handelstagen</span>')+(lv.length?'<span><i style="border-color:var(--brick);border-top-style:dashed"></i>Stop / Ziel der offenen Idee</span>':'')+'<span>Quelle: '+esc(((q.kursquellen||[]).find(x=>x.ticker===t)||{}).quelle||'Alpha Vantage')+', '+K.length+' Handelstage</span></div>'+
+      chart(K,lv)+'<div class="leg"><span><i style="border-color:var(--ink)"></i>Schluss</span><span><i style="border-color:var(--moss)"></i>50 Tage</span>'+(K.some(k=>k[3]!=null)?'<span><i style="border-color:var(--ochre)"></i>200 Tage</span>':'<span>200-Tage-Linie ab 200 Handelstagen</span>')+(lv.length?'<span><i style="border-color:var(--brick);border-top-style:dashed"></i>Stop / Ziel der offenen Idee</span>':'')+'<span>Quelle: '+esc(((q.kursquellen||[]).find(x=>x.ticker===t)||{}).quelle||(u.scout?'Yahoo Finance (Scout-Abruf)':'Alpha Vantage'))+', '+K.length+' Handelstage</span></div>'+
       (R?'<div class="figs">'+[[R.rsi14!=null?fmt(R.rsi14,0):'–','RSI 14'],[sgn(R.abst_hoch),'Abstand zum Hoch'],[pct(R.atr_pct),'ATR (Tagesschwankung)'],[sgn(R.rs_3m),'3 M gegen '+({US:'S&P 500',XETRA:'DAX (EXS1)',EU:'Euro Stoxx 50 (EXW1)'}[u.markt]||'Maßstab')],[R.vorschlag_p_basis!=null?pct(R.vorschlag_p_basis):'–','Basisrate (BE '+pct(R.vorschlag_breakeven_p)+')']].map(([n,l])=>'<div class="pan fig1"><div class="n num" style="font-size:24px">'+n+'</div><div class="l">'+esc(l)+'</div></div>').join('')+'</div>':'')+'</div>';
   } else h+='<div class="pan" style="padding:16px 18px;margin-bottom:18px"><p class="mut" style="margin:0">Für '+esc(t)+' gibt es keine Tageskurse (bei Yahoo nicht verfügbar, z. B. Krypto-ETPs ohne Börsenkürzel).</p></div>';
   // Fundament vs. Branche
@@ -1090,7 +1092,7 @@ function wert(t,K0,sub){
   h+='<div class="pan" style="padding:16px 18px;margin-bottom:18px"><div class="sech"><h2>Quartalszahlen</h2><span class="mut" style="font-size:13px">'+(F.quartal_ende?'Quartal bis '+esc(F.quartal_ende)+' · SEC XBRL · Vergleich: Median '+esc(u.sector)+' ('+peers.length+' Werte)':'keine SEC-Zahlen')+'</span></div>'+
     (F.quartal_ende?'<div class="cmp">'+cm.map(([k,l,f])=>{const v=F[k],m=med(k);const c=v==null||m==null?'':(k==='aktien_yoy'?v<m:v>m)?'var(--moss)':'var(--brick)';
       return '<div class="pan"><div class="l">'+esc(l)+'</div><div class="v num" style="color:'+c+'">'+(v!=null?f(v):'–')+'</div><div class="m num">Branche '+(m!=null?f(m):'–')+'</div></div>'}).join('')+'</div>'+
-      '<p class="dnote">Umsatz '+usd(F.umsatz_q)+' im Quartal'+(F.umsatz_ttm?' · '+usd(F.umsatz_ttm)+' in 12 Monaten':'')+(F.eps_verwaessert_q!=null?' · EPS verwässert '+fmt(F.eps_verwaessert_q):'')+(F.op_cashflow_q!=null&&F.capex_q!=null?' · Free Cashflow '+usd(F.op_cashflow_q-F.capex_q):'')+'. Grün = besser als der Branchen-Median (bei der Aktienzahl: stärker gesunken).</p>':'<p class="mut">Für diesen Wert liefert SEC XBRL keine Quartalsreihe (z. B. ausländischer Emittent mit IFRS-Bericht).</p>')+'</div>';
+      '<p class="dnote">Umsatz '+usd(F.umsatz_q)+' im Quartal'+(F.umsatz_ttm?' · '+usd(F.umsatz_ttm)+' in 12 Monaten':'')+(F.eps_verwaessert_q!=null?' · EPS verwässert '+fmt(F.eps_verwaessert_q):'')+(F.op_cashflow_q!=null&&F.capex_q!=null?' · Free Cashflow '+usd(F.op_cashflow_q-F.capex_q):'')+'. Grün = besser als der Branchen-Median (bei der Aktienzahl: stärker gesunken).</p>':(u.scout?'<p class="mut">Quartalszahlen führt der Desk nur für Universumswerte. Für Scout-Werte: Steckbrief unter <a href="#scout">SCOUT</a> (SEC-Meldungen, Umsatz aus XBRL Frames).</p>':'')+(u.scout?'':'<p class="mut">Für diesen Wert liefert SEC XBRL keine Quartalsreihe (z. B. ausländischer Emittent mit IFRS-Bericht).</p>'))+'</div>';
   // Insider + Zahlen
   h+='<!--S:insider-->';
   const I=W.insider||[];
@@ -1366,7 +1368,8 @@ function scoutv(){
   const S=Q().scout;const box=$('#sc-kand');if(!box)return;
   if(!S){box.innerHTML='<p class="mut">Noch keine Scout-Daten. Der Tageslauf füllt sie (python -m tools.desk_scout all).</p>';return}
   const U=new Set((D.universe||[]).map(r=>r.ticker));
-  const tk=(t,url)=>U.has(t)?'<a href="#wert/'+encodeURIComponent(t)+'"><b>'+esc(t)+'</b></a>':(url?'<a href="'+esc(url)+'" target="_blank" rel="noopener"><b>'+esc(t)+'</b></a>':'<b>'+esc(t)+'</b>');
+  const WS=Q().werte||{};
+  const tk=(t,url)=>U.has(t)||(WS[t]||{}).scout?'<a href="#wert/'+encodeURIComponent(t)+'"><b>'+esc(t)+'</b></a>':(url?'<a href="'+esc(url)+'" target="_blank" rel="noopener"><b>'+esc(t)+'</b></a>':'<b>'+esc(t)+'</b>');
   const usd=x=>x==null||isNaN(x)?'–':x<0?'−'+usd(-x):x>=1e9?fmt(x/1e9,1)+' Mrd. $':x>=1e6?fmt(x/1e6,1)+' Mio. $':Math.round(x/1e3).toLocaleString('de-DE')+' T$';
   const h=(t,sub)=>'<div class="sech" style="padding-top:12px"><h2>'+t+'</h2><span class="mut" style="font-size:13px">'+(sub||'')+'</span></div>';
   const st=S.stand||{};

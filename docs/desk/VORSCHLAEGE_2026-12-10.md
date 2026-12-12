@@ -42,4 +42,5 @@ Alle kostenlos. **A** = kann der Desk selbst umsetzen (ständige Erlaubnis FIRMA
 ## Umgesetzt (12.12.2026, Entwickler-Sitzung)
 - Punkt 10 Ausfall-Alarm: Startzeile im Laufprotokoll, `desk_health` meldet „abgebrochen“, Tageslauf druckt Hinweis für die Push-Nachricht.
 - Punkt 11 Tageslauf schneller: Quellen in drei Gruppen parallel (Yahoo | SEC | übrige).
+- Punkt 12 Wertpapier-Seite für Scout-Werte: Kurschart (50/200 Tage) und Scout-Signale für die 20 besten handelbaren Kandidaten, Links aus SCOUT.
 - Punkt 13 Startseite: Kachel „Scout: stärkste Kandidaten“ (3 handelbare, klar als Kandidat markiert).

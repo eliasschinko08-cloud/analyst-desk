@@ -345,6 +345,27 @@ def _werte(pdir: Path) -> dict:
         (KURSE_DIR / f"{f.stem}.json").write_text(json.dumps([[str(d.at[i, "date"]), r(c[i]), r(s50[i]), r(s200[i])] for i in k]),
                                                  encoding="utf-8")
         out.setdefault(f.stem, {})["kurse_tage"] = len(k)
+    # Scout-Werte außerhalb des Universums (12.12.2026): Kursreihe der 20 besten handelbaren Kandidaten für die Wertpapier-Seite
+    kp, sk = ROOT / "data" / "desk" / "scout" / "kandidaten.csv", ROOT / "data" / "desk" / "scout" / "kurse"
+    if kp.exists():
+        kd = pd.read_csv(kp)
+        if "handelbar" in kd:
+            kd = kd[kd["handelbar"].astype(str).str.lower().eq("true")].head(20)
+            for t in kd["ticker"]:
+                f = sk / f"{t}.csv"
+                if t in out or not f.exists():
+                    continue
+                d = E.load_prices(f)
+                if d is None or len(d) < 2:
+                    continue
+                c = d["close"].astype(float)
+                s50, s200 = c.rolling(50).mean(), c.rolling(200).mean()
+                k = d.tail(260).index
+                r = lambda v: None if pd.isna(v) else round(float(v), 4)
+                (KURSE_DIR / f"{t}.json").write_text(json.dumps([[str(d.at[i, "date"]), r(c[i]), r(s50[i]), r(s200[i])] for i in k]),
+                                                    encoding="utf-8")
+                out.setdefault(t, {})["kurse_tage"] = len(k)
+                out[t]["scout"] = True
     p = ROOT / "data" / "desk" / "insider" / "form4.csv"
     if p.exists():
         x = pd.read_csv(p)

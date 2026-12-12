@@ -1,4 +1,9 @@
 # HANDOFF
+> **12.12.2026 ≈ 14:30 Berlin – Aufbau-Nachtrag (Läufer, Nutzer: „mache weiter, was sinnvoll ist“):** **B9 Zahlen-Reaktion (PEAD/EAR):
+> knapp nicht bestanden** – OOS 236 Trades Ø +2,20 % netto, PF 1,73 bei 1,5× Kosten, aber Placebo-95 % +2,25 % (Placebo-Mittel +1,00 %)
+> (`docs/desk/backtest_b9.md`). Vorschlag Vorwärtsmessung im Schattenbuch steht in QUESTIONS (12.12.) – **ohne Nutzer-Zustimmung nichts
+> einführen**. App: Tests-Ansicht zeigt jetzt auch B7–B9 (`backtests_zusatz`). 11 Varianten gezählt. 131 Tests grün.
+> **Nächster Schritt (Aufbau 13.12.):** B10 Rückkauf/Verwässerung – PREREG-Nachtrag zuerst committen, dann Lauf.
 > **12.12.2026 ≈ 12:10 Berlin – Aufbau (Läufer):** **B8 13D-Erstmeldungen: nicht bestanden** (PREREG-Nachtrag vor dem Lauf, Umsetzungsvermerk zur
 > Aktenzeichen-Gruppierung vor dem Lauf; OOS 57 Trades Ø −4,23 %, unter Placebo und SPY; 74 % der Ereignisse nicht handelbar) → Scout-Gewicht 13D datiert
 > 1,5 → 0,75 (`docs/desk/backtest_b8.md`). **Universum +CHYM** (Chime, Akte aus SEC 8-K). GitHub-Liste: Börsenkalender geprüft und begründet zurückgestellt

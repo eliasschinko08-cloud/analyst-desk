@@ -174,6 +174,7 @@ def quant(pdir: Path) -> dict:
         "abdeckung": lambda: IN.coverage(IN.build()),
         "indizes": lambda: IN.index_overview(),
         "backtests": lambda: json.loads(BT.OUT_JSON.read_text()) if BT.OUT_JSON.exists() else None,
+        "backtests_zusatz": lambda: _bt_zusatz(),   # B7–B9 (eigene Werkzeuge, 12.12.2026)
         "orders": lambda: _orders(),
         "broker": lambda: {k: v for k, v in OR.load_cfg().items() if not k.startswith("_")},
         "feed": lambda: FD.feed(30),
@@ -196,6 +197,23 @@ def quant(pdir: Path) -> dict:
         except Exception as e:  # ein fehlender Teil blockiert die App nicht
             out[k] = None
             out.setdefault("fehler", {})[k] = str(e)[:200]
+    return out
+
+
+def _bt_zusatz() -> list[dict]:
+    """Kurzfassung der historischen Tests B7 (Insider), B8 (13D), B9 (Zahlen-Reaktion) für die App."""
+    out = []
+    for f, md in (("backtest_b7.json", "docs/desk/backtest_b7.md"), ("backtest_b8.json", "docs/desk/backtest_b8.md"),
+                  ("backtest_b9.json", "docs/desk/backtest_b9.md")):
+        p = ROOT / "data" / "desk" / f
+        if not p.exists():
+            continue
+        r = json.loads(p.read_text())
+        for s in (r.get("strategien") or ([r["B9"]] if "B9" in r else [])):
+            out.append({"id": s["id"], "name": s["name"], "stand": r.get("erstellt"), "is_trades": s["is"].get("trades"),
+                        "is_avg": s["is"].get("avg"), "oos_trades": s["oos"].get("trades"), "oos_avg": s["oos"].get("avg"),
+                        "pf_15": s["oos_15"].get("pf"), "placebo_p95": s["placebo"].get("p95"), "ueber_spy": s.get("ueber_spy_oos"),
+                        "urteil": s["urteil"], "bericht": md})
     return out
 
 

@@ -1,4 +1,4 @@
-# Earnings-Kalender des Universums (nächste 6 Wochen) · Stand 2026-12-06
+# Earnings-Kalender des Universums (nächste 6 Wochen) · Stand 2026-12-12
 
 Pflege: Aufbau-Sitzung; Tages-/Abendsitzung ergänzen. **Status:** bestätigt = Unternehmensmeldung/IR; sekundär = Datenanbieter/Presse,
 vor einer Idee bestätigen. Bedeutung für den Desk: Werte mit Termin innerhalb der Haltedauer sind für Ideen gesperrt (KONZEPT,
@@ -18,6 +18,7 @@ beim Unternehmen bestätigen.
 | Do 17.12.2026 | ≈ 13:15 PT, Call 14:00 PT | NKE | Q2 GJ27 | bestätigt | [Nike via Finviz](https://finviz.com/news/425890/nike-inc-announces-second-quarter-fiscal-2027-earnings-and-conference-call) |
 | Do 14.01.2027 | vorbörslich ≈ 06:45 ET, Call 08:30 ET | JPM | Q4 2026 | bestätigt | [JPM IR 21.05.2025](https://www.jpmorganchase.com/ir/news/2025/jpmc-announces-conference-calls-to-review-first-quarter-second-quarter-third-quarter-and-fourth-quarter-2026-earnings) |
 | Fr 15.01.2027 | vorbörslich ≈ 06:45 ET, Call 08:30 ET | BAC | Q4 2026 | bestätigt | [BofA-Mitteilung 19.03.2026 (Abdruck)](https://investingnews.com/bank-of-america-announces-fourth-quarter-2026-and-quarterly-2027-financial-reporting-dates/) |
+| Do 14.01.2027 | vorbörslich ≈ 07:30 ET, Call 09:30 ET | MS | Q4 2026 | bestätigt (12.12.) | [Morgan Stanley 19.02.2026](https://www.morganstanley.com/press-releases/morgan-stanley-schedules-4q-and-fy-2026-investor-call) |
 | Di 19.01.2027 | vorbörslich ≈ 07:30 ET, Call 09:30 ET | GS | Q4 2026 | bestätigt (AV nennt fälschlich 21.01.) | [GS-Pressemitteilung 18.12.2025](https://www.goldmansachs.com/pressroom/press-releases/2025/updated-conference-call-number-for-4q25-and-2026-earnings-results) |
 | ≈ Di 19.01.2027 | nach US-Schluss | NFLX | Q4 2026 | sekundär (unbestätigt; MarketScreener: 21.01.) | AV EARNINGS_CALENDAR 06.12., [Wall Street Horizon](https://wallstreethorizon.com/netflix-earnings-calendar) |
 | ≈ 28.01.2027 | – | SAP.DE | Q4/GJ26 | sekundär | [MarketScreener](https://www.marketscreener.com/quote/stock/SAP-SE-436555/calendar/) |
@@ -30,8 +31,8 @@ damit das Radar sie nicht ohne bestätigten Ergebnistermin freigibt._
 
 ## Makro-Termine (US) · Stand 06.12.2026
 
-Bedeutung: Einstiegstage an FOMC-/CPI-Tagen werden im Journal markiert (Vorschlag „Folgetag-Messung im Schattenbuch“ wartet auf
-Nutzer-Antwort, QUESTIONS.md). Zeiten New York.
+Bedeutung: Einstiegstage an FOMC-/CPI-Tagen werden zusätzlich mit Einstieg am Folgetag gemessen (Nutzer-Zustimmung 12.12.,
+`tools/desk_makrotage.py`). Zeiten New York.
 
 | Datum | Zeit | Ereignis | Status | Quelle |
 |---|---|---|---|---|
@@ -42,12 +43,14 @@ Nutzer-Antwort, QUESTIONS.md). Zeiten New York.
 | Fr 05.02.2027 | 08:30 | Arbeitsmarktbericht Januar | bestätigt | [BLS Feb. 2027](https://www.bls.gov/schedule/2027/02_sched.htm) |
 | Do 11.02.2027 | 08:30 | CPI Januar | bestätigt | [BLS CPI-Termine](https://www.bls.gov/schedule/news_release/cpi.htm) |
 
-Arbeitsmarktbericht Dezember (Anfang Januar 2027): Termin nicht gefunden – vor dem 04.01. auf [bls.gov/schedule](https://www.bls.gov/schedule/) prüfen.
+**Arbeitsmarktbericht Dezember: Fr 08.01.2027, 08:30** – bestätigt 12.12. ([BLS Employment Situation](https://www.bls.gov/schedule/news_release/empsit.htm)). Seit 12.12. auch im Wirtschaftskalender der App (`desk/wirtschaftskalender.csv`, Ist-Werte aus FRED).
 Weitere FOMC-Termine 2027 (Fed, revidiert 12.11.2026): 16.–17.03., 27.–28.04., 08.–09.06., 27.–28.07., 14.–15.09., 26.–27.10.
 (nur Strategie, kein Zinsentscheid), 16.–17.11.
 
 Weitere Marktereignisse: DAX-Indexänderungen wirksam 21.12.2026 (DAX unverändert; MDAX: Befesa rein, Suss MicroTec raus –
 [Deutsche Börse 04.12.](https://live.deutsche-boerse.com/nachrichten/auswahlindizes-befesa-steigt-in-den-mdax-auf)); nächste DAX-Überprüfung 03.03.2027.
+
+_12.12.: UNH (≈ 26.01.) und JNJ (≈ 20./21.01.) noch ohne Firmenmeldung – bewusst nicht eingetragen._
 
 **Nächste Welle (laut AV, sekundär, außerhalb 6 Wochen – vor Aufnahme in die Tabelle bestätigen):** 20.01. JNJ · 21.01. MS ·
 26.01. BA, UNH, V · 27.01. GEV, LRCX, META, MSFT, NOW, SBUX, TSLA · 28.01. AAPL, GE, INTC, ISRG.

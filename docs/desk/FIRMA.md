@@ -139,7 +139,7 @@ datiert und vorwärts, nichts was Geld kostet, keine Trades/Konten. Jede Umsetzu
   - [x] Vorab: Krypto-ETPs freigegeben (KONZEPT-Nachtrag 12.12.), B9-Vorwärtsmessung, FOMC-/CPI-Folgetag-Messung
   - [x] 1 B10 Rückkauf/Verwässerung – 12.12.: nicht bestanden (`docs/desk/backtest_b10.md`), Scout-Bonus 0,5 → 0,25
   - [x] 5 Kurslücken erkennen und gezielt nachladen – 12.12.: `tools/desk_luecken.py`, Tageslauf-Schritt nach den Kursen (12.12.: 0 Lücken)
-  - [ ] 2 Scout-Merkmale vorwärts messen (20 T gegen SPY je Auslöser, Urteil nach 40)
+  - [x] 2 Scout-Merkmale vorwärts messen – 12.12.: `desk_scout.nach_merkmal` (9 Merkmale aus dem Protokolltext), App-Tabelle im Scout; Urteil je Merkmal ab 40 fertigen Fällen
   - [ ] 3 Ausgangs-Anzeige offener Ideen (Abstand Stop/Ziel in ATR, Resttage) + automatische Post-Mortem-Vorlage
   - [ ] 6 Wirtschaftskalender mit Erwartung/Ist und Marktreaktion
   - [ ] 4 edgartools-Gegenprobe (wöchentlich)

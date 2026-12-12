@@ -492,6 +492,36 @@ def kurse_nachfuehren(path: Path = LOG, get=None, pause: float = 0.5) -> dict:
     return {"werte": len(stat), "ohne_kurse": [t for t, n in stat.items() if not n]}
 
 
+# Merkmale je Protokollzeile (aus dem Text „signale“) – Messung je Auslöser (Verbesserungsliste 12.12.2026 Punkt 2):
+# nach 40 fertigen Fällen je Merkmal wird entschieden, ob das Gewicht bleibt (datiert, vorwärts).
+MERKMALE = {"insider_cluster": r"Insider-Cluster", "insider_einzel": r"Insider-Kauf", "chef": r"CEO/CFO", "13d": r"13D neu",
+            "umsatz": r"Umsatz \+", "gewinnwende": r"Gewinnwende", "rueckkauf": r"Rückkauf", "marge": r"operative Marge",
+            "verwaesserung": r"Verwässerung"}
+URTEIL_AB = 40
+
+
+def merkmale(text: str) -> list[str]:
+    import re
+    return [k for k, rx in MERKMALE.items() if re.search(rx, str(text))]
+
+
+def nach_merkmal(d: pd.DataFrame, log: pd.DataFrame | None = None) -> dict:
+    """Fertige Scout-Fälle je Merkmal: Anzahl, Ø Rendite, Ø über SPY, Treffer; `urteil_moeglich` ab 40 Fällen."""
+    if d is None or not len(d) or log is None or not len(log):
+        return {}
+    m = d.merge(log[["id", "signale"]], on="id", how="left")
+    out = {}
+    for k in MERKMALE:
+        g = m[m["signale"].map(lambda x: k in merkmale(x)) & (m["status"] == "fertig")]
+        n_all = int(m["signale"].map(lambda x: k in merkmale(x)).sum())
+        e = {"protokolliert": n_all, "fertig": len(g), "urteil_moeglich": len(g) >= URTEIL_AB}
+        if len(g):
+            e.update(rendite_mittel=float(g["rendite"].mean()), treffer=float((g["rendite"] > 0).mean()),
+                     ueber_spy_mittel=float(g["ueber_spy"].mean()) if "ueber_spy" in g and g["ueber_spy"].notna().any() else None)
+        out[k] = e
+    return out
+
+
 def auswertung(path: Path = LOG, base: Path = OUT / "kurse", hold: int = 20) -> tuple[pd.DataFrame, dict]:
     """Vorwärtstest des Scouts wie beim Radar: Einstieg Eröffnung des ersten Handelstags **nach** dem Protokolltag,
     Ausstieg Eröffnung `hold` Handelstage später; Vergleich SPY im selben Fenster. Brutto, ohne Kosten (Kosten je Runde
@@ -529,6 +559,7 @@ def auswertung(path: Path = LOG, base: Path = OUT / "kurse", hold: int = 20) -> 
         s.update({"rendite_mittel": float(f["rendite"].mean()), "treffer": float((f["rendite"] > 0).mean()),
                   "ueber_spy_mittel": float(f["ueber_spy"].mean()) if "ueber_spy" in f else None,
                   "bootstrap_ueber_spy": bootstrap(f["ueber_spy"].to_numpy()) if "ueber_spy" in f else None})
+    s["merkmale"] = nach_merkmal(d, lg)
     return d, s
 
 

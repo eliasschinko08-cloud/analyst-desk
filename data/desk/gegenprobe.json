@@ -1,0 +1,170 @@
+{
+ "stand": "2026-12-12 12:35",
+ "form4": [
+  {
+   "art": "Form 4",
+   "accession": "0000898243-26-000036",
+   "ticker": "AEYE",
+   "stueck_eigen": 6000.0,
+   "stueck_edgar": 6000.0,
+   "preis_eigen": 12.7533,
+   "preis_edgar": 12.7533,
+   "gleich": true
+  },
+  {
+   "art": "Form 4",
+   "accession": "0001445826-26-000023",
+   "ticker": "AGMB",
+   "stueck_eigen": 10000.0,
+   "stueck_edgar": 10000.0,
+   "preis_eigen": 5.2645,
+   "preis_edgar": 5.2645,
+   "gleich": true
+  },
+  {
+   "art": "Form 4",
+   "accession": "0001193125-26-494930",
+   "ticker": "API",
+   "stueck_eigen": 60080.0,
+   "stueck_edgar": 60080.0,
+   "preis_eigen": 3.4217,
+   "preis_edgar": 3.4217,
+   "gleich": true
+  },
+  {
+   "art": "Form 4",
+   "accession": "0001729837-26-000004",
+   "ticker": "AROW",
+   "stueck_eigen": 2362.0,
+   "stueck_edgar": 2362.0,
+   "preis_eigen": 35.66,
+   "preis_edgar": 35.66,
+   "gleich": true
+  },
+  {
+   "art": "Form 4",
+   "accession": "0001079973-26-001611",
+   "ticker": "ASTI",
+   "stueck_eigen": 7500.0,
+   "stueck_edgar": 7500.0,
+   "preis_eigen": 0.8193,
+   "preis_edgar": 0.8193,
+   "gleich": true
+  },
+  {
+   "art": "Form 4",
+   "accession": "0001193125-26-494344",
+   "ticker": "AVD",
+   "stueck_eigen": 72000.0,
+   "stueck_edgar": 72000.0,
+   "preis_eigen": 0.71,
+   "preis_edgar": 0.71,
+   "gleich": true
+  },
+  {
+   "art": "Form 4",
+   "accession": "0001628280-26-078612",
+   "ticker": "BG",
+   "stueck_eigen": 1700.0,
+   "stueck_edgar": 1700.0,
+   "preis_eigen": 88.01,
+   "preis_edgar": 88.01,
+   "gleich": true
+  },
+  {
+   "art": "Form 4",
+   "accession": "0001964476-26-000006",
+   "ticker": "BHRB",
+   "stueck_eigen": 1000.0,
+   "stueck_edgar": 1000.0,
+   "preis_eigen": 67.25,
+   "preis_edgar": 67.25,
+   "gleich": true
+  },
+  {
+   "art": "Form 4",
+   "accession": "0001628280-26-078546",
+   "ticker": "BORR",
+   "stueck_eigen": 550000.0,
+   "stueck_edgar": 550000.0,
+   "preis_eigen": 1.66,
+   "preis_edgar": 1.66,
+   "gleich": true
+  },
+  {
+   "art": "Form 4",
+   "accession": "0001222362-26-000017",
+   "ticker": "BVS",
+   "stueck_eigen": 277.0,
+   "stueck_edgar": 277.0,
+   "preis_eigen": 9.0553,
+   "preis_edgar": 9.0553,
+   "gleich": true
+  },
+  {
+   "art": "Form 4",
+   "accession": "0002123122-26-000005",
+   "ticker": "CMCL",
+   "stueck_eigen": 5500.0,
+   "stueck_edgar": 5500.0,
+   "preis_eigen": 18.91,
+   "preis_edgar": 18.91,
+   "gleich": true
+  },
+  {
+   "art": "Form 4",
+   "accession": "0000935596-26-000037",
+   "ticker": "DGICB",
+   "stueck_eigen": 10000.0,
+   "stueck_edgar": 10000.0,
+   "preis_eigen": 17.6935,
+   "preis_edgar": 17.6935,
+   "gleich": true
+  }
+ ],
+ "8k": [
+  {
+   "art": "8-K",
+   "accession": "0000909832-26-000181",
+   "ticker": "COST",
+   "items_eigen": "2.02,9.01",
+   "items_edgar": "Item 2.02 Item 9.01",
+   "gleich": true
+  },
+  {
+   "art": "8-K",
+   "accession": "0001730168-26-000089",
+   "ticker": "AVGO",
+   "items_eigen": "2.02,8.01,9.01",
+   "items_edgar": "Item 2.02 Item 8.01 Item 9.01",
+   "gleich": true
+  },
+  {
+   "art": "8-K",
+   "accession": "0000796343-26-000177",
+   "ticker": "ADBE",
+   "items_eigen": "2.02,9.01",
+   "items_edgar": "Item 2.02 Item 9.01",
+   "gleich": true
+  },
+  {
+   "art": "8-K",
+   "accession": "0001397187-26-000149",
+   "ticker": "LULU",
+   "items_eigen": "2.02,8.01,9.01",
+   "items_edgar": "Item 2.02 Item 8.01 Item 9.01",
+   "gleich": true
+  },
+  {
+   "art": "8-K",
+   "accession": "0001583708-26-000062",
+   "ticker": "S",
+   "items_eigen": "2.02,7.01,9.01",
+   "items_edgar": "Item 2.02 Item 7.01 Item 9.01",
+   "gleich": true
+  }
+ ],
+ "geprueft": 17,
+ "abweichungen": [],
+ "nicht_lesbar": 0
+}

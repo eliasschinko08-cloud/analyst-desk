@@ -167,6 +167,10 @@ def main(argv=None):
         step("Scout: Kandidaten mit Kurslage", desk_scout.kandidaten)
         step("Scout: Kurse der protokollierten Werte (Vorwärtstest)", desk_scout.kurse_nachfuehren)
         step("Scout: Steckbriefe der ersten 5 Kandidaten", desk_scout.steckbriefe)
+        # seit 12.12.2026: wöchentliche Gegenprobe der eigenen SEC-Leser mit edgartools (Stichprobe, nur Datenqualität)
+        from tools import desk_gegenprobe
+        if desk_gegenprobe.faellig():
+            step("Gegenprobe SEC-Leser mit edgartools (wöchentlich)", desk_gegenprobe.lauf)
     if not a.no_radar:
         step("Radar-Protokoll", lambda: desk_quant.radar_snapshot() or "kein neuer Eintrag")
         step("Scout-Protokoll", lambda: __import__("tools.desk_scout", fromlist=["protokoll"]).protokoll() or "kein neuer Eintrag")

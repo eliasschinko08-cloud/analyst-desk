@@ -4,3 +4,4 @@ requests
 tabulate
 pytest
 xlrd
+edgartools

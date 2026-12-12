@@ -142,13 +142,13 @@ datiert und vorwärts, nichts was Geld kostet, keine Trades/Konten. Jede Umsetzu
   - [x] 2 Scout-Merkmale vorwärts messen – 12.12.: `desk_scout.nach_merkmal` (9 Merkmale aus dem Protokolltext), App-Tabelle im Scout; Urteil je Merkmal ab 40 fertigen Fällen
   - [x] 3 Ausgangs-Anzeige – 12.12.: Abstand Stop/Ziel in ATR + Hinweise (nahe Stop/Ziel, Zeitausstieg ≤ 3 T) in Auswertung und Ideen-Karte; Post-Mortem-Vorlage legt der Tageslauf jetzt automatisch an (überschreibt nie)
   - [x] 6 Wirtschaftskalender – 12.12.: `tools/desk_wirtschaft.py`, Termine mit Quelle (Fed/BLS/BEA), Ist aus FRED (+PAYEMS, CPILFESL), SPY am Tag, App „Kalender“
-  - [ ] 4 edgartools-Gegenprobe (wöchentlich)
+  - [x] 4 edgartools-Gegenprobe – 12.12.: `tools/desk_gegenprobe.py`, wöchentlich im Tageslauf (Aufbau/Abend); erster Lauf 17/17 gleich (12 Form 4, 5 8-K)
   - [ ] 7 Akten fürs Universum (5 je Aufbau), Kalender 6 Wochen lückenlos
   - [ ] 8 App: Watchlist-Karten, Bitcoin-Checkliste, Kalender-Zeitleiste, Monatsbilanz
 - [ ] **GitHub-Recherche 12.12.2026 (Nutzer: „GitHub nach nützlichen Repos durchsuchen“)** – Bewertung in `docs/desk/github_recherche_2026-12-12.md`:
   - [x] ~~`pandas_market_calendars` statt `BDay`~~ **geprüft 12.12., zurückgestellt:** Einstieg/Ausstieg rechnen bereits auf den echten Kurstagen der Kursdateien
         (`desk_eval.entry_day` + `searchsorted`); `BDay` steckt nur in Anzeigen und Sperrfenstern (±1 Feiertag). Nutzen gering, keine neue Abhängigkeit.
-  - [ ] `edgartools` als Gegenprobe zu unseren SEC-Lesern (Form 4, 8-K), Abweichungen in die Datenqualität
+  - [x] `edgartools` als Gegenprobe zu unseren SEC-Lesern (Form 4, 8-K) – 12.12.2026 umgesetzt
   - [x] PEAD-Methodik (Gow, far_book) in `desk/research/pead.md` (12.12.); PREREG-Test folgt als eigene B-Nummer
   - [ ] ab Jan. 2027: `alphalens-reloaded` fürs Merkmals-Labor; Fama/French nur nach Klärung des Hosts
 - [ ] **Terminal-Richtung (Nutzer 08.12.2026: „der Desk soll perfekt werden, ähnlich wie ein Bloomberg-Terminal – in diese

@@ -185,6 +185,8 @@ def main(argv=None) -> int:
     abg = p.parent.parent / "data" / "desk" / "kurs_abgelehnt.csv"     # abgewiesene Ersatzkerzen (10.12.2026)
     ipo = p.parent.parent / "data" / "desk" / "boersengaenge.csv"      # Börsengänge (10.12.2026)
     sco = p.parent / "scout_log.csv"                                   # Scout-Protokoll (10.12.2026)
+    b9s = p.parent.parent / "data" / "desk" / "b9_signale.csv"         # B9-Vorwärtsmessung (12.12.2026)
+    gpl = p.parent.parent / "data" / "desk" / "gegenprobe_log.csv"     # edgartools-Gegenprobe (12.12.2026)
     if sco.exists():
         sl = pd.read_csv(sco)
         from tools.desk_scout import LOG_COLS
@@ -193,7 +195,7 @@ def main(argv=None) -> int:
         elif sl["id"].duplicated().any():
             err.append("scout_log.csv: doppelte IDs")
     if not a.no_git:
-        for f in (p, fpath, spath, rpath, gpath, vpath, seen, ppath, cbs, axs, lfs, kor, abg, ipo, sco):
+        for f in (p, fpath, spath, rpath, gpath, vpath, seen, ppath, cbs, axs, lfs, kor, abg, ipo, sco, b9s, gpl):
             if f.exists():
                 err += check_append_only(f)
     if err:

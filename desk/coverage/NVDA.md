@@ -1,9 +1,9 @@
 # NVDA – Nvidia  (Halbleiter · Halbleiter) · zuletzt aktualisiert: 2026-12-12
 
-> **Entwurf (automatisch, `tools/desk_akte.py`)** – nur belegte Daten; These, Risiken und Bewertungsurteil schreibt ein Analyst.
+> Datenteile automatisch (`tools/desk_akte.py`), These/Risiken von Hand (12.12.2026).
 
 ## These (2–4 Sätze, falsifizierbar)
-offen (Entwurf).
+Umsatz Q3 GJ27 115,8 Mrd. $ (+103 %), Rechenzentrum 107,6 Mrd. $ (+110 %; Ex. 99, 17.11.2026) – operativ ungebrochen. Belastet durch verpasste 10-Q-Frist und wesentliche Schwächen der internen Kontrollen samt Untersuchung zu CEO Huang (Watchlist, 07.12.). Kandidat erst nach eingereichtem 10-Q ohne Neudarstellung, keinem neuen Befund und höherem Tief über 138,81 $ (Watchlist-Bedingungen).
 
 ## Kennzahlen (letztes Quartal, Quelle)
 | Umsatz | Wachstum J/J | Bruttomarge | op. Marge | EPS (bereinigt) | FCF | Nettoverschuldung |
@@ -30,7 +30,7 @@ Aktienzahl -0,8 % zum Vorjahr (XBRL). Analysten (Finnhub, 2026-12-01): 58 Kaufen
 Radar: Score 0,03 – RS 3M -35% · -48% vom Hoch (252 T) · Trend unter 50T/unter 200T · Sektor RS -16%; Schluss 127,53 (2026-12-11), ATR 8,8 %.
 
 ## Risiken / Invalidierung
-offen (Entwurf).
+Governance (Kontrollschwächen, CEO-Untersuchung), Abhängigkeit von wenigen Hyperscalern, Exportkontrollen China, KI-Investitionszyklus; XBRL-Daten im Desk noch auf Stand Q2 (10-Q verspätet).
 
 ## Desk-Historie (Ideen-IDs mit Ergebnis)
 Keine.

@@ -3,7 +3,7 @@
 > **Entwurf (automatisch, `tools/desk_akte.py`)** – nur belegte Daten; These, Risiken und Bewertungsurteil schreibt ein Analyst.
 
 ## These (2–4 Sätze, falsifizierbar)
-offen (Entwurf).
+**Übernahmeziel:** CrowdStrike will Zscaler übernehmen (Ex. 99.1 vom 23.11.2026: „CrowdStrike’s proposed acquisition of Zscaler“; Prognose zurückgezogen, keine Telefonkonferenz). Der Kurs folgt damit dem Angebot, nicht dem Geschäft → **Universum-Status ab 12.12.2026 „pruefen“** (keine Swing-Ideen); Bedingungen laut [8-K Ex. 99.1](https://www.sec.gov/Archives/edgar/data/0001713683/000119312526471211/d115803dex991.htm) (via Websuche 12.12.; Wortlaut vor Verwendung prüfen): reiner Aktientausch, **1,135 CRWD-Aktien je ZS-Aktie** (≈ 260,41 $ je Aktie, ≈ +34 % Aufschlag auf den Schluss vom 20.11.), Unternehmenswert ≈ 43,9 Mrd. $; Gründer Chaudhry (≈ 34 % der Aktien) stimmt zu; Abschluss erwartet im 2. Halbjahr des CRWD-Geschäftsjahres 2028, vorbehaltlich Aktionärs- und Kartellfreigaben ([Help Net Security](https://helpnetsecurity.com/2026/11/23/crowdstrike-zscaler-43-9-billion-acquisition)).
 
 ## Kennzahlen (letztes Quartal, Quelle)
 | Umsatz | Wachstum J/J | Bruttomarge | op. Marge | EPS (bereinigt) | FCF | Nettoverschuldung |
@@ -29,7 +29,7 @@ Aktienzahl +2,9 % zum Vorjahr (XBRL). Analysten (Finnhub, 2026-12-01): 29 Kaufen
 Radar: Score 0,70 – RS 3M +45% · -17% vom Hoch (252 T) · Trend über 50T/über 200T · Sektor RS -6%; Schluss 257,98 (2026-12-11), ATR 8,1 %.
 
 ## Risiken / Invalidierung
-offen (Entwurf).
+Scheitern der Übernahme (Kartellrecht, Aktionäre) → Kurssturz; Spread-Risiko. Für den Desk nur Beobachtung (auch für CRWD: Verwässerung/Integration).
 
 ## Desk-Historie (Ideen-IDs mit Ergebnis)
 Keine.

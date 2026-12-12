@@ -1,9 +1,9 @@
 # HOOD – Robinhood  (Finanzen · Broker) · zuletzt aktualisiert: 2026-12-12
 
-> **Entwurf (automatisch, `tools/desk_akte.py`)** – nur belegte Daten; These, Risiken und Bewertungsurteil schreibt ein Analyst.
+> Datenteile automatisch (`tools/desk_akte.py`), These/Risiken von Hand (12.12.2026).
 
 ## These (2–4 Sätze, falsifizierbar)
-offen (Entwurf).
+Direktor Malka kaufte am 25.11. für ≈ 15 Mio. $ (Form 4, Watchlist), Umsatz Q3 Rekord 1,42 Mrd. $ (+12 %), Kostenprognose 2026 am oberen Ende um 25 Mio. $ gesenkt (Effizienz; Ex. 99.1, 28.10.). Dagegen: EPS −16 % J/J, Ist vs. Konsens schwankend (−12,5 % / −9,0 % in zwei der letzten vier Quartale), Kurs −49 % vom Hoch, stark krypto-abhängig. Idee nur nach den Watchlist-Bedingungen (höheres Tief über 61,26 $, Schluss über 75,87 $ oder 50T, zweites Muster).
 
 ## Kennzahlen (letztes Quartal, Quelle)
 | Umsatz | Wachstum J/J | Bruttomarge | op. Marge | EPS (bereinigt) | FCF | Nettoverschuldung |
@@ -29,7 +29,7 @@ Aktienzahl – zum Vorjahr (XBRL). Analysten (Finnhub, 2026-12-01): 32 Kaufen / 
 Radar: Score 0,18 – RS 3M -37% · -49% vom Hoch (252 T) · Trend unter 50T/unter 200T · Insider-Käufe 2 (14,997 Tsd. $) · Sektor RS -7%; Schluss 67,13 (2026-12-11), ATR 6,7 %.
 
 ## Risiken / Invalidierung
-offen (Entwurf).
+Krypto-Zyklus (Bitcoin 0/4), Zinsertrag sinkt bei Zinssenkungen, Regulierung (Prognosemärkte, Krypto), Bewertung (KGV ≈ 30 laut Finnhub) bei fallenden Gewinnen; ATR 6,7 % → weite Stops.
 
 ## Desk-Historie (Ideen-IDs mit Ergebnis)
 Keine.

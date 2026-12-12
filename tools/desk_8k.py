@@ -127,7 +127,11 @@ def guidance(sents: list[str]) -> tuple[str, list[str]]:
         m = re.search(r"\b(rais|increas|lift|upgrad)\w*\s+(?:[\w\-’'$.,%]+\s+){0,6}?(outlook|guidance|forecast)", l)
         if m and not re.search(r"expense|cost|capital expenditure|capex|tax rate", m.group(0)):   # Kostenprognose ≠ positiv
             sig = "angehoben"; break
-        if re.search(r"\b(lower|reduc|cut|withdr[ae]w|trim)\w*\s+(?:[\w\-’'$.,%]+\s+){0,6}?(outlook|guidance|forecast)", l):
+        if re.search(r"\bwithdr[ae]w\w*\s+(?:[\w\-’'$.,%]+\s+){0,6}?(outlook|guidance|forecast)", l):   # z. B. wegen Übernahme (ZS 23.11.2026)
+            sig = "zurückgezogen"; break
+        m2 = re.search(r"\b(lower|reduc|cut|trim)\w*\s+(?:[\w\-’'$.,%]+\s+){0,6}?(outlook|guidance|forecast)[^.]{0,60}", l)
+        # Kostenprognose gesenkt ≠ negativ (HOOD 28.10.2026: „lowering the top end of … expenses outlook“) – 12.12.2026
+        if m2 and not re.search(r"expense|cost|opex|capital expenditure|capex|tax rate|sbc|efficien|savings", l):
             sig = "gesenkt"; break
         # „updating our full-year outlook to reflect softer sales trends“ (LULU 08.12.2026) – Richtung aus dem Grund
         u = re.search(r"\b(updat|revis|adjust)\w*\s+(?:[\w\-’'$.,%]+\s+){0,6}?(outlook|guidance|forecast)[^.]{0,80}", l)

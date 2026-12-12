@@ -135,6 +135,16 @@ datiert und vorwärts, nichts was Geld kostet, keine Trades/Konten. Jede Umsetzu
       7. *(10.12. spät)* **Historischer Test B7** (PREREG-Nachtrag 10.12., `tools/desk_insider_test.py`): Insider-Cluster marktweit
          2016–2026 **nicht bestanden** (OOS Ø −0,14 % netto, unter Placebo und SPY; IS positiv → Zerfall). **Nachtrag (datiert,
          vorwärts):** Scout-Gewicht Insider-Cluster 3–5 → 1,5–2,5, 13D 2 → 1,5; kein Scout-Signal gilt als belegt.
+- [ ] **Verbesserungsliste 12.12.2026 (Nutzer: „passt alles“; Reihenfolge 1 → 5 → 2 → 3 → 6 → 4 → 7 → 8)**
+  - [x] Vorab: Krypto-ETPs freigegeben (KONZEPT-Nachtrag 12.12.), B9-Vorwärtsmessung, FOMC-/CPI-Folgetag-Messung
+  - [ ] 1 B10 Rückkauf/Verwässerung (PREREG zuerst)
+  - [ ] 5 Kurslücken erkennen und gezielt nachladen
+  - [ ] 2 Scout-Merkmale vorwärts messen (20 T gegen SPY je Auslöser, Urteil nach 40)
+  - [ ] 3 Ausgangs-Anzeige offener Ideen (Abstand Stop/Ziel in ATR, Resttage) + automatische Post-Mortem-Vorlage
+  - [ ] 6 Wirtschaftskalender mit Erwartung/Ist und Marktreaktion
+  - [ ] 4 edgartools-Gegenprobe (wöchentlich)
+  - [ ] 7 Akten fürs Universum (5 je Aufbau), Kalender 6 Wochen lückenlos
+  - [ ] 8 App: Watchlist-Karten, Bitcoin-Checkliste, Kalender-Zeitleiste, Monatsbilanz
 - [ ] **GitHub-Recherche 12.12.2026 (Nutzer: „GitHub nach nützlichen Repos durchsuchen“)** – Bewertung in `docs/desk/github_recherche_2026-12-12.md`:
   - [x] ~~`pandas_market_calendars` statt `BDay`~~ **geprüft 12.12., zurückgestellt:** Einstieg/Ausstieg rechnen bereits auf den echten Kurstagen der Kursdateien
         (`desk_eval.entry_day` + `searchsorted`); `BDay` steckt nur in Anzeigen und Sperrfenstern (±1 Feiertag). Nutzen gering, keine neue Abhängigkeit.

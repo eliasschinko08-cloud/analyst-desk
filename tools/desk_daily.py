@@ -168,6 +168,9 @@ def main(argv=None):
         step("Radar-Protokoll", lambda: desk_quant.radar_snapshot() or "kein neuer Eintrag")
         step("Scout-Protokoll", lambda: __import__("tools.desk_scout", fromlist=["protokoll"]).protokoll() or "kein neuer Eintrag")
         step("Papierdepot: Tagesidee (simulierter Kauf, kein Geld)", lambda: desk_paper.propose())
+        # B9-Vorwärtsmessung (Nutzer 12.12.2026): starke Zahlen-Reaktion ≥ 2 ATR → ein Schatteneintrag, nie eine Idee
+        step("B9-Vorwärtsmessung (Zahlen-Reaktion, nur Schattenbuch)", lambda: __import__("tools.desk_b9", fromlist=["eintragen"]).eintragen())
+        step("FOMC-/CPI-Folgetag-Messung (nur Messung)", lambda: {k: v for k, v in __import__("tools.desk_makrotage", fromlist=["messung"]).messung().items() if k != "liste"})
     def regime():
         spy = desk_eval.load_prices(ROOT / "data" / "desk" / "prices" / "SPY.csv")
         r = desk_quant.macro_regime(spy=spy)

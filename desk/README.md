@@ -137,3 +137,11 @@ Gratis-Kontingent: höchstens ~20 Abfragen je Sitzung, nacheinander; Kurse nur f
 - A3GPMN (Bitcoin, Kurse BITC.AS), A3GMKD (Ethereum, ZETH.DE), A3GSS0 (Solana, ASOL.DE) sind freigegeben und `aktiv`; Kurse holt der
   Tageslauf mit (`desk_sources.YAHOO_SYMBOL`). Kosten 2 % je Runde (Auswertung und Papierdepot), kein Vergleichsmaßstab, keine Zahlensperre.
 - Bitcoin-Ideen nur nach den Watchlist-Bedingungen (4/4); Radar-Score zeigt den Trend (12.12.: alle drei unter 50T/200T, Score 0).
+
+## Messungen (Nutzer-Zustimmung 12.12.2026; nur Messung, keine Regel, Annahme-Regel unverändert)
+- **B9-Vorwärtsmessung** (`tools/desk_b9.py`): Der Tageslauf (Schritt „B9-Vorwärtsmessung“) trägt bei einer Zahlen-Reaktion
+  ≥ 2 ATR über SPY (8-K 2.02, aktiver US-Wert) **automatisch** einen Schatteneintrag `X-…` ein, wenn der Einstieg (nächste
+  Eröffnung) noch möglich ist; sonst Protokoll „verpasst“ in `data/desk/b9_signale.csv`. Nie von Hand nachtragen.
+- **FOMC-/CPI-Folgetag** (`tools/desk_makrotage.py`, Termine `desk/makro_termine.csv` mit Quelle je Zeile): Ideen/Schatten mit
+  Einstieg an einem Termintag werden zusätzlich mit Einstieg am Folgetag gerechnet; Abschnitt in `docs/desk/auswertung.md`.
+  Neue Termine (2028) nachtragen, sobald Fed/BLS sie veröffentlichen. Urteil jeweils nach 40 Fällen.

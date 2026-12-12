@@ -1,6 +1,6 @@
 # Analyst-Desk – Auswertung
 
-Stand: 12.12.2026 12:22
+Stand: 12.12.2026 12:26
 
 - ideen: 2
 - abgeschlossen: 1
@@ -118,3 +118,13 @@ Ideen minus Schatten (Ø netto): +0.0078
 | R-20261211-5 | MA       | US      | other      |            1 | open     | 2026-12-11 |            |          | nan         | nan         | nan         |  0.004 |
 
 Ideen minus Radar (Ø netto): +0.0044
+
+## FOMC-/CPI-Folgetag-Messung (nur Messung, Urteil nach 40 Fällen)
+
+Fälle: 2 (abgeschlossen 0)
+- Schatten X-20261209-1 AVGO: Einstieg 2026-12-10 (CPI) · Termintag – · Folgetag – · laufend
+- Schatten X-20261210-1 DIS: Einstieg 2026-12-10 (CPI) · Termintag – · Folgetag – · laufend
+
+## B9-Vorwärtsmessung (Zahlen-Reaktion ≥ 2 ATR, nur Messung, Urteil nach 40 Fällen)
+
+Fälle 0 · abgeschlossen 0

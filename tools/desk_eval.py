@@ -353,6 +353,19 @@ def main(argv=None):
         lines += ["", *section("Radar-Protokoll (Quant-Vorauswahl ohne Analysten – zählt nicht für die Annahme-Regel)", rres, rs)]
         if s.get("avg_net") is not None and rs.get("avg_net") is not None:
             lines += [f"Ideen minus Radar (Ø netto): {s['avg_net'] - rs['avg_net']:+.4f}"]
+    try:   # FOMC-/CPI-Folgetag-Messung (Nutzer 12.12.2026, nur Messung)
+        from tools import desk_makrotage as MT
+        lines += ["", *MT.markdown(MT.messung(prices=Path(a.prices)))]
+    except Exception as ex:   # Messung darf die Auswertung nie blockieren
+        lines += ["", f"FOMC-/CPI-Folgetag-Messung: Fehler {ex}"]
+    try:   # B9-Vorwärtsmessung (Nutzer 12.12.2026, nur Messung)
+        from tools import desk_b9 as B9
+        b = B9.auswertung(prices=Path(a.prices))
+        lines += ["", "## B9-Vorwärtsmessung (Zahlen-Reaktion ≥ 2 ATR, nur Messung, Urteil nach 40 Fällen)", "",
+                  f"Fälle {b['faelle']} · abgeschlossen {b['abgeschlossen']}"
+                  + (f" · Ø netto {b['avg_netto']:+.2%} · Treffer {b['treffer']:.0%} · Ø über SPY {b['avg_ueber_spy']:+.2%}" if b.get("abgeschlossen") else "")]
+    except Exception as ex:
+        lines += ["", f"B9-Vorwärtsmessung: Fehler {ex}"]
     txt = "\n".join(lines)
     print(txt)
     if a.out:

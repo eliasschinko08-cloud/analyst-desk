@@ -1,4 +1,4 @@
-# NKE – Nike (Konsum · Bekleidung/Sportartikel) · zuletzt aktualisiert: 2026-12-05
+# NKE – Nike (Konsum · Bekleidung/Sportartikel) · zuletzt aktualisiert: 2026-12-12
 
 ## These (Arbeitsthese)
 Turnaround („Full Stride Ahead“) mit langem Zeithorizont: Umsatz GJ27 rückläufig (hoher einstelliger %-Bereich), Rückkehr zu
@@ -33,3 +33,10 @@ China, Großhandels-Lagerabbau, Restrukturierungskosten, Zölle.
 
 ## Desk-Historie
 keine
+
+## Vorschau 12.12.2026 (vor den Zahlen Do 17.12. ≈ 13:15 PT)
+- **Konsens Finnhub** (Abruf 12.12., Sekundärquelle): EPS **0,38 $**, Umsatz **11,22 Mrd. $**. Finnhub nennt als Datum den 16.12. – bestätigt ist der **17.12.** (Nike).
+- Historie (Finnhub-Ist vs. Konsens): 4 Quartale in Folge darüber (+39 %, +23 %, +50 %, +10 %) – niedrige Messlatten nach den Prognosesenkungen.
+  Analysten Dez.: 14 Kaufen / 26 Halten / 10 Verkaufen (Kaufanteil 28 % – unter 69 US-Werten mit Daten der viertniedrigste nach LULU, NVO, PYPL).
+- Kurs 11.12.: 34,16 $, −51 % vom Hoch, unter 50T/200T, ATR 3,6 %, RS 3 M −0,5 % (Yahoo; Radar-Score 0,32).
+- Prüfpunkte: (1) GJ27-Prognose (ber. EPS 1,15–1,35 $) bestätigt?; (2) Großhandel/China, Lagerbestände; (3) Bruttomarge und Zölle.

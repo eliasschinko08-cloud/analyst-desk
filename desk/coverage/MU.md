@@ -1,4 +1,4 @@
-# MU – Micron (Halbleiter · Speicher DRAM/HBM/NAND) · zuletzt aktualisiert: 2026-12-05
+# MU – Micron (Halbleiter · Speicher DRAM/HBM/NAND) · zuletzt aktualisiert: 2026-12-12
 
 ## These (Arbeitsthese)
 Rekordzyklus (Q4 GJ26 Umsatz 54,2 Mrd. $, Bruttomarge 87 %) mit Ausblick Q1 GJ27 61,5 Mrd. $ deutlich über damaligem Konsens; Aktie
@@ -33,3 +33,12 @@ NAND-Preise 2027 ([Crypto Briefing](https://cryptobriefing.com/micron-stock-slid
 
 ## Desk-Historie
 keine
+
+## Vorschau 12.12.2026 (vor den Zahlen Do 17.12. nach US-Schluss)
+- **Konsens Finnhub** (Abruf 12.12., Sekundärquelle): EPS **39,39 $**, Umsatz **63,82 Mrd. $** – beides **über der Oberkante** der eigenen Prognose
+  (EPS 38,15 ± 1,00 $, Umsatz 61,5 ± 1,5 Mrd. $; 30.09.). Die Messlatte liegt also über Microns eigenem Ausblick.
+- Historie (Finnhub-Ist vs. Konsens): 4 Quartale in Folge darüber (+17 %, +27 %, +17 %, zuletzt nur **+2,6 %**) – der Abstand schrumpft.
+  Analysten Dez.: 52 Kaufen / 5 Halten / 0 Verkaufen.
+- Kurs 11.12.: 756,75 $, −40 % vom Hoch, unter 50T/200T, ATR **8,6 %** je Tag (Yahoo; Radar-Score 0,08) → Reaktionen von ±15 % möglich.
+- Prüfpunkte Abendanalyse 17.12.: (1) Umsatz/EPS gegen Konsens **und** gegen eigene Spanne; (2) Q2-Ausblick und Bruttomarge (zuletzt 87 %);
+  (3) Aussagen zu NAND-Preisen 2027 und HBM-Kapazität; (4) Capex. Idee nur nach Raster (Überraschung + Ausblick gleichgerichtet, Reaktion ≥ 1 ATR, zweites Muster).

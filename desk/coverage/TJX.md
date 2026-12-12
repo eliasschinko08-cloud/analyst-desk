@@ -8,8 +8,8 @@ offen (Entwurf).
 ## Kennzahlen (letztes Quartal, Quelle)
 | Umsatz | Wachstum J/J | Bruttomarge | op. Marge | EPS (bereinigt) | FCF | Nettoverschuldung |
 |---|---|---|---|---|---|---|
-| – (keine SEC-XBRL-Daten) | – | offen | – | 1,34 $ (Finnhub-Ist); GAAP – | – | offen |
-Quellen: SEC XBRL companyfacts (Abruf 2026-12-06); [Pressemitteilung 2026-11-18](https://www.sec.gov/Archives/edgar/data/109198/000010919826000058/tjxq3fy27earningspressrele.htm); Finnhub.
+| 15,95 Mrd. $ (2026-10-31) | +5,5 % | offen | – | 1,34 $ (Finnhub-Ist); GAAP 1,39 $ | 1,13 Mrd. $ (op. CF − Capex, eigene Rechnung) | offen |
+Quellen: SEC XBRL companyfacts (Abruf 2026-12-12); [Pressemitteilung 2026-11-18](https://www.sec.gov/Archives/edgar/data/109198/000010919826000058/tjxq3fy27earningspressrele.htm); Finnhub.
 
 Kernsätze (Wortlaut, gekürzt): „Net sales for the third quarter of Fiscal 2027 were $16.0 billion, an increase of 6% versus the third quarter of Fiscal 2026. | Third quarter Fiscal 2027 consolidated comparable sales increased 4%.“
 

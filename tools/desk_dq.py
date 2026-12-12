@@ -22,7 +22,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "desk"
-MONTHLY = {"UNRATE", "CPIAUCSL", "UMCSENT"}
+MONTHLY = {"UNRATE", "CPIAUCSL", "UMCSENT", "PAYEMS", "CPILFESL"}   # PAYEMS/CPILFESL seit 12.12.2026
 WEEKLY = {"ICSA", "NFCI", "DEXUSEU", "DTWEXBGS"}   # Fed H.10 (Wechselkurse) erscheint wöchentlich
 
 

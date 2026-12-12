@@ -377,7 +377,7 @@ def classify_insiders(path: Path = DATA / "insider" / "form4.csv", out: Path = D
 # XBRL-Konzepte: erster vorhandener Name gewinnt (Unternehmen nutzen unterschiedliche Tags)
 CONCEPTS = {
     "umsatz": ["RevenueFromContractWithCustomerExcludingAssessedTax", "Revenues", "SalesRevenueNet",
-               "RevenuesNetOfInterestExpense"],
+               "RevenuesNetOfInterestExpense", "RevenueFromContractWithCustomerIncludingAssessedTax"],   # letzter Tag: CRWD/TJX (12.12.2026)
     "nettogewinn": ["NetIncomeLoss"],
     "op_ergebnis": ["OperatingIncomeLoss"],
     "eps_verwaessert": ["EarningsPerShareDiluted"],
@@ -610,6 +610,8 @@ def fetch_prices(tickers: list[str] | None = None, rng: str = "2y", base: Path =
         if not len(new):
             stat[t] = "leer"
             return 200
+        if t in YAHOO_SYMBOL:   # Krypto-ETP (dünner Handel): Hoch/Tief schließen Eröffnung/Schluss ein (12.12.2026, vgl. Korrekturen A3GPMN)
+            new = new.assign(high=new[["high", "open", "close"]].max(axis=1), low=new[["low", "open", "close"]].min(axis=1))
         p = base / f"{t}.csv"
         dev = None
         if p.exists():

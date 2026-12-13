@@ -35,8 +35,8 @@ Tiingo); keine Marke/Oberfläche nachgebaut, nur die Funktionsbereiche. Bloomber
 [awesome-finance-apis](https://github.com/rahul-ai-studio/awesome-finance-apis).
 
 **Stand Freigaben 13.12.2026 (Nutzer am PC, Freigabe über die Umgebung):**
-- `api.worldbank.org` – freigegeben, Abruf geprüft (HTTP 200, BIP-Wachstum DE als JSON). Nutzbar.
-- `markets.newyorkfed.org` – freigegeben, Abruf geprüft (HTTP 200, SOFR letzter Wert). Nutzbar.
+- `api.worldbank.org` – freigegeben, Abruf geprüft (HTTP 200). **Eingebaut** (`tools/desk_geldmarkt.py`, Makro-Seite „Länder im Vergleich“: BIP, Inflation, Arbeitslosigkeit für 12 Volkswirtschaften).
+- `markets.newyorkfed.org` – freigegeben, Abruf geprüft (HTTP 200). **Eingebaut** (`tools/desk_geldmarkt.py`, Makro-Seite „Geldmarkt USA“: SOFR, EFFR mit Zielband, Abstand, Verlauf 1 J). Nur Lagebild, keine Regel.
 - `cdn.cboe.com` (+ Weiterleitung `cdn-api.cboe.com`) – freigegeben, aber die Seite selbst verweigert den Abruf
   (`AccessDenied`, HTTP 403). **Nicht nutzbar**; keine Umgehung (z. B. fremder User-Agent), Regel „keine Zugriffsbeschränkungen umgehen“.
 - `portal.mvp.bafin.de` – freigegeben, aber `robots.txt` = `User-agent: * / Disallow: /` → automatischer Abruf nicht erlaubt.

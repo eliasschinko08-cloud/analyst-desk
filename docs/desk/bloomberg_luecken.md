@@ -42,3 +42,13 @@ Tiingo); keine Marke/Oberfläche nachgebaut, nur die Funktionsbereiche. Bloomber
 - `portal.mvp.bafin.de` – freigegeben, aber `robots.txt` = `User-agent: * / Disallow: /` → automatischer Abruf nicht erlaubt.
   **Nicht nutzbar** für den Desk; Leerverkaufspositionen höchstens manuell im Browser ansehen.
 - `gamma-api.polymarket.com`, `andramarkets.com` – nicht beantragt (Läufer nennt sie in der letzten Meldung nicht mehr).
+
+**Nachtrag 13.12.2026 (Entwickler-Sitzung) – Leerverkauf/Short Interest:**
+- **Eingebaut:** SEC **Fails-to-Deliver** (`tools/desk_ftd.py`, www.sec.gov, frei, erklärte Kennung): Saldo nicht gelieferter Aktien je
+  Abwicklungstag, zweimal im Monat; je Wert „Tage mit Ausfällen“ und Höchststand in Tagesvolumen (≥ 0,5 = Hinweis bei Short-Ideen).
+  Wertseite, Kasten „Lieferausfälle“. SEC-Hinweis: kein Beleg für ungedeckte Leerverkäufe. Erster Stand (bis 13.11.): im US-Universum
+  nichts Auffälliges (höchster Wert S 0,14 Tagesvolumen).
+- **Short Interest** (Bestand, zweiwöchentlich) bleibt **Lücke**: Nasdaq-Schnittstelle (api.nasdaq.com/…/short-interest) antwortet mit
+  erklärter Kennung nicht; ein vorgetäuschter Browser wäre eine Umgehung → nicht genutzt. Freie Alternative weiter offen.
+- Hinweis zur Prüfung: `tools/desk_termine.py` ruft den Nasdaq-Kalender mit Kennung „Mozilla/5.0“ ab (Stand vor 13.12.). Ob das zulässig
+  ist, sollte geprüft werden (Nutzungsbedingungen Nasdaq); bis dahin unverändert.

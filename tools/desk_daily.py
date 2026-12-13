@@ -134,6 +134,7 @@ def main(argv=None):
             step("SEC Form 4", lambda: {k: v for k, v in desk_sources.fetch_insider().items() if k != "je_ticker"})
             step("SEC 8-K Ergebnismeldungen", lambda: sum(v for v in desk_sources.fetch_earnings_8k().values() if isinstance(v, int)))
             step("SEC 6-K Ergebnismeldungen Europa (SAP, FME, Qiagen)", desk_sources.fetch_earnings_6k)
+            step("SEC Fails-to-Deliver (zweimal im Monat neu)", lambda: __import__("tools.desk_ftd", fromlist=["laden"]).laden(n=2))   # 13.12.2026
             step("SEC 424B4: neue Börsengänge", lambda: (lambda m: {**m.fetch(), "kurstage": m.kurse_laden()})(__import__("tools.desk_ipo", fromlist=["fetch"])))
             step("Insider-Einstufung (Routine/opportunistisch)", lambda: len(desk_sources.classify_insiders()))
             # seit 12.12.2026: Übernahme-Formulare (425, Fusions-Vollmacht, Übernahmeangebot, S-4) im Universum – Ziel → Status „pruefen“

@@ -495,6 +495,12 @@ def _werte(pdir: Path) -> dict:
     # Zusatzquellen je Wert (07.12.2026): gelesene Pressemitteilung, Leerverkaufsvolumen, 13F, Transkript-Stimmung
     for t, v in FI.summary().items():
         out.setdefault(t, {})["short"] = v
+    try:                                             # 13.12.2026: SEC Fails-to-Deliver (nur Hinweis, keine Regel)
+        for t, v in __import__("tools.desk_ftd", fromlist=["uebersicht"]).uebersicht().items():
+            if t in out:
+                out[t]["ftd"] = v
+    except Exception:
+        pass
     for t, v in F13.summary().items():
         out.setdefault(t, {})["inst"] = v
     for r in K8.latest(n=100000):

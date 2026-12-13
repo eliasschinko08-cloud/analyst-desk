@@ -184,6 +184,7 @@ def vorboerse_laden(get=None, pause: float = 1.0) -> list[dict]:
         for sym, name in syms:
             row = {"gruppe": gruppe, "symbol": sym, "name": name}
             try:
+                __import__("tools.desk_kontingent", fromlist=["buche"]).buche("yahoo")
                 r = get(f"https://query1.finance.yahoo.com/v8/finance/chart/{quote(sym)}?range=5d&interval=15m")
                 if r.status_code != 200:
                     row["fehlt"] = f"HTTP {r.status_code}"

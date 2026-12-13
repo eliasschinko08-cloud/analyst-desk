@@ -51,11 +51,18 @@ def fetch_gpr(out: Path = GEO / "gpr_daily.csv") -> dict:
 
 def _gdelt(params: dict, tries: int = 3, wait: float = 15.0) -> dict | None:
     url = "https://api.gdeltproject.org/api/v2/doc/doc?" + urllib.parse.urlencode({**params, "format": "json"})
+    from tools import desk_kontingent as K           # 13.12.2026: nach Drosselung 60 min Pause für alle Läufe
     for i in range(tries):
+        if not K.darf("gdelt"):
+            return None
+        K.buche("gdelt")
         try:
             r = requests.get(url, headers=UA, timeout=60)
             if r.status_code == 200 and r.text.lstrip().startswith("{"):
                 return r.json()
+            if r.status_code == 429:
+                K.sperre("gdelt", 60)
+                return None
         except Exception:
             pass
         time.sleep(wait * (i + 1))

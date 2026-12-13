@@ -294,6 +294,13 @@
 > **Nächster Schritt (genau einer):** Aufbau-Sitzung: Coverage-Akten der nächsten Welle (JNJ, MS, BA, UNH, V, META, MSFT, …; Termine
 > beim Unternehmen bestätigen und in `desk/kalender.md` übernehmen) – Unter-Agenten ohne Alpha Vantage.
 
+## 13.12.2026 – Kontingent-Buch (Nutzer: „selbst organisieren, dass das Kontingent für News und Marktanalyse reicht“)
+- `tools/desk_kontingent.py`: zählt Abrufe je Quelle und Zweck (news/analyse) pro Tag; Analyse hat Vorrang (Reserve je Quelle).
+  Finnhub 4000/Tag (Anbieter: 60/min; Tagesdeckel eigene Vorsicht), Reserve 1500 · GDELT 600, nach 429 60 min Pause für alle · Yahoo 1500 (eigene Vorsicht), Reserve 500 · Alpha Vantage 25 (Anbieter), Reserve 20.
+  Eingebaut in desk_finnhub._get, desk_geo._gdelt, desk_sources.yahoo_get, desk_vorschau; desk_newslauf läuft als „news“.
+- Zählung liegt in data/desk/kontingent/ (nicht im Repo, je Umgebung; dort jetzt auch der Europa-Reihum-Stand). App: Datenstatus → „Kontingent heute“.
+- Claude-Nutzung: News-Puls nur noch 8–12 und 14–21 Uhr (13 Läufe/Tag); in den Stunden der Tages-/Abendanalyse (13:39, 22:41) holt die Analyse die News selbst.
+
 ## 13.12.2026 – News-Puls (Nutzer: „die news müssen live sein“)
 - Geplante Aufgabe „News-Puls“ trig_012e2yW4xwE7F749KS2v6Vz1: stündlich Mo–Fr 08–22 Uhr Berlin (kürzer erlaubt die Plattform nicht), läuft in der Läufer-Sitzung:
   `python -m tools.desk_newslauf` → data.json veröffentlichen → Arbeitskopie zurücksetzen (kein Commit).

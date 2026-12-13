@@ -169,6 +169,7 @@ def quant(pdir: Path) -> dict:
         "kursquellen": lambda: _records(pd.read_csv(ROOT / "data" / "desk" / "kursquellen.csv"))
         if (ROOT / "data" / "desk" / "kursquellen.csv").exists() else [],
         "quellen_stand": lambda: _quellen_stand(pdir),
+        "kontingent": lambda: __import__("tools.desk_kontingent", fromlist=["bericht"]).bericht(),
         "kaeufer": lambda: _records(pd.read_csv(ROOT / "data" / "desk" / "insider" / "kaeufer.csv"))
         if (ROOT / "data" / "desk" / "insider" / "kaeufer.csv").exists() else [],
         "instrumente": lambda: _records(IN.build()),

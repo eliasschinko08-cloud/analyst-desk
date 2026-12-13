@@ -17,7 +17,16 @@ PFADE = ["app/desk/data.json", "data/desk/finnhub"]
 
 def lauf(us_budget: float = 150, eu_budget: float = 90) -> dict:
     t0, out = time.time(), {}
-    from tools import desk_finnhub as FH, desk_firmennews as FN
+    from tools import desk_finnhub as FH, desk_firmennews as FN, desk_kontingent as K
+    with K.zweck("news"):
+        _hole(FH, FN, out, us_budget, eu_budget)
+    from tools import desk_app
+    desk_app.main()
+    out["sekunden"] = round(time.time() - t0)
+    return out
+
+
+def _hole(FH, FN, out: dict, us_budget: float, eu_budget: float) -> None:
     try:
         out["markt"] = FH.allgemein()
     except Exception as e:                                       # eine Quelle darf ausfallen
@@ -26,10 +35,6 @@ def lauf(us_budget: float = 150, eu_budget: float = 90) -> dict:
         out["firmen"] = FN.laden(us_budget=us_budget, eu_budget=eu_budget)
     except Exception as e:
         out["firmen"] = f"Fehler: {str(e)[:120]}"
-    from tools import desk_app
-    desk_app.main()
-    out["sekunden"] = round(time.time() - t0)
-    return out
 
 
 def main(argv=None) -> None:

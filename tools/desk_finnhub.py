@@ -29,6 +29,11 @@ API = "https://finnhub.io/api/v1"
 
 
 def _get(path: str, params: dict, get=None):
+    from tools import desk_kontingent as K           # 13.12.2026: Kontingent-Buch (News dürfen die Analyse-Reserve nicht anrühren)
+    if get is None:
+        if not K.darf("finnhub"):
+            raise RuntimeError("Kontingent Finnhub für heute ausgeschöpft")
+        K.buche("finnhub")
     get = get or (lambda u, p: requests.get(u, params=p, timeout=30))
     r = get(f"{API}/{path}", params)
     if r.status_code == 429:          # Kontingent je Minute erschöpft → einmal warten

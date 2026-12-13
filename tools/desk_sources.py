@@ -534,6 +534,7 @@ def yahoo_get(sym: str, rng: str, tries: int = 3, wait: float = 8.0, sleep=time.
     r = None
     for i in range(tries):
         url = YAHOO.format(sym=sym, rng=rng).replace("query1", YAHOO_HOSTS[i % len(YAHOO_HOSTS)])
+        __import__("tools.desk_kontingent", fromlist=["buche"]).buche("yahoo")   # nur zählen: Kurse sind Analyse-Kern
         r = get(url)
         if r.status_code == 200 or not (r.status_code == 429 or r.status_code >= 500):
             return r

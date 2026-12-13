@@ -26,7 +26,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 DEPOT = ROOT / "desk" / "depot_ticker.txt"
-STAND = ROOT / "data" / "desk" / "finnhub" / "eu_reihum.json"
+STAND = ROOT / "data" / "desk" / "kontingent" / "eu_reihum.json"   # Arbeitsstand je Umgebung, nicht im Repo
 NEWS = ROOT / "data" / "desk" / "finnhub" / "nachrichten.csv"
 
 
@@ -129,8 +129,9 @@ def us_laden(tickers: list[str], tage: int = 3, budget_s: float = 240, pause: fl
             for x in (_get("company-news", {"symbol": tk, "from": a, "to": b}, get) or [])[:8]:
                 rows.append({"ticker": tk, "zeit_utc": pd.Timestamp(x.get("datetime", 0), unit="s").strftime("%Y-%m-%d %H:%M"),
                              "titel": x.get("headline"), "quelle": x.get("source"), "url": x.get("url"), "id": x.get("id")})
-        except Exception:
-            pass
+        except Exception as e:
+            if "Kontingent" in str(e):                # Reserve für die Analyse erreicht → aufhören
+                break
         time.sleep(pause)
     return {"werte": n, "von": len(tickers), "meldungen": _anhaengen(rows)}
 

@@ -534,6 +534,7 @@ table.t td.r,table.t th.r{text-align:right}
 <section class="view" id="v-daten">
   <div class="sech"><h2 style="font-size:34px">Daten</h2><span class="mut">Was der Desk sammelt, woher, und wie aktuell</span></div>
   <div class="figs" id="d-figs" style="margin-bottom:18px"></div>
+  <div class="pan" style="padding:6px 14px;margin-bottom:18px"><div class="sech" style="padding-top:12px"><h2>Kontingent heute</h2><span class="mut" style="font-size:13px">Abrufe je Quelle · Analyse hat Vorrang</span></div><div class="scroll"><table class="t stack" id="d-kt"></table></div><p class="dnote" style="padding-bottom:12px">News-Läufe dürfen die Reserve für die Marktanalyse nicht anrühren. Nach einer Drosselung durch den Anbieter pausiert die Quelle 60 Minuten für alle Läufe.</p></div>
   <div class="pan" style="padding:6px 14px;margin-bottom:18px"><div class="sech" style="padding-top:12px"><h2>Geplante Läufe</h2><span class="mut" style="font-size:13px" id="d-gsn"></span></div><div class="scroll"><table class="t stack" id="d-gs"></table></div><p class="dnote" style="padding-bottom:12px">Ein Lauf zählt erst, wenn sein Eintrag (data/desk/laeufe.csv) im Repo angekommen ist. „fehlt“ heißt: ausgefallen oder Push misslungen – dann im HANDOFF nachsehen.</p></div>
   <div class="pan" style="padding:6px 14px"><div class="sech" style="padding-top:12px"><h2>Fundamentaldaten (letztes Quartal)</h2><input id="fsearch" class="kin" style="width:min(260px,100%)" placeholder="Ticker suchen" aria-label="Fundamentaldaten durchsuchen"></div><div class="scroll"><table class="t stack" id="d-fund"></table></div><p class="dnote" style="padding-bottom:12px">Quelle: SEC XBRL (10-Q/10-K, „companyfacts“). Q4 = Geschäftsjahr minus drei Quartale. Werte wie gemeldet (GAAP, nicht bereinigt). FCF* = operativer Cashflow − Investitionen (Sachanlagen). SUE* = Gewinnüberraschung ohne Analystenschätzung: (EPS Quartal − EPS Vorjahresquartal) ÷ Streuung der früheren Vorjahresdifferenzen; über +2 gilt als stark (Foster/Olsen/Shevlin 1984). Aktien J/J* = Änderung der ausstehenden Aktien (Deckblatt der Berichte) über ≈ 1 Jahr; negativ = Rückkäufe, positiv = Verwässerung; bei wahrscheinlichem Split leer.</p></div>
   <div class="grid2 sec">
@@ -1187,7 +1188,12 @@ function neuv(){
   $('#neu').innerHTML='<div class="sech" style="padding-top:12px"><h2>Neu seit gestern</h2><span class="mut" style="font-size:13px">letzte 36 Std. aus allen Quellen · Termine der nächsten 2 Handelstage · nur Daten, keine Bewertung</span></div>'+
     (rows.length?rows.join(''):'<p class="mut">Seit gestern nichts Neues in den Quellen.</p>')+'<div style="height:10px"></div>';
 }
-function gesundv(){
+function kontv(){const el=document.getElementById('d-kt');if(!el)return;const K=Q().kontingent||[];if(!K.length){el.innerHTML='<tbody><tr><td class="mut">Noch keine Zählung.</td></tr></tbody>';return}
+  const nm={finnhub:'Finnhub',gdelt:'GDELT',yahoo:'Yahoo Finance',alphavantage:'Alpha Vantage'};
+  el.innerHTML='<thead><tr><th>Quelle</th><th>News</th><th>Analyse</th><th>Grenze/Tag</th><th>Reserve Analyse</th><th>Zustand</th></tr></thead><tbody>'+K.map(r=>{const v=r.news+r.analyse,q=v/r.tag;
+    const z=r.gesperrt_bis?'<b style="color:var(--ochre)">Pause bis '+esc(r.gesperrt_bis)+'</b>':r.frei_news<=0?'<b style="color:var(--ochre)">nur noch Analyse</b>':'<b style="color:var(--moss)">ok</b>';
+    return '<tr title="'+esc(r.herkunft)+'"><td><b>'+esc(nm[r.quelle]||r.quelle)+'</b></td><td class="num" data-l="News">'+r.news+'</td><td class="num" data-l="Analyse">'+r.analyse+'</td><td class="num" data-l="Grenze/Tag">'+r.tag+' <span class="mut">('+Math.round(q*100)+' %)</span></td><td class="num" data-l="Reserve">'+r.reserve_analyse+'</td><td data-l="Zustand">'+z+'</td></tr>'}).join('')+'</tbody>'}
+function gesundv(){kontv();
   const G=Q().gesundheit;if(!G){$('#d-gs').innerHTML='';return}
   const c={ok:'g',fehlt:'r'};
   $('#d-gsn').textContent='Stand '+G.stand+' · gesamt '+G.gesamt;

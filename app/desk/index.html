@@ -201,7 +201,7 @@ html[data-dense] .why{font-size:14px}
   <div class="grp"><h4>Ideen</h4><a href="#ideen"><kbd>IDEE</kbd>Desk-Ideen</a><a href="#papier"><kbd>PORT</kbd>Papierdepot</a><a href="#modelle"><kbd>MOD</kbd>Modelle</a><a href="#empfehlungen"><kbd>EMP</kbd>Radar</a><a href="#watchlist"><kbd>WL</kbd>Watchlist</a><a href="#depot"><kbd>DEPOT</kbd>Mein Depot</a></div>
   <div class="grp"><h4>Recherche</h4><a href="#analysen"><kbd>ANA</kbd>Analysen</a><a href="#akten"><kbd>AKT</kbd>Akten</a><a href="#research"><kbd>RES</kbd>Research</a><a href="#scout"><kbd>SCOUT</kbd>Scout (ganzer US-Markt)</a><a href="#filter"><kbd>FILTER</kbd>Screener</a><a href="#instrumente"><kbd>INST</kbd>Instrumente</a></div>
   <div class="grp"><h4>Firma</h4><a href="#tests"><kbd>BT</kbd>Strategietests</a><a href="#daten"><kbd>DQ</kbd>Daten &amp; Läufe</a><a href="#team"><kbd>REG</kbd>Regeln &amp; Team</a></div>
-<div class="keys"><b>Tasten</b><br><kbd>/</kbd> Befehl · <kbd>?</kbd> Hilfe<br><kbd>1</kbd>–<kbd>9</kbd> Bereiche oben<br><kbd>T</kbd> Hell/Dunkel · <kbd>K</kbd> Kompakt</div><button type="button" class="thm" id="dense" style="margin:10px 10px 0">▤ Kompakt</button></nav></aside>
+<div class="keys"><b>Tasten</b><br><kbd>/</kbd> Befehl · <kbd>?</kbd> Hilfe<br><kbd>1</kbd>–<kbd>9</kbd> Bereiche oben<br><kbd>T</kbd> Hell/Dunkel/Terminal · <kbd>K</kbd> Kompakt</div><button type="button" class="thm" id="dense" style="margin:10px 10px 0">▤ Kompakt</button></nav></aside>
 <main class="wrap">
 
 <section class="view" id="v-heute">
@@ -825,10 +825,15 @@ window.addEventListener('hashchange',()=>setTimeout(kurz,80));setTimeout(kurz,15
     if(/^[1-9]$/.test(e.key)){const a=document.querySelectorAll('#nav a')[+e.key-1];if(a)location.hash=a.getAttribute('href')}});})();
 
 /* Hell/Dunkel: Wahl bleibt im Browser gespeichert */
-(function(){const set=t=>{document.documentElement.dataset.theme=t;const b=document.getElementById('thm');if(b)b.textContent=t==='dark'?'◐ Hell':'◐ Dunkel';try{localStorage.setItem('desk-theme',t)}catch(e){}};
-  let t='light';try{t=localStorage.getItem('desk-theme')||'light'}catch(e){}set(t);
-  document.getElementById('thm').addEventListener('click',()=>set(document.documentElement.dataset.theme==='dark'?'light':'dark'));
-  addEventListener('keydown',e=>{if(e.key==='t'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&!e.metaKey&&!e.ctrlKey)set(document.documentElement.dataset.theme==='dark'?'light':'dark')});})();
+/* Darstellung: Hell → Dunkel → Terminal (13.12.2026: Terminal = Dunkel + data-skin="term", dicht, Bernstein auf Schwarz) */
+(function(){const NXT={light:'dark',dark:'term',term:'light'},LBL={light:'◐ Dunkel',dark:'▣ Terminal',term:'◑ Hell'};
+  const set=(t,redraw)=>{const h=document.documentElement;h.dataset.theme=t==='light'?'light':'dark';if(t==='term')h.dataset.skin='term';else delete h.dataset.skin;h.dataset.mode=t;
+    const b=document.getElementById('thm');if(b){b.textContent=LBL[t];b.title='Darstellung wechseln: '+LBL[t].slice(2)+' (Taste T)'}try{localStorage.setItem('desk-theme',t)}catch(e){}
+    if(redraw&&window.D){window.dispatchEvent(new Event('desk-data'));const hs=location.hash;if(hs==='#kurse'&&typeof kmDetail==='function')kmDetail();else if(hs.startsWith('#wert/'))window.dispatchEvent(new HashChangeEvent('hashchange'))}};
+  let t='light';try{t=localStorage.getItem('desk-theme')||'light'}catch(e){}if(!NXT[t])t='light';set(t);
+  const cyc=()=>set(NXT[document.documentElement.dataset.mode]||'light',true);
+  document.getElementById('thm').addEventListener('click',cyc);
+  addEventListener('keydown',e=>{if(e.key==='t'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&!e.metaKey&&!e.ctrlKey)cyc()});})();
 
 const hh=()=>document.documentElement.style.setProperty('--hh',(document.querySelector('header.top')||{}).offsetHeight+'px');addEventListener('resize',hh);addEventListener('load',hh);setTimeout(hh,300);
 
@@ -1931,6 +1936,45 @@ details.ikz>summary::after{content:none}
 .wkopf>div{background:var(--pan);padding:14px 16px;display:grid;gap:3px;align-content:start}
 .wkopf span{font-size:11.5px;color:var(--mut);font-weight:500}.wkopf b{font-size:19px;font-weight:600;white-space:normal}.wkopf em{font-style:normal;font-size:12px;color:var(--mut)}
 @media(max-width:640px){.wkopf{grid-template-columns:repeat(2,minmax(0,1fr))}.wkopf b{font-size:16px}}
+/* ===== Terminal-Modus (13.12.2026, Nutzer: „wie im Referenzvideo“): Schwarz, Bernstein, farbcodierte Zahlen, Leisten-Überschriften, dicht.
+   Allgemeiner Terminal-Stil, keine fremde Marke. Gilt zusätzlich zu den Dunkel-Regeln (data-theme=dark). */
+html[data-skin=term]{--bg:#000;--pan:#050505;--pan2:#101010;--ink:#f3f3f3;--mut:#d99a3d;--line:#2b2b2b;--line2:#1b1b1b;--brick:#ff4136;--ochre:#ffb000;--moss:#2ecc71;--acc:#ff9900;--tape:#000;--r:2px;--r2:2px;--sh:none;--sp:26px;--sigbg:var(--acc)}
+html[data-skin=term] body{font-family:var(--mono);font-size:13px;line-height:1.5;background:#000}
+html[data-skin=term] .top{background:#000;border-bottom:1px solid var(--acc);backdrop-filter:none}
+html[data-skin=term] .brand{font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--acc)}
+html[data-skin=term] .view{padding-top:16px}
+html[data-skin=term] .pan,html[data-skin=term] .signal{border-radius:2px;border-color:#262626;box-shadow:none}
+html[data-skin=term] .pghead h2,html[data-skin=term] .whead h2{font-family:var(--mono);text-transform:uppercase;letter-spacing:.02em;color:var(--acc);font-size:26px!important}
+html[data-skin=term] .sech{margin-bottom:8px;border-bottom:1px solid var(--acc);align-items:center}
+html[data-skin=term] .sech h2{display:inline-block;font:700 12.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;background:var(--acc);color:#000;padding:6px 10px;border-radius:0}
+html[data-skin=term] .sech>span.mut,html[data-skin=term] .sech>.mut:not(a){font-size:11.5px!important}
+html[data-skin=term] .mut,html[data-skin=term] .dnote{color:var(--mut)}
+html[data-skin=term] h3{font-family:var(--mono);text-transform:uppercase;color:var(--acc);font-size:13px;letter-spacing:.06em}
+html[data-skin=term] .num{color:#fff}
+html[data-skin=term] .up,html[data-skin=term] .num.up{color:var(--moss)}html[data-skin=term] .dn,html[data-skin=term] .num.dn{color:var(--brick)}
+html[data-skin=term] table.t th{background:#0d0d0d;color:var(--acc);font-family:var(--mono);font-size:11px;letter-spacing:.04em;border-bottom:1px solid var(--acc)}
+html[data-skin=term] table.t td{padding:6px 8px;border-bottom-color:#161616}
+html[data-skin=term] table.t tbody tr:nth-child(even) td{background:#080808}
+html[data-skin=term] table.t tbody tr:hover td{background:#1a1205}
+html[data-skin=term] .side{background:#000}
+html[data-skin=term] .shell{background:linear-gradient(90deg,#000 0 236px,#2b2b2b 236px 237px,transparent 237px)}
+html[data-skin=term] .side h4{color:var(--acc);font-family:var(--mono)}
+html[data-skin=term] .side nav a{font-family:var(--mono);font-size:12.5px;text-transform:uppercase;letter-spacing:.03em;border-radius:0;color:#cfcfcf}
+html[data-skin=term] .side nav a kbd{display:inline!important;color:var(--acc);min-width:4.2em;opacity:1}
+html[data-skin=term] .side nav a[aria-current=page]{background:var(--acc);color:#000}html[data-skin=term] .side nav a[aria-current=page] kbd{color:#000}
+html[data-skin=term] .tag,html[data-skin=term] .pill,html[data-skin=term] .ityp{border-radius:0;font-family:var(--mono)}
+html[data-skin=term] .btn{border-radius:0;background:var(--acc);color:#000;font-family:var(--mono);text-transform:uppercase;font-size:12.5px}
+html[data-skin=term] .btn.ghost{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+html[data-skin=term] .icard{padding:16px 18px}html[data-skin=term] .icard .t,html[data-skin=term] .km-tk{font-family:var(--mono);color:var(--acc)}
+html[data-skin=term] .ihero,html[data-skin=term] .wkopf{border-radius:0}html[data-skin=term] .hs b,html[data-skin=term] .wkopf b{color:#fff}
+html[data-skin=term] .amp-v{font-family:var(--mono)}html[data-skin=term] .amp-k{color:var(--acc)}
+html[data-skin=term] .mk{border-radius:2px}html[data-skin=term] .mk .nm{color:var(--acc);text-transform:uppercase;font-size:11px}
+html[data-skin=term] input,html[data-skin=term] select{border-radius:0!important;font-family:var(--mono)!important;background:#0b0b0b!important}
+html[data-skin=term] .km-g button,html[data-skin=term] .km-rng button,html[data-skin=term] .hmctl button,html[data-skin=term] .chips button{border-radius:0;font-family:var(--mono)}
+html[data-skin=term] .km-g button.on{background:var(--acc);color:#000;border-color:var(--acc)}
+html[data-skin=term] .md{font-family:"Inter Tight",sans-serif;font-size:15px}
+html[data-skin=term] .srch input::placeholder,html[data-skin=term] .tape b,html[data-skin=term] .nleiste{font-family:var(--mono)}html[data-skin=term] .tape b{color:var(--acc)}
+html[data-skin=term] .thm{border-radius:0;border-color:var(--acc);color:var(--acc);font-family:var(--mono)}
 /* Kursmonitor */
 #tmenu{position:fixed;z-index:50;min-width:230px;background:var(--pan);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px -8px rgb(0 0 0/.28);padding:6px;display:grid}
 #tmenu[hidden]{display:none}

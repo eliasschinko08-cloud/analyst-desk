@@ -93,3 +93,5 @@ Quellen (Websuche, überwiegend Agentur-/Anbieter-Leitfäden – nur Muster übe
 - **world-atlas 2.0.2** (npm, ISC, Mike Bostock) – TopoJSON aus Natural Earth 1:110m (gemeinfrei); **d3-geo 3** (ISC) Projektion Natural Earth I.
   Nur beim Bau benutzt (`tools/geo/weltkarte_build.mjs`), die App lädt fertige SVG-Pfade (`app/desk/weltkarte.json`, ≈ 117 KB) – kein Code von außen zur Laufzeit.
 - News-Auswirkung: eigene Stichwortregeln (Englisch) statt eines Sentiment-Modells; offen gelegt in `tools/desk_news.py` (`REGELN`, `NEG`, `POS`).
+- **FRED Release Calendar** (fred.stlouisfed.org/releases/calendar?vs=…&ve=…): freie HTML-Tabelle aller US-Veröffentlichungen mit Uhrzeit (US-Central), kein Schlüssel nötig; robots.txt erlaubt, Crawl-delay 1.
+- **Finnhub `/calendar/earnings`** im freien Kontingent nutzbar (Datum, bmo/amc, EPS-/Umsatzschätzung); `/calendar/economic` nur bezahlt (HTTP 403).

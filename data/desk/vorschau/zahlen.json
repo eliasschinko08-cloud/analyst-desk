@@ -1,0 +1,621 @@
+{
+"abruf_utc": "2026-12-13 16:18",
+"rows": [
+{
+"ticker": "CCL",
+"datum": "2026-12-18",
+"zeit": "bmo",
+"eps_schaetzung": 0.2214,
+"umsatz_schaetzung": 6457063320
+},
+{
+"ticker": "DRI",
+"datum": "2026-12-18",
+"zeit": "bmo",
+"eps_schaetzung": 2.2831,
+"umsatz_schaetzung": 3304317010
+},
+{
+"ticker": "SIF",
+"datum": "2026-12-18",
+"zeit": "",
+"eps_schaetzung": null,
+"umsatz_schaetzung": null
+},
+{
+"ticker": "WGO",
+"datum": "2026-12-18",
+"zeit": "bmo",
+"eps_schaetzung": 0.3373,
+"umsatz_schaetzung": 651886532
+},
+{
+"ticker": "ACN",
+"datum": "2026-12-17",
+"zeit": "bmo",
+"eps_schaetzung": 3.9896,
+"umsatz_schaetzung": 19577876107
+},
+{
+"ticker": "AVO",
+"datum": "2026-12-17",
+"zeit": "amc",
+"eps_schaetzung": 0.3257,
+"umsatz_schaetzung": 438971250
+},
+{
+"ticker": "BDL",
+"datum": "2026-12-17",
+"zeit": "",
+"eps_schaetzung": null,
+"umsatz_schaetzung": null
+},
+{
+"ticker": "BRN",
+"datum": "2026-12-17",
+"zeit": "",
+"eps_schaetzung": null,
+"umsatz_schaetzung": null
+},
+{
+"ticker": "BYSI",
+"datum": "2026-12-17",
+"zeit": "",
+"eps_schaetzung": null,
+"umsatz_schaetzung": null
+},
+{
+"ticker": "CAG",
+"datum": "2026-12-17",
+"zeit": "",
+"eps_schaetzung": 0.3477,
+"umsatz_schaetzung": 2951307940
+},
+{
+"ticker": "CTAS",
+"datum": "2026-12-17",
+"zeit": "bmo",
+"eps_schaetzung": 1.393,
+"umsatz_schaetzung": 3089232863
+},
+{
+"ticker": "CTOR",
+"datum": "2026-12-17",
+"zeit": "",
+"eps_schaetzung": -0.0714,
+"umsatz_schaetzung": 3351720
+},
+{
+"ticker": "DFPH",
+"datum": "2026-12-17",
+"zeit": "",
+"eps_schaetzung": null,
+"umsatz_schaetzung": null
+},
+{
+"ticker": "DTCKF",
+"datum": "2026-12-17",
+"zeit": "",
+"eps_schaetzung": null,
+"umsatz_schaetzung": null
+},
+{
+"ticker": "EMCG",
+"datum": "2026-12-17",
+"zeit": "",
+"eps_schaetzung": null,
+"umsatz_schaetzung": null
+},
+{
+"ticker": "FDS",
+"datum": "2026-12-17",
+"zeit": "bmo",
+"eps_schaetzung": 5.0447,
+"umsatz_schaetzung": 649545604
+},
+{
+"ticker": "IA",
+"datum": "2026-12-17",
+"zeit": "bmo",
+"eps_schaetzung": 0.2747,
+"umsatz_schaetzung": 29603230
+},
+{
+"ticker": "JL",
+"datum": "2026-12-17",
+"zeit": "",
+"eps_schaetzung": null,
+"umsatz_schaetzung": null
+},
+{
+"ticker": "KMX",
+"datum": "2026-12-17",
+"zeit": "bmo",
+"eps_schaetzung": 0.4653,
+"umsatz_schaetzung": 6679597710
+},
+{
+"ticker": "LMNR",
+"datum": "2026-12-17",
+"zeit": "",
+"eps_schaetzung": 0.0791,
+"umsatz_schaetzung": 34923525
+},
+{
+"ticker": "MB",
+"datum": "2026-12-17",
+"zeit": "",
+"eps_schaetzung": null,
+"umsatz_schaetzung": null
+},
+{
+"ticker": "MSBB",
+"datum": "2026-12-17",
+"zeit": "",
+"eps_schaetzung": null,
+"umsatz_schaetzung": null
+},
+{
+"ticker": "MU",
+"datum": "2026-12-17",
+"zeit": "amc",
+"eps_schaetzung": 39.3915,
+"umsatz_schaetzung": 63819965208
+},
+{
+"ticker": "OTLK",
+"datum": "2026-12-17",
+"zeit": "amc",
+"eps_schaetzung": -0.0578,
+"umsatz_schaetzung": 3312623
+},
+{
+"ticker": "PAYX",
+"datum": "2026-12-17",
+"zeit": "",
+"eps_schaetzung": 1.3009,
+"umsatz_schaetzung": 1654488603
+},
+{
+"ticker": "RYSMF",
+"datum": "2026-12-17",
+"zeit": "",
+"eps_schaetzung": null,
+"umsatz_schaetzung": null
+},
+{
+"ticker": "SCHL",
+"datum": "2026-12-17",
+"zeit": "amc",
+"eps_schaetzung": 3.5904,
+"umsatz_schaetzung": 571263750
+},
+{
+"ticker": "SODI",
+"datum": "2026-12-17",
+"zeit": "",
+"eps_schaetzung": null,
+"umsatz_schaetzung": null
+},
+{
+"ticker": "ABM",
+"datum": "2026-12-16",
+"zeit": "bmo",
+"eps_schaetzung": 1.2575,
+"umsatz_schaetzung": 2394401071
+},
+{
+"ticker": "BLIN",
+"datum": "2026-12-16",
+"zeit": "",
+"eps_schaetzung": 0.0102,
+"umsatz_schaetzung": 5049000
+},
+{
+"ticker": "FCEL",
+"datum": "2026-12-16",
+"zeit": "amc",
+"eps_schaetzung": -0.3999,
+"umsatz_schaetzung": 47714916
+},
+{
+"ticker": "JBL",
+"datum": "2026-12-16",
+"zeit": "bmo",
+"eps_schaetzung": 4.0907,
+"umsatz_schaetzung": 11029594910
+},
+{
+"ticker": "LEN",
+"datum": "2026-12-16",
+"zeit": "amc",
+"eps_schaetzung": 1.5028,
+"umsatz_schaetzung": 8927871305
+},
+{
+"ticker": "MLKN",
+"datum": "2026-12-16",
+"zeit": "amc",
+"eps_schaetzung": 0.4641,
+"umsatz_schaetzung": 1006403400
+},
+{
+"ticker": "NKE",
+"datum": "2026-12-16",
+"zeit": "amc",
+"eps_schaetzung": 0.3801,
+"umsatz_schaetzung": 11218942013
+},
+{
+"ticker": "PKTX",
+"datum": "2026-12-16",
+"zeit": "",
+"eps_schaetzung": null,
+"umsatz_schaetzung": null
+},
+{
+"ticker": "PMCB",
+"datum": "2026-12-16",
+"zeit": "",
+"eps_schaetzung": null,
+"umsatz_schaetzung": null
+},
+{
+"ticker": "PURE",
+"datum": "2026-12-16",
+"zeit": "",
+"eps_schaetzung": null,
+"umsatz_schaetzung": null
+},
+{
+"ticker": "RFL",
+"datum": "2026-12-16",
+"zeit": "",
+"eps_schaetzung": null,
+"umsatz_schaetzung": null
+},
+{
+"ticker": "SDCH",
+"datum": "2026-12-16",
+"zeit": "",
+"eps_schaetzung": null,
+"umsatz_schaetzung": null
+},
+{
+"ticker": "TOUR",
+"datum": "2026-12-16",
+"zeit": "",
+"eps_schaetzung": null,
+"umsatz_schaetzung": null
+},
+{
+"ticker": "UXIN",
+"datum": "2026-12-16",
+"zeit": "",
+"eps_schaetzung": null,
+"umsatz_schaetzung": null
+},
+{
+"ticker": "AMEN",
+"datum": "2026-12-15",
+"zeit": "",
+"eps_schaetzung": null,
+"umsatz_schaetzung": null
+},
+{
+"ticker": "AQUC",
+"datum": "2026-12-15",
+"zeit": "",
+"eps_schaetzung": null,
+"umsatz_schaetzung": null
+},
+{
+"ticker": "ATHR",
+"datum": "2026-12-15",
+"zeit": "",
+"eps_schaetzung": -0.0918,
+"umsatz_schaetzung": 383520
+},
+{
+"ticker": "BACK",
+"datum": "2026-12-15",
+"zeit": "",
+"eps_schaetzung": null,
+"umsatz_schaetzung": null
+},
+{
+"ticker": "CSBR",
+"datum": "2026-12-15",
+"zeit": "",
+"eps_schaetzung": 0.0204,
+"umsatz_schaetzung": 16700460
+},
+{
+"ticker": "GIS",
+"datum": "2026-12-15",
+"zeit": "",
+"eps_schaetzung": 0.9483,
+"umsatz_schaetzung": 4757089839
+},
+{
+"ticker": "GNSS",
+"datum": "2026-12-15",
+"zeit": "amc",
+"eps_schaetzung": 0.0714,
+"umsatz_schaetzung": 18699996
+},
+{
+"ticker": "HEI",
+"datum": "2026-12-15",
+"zeit": "amc",
+"eps_schaetzung": 1.6618,
+"umsatz_schaetzung": 1444866711
+},
+{
+"ticker": "HUBC",
+"datum": "2026-12-15",
+"zeit": "",
+"eps_schaetzung": null,
+"umsatz_schaetzung": null
+},
+{
+"ticker": "JOB",
+"datum": "2026-12-15",
+"zeit": "",
+"eps_schaetzung": null,
+"umsatz_schaetzung": null
+},
+{
+"ticker": "NDSN",
+"datum": "2026-12-15",
+"zeit": "amc",
+"eps_schaetzung": 3.5292,
+"umsatz_schaetzung": 845543076
+},
+{
+"ticker": "TTC",
+"datum": "2026-12-15",
+"zeit": "amc",
+"eps_schaetzung": 0.9831,
+"umsatz_schaetzung": 1119134873
+},
+{
+"ticker": "VERU",
+"datum": "2026-12-15",
+"zeit": "amc",
+"eps_schaetzung": -0.3094,
+"umsatz_schaetzung": 0
+},
+{
+"ticker": "WOR",
+"datum": "2026-12-15",
+"zeit": "amc",
+"eps_schaetzung": 0.7171,
+"umsatz_schaetzung": 359545254
+},
+{
+"ticker": "YI",
+"datum": "2026-12-15",
+"zeit": "",
+"eps_schaetzung": null,
+"umsatz_schaetzung": null
+},
+{
+"ticker": "ASPU",
+"datum": "2026-12-14",
+"zeit": "",
+"eps_schaetzung": null,
+"umsatz_schaetzung": null
+},
+{
+"ticker": "BANX",
+"datum": "2026-12-14",
+"zeit": "",
+"eps_schaetzung": null,
+"umsatz_schaetzung": null
+},
+{
+"ticker": "BNC",
+"datum": "2026-12-14",
+"zeit": "",
+"eps_schaetzung": null,
+"umsatz_schaetzung": null
+},
+{
+"ticker": "EBZT",
+"datum": "2026-12-14",
+"zeit": "",
+"eps_schaetzung": null,
+"umsatz_schaetzung": null
+},
+{
+"ticker": "EURK",
+"datum": "2026-12-14",
+"zeit": "",
+"eps_schaetzung": null,
+"umsatz_schaetzung": null
+},
+{
+"ticker": "GLEI",
+"datum": "2026-12-14",
+"zeit": "",
+"eps_schaetzung": null,
+"umsatz_schaetzung": null
+},
+{
+"ticker": "GWOX",
+"datum": "2026-12-14",
+"zeit": "",
+"eps_schaetzung": null,
+"umsatz_schaetzung": null
+},
+{
+"ticker": "HFUS",
+"datum": "2026-12-14",
+"zeit": "",
+"eps_schaetzung": null,
+"umsatz_schaetzung": null
+},
+{
+"ticker": "HIHO",
+"datum": "2026-12-14",
+"zeit": "",
+"eps_schaetzung": null,
+"umsatz_schaetzung": null
+},
+{
+"ticker": "HITC",
+"datum": "2026-12-14",
+"zeit": "",
+"eps_schaetzung": null,
+"umsatz_schaetzung": null
+},
+{
+"ticker": "HMMR",
+"datum": "2026-12-14",
+"zeit": "",
+"eps_schaetzung": null,
+"umsatz_schaetzung": null
+},
+{
+"ticker": "IHT",
+"datum": "2026-12-14",
+"zeit": "",
+"eps_schaetzung": null,
+"umsatz_schaetzung": null
+},
+{
+"ticker": "IMPP",
+"datum": "2026-12-14",
+"zeit": "",
+"eps_schaetzung": 1.173,
+"umsatz_schaetzung": 75276000
+},
+{
+"ticker": "INHD",
+"datum": "2026-12-14",
+"zeit": "",
+"eps_schaetzung": null,
+"umsatz_schaetzung": null
+},
+{
+"ticker": "KMTS",
+"datum": "2026-12-14",
+"zeit": "amc",
+"eps_schaetzung": -0.6164,
+"umsatz_schaetzung": 32729984
+},
+{
+"ticker": "MCRAA",
+"datum": "2026-12-14",
+"zeit": "",
+"eps_schaetzung": null,
+"umsatz_schaetzung": null
+},
+{
+"ticker": "NCPL",
+"datum": "2026-12-14",
+"zeit": "",
+"eps_schaetzung": null,
+"umsatz_schaetzung": null
+},
+{
+"ticker": "NTZ",
+"datum": "2026-12-14",
+"zeit": "",
+"eps_schaetzung": null,
+"umsatz_schaetzung": null
+},
+{
+"ticker": "OPTT",
+"datum": "2026-12-14",
+"zeit": "",
+"eps_schaetzung": -0.918,
+"umsatz_schaetzung": 2891700
+},
+{
+"ticker": "ORCL",
+"datum": "2026-12-14",
+"zeit": "amc",
+"eps_schaetzung": 1.9338,
+"umsatz_schaetzung": 21747851113
+},
+{
+"ticker": "PLCE",
+"datum": "2026-12-14",
+"zeit": "",
+"eps_schaetzung": 0,
+"umsatz_schaetzung": 321728400
+},
+{
+"ticker": "RAC",
+"datum": "2026-12-14",
+"zeit": "",
+"eps_schaetzung": null,
+"umsatz_schaetzung": null
+},
+{
+"ticker": "ROMA",
+"datum": "2026-12-14",
+"zeit": "",
+"eps_schaetzung": null,
+"umsatz_schaetzung": null
+},
+{
+"ticker": "RSKIA",
+"datum": "2026-12-14",
+"zeit": "",
+"eps_schaetzung": null,
+"umsatz_schaetzung": null
+},
+{
+"ticker": "RTEZ",
+"datum": "2026-12-14",
+"zeit": "",
+"eps_schaetzung": null,
+"umsatz_schaetzung": null
+},
+{
+"ticker": "RYES",
+"datum": "2026-12-14",
+"zeit": "",
+"eps_schaetzung": null,
+"umsatz_schaetzung": null
+},
+{
+"ticker": "SCGY",
+"datum": "2026-12-14",
+"zeit": "",
+"eps_schaetzung": null,
+"umsatz_schaetzung": null
+},
+{
+"ticker": "SRGZ",
+"datum": "2026-12-14",
+"zeit": "",
+"eps_schaetzung": null,
+"umsatz_schaetzung": null
+},
+{
+"ticker": "SRGZ",
+"datum": "2026-12-14",
+"zeit": "",
+"eps_schaetzung": null,
+"umsatz_schaetzung": null
+},
+{
+"ticker": "VALU",
+"datum": "2026-12-14",
+"zeit": "",
+"eps_schaetzung": null,
+"umsatz_schaetzung": null
+},
+{
+"ticker": "ZDGE",
+"datum": "2026-12-14",
+"zeit": "bmo",
+"eps_schaetzung": 0.0204,
+"umsatz_schaetzung": 7833600
+}
+]
+}

@@ -1,4 +1,11 @@
 # HANDOFF
+> **13.12.2026 ≈ 17:30 Berlin – Entwickler-Sitzung (Nutzer: „detaillierte Analyse für den nächsten Börsentag, damit ich sehe, was beim Öffnen abgeht“):**
+> Neu **Nächster Börsentag** (`#morgen`, Befehl MORGEN, 2. Menüpunkt), `tools/desk_vorschau.py` (Tageslauf g_rest + desk_app → quant.vorschau):
+> Handelstag mit NYSE/Xetra-Feiertagen, Ablauf in Berliner Zeit, US-Daten aus dem **FRED-Veröffentlichungskalender** (robots erlaubt, Crawl-delay
+> eingehalten), Quartalszahlen aus **Finnhub `/calendar/earnings`** (frei; `/calendar/economic` ist kostenpflichtig → 403, nicht benutzt),
+> Vorbörse Yahoo (ES/NQ/YM/RTY-Futures, Asien, EUR/USD, Öl, Gold, 10J, Bitcoin), normale Tagesschwankung (VIX/√252, 20-Tage-σ), je Position
+> Spanne ±1σ, Stop/Ziel in σ, Modellzahl „Stop berührt“ (Spiegelungsprinzip, nicht getestet), Marken. Termin-Widerspruch NKE: Finnhub 16.12. ↔ Desk 17.12.
+> **Offen:** geplanter Frühlauf werktags 07:37 (desk_vorschau + desk_app + data.json veröffentlichen) – Anlage wurde nicht freigegeben, Nutzer fragen.
 > **13.12.2026 ≈ 16:30 Berlin – Entwickler-Sitzung (Nutzer: „Weltkarte interaktiv“ + „Seite direkt am Anfang mit ALLEN relevanten News und Impact“):**
 > Neu **News & Auswirkung** (`#news`, erster Menüpunkt, Befehl NEWS, Teaser oben auf Start): `tools/desk_news.py` sammelt Feed (8-K, Form 4,
 > Fed/EZB, Makro, GDELT), Pressemitteilungen, Finnhub-Schlagzeilen, Zahlentermine (≤ 21 T) und Wirtschaftskalender (≤ 10 T) und gibt jeder Meldung

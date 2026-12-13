@@ -88,6 +88,20 @@ button{font:inherit;cursor:pointer}
 .wk-leg{display:flex;align-items:center;gap:4px;font-size:12px;flex-wrap:wrap;margin:6px 0}.wk-leg i{width:28px;height:10px;border-radius:2px;display:inline-block}
 .wk-det{padding:10px 13px;font-size:13.5px;display:grid;gap:6px;box-shadow:none}.wk-det a{text-decoration:none;white-space:nowrap}.wk-det .wk-it{font-size:13px;max-width:560px}.wk-mk{overflow-wrap:anywhere}
 @media(max-width:600px){.wk{padding:10px}.wk-sw{flex-wrap:nowrap;overflow-x:auto}.wk-sw button{white-space:nowrap;flex:0 0 auto}}
+.mg-top{padding:14px 18px;margin-bottom:14px;border-left:4px solid var(--acc)}.mg-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:8px}.mg-h .nw-tzk{width:100%}.mg-h h3{font-size:24px}
+.mg-b{margin:0;padding-left:18px;display:grid;gap:7px;font-size:14.5px;line-height:1.5}.mg-b li{overflow-wrap:anywhere}
+.mg-w{color:var(--ochre);font-weight:700;font-size:12.5px}
+.mg-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:14px;margin-bottom:14px}.mg-tl,.mg-vb{padding:12px 16px}
+.mg-e{display:grid;grid-template-columns:118px minmax(0,1fr);gap:10px;padding:6px 0;border-top:1px solid var(--line);font-size:13.5px}.mg-e:first-of-type{border-top:0}
+.mg-e.mg-ed{background:color-mix(in srgb,var(--acc) 7%,transparent)}.mg-e.mg-ez{background:color-mix(in srgb,var(--ochre) 9%,transparent)}.mg-e span:first-child{color:var(--mut)}
+.mg-vg h4{margin:10px 0 4px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
+.mg-vr{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.1fr);gap:8px;font-size:13.5px;padding:3px 0;border-top:1px solid var(--line)}.mg-vr span:nth-child(2),.mg-vr span:nth-child(3){text-align:right}.mg-z{font-size:11.5px;text-align:right}
+.mg-pos{padding:12px 16px}.mg-t td{vertical-align:top}.mg-mk{display:grid;grid-template-columns:minmax(0,1fr);gap:1px;font-size:12px;min-width:190px}.mg-mk span{white-space:nowrap}.mg-mk i{display:inline-block;width:68px}.mg-mk i{font-style:normal;color:var(--mut)}
+.mg-p{display:inline-block;min-width:52px;padding:1px 6px;border-radius:4px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 30%,transparent) var(--p),transparent var(--p));color:var(--c);font-weight:700}
+.mg-wo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}.mg-wt{padding:10px 12px;font-size:13px;display:grid;gap:4px;align-content:start}.mg-wt h4{margin:0 0 2px;font-size:14px}
+.mg-g{color:var(--ochre);font-size:10px;letter-spacing:1px}.mg-zz{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.mg-zz span{border:1px solid var(--line);border-radius:5px;padding:0 5px;font-size:12px;color:var(--mut)}.mg-zz span.uni{color:var(--ink)}.mg-zz span.mine{color:var(--acc);border-color:var(--acc)}
+@media(max-width:860px){.mg-2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.mg-e{grid-template-columns:92px minmax(0,1fr)}.mg-vr{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,.9fr)}.mg-z{display:none}.mg-mk{min-width:0}.mg-mk span{white-space:normal}}
 </style>
 </head>
 <body>
@@ -146,7 +160,7 @@ a.tk{text-decoration:none;border-bottom:1px dotted var(--mut)}
 a.tk:hover{border-bottom-color:var(--ink)}
 </style>
 <header class="top"><div class="wrap">
-  <div class="bar"><a class="brand" href="#heute" style="text-decoration:none"><i id="dot"></i>Analyst-Desk</a><span class="ver" title="Version der App-Oberfläche">App 13.12. b</span><button type="button" class="thm" id="thm" title="Hell/Dunkel umschalten (Taste T)">◐ Dunkel</button>
+  <div class="bar"><a class="brand" href="#heute" style="text-decoration:none"><i id="dot"></i>Analyst-Desk</a><span class="ver" title="Version der App-Oberfläche">App 13.12. c</span><button type="button" class="thm" id="thm" title="Hell/Dunkel umschalten (Taste T)">◐ Dunkel</button>
     <div class="srch"><input id="q" type="search" placeholder="Wert oder Befehl … ( / , ? = Hilfe)" aria-label="Wertpapier suchen (Ticker oder Name)" autocomplete="off"><div id="qres" class="qres pan" role="listbox" hidden></div></div>
     <a class="stand" id="stand" href="#daten" title="Datenstand je Quelle – Details unter Daten">Lade Daten …</a><button class="btn ghost" id="inst" hidden>Als App installieren</button></div>
 </div><div class="tape" id="tape" aria-label="Marktzeile"></div><div class="tape nleiste" id="nleiste" aria-label="Nachrichten-Leiste"></div></header>
@@ -246,7 +260,7 @@ html[data-dense] .why{font-size:14px}
 @media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div class="shell"><aside class="side" aria-label="Bereiche"><nav id="nav">
-  <div class="grp"><h4>Überblick</h4><a href="#news"><kbd>NEWS</kbd>News &amp; Auswirkung</a><a href="#heute"><kbd>HOME</kbd>Start</a><a href="#kurse"><kbd>KM</kbd>Kursmonitor</a><a href="#makro"><kbd>WEI</kbd>Markt &amp; Makro</a><a href="#welt"><kbd>WM</kbd>Weltmärkte</a><a href="#meldungen"><kbd>TOP</kbd>Meldungen</a><a href="#kalender"><kbd>ECO</kbd>Termine</a></div>
+  <div class="grp"><h4>Überblick</h4><a href="#news"><kbd>NEWS</kbd>News &amp; Auswirkung</a><a href="#morgen"><kbd>MORGEN</kbd>Nächster Börsentag</a><a href="#heute"><kbd>HOME</kbd>Start</a><a href="#kurse"><kbd>KM</kbd>Kursmonitor</a><a href="#makro"><kbd>WEI</kbd>Markt &amp; Makro</a><a href="#welt"><kbd>WM</kbd>Weltmärkte</a><a href="#meldungen"><kbd>TOP</kbd>Meldungen</a><a href="#kalender"><kbd>ECO</kbd>Termine</a></div>
   <div class="grp"><h4>Ideen</h4><a href="#ideen"><kbd>IDEE</kbd>Desk-Ideen</a><a href="#papier"><kbd>PORT</kbd>Papierdepot</a><a href="#modelle"><kbd>MOD</kbd>Modelle</a><a href="#empfehlungen"><kbd>EMP</kbd>Radar</a><a href="#watchlist"><kbd>WL</kbd>Watchlist</a><a href="#depot"><kbd>DEPOT</kbd>Mein Depot</a></div>
   <div class="grp"><h4>Recherche</h4><a href="#analysen"><kbd>ANA</kbd>Analysen</a><a href="#akten"><kbd>AKT</kbd>Akten</a><a href="#research"><kbd>RES</kbd>Research</a><a href="#scout"><kbd>SCOUT</kbd>Scout (ganzer US-Markt)</a><a href="#filter"><kbd>FILTER</kbd>Screener</a><a href="#instrumente"><kbd>INST</kbd>Instrumente</a></div>
   <div class="grp"><h4>Firma</h4><a href="#tests"><kbd>BT</kbd>Strategietests</a><a href="#daten"><kbd>DQ</kbd>Daten &amp; Läufe</a><a href="#team"><kbd>REG</kbd>Regeln &amp; Team</a></div>
@@ -257,6 +271,10 @@ html[data-dense] .why{font-size:14px}
   <div class="sech pghead"><h2>News &amp; Auswirkung</h2><span class="mut" style="font-size:13px">alle Meldungen mit Bezug zu Depot, Desk-Ideen, Papierdepot, Watchlist und Markt · Einschätzung nach festen Regeln – keine Prognose</span></div>
   <div id="nw"></div>
   <details class="pan nw-rg" id="nw-regeln"></details>
+</section>
+<section class="view" id="v-morgen">
+  <div class="sech pghead"><h2>Nächster Börsentag</h2><span class="mut" style="font-size:13px">was beim Öffnen ansteht · Ablauf, Termine, Vorbörse, Risiko je Position · keine Prognose</span></div>
+  <div id="mg"></div>
 </section>
 <section class="view" id="v-heute">
   <div id="nw-teaser"></div>
@@ -861,7 +879,7 @@ function team(){
   $('#team').innerHTML=md('# Das Team hinter dem Desk\n\n'+part(f,'## 1.','## 3.')+'\n'+part(k,'## Annahme-Regel','## Datenquellen')+'\n'+part(k,'## Nachtrag 05.12.2026 10:40')+'\n\n'+part(f,'## 5.'));
 }
 
-const views=['news','heute','kurse','welt','modelle','scout','filter','empfehlungen','ideen','papier','depot','watchlist','instrumente','meldungen','tests','analysen','akten','research','makro','kalender','daten','team'];
+const views=['news','morgen','heute','kurse','welt','modelle','scout','filter','empfehlungen','ideen','papier','depot','watchlist','instrumente','meldungen','tests','analysen','akten','research','makro','kalender','daten','team'];
 function route(){
   const h=decodeURIComponent(location.hash.slice(1));
   const isW=h.startsWith('wert/')&&D;
@@ -1165,7 +1183,7 @@ function linkify(root){
 const CMD={TOP:{v:'meldungen',t:'Meldungen – SEC, Pressemitteilungen, Insider'},ECO:{v:'kalender',t:'Termine – Zahlen, Fed, CPI'},WEI:{v:'makro',t:'Markt & Makro – Indizes, Zinsen, Geopolitik'},MON:{v:'makro',t:'Monitor – alle Märkte 1T/1W/1M'},
   IDEE:{v:'ideen',t:'Desk-Ideen und Schattenbuch'},EMP:{v:'empfehlungen',t:'Empfehlungen und Radar'},PORT:{v:'papier',t:'Papierdepot (simuliert)'},DEPOT:{v:'depot',t:'Mein Depot'},
   WL:{v:'watchlist',t:'Watchlist inkl. Bitcoin-Bedingungen'},RES:{v:'research',t:'Research und neue Studien'},BT:{v:'tests',t:'Strategietests (Backtest-Labor)'},
-  NEWS:{v:'news',t:'News & Auswirkung für deine Positionen'},AKT:{v:'akten',t:'Coverage-Akten'},INST:{v:'instrumente',t:'Instrumente und Ordervorschau'},ANA:{v:'analysen',t:'Journale und Analysen'},DQ:{v:'daten',t:'Daten, Quellen, Läufe'},REG:{v:'team',t:'Regeln und Team'},HOME:{v:'heute',t:'Heute'},SCOUT:{v:'scout',t:'Scout – Kandidaten aus dem ganzen US-Markt (SEC)'},FILTER:{v:'filter',t:'Screener – Universum nach Kennzahlen filtern'},SCR:{v:'filter',t:'Screener (= FILTER)'},
+  NEWS:{v:'news',t:'News & Auswirkung für deine Positionen'},MORGEN:{v:'morgen',t:'Nächster Börsentag – Ablauf, Termine, Vorbörse, Positionsrisiko'},AKT:{v:'akten',t:'Coverage-Akten'},INST:{v:'instrumente',t:'Instrumente und Ordervorschau'},ANA:{v:'analysen',t:'Journale und Analysen'},DQ:{v:'daten',t:'Daten, Quellen, Läufe'},REG:{v:'team',t:'Regeln und Team'},HOME:{v:'heute',t:'Heute'},SCOUT:{v:'scout',t:'Scout – Kandidaten aus dem ganzen US-Markt (SEC)'},FILTER:{v:'filter',t:'Screener – Universum nach Kennzahlen filtern'},SCR:{v:'filter',t:'Screener (= FILTER)'},
   N:{v:'meldungen',t:'Meldungen',alias:1},NEWS:{v:'meldungen',t:'Meldungen',alias:1},KAL:{v:'kalender',t:'Termine',alias:1},MAKRO:{v:'makro',t:'Markt & Makro',alias:1},BTC:{v:'watchlist',t:'Bitcoin auf der Watchlist',alias:1},RADAR:{v:'empfehlungen',t:'Radar',alias:1}};
 /* Unterseiten der Wertpapier-Seite (Terminal-Richtung Punkt 2, 10.12.2026): „ULTA GP“ + Enter */
 const WSUB={DES:'Überblick (alles)',GP:'Chart mit Zeitraum und Vergleich gegen SPY',FA:'Quartalszahlen (SEC XBRL, Pressemitteilung)',ERN:'Zahlen-Historie und Kursreaktion',HDS:'Insider, Institutionen (13F), Leerverkäufe',CN:'Meldungen (SEC 8-K, Pressemitteilungen)'};
@@ -2526,6 +2544,74 @@ function weltKarte(){const el=document.getElementById("wkarte");if(!el)return;
 window.addEventListener('desk-data',()=>{if(location.hash==='#welt')try{weltKarte()}catch(e){console.error('weltKarte',e)}});
 window.addEventListener('hashchange',()=>{if(location.hash==='#welt')setTimeout(()=>{try{weltKarte()}catch(e){console.error('weltKarte',e)}},40)});
 if(window.D&&location.hash==='#welt')try{weltKarte()}catch(e){}
+/* ---- Nächster Börsentag (13.12.2026): Lage, Ablauf, Termine, Vorbörse, Positionsrisiko – keine Prognose ---- */
+const MG_WT=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
+const mgD=s=>{const d=new Date(s+'T12:00:00Z');return MG_WT[d.getUTCDay()]+', '+s.slice(8,10)+'.'+s.slice(5,7)+'.'};
+const mgK=s=>s?s.slice(8,10)+'.'+s.slice(5,7)+'.':'';
+const mgUtcBer=s=>{if(!s)return '';const d=new Date(s.replace(' ','T')+':00Z');return d.toLocaleString('de-DE',{timeZone:'Europe/Berlin',weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})};
+function morgenView(){const el=document.getElementById('mg');if(!el)return;const V=Qd().vorschau;if(!V){el.innerHTML='<p class="mut">Noch keine Vorschau – läuft mit dem Tageslauf (tools/desk_vorschau).</p>';return}
+  const tag=V.tag,H=(typeof nwHeld==='function')?nwHeld():{};const K=V.kennzahlen||{};
+  /* Depot-Positionen aus dem Browser ergänzen (ohne Stop) */
+  const pos=(V.positionen||[]).map(p=>Object.assign({},p));const da=new Set(pos.map(p=>p.ticker));
+  try{if(typeof positions==='function')positions().filter(p=>p.qty>1e-9).forEach(p=>{if(da.has(p.ticker)){pos.filter(x=>x.ticker===p.ticker).forEach(x=>x.art='Depot · '+x.art);return}pos.unshift({ticker:p.ticker,art:'Depot',k:K[p.ticker]||null,stop:null,ziel:null})})}catch(e){}
+  const vb=V.vorboerse||[],fut=vb.filter(x=>x.gruppe==='US-Terminkontrakte'&&x.preis!=null);
+  const futZeit=fut.length?fut[0].zeit_utc:null,futLive=futZeit&&futZeit.slice(0,10)>V.letzter_schluss;
+  const zt=(V.zahlen||[]).filter(z=>z.datum===tag),dt=(V.us_daten||[]).filter(d=>d.datum===tag);
+  const meineZ=(V.zahlen||[]).filter(z=>z.meine||H[z.ticker]);
+  const sigV=(V.bewegung||[]).find(b=>b.sigma_vix),spx=(V.bewegung||[]).find(b=>b.name==='S&P 500'),dax=(V.bewegung||[]).find(b=>b.name==='DAX 40');
+  const eng=pos.filter(p=>p.p_stop_1t!=null&&p.p_stop_1t>=.2).sort((a,b)=>b.p_stop_1t-a.p_stop_1t);
+  const nws=(V.news_seit_schluss||[]).filter(n=>n.ticker?H[n.ticker]:n.staerke>=2);
+  const nNeg=nws.filter(n=>n.richtung==='negativ').length,nPos=nws.filter(n=>n.richtung==='positiv').length;
+  const A=String(D.ampel||'').toUpperCase(),AG=D.ampel_grund||{};
+  /* 1. Das Wichtigste – feste Textbausteine aus den Daten */
+  const b=[];
+  b.push('<b>Markt-Ampel '+E(A||'–')+'</b>'+(AG.anlass?' – '+E(AG.anlass):'')+(AG.journal?' <span class="mut">(Desk-Journal '+mgK(AG.journal)+')</span>':''));
+  if(fut.length)b.push(futLive?'<b>US-Futures seit dem letzten Schluss:</b> '+fut.map(f=>E(f.name.replace('-Future',''))+' <span class="num '+(f.veraend>=0?'up':'dn')+'">'+pc(f.veraend)+'</span>').join(' · ')+' <span class="mut">(Stand '+mgUtcBer(futZeit)+')</span>'
+    :'<b>US-Futures:</b> noch kein neuer Handel – Stand ist der Schluss '+mgUtcBer(futZeit)+'. Der Handel beginnt am Vorabend um '+E((V.zeitplan[0]||{}).zeit||'')+' Uhr; die Seite wird werktags früh neu gebaut.');
+  if(sigV||spx){const s=sigV?sigV.sigma_vix:spx.sigma_20t,L=spx&&spx.letzter;b.push('<b>Normale Tagesschwankung:</b> S&amp;P 500 ±'+fmtN(s*100,1)+' %'+(L?' (≈ ±'+fmtN(L*s,0)+' Punkte um '+fmtN(L,0)+')':'')+(sigV?' laut VIX '+fmtN(sigV.vix,1):'')+(dax?' · DAX ±'+fmtN(dax.sigma_20t*100,1)+' % (≈ ±'+fmtN(dax.letzter*dax.sigma_20t,0)+' Punkte, 20-Tage-Schwankung)':'')+' <span class="mut">– etwa 2 von 3 Tagen bleiben in dieser Spanne</span>')}
+  b.push('<b>Termine '+mgD(tag)+':</b> '+(zt.length||dt.length?[...dt.map(d=>E(d.zeit_berlin)+' '+E(d.name)),...zt.slice(0,6).map(z=>'<b class="num">'+E(z.ticker)+'</b> Zahlen '+E(z.wann))].join(' · ')+(zt.length>6?' · … '+(zt.length-6)+' weitere':''):'keine wichtigen US-Daten, keine großen Quartalszahlen'));
+  const wo=(V.us_daten||[]).filter(d=>d.datum>tag&&d.gewicht>=2);if(wo.length)b.push('<b>Später in der Woche:</b> '+wo.map(d=>mgD(d.datum).slice(0,2)+' '+E(d.zeit_berlin)+' '+E(d.name)).join(' · '));
+  if(meineZ.length)b.push('<b>Zahlen deiner Werte diese Woche:</b> '+meineZ.map(z=>'<b class="num">'+E(z.ticker)+'</b> '+mgD(z.datum)+' '+E(z.wann)).join(' · '));
+  b.push(eng.length?'<b>Nah am Stop:</b> '+eng.map(p=>'<b class="num">'+E(p.ticker)+'</b> ('+E(p.art)+', '+fmtN(p.stop_sigma,1)+' Tagesschwankungen entfernt, Modell: '+fmtN(p.p_stop_1t*100,0)+' % Berührung an einem Tag)').join(' · '):'<b>Kein Stop</b> liegt näher als ≈ 1,3 Tagesschwankungen.');
+  b.push('<b>Meldungen seit Schluss '+mgK(V.letzter_schluss)+':</b> '+nws.length+' mit Bezug zu deinen Werten oder dem Markt (<span class="dn">▼ '+nNeg+'</span> · <span class="up">▲ '+nPos+'</span>) – <a href="#news">News &amp; Auswirkung</a>');
+  /* 2. Ablauf */
+  const ev=[...(V.zeitplan||[]).map(z=>({t:z.zeit,w:E(z.was),k:'m'})),...dt.map(d=>({t:d.zeit_berlin,w:'<b>US-Daten: '+E(d.name)+'</b> '+'●'.repeat(d.gewicht),k:'d'})),
+    ...(zt.filter(z=>z.zeit==='bmo').length?[{t:(V.zeitplan.find(z=>z.was.startsWith('NYSE / Nasdaq öffnen'))||{}).zeit,w:'Vor US-Eröffnung Zahlen: '+zt.filter(z=>z.zeit==='bmo').map(z=>'<b class="num">'+E(z.ticker)+'</b>').join(', '),k:'z',vor:1}]:[]),
+    ...(zt.filter(z=>z.zeit==='amc').length?[{t:(V.zeitplan.find(z=>z.was.startsWith('NYSE / Nasdaq schließen'))||{}).zeit,w:'Nach US-Schluss Zahlen: '+zt.filter(z=>z.zeit==='amc').map(z=>'<b class="num">'+E(z.ticker)+'</b>'+(H[z.ticker]?' <em class="nw-t nw-Depot">deine</em>':'')).join(', '),k:'z',nach:1}]:[])];
+  const key=e=>e.t.padStart(5,'0');ev.sort((a,c)=>key(a).localeCompare(key(c))||(a.vor?-1:0)-(c.vor?-1:0)||(a.nach?1:0)-(c.nach?1:0));
+  /* 3. Vorbörse */
+  const gr=[...new Set(vb.map(x=>x.gruppe))];
+  const vbT=gr.map(g=>'<div class="mg-vg"><h4>'+E(g)+'</h4>'+vb.filter(x=>x.gruppe===g).map(x=>'<div class="mg-vr"><span>'+E(x.name)+'</span><span class="num">'+(x.preis==null?'–':fmtN(x.preis,x.preis<10?3:x.preis<1000?2:0))+'</span><span class="num '+((x.veraend||0)>=0?'up':'dn')+'">'+(x.veraend==null?E(x.fehlt||'–'):x.einheit==='%'?(x.veraend>=0?'+':'')+fmtN(x.veraend*100,0)+' Bp.':pc(x.veraend))+'</span><span class="mut mg-z">'+mgUtcBer(x.zeit_utc)+'</span></div>').join('')+'</div>').join('');
+  /* 4. Positionen */
+  const zahlBis=t=>{const z=(V.zahlen||[]).find(z=>z.ticker===t);return z?mgD(z.datum)+' '+z.wann:''};
+  const nCnt=t=>(V.news_seit_schluss||[]).filter(n=>n.ticker===t).length;
+  const prow=p=>{const k=p.k||K[p.ticker];if(!k)return '<tr><td data-l="Wert"><b class="num">'+E(p.ticker)+'</b> <em class="nw-t">'+E(p.art)+'</em></td><td colspan="7" class="mut">keine Kursdaten</td></tr>';
+    const s=k.sigma,L=k.letzter,lo=L*Math.exp(-s),hi=L*Math.exp(s),d=v=>fmtN(v,L<10?3:2);
+    const mk=[['Vortag H/T',d(k.hoch_vortag)+' / '+d(k.tief_vortag)],['20 T H/T',d(k.hoch20)+' / '+d(k.tief20)],['50 T',k.sma50?d(k.sma50)+(L>=k.sma50?' ▲':' ▼'):'–'],['200 T',k.sma200?d(k.sma200)+(L>=k.sma200?' ▲':' ▼'):'–']];
+    const pz=p.p_stop_1t;return '<tr><td data-l="Wert"><a class="num" href="#wert/'+encodeURIComponent(p.ticker)+'"><b>'+E(p.ticker)+'</b></a> <em class="nw-t'+(p.art.includes('Depot')?' nw-Depot':p.art==='Idee'?' nw-Idee':'')+'">'+E(p.art)+'</em>'+(zahlBis(p.ticker)?'<div class="mg-w">⚠ Zahlen '+E(zahlBis(p.ticker))+'</div>':'')+(nCnt(p.ticker)?'<div class="mut" style="font-size:12px">'+nCnt(p.ticker)+' neue Meldung(en)</div>':'')+'</td>'+
+      '<td class="r num" data-l="Letzter">'+d(L)+' <span class="'+(k.veraend_1t>=0?'up':'dn')+'">'+pc(k.veraend_1t)+'</span><div class="mut" style="font-size:11.5px">'+mgK(k.datum)+'</div></td>'+
+      '<td class="r num" data-l="Normale Spanne">±'+fmtN(s*100,1)+' %<div class="mut" style="font-size:11.5px">'+d(lo)+' – '+d(hi)+'</div></td>'+
+      '<td class="r num" data-l="Stop">'+(p.stop?d(p.stop)+'<div class="mut" style="font-size:11.5px">'+fmtN(p.stop_sigma,1)+' σ</div>':'–')+'</td>'+
+      '<td class="r num" data-l="Stop berührt (Modell)">'+(pz==null?'–':'<span class="mg-p" style="--p:'+Math.round(pz*100)+'%;--c:'+(pz>=.3?'var(--brick)':pz>=.1?'var(--ochre)':'var(--moss)')+'">'+fmtN(pz*100,0)+' %</span><div class="mut" style="font-size:11.5px">5 T: '+fmtN(p.p_stop_5t*100,0)+' %</div>')+'</td>'+
+      '<td class="r num" data-l="Ziel">'+(p.ziel?d(p.ziel)+'<div class="mut" style="font-size:11.5px">'+fmtN(p.ziel_sigma,1)+' σ · 5 T: '+fmtN((p.p_ziel_5t||0)*100,0)+' %</div>':'–')+'</td>'+
+      '<td data-l="Marken" class="mg-mk">'+mk.map(m=>'<span><i>'+m[0]+'</i> <b class="num">'+m[1]+'</b></span>').join('')+'</td></tr>'};
+  const ord={Depot:0,Idee:1,Papier:2,Watchlist:3};const P2=pos.slice().sort((a,c)=>(ord[a.art.split(' ')[0]]??0)-(ord[c.art.split(' ')[0]]??0)||(c.p_stop_1t||0)-(a.p_stop_1t||0));
+  /* 5. Woche */
+  const tage=[...new Set([...(V.us_daten||[]).map(d=>d.datum),...(V.zahlen||[]).map(z=>z.datum)])].filter(t=>t>=tag).sort();
+  const woche=tage.map(t=>{const dd=(V.us_daten||[]).filter(d=>d.datum===t),zz=(V.zahlen||[]).filter(z=>z.datum===t);return '<div class="mg-wt pan"><h4>'+mgD(t)+'</h4>'+dd.map(d=>'<div><span class="num mut">'+E(d.zeit_berlin)+'</span> <a href="'+E(d.quelle)+'" target="_blank" rel="noopener">'+E(d.name)+'</a> <span class="mg-g">'+'●'.repeat(d.gewicht)+'</span></div>').join('')+
+    (zz.length?'<div class="mg-zz">'+zz.slice(0,14).map(z=>'<span title="'+E((z.name||'')+' · '+z.wann+(z.eps_schaetzung!=null?' · EPS-Schätzung '+fmtN(z.eps_schaetzung,2):'')+(z.desk_termin?' · Desk-Kalender: '+mgK(z.desk_termin):''))+'" class="'+(H[z.ticker]||z.meine?'mine':z.im_universum?'uni':'')+'"><b class="num">'+E(z.ticker)+'</b> '+(z.zeit==='bmo'?'☀':z.zeit==='amc'?'☾':'·')+(z.desk_termin?' <b class="dn" title="Quellen widersprechen sich">!</b>':'')+'</span>').join('')+(zz.length>14?'<span class="mut">+'+(zz.length-14)+'</span>':'')+'</div>':'')+'</div>'}).join('');
+  const wid=(V.zahlen||[]).filter(z=>z.desk_termin);
+  el.innerHTML='<div class="pan mg-top"><div class="mg-h"><span class="nw-tzk">Vorschau für</span><h3>'+mgD(tag)+' '+tag.slice(0,4)+'</h3>'+(V.tag_xetra!==tag?'<span class="mg-w">Xetra öffnet erst '+mgD(V.tag_xetra)+'</span>':'')+'<span class="mut" style="font-size:12.5px">Seite gebaut '+mgUtcBer(V.stand_utc)+' · letzter Schluss '+mgD(V.letzter_schluss)+'</span></div><ul class="mg-b">'+b.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>'+
+    '<div class="mg-2"><div class="pan mg-tl"><div class="sech"><h2>Ablauf (Berliner Zeit)</h2></div>'+ev.map(e=>'<div class="mg-e mg-e'+e.k+'"><span class="num">'+E(e.t)+'</span><span>'+e.w+'</span></div>').join('')+'</div>'+
+    '<div class="pan mg-vb"><div class="sech"><h2>Vorbörse &amp; Nacht</h2></div>'+vbT+'<p class="mut" style="font-size:12px;margin:8px 0 0">Yahoo-Chartdaten zum Abrufzeitpunkt ('+mgUtcBer(V.vorboerse_abruf)+'), keine Echtzeit. Veränderung gegen den letzten Abrechnungs-/Schlusskurs; Rendite in Basispunkten.</p></div></div>'+
+    '<div class="pan mg-pos"><div class="sech"><h2>Deine Positionen – worauf es morgen ankommt</h2><span class="mut" style="font-size:13px">Spanne = letzter Schluss ± 1 Tagesschwankung (20 Tage) · σ = Abstand in Tagesschwankungen</span></div><div class="scroll"><table class="t stack mg-t"><thead><tr><th>Wert</th><th class="r">Letzter</th><th class="r">Normale Spanne</th><th class="r">Stop</th><th class="r">Stop berührt<br>(Modell, 1 T)</th><th class="r">Ziel</th><th>Marken</th></tr></thead><tbody>'+P2.map(prow).join('')+'</tbody></table></div></div>'+
+    '<div class="sech" style="margin-top:18px"><h2>Die Woche</h2><span class="mut" style="font-size:13px">US-Daten (●●● = stark marktbewegend) · Quartalszahlen ☀ vor Eröffnung ☾ nach Schluss · <b style="color:var(--acc)">blau</b> = deine Werte, fett = Desk-Universum, sonst Umsatz ≥ 2 Mrd $</span></div><div class="mg-wo">'+woche+'</div>'+
+    (wid.length?'<p class="mg-w" style="margin:8px 2px">Termin-Widerspruch: '+wid.map(z=>E(z.ticker)+' Finnhub '+mgK(z.datum)+' ↔ Desk-Kalender '+mgK(z.desk_termin)).join(' · ')+' – vor einer Entscheidung beim Unternehmen (Investor Relations) prüfen.</p>':'')+
+    '<details class="pan nw-rg"><summary>Wie entsteht diese Seite? (Quellen und Grenzen)</summary><ul class="md" style="font-size:13.5px"><li><b>Keine Prognose, kein Signal.</b> Die Seite stellt Lage, Termine und Rechengrößen zusammen; Entscheidungen folgen weiter den Desk-Regeln.</li><li>US-Wirtschaftsdaten: FRED-Veröffentlichungskalender der Fed St. Louis (Zeiten von US-Central nach Berlin umgerechnet); Auswahl und Gewicht ●–●●● sind eine feste Liste in <code>tools/desk_vorschau.py</code>. FOMC aus dem Desk-Wirtschaftskalender.</li><li>Quartalszahlen: Finnhub-Kalender (bmo/amc laut Finnhub). Weicht der Desk-Kalender ab, steht ein rotes „!“.</li><li>Vorbörse: Yahoo-Chartdaten, Stand zum Abruf – der Tageslauf und der Frühlauf bauen die Seite neu, dazwischen veraltet sie.</li><li>Normale Spanne: Standardabweichung der Tagesrenditen der letzten 20 Tage; S&amp;P 500 zusätzlich aus dem VIX (VIX ÷ √252). Rund 2 von 3 Tagen bleiben in ±1 σ, Kurslücken (z. B. nach Zahlen) sind größer.</li><li>„Stop berührt (Modell)“: 2·(1 − Φ(Abstand ÷ σ√t)), Kursverlauf ohne Trend angenommen – nur Größenordnung, nicht auf Treffer getestet; Kurslücken über den Stop hinweg sind darin nicht enthalten.</li><li>Depot-Werte aus deinem Browser-Speicher erscheinen ohne Stop/Ziel.</li></ul></details>';
+}
+window.addEventListener('desk-data',()=>{try{morgenView()}catch(e){console.error('morgenView',e)}});
+window.addEventListener('hashchange',()=>{if(location.hash==='#morgen')try{morgenView()}catch(e){console.error('morgenView',e)}});
+if(window.D)try{morgenView()}catch(e){}
 window.deskUI={divViz,weltView,breadth,heatmap,rechner,montecarlo,korr,depotChart,radarMap,ernViz,peerViz,peerNet,rotation,zinsChart,cotSmall};
 })();
 </script>

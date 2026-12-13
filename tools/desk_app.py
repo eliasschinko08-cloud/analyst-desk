@@ -212,6 +212,11 @@ def quant(pdir: Path) -> dict:
     except Exception as e:
         out["news"] = None
         out.setdefault("fehler", {})["news"] = str(e)[:200]
+    try:                                             # 13.12.2026: Nächster Börsentag – nutzt News, Regime, Welt, Termine
+        out["vorschau"] = __import__("tools.desk_vorschau", fromlist=["uebersicht"]).uebersicht(out)
+    except Exception as e:
+        out["vorschau"] = None
+        out.setdefault("fehler", {})["vorschau"] = str(e)[:200]
     return out
 
 

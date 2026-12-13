@@ -22,7 +22,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 PRICES = ROOT / "data" / "desk" / "prices"
 UNI = ROOT / "desk" / "universe.csv"
-REF = {"US": "SPY", "XETRA": "EXS1.DE", "EU": "EXW1.DE"}
+REF = {"US": "SPY", "XETRA": "EXS1.DE", "EU": "EXW1.DE", "EUROPA": "EXSA.DE"}
 
 
 def _dates(p: Path) -> list[str]:

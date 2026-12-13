@@ -294,6 +294,14 @@
 > **Nächster Schritt (genau einer):** Aufbau-Sitzung: Coverage-Akten der nächsten Welle (JNJ, MS, BA, UNH, V, META, MSFT, …; Termine
 > beim Unternehmen bestätigen und in `desk/kalender.md` übernehmen) – Unter-Agenten ohne Alpha Vantage.
 
+## 13.12.2026 – Europa außerhalb Euro (Nachtrag 13.12. (4))
+- Universum +78: 72 × `EUROPA` (.L/.SW/.CO/.ST/.OL), 6 × Finnland (.HE) unter `EU`; neue Spalte `waehrung`; Maßstab `EXSA.DE`.
+- Ashtead (AHT.L) fehlt bei Yahoo (404), Roche läuft als `ROP.SW` (Genussschein; ROG.SW 404), Compass (CPG.L in USD notiert) und
+  Novo Nordisk (schon als NVO) bewusst nicht aufgenommen.
+- Währung: `desk_order.fx_je_eur()` (FRED-Kreuzkurse), Papierdepot rechnet je Währung; Umsatz für Spread-Stufe in EUR (nur neue Währungen).
+- Scalable-Pflicht ab 14.12.: `desk_check` und `desk_paper.pick` nutzen `desk/scalable_handelbarkeit.csv` (noch leer!) →
+  in `EUROPA` gibt es erst Ideen, wenn Werte dort „bestätigt“ sind. Radar zeigt die neuen Werte schon (z. B. SOON.SW, IMB.L, LONN.SW).
+
 ## 13.12.2026 – Kontingent-Buch (Nutzer: „selbst organisieren, dass das Kontingent für News und Marktanalyse reicht“)
 - `tools/desk_kontingent.py`: zählt Abrufe je Quelle und Zweck (news/analyse) pro Tag; Analyse hat Vorrang (Reserve je Quelle).
   Finnhub 4000/Tag (Anbieter: 60/min; Tagesdeckel eigene Vorsicht), Reserve 1500 · GDELT 600, nach 429 60 min Pause für alle · Yahoo 1500 (eigene Vorsicht), Reserve 500 · Alpha Vantage 25 (Anbieter), Reserve 20.

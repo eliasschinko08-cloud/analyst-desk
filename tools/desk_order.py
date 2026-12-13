@@ -64,6 +64,51 @@ def liquidity_tier(turnover: float | None) -> str:
     return "hoch" if turnover >= 5e8 else "mittel" if turnover >= 5e7 else "niedrig"
 
 
+# 13.12.2026: Fremdwährungen Europa außerhalb Euro. FRED liefert je USD; Kreuzkurs = Einheiten je EUR.
+FX_FRED = {"GBP": ("DEXUSUK", "usd_je"), "CHF": ("DEXSZUS", "je_usd"), "SEK": ("DEXSDUS", "je_usd"),
+           "DKK": ("DEXDNUS", "je_usd"), "NOK": ("DEXNOUS", "je_usd")}
+
+
+def _reihe(sid: str) -> pd.Series:
+    p = FX.parent / f"{sid}.csv"
+    if not p.exists():
+        return pd.Series(dtype=float)
+    d = pd.read_csv(p)
+    d.iloc[:, 1] = pd.to_numeric(d.iloc[:, 1], errors="coerce")
+    d = d.dropna()
+    return pd.Series(d.iloc[:, 1].to_numpy(float), index=pd.to_datetime(d.iloc[:, 0]).dt.date).sort_index()
+
+
+def fx_je_eur(waehrung: str) -> pd.Series:
+    """Einheiten der Währung je 1 EUR als Tagesreihe (USD: DEXUSEU; GBp = Pence: GBP×100). EUR → leere Reihe."""
+    usd = _reihe("DEXUSEU")
+    if waehrung == "USD":
+        return usd
+    w = "GBP" if waehrung == "GBp" else waehrung
+    if w not in FX_FRED or not len(usd):
+        return pd.Series(dtype=float)
+    sid, art = FX_FRED[w]
+    r = _reihe(sid)
+    if not len(r):
+        return r
+    df = pd.concat([usd.rename("u"), r.rename("r")], axis=1).sort_index().ffill().dropna()
+    s = df["u"] / df["r"] if art == "usd_je" else df["u"] * df["r"]
+    return s * (100.0 if waehrung == "GBp" else 1.0)
+
+
+def waehrung_von(ticker: str, uni: pd.DataFrame | None = None) -> str:
+    """Handelswährung der Kursdatei: Spalte `waehrung` im Universum, sonst alte Regel (Punkt im Kürzel = EUR)."""
+    try:
+        u = uni if uni is not None else pd.read_csv(ROOT / "desk" / "universe.csv")
+        if "waehrung" in u.columns:
+            w = u.set_index("ticker")["waehrung"].get(ticker)
+            if isinstance(w, str) and w:
+                return w
+    except Exception:
+        pass
+    return "EUR" if "." in ticker else "USD"
+
+
 def eurusd(path: Path = FX) -> tuple[float | None, str | None]:
     """USD je EUR (FRED DEXUSEU), letzter Wert und Datum."""
     if not path.exists():
@@ -87,11 +132,11 @@ def order_preview(ticker: str, price: float, stop_pct: float, target_pct: float,
     if not (price > 0 and 0 < stop_pct < 1 and target_pct > 0):
         raise ValueError("Preis, Stop und Ziel müssen positiv sein (Stop < 100 %)")
     px_eur = price
-    if currency == "USD":
+    if currency != "EUR":                                         # fx_usd_per_eur = Einheiten der Währung je EUR
         if not fx_usd_per_eur:
-            raise ValueError("USD-Wert ohne Wechselkurs – keine Vorschau")
+            raise ValueError(f"{currency}-Wert ohne Wechselkurs – keine Vorschau")
         px_eur = price / fx_usd_per_eur
-        hinweise.append("Kurs in USD an der Heimatbörse; bei Scalable wird in EUR an deutschen Plätzen gehandelt – "
+        hinweise.append(f"Kurs in {currency} an der Heimatbörse; bei Scalable wird in EUR an deutschen Plätzen gehandelt – "
                         "Ausführungskurs weicht um Wechselkurs und Spread ab.")
     cap = float(cfg["kapital_eur"])
     pos_eur = min(cap * cfg["risiko_je_idee"] / stop_pct, cap * cfg["max_position"])
@@ -176,8 +221,11 @@ def preview_for_signal(sig_id: str, signals: Path = ROOT / "desk" / "signals.csv
     last = px.iloc[-1]
     to = float((px["close"] * px["volume"]).tail(60).median())
     tr = tradability().get(t, {})
-    fx, _ = eurusd()
-    cur = "EUR" if "." in t else "USD"
+    cur = waehrung_von(t)
+    fxs = fx_je_eur(cur) if cur != "EUR" else pd.Series(dtype=float)
+    fx = float(fxs.iloc[-1]) if len(fxs) else None
+    if fx and cur not in ("EUR", "USD"):                           # Umsatz in EUR für die Liquiditätsstufe
+        to = to / fx
     return order_preview(t, float(last["close"]), float(s["stop_pct"]), float(s["target_pct"]), currency=cur,
                          fx_usd_per_eur=fx, isin=tr.get("isin", ""), turnover=to, price_date=str(last["date"]),
                          scalable_status=tr.get("status") or "unbestätigt")

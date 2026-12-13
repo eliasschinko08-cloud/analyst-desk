@@ -44,6 +44,11 @@ FRED = {
     "T10YIE": ("Inflationserwartung 10J (Breakeven)", "%", "Inflation"),
     "DTWEXBGS": ("US-Dollar (handelsgewichtet, breit)", "Index", "Währung"),
     "DEXUSEU": ("EUR/USD", "USD je EUR", "Währung"),
+    "DEXUSUK": ("GBP/USD", "USD je GBP", "Währung"),          # 13.12.2026: Europa außerhalb Euro (Umrechnung Papierdepot/Ordervorschau)
+    "DEXSZUS": ("USD/CHF", "CHF je USD", "Währung"),
+    "DEXSDUS": ("USD/SEK", "SEK je USD", "Währung"),
+    "DEXDNUS": ("USD/DKK", "DKK je USD", "Währung"),
+    "DEXNOUS": ("USD/NOK", "NOK je USD", "Währung"),
     "DCOILWTICO": ("Rohöl WTI", "USD/Barrel", "Rohstoffe"),
     "ICSA": ("Erstanträge Arbeitslosenhilfe (wöchentlich)", "Anzahl", "Konjunktur"),
     "UNRATE": ("Arbeitslosenquote", "%", "Konjunktur"),
@@ -596,7 +601,7 @@ def fetch_prices(tickers: list[str] | None = None, rng: str = "2y", base: Path =
     from tools import desk_data as DD
     uni = pd.read_csv(ROOT / "desk" / "universe.csv")
     if tickers is None:
-        tickers = uni[uni["markt"].isin(["US", "US-ETF", "XETRA", "EU", "ETF", "KRYPTO-ETP"])]["ticker"].tolist()
+        tickers = uni[uni["markt"].isin(["US", "US-ETF", "XETRA", "EU", "EUROPA", "ETF", "KRYPTO-ETP"])]["ticker"].tolist()
     stat, src = {}, []
     prev = pd.read_csv(KURSQUELLEN).set_index("ticker")["quelle"].to_dict() if KURSQUELLEN.exists() else {}
     t_end = time.time() + budget_s

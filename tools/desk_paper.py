@@ -29,6 +29,7 @@ COLS = ["id", "published_utc", "ticker", "name", "direction", "stop_pct", "targe
 START_EUR = 10_000.0
 MAX_OPEN, MAX_SECTOR = 10, 3
 MIN_SCORE, MIN_DAYS = 0.6, 60
+SCALABLE_PFLICHT_AB = "2026-12-14"   # Nutzer 13.12.2026, gilt vorwärts
 
 
 # ------------------------------------------------------------------ Tagesidee
@@ -72,6 +73,11 @@ def pick(radar: pd.DataFrame, book: pd.DataFrame, uni: pd.DataFrame, now: pd.Tim
     r = radar[(radar["sperre"].fillna("") == "") & (radar["score"] >= MIN_SCORE) & (radar["tage"] >= MIN_DAYS)
               & radar["vorschlag_stop_pct"].notna() & ~radar["ticker"].isin(alive)]
     r = r[[per_sec.get(sec.get(t), 0) < MAX_SECTOR for t in r["ticker"]]] if len(r) else r
+    if len(r) and str(now.tz_convert("Europe/Berlin").date() if now.tzinfo else now.date()) >= SCALABLE_PFLICHT_AB:
+        # Nutzer 13.12.2026: „es muss auf Scalable handelbar sein“ – „nicht handelbar“ nie, Europa außerhalb Euro nur bestätigt
+        from tools.desk_check import _scalable
+        st, mk = _scalable(), uni.set_index("ticker")["markt"].to_dict()
+        r = r[[st.get(t, "") != "nicht handelbar" and (mk.get(t) != "EUROPA" or st.get(t) == "bestätigt") for t in r["ticker"]]]
     if not len(r):
         return None, "kein freier Radar-Kandidat (alle gesperrt, zu schwach oder schon offen)"
     return r.sort_values("score", ascending=False).iloc[0], ""
@@ -165,6 +171,8 @@ def simulate_book(book_path: Path = BOOK, prices: Path = PRICES, cfg: dict | Non
     """Spielt das Orderbuch chronologisch durch: Ausstiege vor Einstiegen am selben Tag, Kauf nur aus Bargeld, max. 10 offen."""
     cfg = cfg or O.load_cfg()
     fx = _fx_series() if fx is None else fx
+    fxw = {"USD": fx}                                              # 13.12.2026: je Währung (GBp, CHF, SEK, DKK, NOK)
+    uni_df = pd.read_csv(UNI)
     if not book_path.exists() or not book_path.stat().st_size:
         return {"start": start, "positionen": [], "verlauf": [], "kennzahlen": {"trades": 0}}
     book = pd.read_csv(book_path)
@@ -177,7 +185,10 @@ def simulate_book(book_path: Path = BOOK, prices: Path = PRICES, cfg: dict | Non
         px = pxs.get(t)
         if px is None:
             px = pxs[t] = E.load_prices(prices / f"{t}.csv")
-        p = {**r, "markt": markt, "status": "wartet auf Einstieg", "waehrung": "EUR" if ("." in t or markt == "KRYPTO-ETP") else "USD"}
+        w = "EUR" if markt == "KRYPTO-ETP" else O.waehrung_von(t, uni_df)
+        if w not in fxw and w != "EUR":
+            fxw[w] = O.fx_je_eur(w)
+        p = {**r, "markt": markt, "status": "wartet auf Einstieg", "waehrung": w}
         if px is None or not len(px):
             p["status"] = "keine Kurse"
             plan.append(p)
@@ -189,6 +200,9 @@ def simulate_book(book_path: Path = BOOK, prices: Path = PRICES, cfg: dict | Non
             continue
         sim = E.simulate(px, i, float(r["stop_pct"]), float(r["target_pct"]), int(r["max_days"]))
         to = float((px["close"] * px["volume"]).iloc[max(0, i - 60):i].median()) if "volume" in px and i > 0 else None
+        if to and w not in ("EUR", "USD"):                         # 13.12.2026: Umsatz in EUR (Pence/Kronen), USD bleibt wie bisher
+            f0 = _fx_at(fxw[w], px["date"][i])
+            to = to / f0 if f0 else None
         p.update(i=i, entry_date=px["date"][i], entry_px=float(px["open"][i]), turnover=to)
         if sim is None:
             p.update(exit_date=None, exit_px=None, grund=None)
@@ -209,7 +223,7 @@ def simulate_book(book_path: Path = BOOK, prices: Path = PRICES, cfg: dict | Non
         """Wechselkurs am Tag d (seit 07.12.2026 abends: Bewertung und Verkauf zum Tageskurs, nicht mehr zum Einstiegskurs)."""
         if p["waehrung"] == "EUR":
             return 1.0
-        return _fx_at(fx, d) or p["fx"]
+        return _fx_at(fxw.get(p["waehrung"], fx), d) or p["fx"]
 
     def equity_on(d):
         v = cash
@@ -224,7 +238,7 @@ def simulate_book(book_path: Path = BOOK, prices: Path = PRICES, cfg: dict | Non
         p = plan[k]
         if kind == 1:
             eq = equity_on(d)
-            f = 1.0 if p["waehrung"] == "EUR" else _fx_at(fx, d)
+            f = 1.0 if p["waehrung"] == "EUR" else _fx_at(fxw.get(p["waehrung"], fx), d)
             if not f:
                 p["status"] = "abgelehnt: kein Wechselkurs"
                 continue

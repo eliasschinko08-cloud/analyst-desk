@@ -37,6 +37,8 @@ MARKETS = {
     "XETRA": Market("Europe/Berlin", (8, 55), "EXS1.DE", COST),
     "EU": Market("Europe/Berlin", (8, 55), "EXW1.DE", COST),
     "KRYPTO-ETP": Market("Europe/Berlin", (8, 55), None, 0.02),
+    # Nachtrag 13.12.2026: Europa außerhalb Euro (London, Zürich, Kopenhagen, Stockholm, Oslo öffnen 09:00 Berlin)
+    "EUROPA": Market("Europe/Berlin", (8, 55), "EXSA.DE", COST),
 }
 N_PLACEBO = 20
 

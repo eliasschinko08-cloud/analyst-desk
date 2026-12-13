@@ -29,7 +29,7 @@ OUT_JSON = ROOT / "data" / "desk" / "backtests.json"
 PREREG = "docs/desk/PREREG_2026-12-07_backtests.md"
 
 OOS_START = pd.Timestamp("2022-01-01")
-BENCH = {"US": "SPY", "US-ETF": "SPY", "XETRA": "EXS1.DE", "EU": "EXW1.DE", "ETF": "EXS1.DE"}
+BENCH = {"US": "SPY", "US-ETF": "SPY", "XETRA": "EXS1.DE", "EU": "EXW1.DE", "EUROPA": "EXSA.DE", "ETF": "EXS1.DE"}
 TOM_ETFS = ["SPY", "QQQ", "IWM", "EXS1.DE", "EXW1.DE", "SXR8.DE", "EUNL.DE"]
 N_PLACEBO, SEED = 200, 7
 

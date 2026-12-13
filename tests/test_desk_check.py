@@ -55,9 +55,9 @@ def test_market_and_status_gate():
 def test_real_universe_schema():
     from pathlib import Path
     u = pd.read_csv(Path(C.ROOT) / "desk" / "universe.csv")
-    assert list(u.columns) == ["ticker", "name", "sector", "industry", "markt", "status", "isin"]
+    assert list(u.columns) == ["ticker", "name", "sector", "industry", "markt", "status", "isin", "waehrung"]   # waehrung seit 13.12.2026
     assert not u["ticker"].duplicated().any()
-    assert set(u["markt"]) <= {"US", "US-ETF", "XETRA", "EU", "ETF", "KRYPTO-ETP"}
+    assert set(u["markt"]) <= {"US", "US-ETF", "XETRA", "EU", "EUROPA", "ETF", "KRYPTO-ETP"}
     assert set(u["status"]) <= {"aktiv", "pruefen", "benchmark"}
 
 

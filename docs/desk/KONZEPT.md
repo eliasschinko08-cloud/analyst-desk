@@ -226,3 +226,16 @@ Beantwortet die Frage aus dem Wochenbericht KW 50 (Vorschlag 2). Frühere Ideen 
   Vergleich mit Break-even und mit den Long-Schatteneinträgen); die erste echte Short-Idee erst nach diesem Bericht **und ausdrücklicher
   Freigabe durch den Nutzer**. Ohne Freigabe bleibt es bei der Schattenmessung.
 - Kein Ausweichen: Wo ein Short-Kandidat die Annahme-Regel erfüllen würde, wird er trotzdem nur im Schattenbuch geführt.
+
+## Nachtrag 13.12.2026 (4) – Europa außerhalb des Euro; Pflicht „bei Scalable handelbar“ (Nutzer 13.12.2026: Auswahl „Europa außerhalb Euro“ und „es muss auf scalable handelbar sein“; gilt vorwärts)
+- **Neuer Markt `EUROPA`:** London, Zürich, Kopenhagen, Stockholm, Oslo (72 große Werte). Finnland (Euro, 6 Werte) läuft unter `EU`.
+  Jeder Wert ist am 13.12.2026 über die Yahoo-Kursdaten geprüft (Name, Börse, Währung). Kurse der Heimatbörse in Landeswährung
+  (Pence, CHF, SEK, DKK, NOK), Tageskerzen.
+- **Auswertung:** Einstieg zur Eröffnung 09:00 Berlin, wenn vor 08:55 Berlin committet; Vergleichsmaßstab iShares STOXX Europe 600
+  (`EXSA.DE`); Kosten 0,40 % je Runde wie XETRA/EU. Überrendite in Landeswährung gegen den Maßstab in EUR – Wechselkurse werden in
+  der Auswertung wie bisher nicht modelliert. Das Papierdepot rechnet in EUR (Kreuzkurse aus FRED: DEXUSEU mit DEXUSUK, DEXSZUS,
+  DEXSDUS, DEXDNUS, DEXNOUS; Pence ÷ 100).
+- **Pflicht Scalable (für Ideen ab 14.12.2026, alle Märkte):** Ein Wert mit „nicht handelbar“ in `desk/scalable_handelbarkeit.csv`
+  ist nie eine Idee. Im Markt `EUROPA` braucht jede Idee dort den Status „bestätigt“ (Quelle: Scalable-App, Scalable-Connector nur
+  lesend oder `sc broker search`). Gilt auch für die Tagesidee des Papierdepots. `desk_check` prüft das.
+- Annahme-Regel unverändert; die Auswertung zeigt `EUROPA` zusätzlich als eigene Spalte.

@@ -89,7 +89,7 @@ def ziele() -> tuple[list[str], list[tuple[str, str]]]:
         zuerst = []
     dep = depot_lesen()
     us = [t for t, _ in dep if _ist_us(t)] + zuerst + list(u.loc[u["markt"] == "US", "ticker"])
-    eu_u = [(t, n) for t, n in zip(u["ticker"], u["name"]) if u.loc[u["ticker"] == t, "markt"].iloc[0] in ("XETRA", "EU")]
+    eu_u = [(t, n) for t, n in zip(u["ticker"], u["name"]) if u.loc[u["ticker"] == t, "markt"].iloc[0] in ("XETRA", "EU", "EUROPA")]
     namen = dict(zip(u["ticker"], u["name"]))
     eu = [(t, n or namen.get(t, "")) for t, n in dep if not _ist_us(t) and (n or namen.get(t))] + eu_u
     seen, us2, eu2 = set(), [], []

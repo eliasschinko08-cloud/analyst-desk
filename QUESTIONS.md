@@ -1,5 +1,10 @@
 # QUESTIONS – Nutzer-Entscheidungen und offene Fragen (neueste gehen vor)
 
+## 13.12.2026 – Ideen aus mehr Ländern
+- Frage: Welche Regionen zusätzlich zu USA, Deutschland, Eurozone? **Antwort Nutzer: „Europa außerhalb Euro“** (UK, Schweiz, Skandinavien).
+- Nutzer: **„es muss auf scalable handelbar sein“** → Pflicht für alle Ideen ab 14.12.2026 (KONZEPT-Nachtrag 13.12. (4)).
+- Offen: Handelbarkeit der neuen Werte bestätigen – Scalable-Connector fertig verbinden (nur lesend) oder in der Scalable-App prüfen.
+
 ## 13.12.2026 ≈ 17:45 – Short-Seite nur im Schattenbuch (Chat)
 Frage aus Wochenbericht KW 50 (Läufer): erst einige Wochen nur Schattenbuch? Nutzer: **„ja nur im schatten buch“** → KONZEPT-Nachtrag 13.12.2026 (3):
 keine Short-Idee in signals.csv; Short-Kandidaten nur als `X-`-Einträge (direction short, „Short-Probe“) in shadow.csv; Probezeit ≥ 4 Wochen und

@@ -28,7 +28,18 @@ COLS = ["id", "published_utc", "ticker", "name", "direction", "stop_pct", "targe
 CATS = {"earnings", "news", "macro", "flow", "other"}
 # Märkte, für die Einstieg/Kosten/Vergleichsmaßstab in tools.desk_eval festgelegt sind (KONZEPT-Nachträge 05.12. 10:55 und 10:57).
 # Erweiterung nur zusammen mit dem Auswertungs-Nachtrag (FIRMA-Aufbauplan „Auswertung für Nicht-US-Märkte“).
-FREIGEGEBENE_MAERKTE = {"US", "XETRA", "EU", "KRYPTO-ETP"}   # KRYPTO-ETP seit 12.12.2026 (Nutzer-Freigabe, KONZEPT-Nachtrag 12.12.)
+FREIGEGEBENE_MAERKTE = {"US", "XETRA", "EU", "KRYPTO-ETP", "EUROPA"}   # EUROPA seit 13.12.2026 (Nutzer, Nachtrag 13.12. (4))
+SCALABLE_PFLICHT_AB = "2026-12-14"   # Nutzer 13.12.2026: „es muss auf Scalable handelbar sein“ – gilt für Ideen ab diesem Tag   # KRYPTO-ETP seit 12.12.2026 (Nutzer-Freigabe, KONZEPT-Nachtrag 12.12.)
+
+
+def _scalable(path: Path | None = None) -> dict:
+    """Status je Ticker aus desk/scalable_handelbarkeit.csv („bestätigt“ / „nicht handelbar“)."""
+    p = path or Path(__file__).resolve().parents[1] / "desk" / "scalable_handelbarkeit.csv"
+    try:
+        d = pd.read_csv(p, dtype=str).fillna("")
+        return dict(zip(d["ticker"], d["status"]))
+    except Exception:
+        return {}
 
 
 def check_rows(sig: pd.DataFrame, universe: pd.DataFrame, short_erlaubt: bool = False) -> list[str]:
@@ -40,6 +51,7 @@ def check_rows(sig: pd.DataFrame, universe: pd.DataFrame, short_erlaubt: bool = 
     known = set(universe["ticker"])
     markt = dict(zip(universe["ticker"], universe["markt"])) if "markt" in universe else {}
     status = dict(zip(universe["ticker"], universe["status"])) if "status" in universe else {}
+    scal = _scalable()
     for _, r in sig.iterrows():
         p = f"{r['id']}:"
         try:
@@ -70,6 +82,11 @@ def check_rows(sig: pd.DataFrame, universe: pd.DataFrame, short_erlaubt: bool = 
                 err.append(f"{p} Markt {markt[r['ticker']]} noch nicht für Ideen freigegeben (Auswertung fehlt)")
             if status and status[r["ticker"]] != "aktiv":
                 err.append(f"{p} {r['ticker']} hat Universum-Status „{status[r['ticker']]}“ (nur „aktiv“ erlaubt)")
+            sc = scal.get(r["ticker"], "")
+            if str(r.get("published_utc", ""))[:10] >= SCALABLE_PFLICHT_AB:
+                if sc == "nicht handelbar" or (markt and markt[r["ticker"]] == "EUROPA" and sc != "bestätigt"):
+                    err.append(f"{p} {r['ticker']} bei Scalable nicht als handelbar bestätigt "
+                               f"(desk/scalable_handelbarkeit.csv: „{sc or 'kein Eintrag'}“)")
     return err
 
 

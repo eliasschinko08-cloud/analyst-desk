@@ -1,152 +1,231 @@
-ticker,name,sector,industry,markt,status,isin
-AAPL,Apple,Technologie,Hardware,US,aktiv,
-MSFT,Microsoft,Technologie,Software,US,aktiv,
-ORCL,Oracle,Technologie,Software,US,aktiv,
-CRM,Salesforce,Technologie,Software,US,aktiv,
-ADBE,Adobe,Technologie,Software,US,aktiv,
-NOW,ServiceNow,Technologie,Software,US,aktiv,
-CRWD,CrowdStrike,Technologie,Cybersecurity,US,aktiv,
-PANW,Palo Alto Networks,Technologie,Cybersecurity,US,aktiv,
-S,SentinelOne,Technologie,Cybersecurity,US,aktiv,
-ZS,Zscaler,Technologie,Cybersecurity,US,pruefen,
-DDOG,Datadog,Technologie,Software,US,aktiv,
-SNOW,Snowflake,Technologie,Software,US,aktiv,
-DOCU,DocuSign,Technologie,Software,US,aktiv,
-INTU,Intuit,Technologie,Software,US,aktiv,
-NVDA,Nvidia,Halbleiter,Halbleiter,US,aktiv,
-AMD,Advanced Micro Devices,Halbleiter,Halbleiter,US,aktiv,
-AVGO,Broadcom,Halbleiter,Halbleiter,US,aktiv,
-MU,Micron,Halbleiter,Speicher,US,aktiv,
-INTC,Intel,Halbleiter,Halbleiter,US,aktiv,
-QCOM,Qualcomm,Halbleiter,Halbleiter,US,aktiv,
-MRVL,Marvell,Halbleiter,Halbleiter,US,aktiv,
-AMAT,Applied Materials,Halbleiter,Ausrüstung,US,aktiv,
-LRCX,Lam Research,Halbleiter,Ausrüstung,US,aktiv,
-AMZN,Amazon,Konsum,Online-Handel,US,aktiv,
-WMT,Walmart,Konsum,Handel,US,aktiv,
-COST,Costco,Konsum,Handel,US,aktiv,
-TGT,Target,Konsum,Handel,US,aktiv,
-HD,Home Depot,Konsum,Handel,US,aktiv,
-LOW,Lowe's,Konsum,Handel,US,aktiv,
-ULTA,Ulta Beauty,Konsum,Handel,US,aktiv,
-LULU,Lululemon,Konsum,Bekleidung,US,aktiv,
-NKE,Nike,Konsum,Bekleidung,US,aktiv,
-TJX,TJX,Konsum,Handel,US,aktiv,
-DECK,Deckers,Konsum,Bekleidung,US,aktiv,
-SBUX,Starbucks,Konsum,Gastronomie,US,aktiv,
-MCD,McDonald's,Konsum,Gastronomie,US,aktiv,
-CMG,Chipotle,Konsum,Gastronomie,US,aktiv,
-TSLA,Tesla,Konsum,Auto,US,aktiv,
-BKNG,Booking,Konsum,Reisen,US,aktiv,
-LLY,Eli Lilly,Gesundheit,Pharma,US,aktiv,
-NVO,Novo Nordisk,Gesundheit,Pharma,US,aktiv,
-UNH,UnitedHealth,Gesundheit,Versicherung,US,aktiv,
-JNJ,Johnson & Johnson,Gesundheit,Pharma,US,aktiv,
-ABBV,AbbVie,Gesundheit,Pharma,US,aktiv,
-ISRG,Intuitive Surgical,Gesundheit,Medizintechnik,US,aktiv,
-VRTX,Vertex,Gesundheit,Biotech,US,aktiv,
-CAT,Caterpillar,Industrie,Maschinen,US,aktiv,
-GE,GE Aerospace,Industrie,Luftfahrt,US,aktiv,
-GEV,GE Vernova,Industrie,Energietechnik,US,aktiv,
-BA,Boeing,Industrie,Luftfahrt,US,aktiv,
-DE,Deere,Industrie,Maschinen,US,aktiv,
-UBER,Uber,Industrie,Transport,US,aktiv,
-XOM,Exxon Mobil,Energie,Öl & Gas,US,aktiv,
-CVX,Chevron,Energie,Öl & Gas,US,aktiv,
-COP,ConocoPhillips,Energie,Öl & Gas,US,aktiv,
-JPM,JPMorgan,Finanzen,Bank,US,aktiv,
-GS,Goldman Sachs,Finanzen,Bank,US,aktiv,
-MS,Morgan Stanley,Finanzen,Bank,US,aktiv,
-BAC,Bank of America,Finanzen,Bank,US,aktiv,
-V,Visa,Finanzen,Zahlungen,US,aktiv,
-MA,Mastercard,Finanzen,Zahlungen,US,aktiv,
-PYPL,PayPal,Finanzen,Zahlungen,US,aktiv,
-HOOD,Robinhood,Finanzen,Broker,US,aktiv,
-CHYM,Chime Financial,Finanzen,Zahlungsdienste/Neobank,US,aktiv,
-GOOGL,Alphabet,Kommunikation,Internet,US,aktiv,
-META,Meta Platforms,Kommunikation,Internet,US,aktiv,
-NFLX,Netflix,Kommunikation,Medien,US,aktiv,
-DIS,Disney,Kommunikation,Medien,US,aktiv,
-SPOT,Spotify,Kommunikation,Medien,US,aktiv,
-SPY,SPDR S&P 500 ETF,ETF,Index,US-ETF,benchmark,
-QQQ,Invesco QQQ,ETF,Index,US-ETF,benchmark,
-IWM,iShares Russell 2000,ETF,Index,US-ETF,benchmark,
-RHM.DE,Rheinmetall,Industrie,Rüstung,XETRA,aktiv,
-DB1.DE,Deutsche Börse,Finanzen,Börse,XETRA,aktiv,
-FRE.DE,Fresenius SE,Gesundheit,Klinik/Medizintechnik,XETRA,aktiv,
-FME.DE,Fresenius Medical Care,Gesundheit,Dialyse,XETRA,aktiv,
-HEI.DE,Heidelberg Materials,Industrie,Baustoffe,XETRA,aktiv,
-SHL.DE,Siemens Healthineers,Gesundheit,Medizintechnik,XETRA,aktiv,
-G24.DE,Scout24,Kommunikation,Internet,XETRA,aktiv,
-EOAN.DE,E.ON,Energie,Versorger,XETRA,aktiv,
-DTE.DE,Deutsche Telekom,Kommunikation,Telekom,XETRA,aktiv,
-BMW.DE,BMW,Konsum,Auto,XETRA,aktiv,
-SAP.DE,SAP,Technologie,Software,XETRA,aktiv,
-BEI.DE,Beiersdorf,Konsum,Körperpflege,XETRA,aktiv,
-HNR1.DE,Hannover Rück,Finanzen,Rückversicherung,XETRA,aktiv,
-MTX.DE,MTU Aero Engines,Industrie,Luftfahrt,XETRA,aktiv,
-QIA.DE,Qiagen,Gesundheit,Diagnostik,XETRA,pruefen,
-BAYN.DE,Bayer,Gesundheit,Pharma/Agrar,XETRA,aktiv,
-CON.DE,Continental,Konsum,Autozulieferer,XETRA,aktiv,
-MBG.DE,Mercedes-Benz Group,Konsum,Auto,XETRA,aktiv,
-MRK.DE,Merck KGaA,Gesundheit,Pharma/Spezialchemie,XETRA,aktiv,
-RWE.DE,RWE,Energie,Versorger,XETRA,aktiv,
-DHL.DE,DHL Group,Industrie,Logistik,XETRA,aktiv,
-SY1.DE,Symrise,Grundstoffe,Duftstoffe/Aromen,XETRA,aktiv,
-BAS.DE,BASF,Grundstoffe,Chemie,XETRA,aktiv,
-ADS.DE,Adidas,Konsum,Bekleidung,XETRA,aktiv,
-ALV.DE,Allianz,Finanzen,Versicherung,XETRA,aktiv,
-VNA.DE,Vonovia,Immobilien,Wohnimmobilien,XETRA,aktiv,
-DTG.DE,Daimler Truck,Industrie,Nutzfahrzeuge,XETRA,aktiv,
-G1A.DE,GEA Group,Industrie,Maschinen,XETRA,aktiv,
-HEN3.DE,Henkel Vz,Konsum,Konsumgüter/Klebstoffe,XETRA,aktiv,
-MUV2.DE,Münchener Rück,Finanzen,Rückversicherung,XETRA,aktiv,
-SIE.DE,Siemens,Industrie,Automatisierung,XETRA,aktiv,
-BNR.DE,Brenntag,Grundstoffe,Chemiehandel,XETRA,aktiv,
-VOW3.DE,Volkswagen Vz,Konsum,Auto,XETRA,aktiv,
-AIR.DE,Airbus,Industrie,Luftfahrt,XETRA,aktiv,
-CBK.DE,Commerzbank,Finanzen,Bank,XETRA,aktiv,
-IFX.DE,Infineon,Halbleiter,Halbleiter,XETRA,aktiv,
-DBK.DE,Deutsche Bank,Finanzen,Bank,XETRA,aktiv,
-HOT.DE,Hochtief,Industrie,Bau,XETRA,aktiv,
-ZAL.DE,Zalando,Konsum,Online-Handel,XETRA,aktiv,
-ENR.DE,Siemens Energy,Industrie,Energietechnik,XETRA,aktiv,
-ASML.AS,ASML,Halbleiter,Ausrüstung,EU,aktiv,
-MC.PA,LVMH,Konsum,Luxus,EU,aktiv,
-RMS.PA,Hermès,Konsum,Luxus,EU,aktiv,
-OR.PA,L'Oréal,Konsum,Körperpflege,EU,aktiv,
-TTE.PA,TotalEnergies,Energie,Öl & Gas,EU,aktiv,
-SAN.PA,Sanofi,Gesundheit,Pharma,EU,aktiv,
-SU.PA,Schneider Electric,Industrie,Elektrotechnik,EU,aktiv,
-AI.PA,Air Liquide,Grundstoffe,Industriegase,EU,aktiv,
-SAF.PA,Safran,Industrie,Luftfahrt,EU,aktiv,
-EL.PA,EssilorLuxottica,Gesundheit,Optik,EU,aktiv,
-BNP.PA,BNP Paribas,Finanzen,Bank,EU,aktiv,
-CS.PA,AXA,Finanzen,Versicherung,EU,aktiv,
-ITX.MC,Inditex,Konsum,Bekleidung,EU,aktiv,
-IBE.MC,Iberdrola,Energie,Versorger,EU,aktiv,
-SAN.MC,Banco Santander,Finanzen,Bank,EU,aktiv,
-UCG.MI,UniCredit,Finanzen,Bank,EU,aktiv,
-ISP.MI,Intesa Sanpaolo,Finanzen,Bank,EU,aktiv,
-RACE.MI,Ferrari,Konsum,Auto,EU,aktiv,
-ENEL.MI,Enel,Energie,Versorger,EU,aktiv,
-INGA.AS,ING Groep,Finanzen,Bank,EU,aktiv,
-PRX.AS,Prosus,Kommunikation,Internet-Beteiligungen,EU,aktiv,
-ADYEN.AS,Adyen,Finanzen,Zahlungen,EU,aktiv,
-ABI.BR,AB InBev,Konsum,Getränke,EU,aktiv,
-EUNL.DE,iShares Core MSCI World,ETF,Welt,ETF,pruefen,
-SXR8.DE,iShares Core S&P 500,ETF,USA,ETF,pruefen,
-SXRV.DE,iShares Nasdaq 100,ETF,USA Technologie,ETF,pruefen,
-EXS1.DE,iShares Core DAX,ETF,Deutschland,ETF,pruefen,
-EXW1.DE,iShares Core EURO STOXX 50,ETF,Eurozone,ETF,pruefen,
-QDVE.DE,iShares S&P 500 Information Technology Sector,ETF,Sektor Technologie,ETF,pruefen,
-QDVG.DE,iShares S&P 500 Health Care Sector,ETF,Sektor Gesundheit,ETF,pruefen,
-QDVF.DE,iShares S&P 500 Energy Sector,ETF,Sektor Energie,ETF,pruefen,
-QDVH.DE,iShares S&P 500 Financials Sector,ETF,Sektor Finanzen,ETF,pruefen,
-VVSM.DE,VanEck Semiconductor,ETF,Thema Halbleiter,ETF,pruefen,
-IQQH.DE,iShares Global Clean Energy,ETF,Thema saubere Energie,ETF,pruefen,
-EXV1.DE,iShares STOXX Europe 600 Banks,ETF,Sektor Banken Europa,ETF,pruefen,
-XDWT.DE,Xtrackers MSCI World Information Technology,ETF,Sektor Technologie Welt,ETF,pruefen,
-A3GPMN,CoinShares Physical Bitcoin,Krypto,Bitcoin,KRYPTO-ETP,aktiv,GB00BLD4ZL17
-A3GMKD,Bitwise Physical Ethereum,Krypto,Ethereum,KRYPTO-ETP,aktiv,DE000A3GMKD7
-A3GSS0,21Shares Solana Staking,Krypto,Solana,KRYPTO-ETP,aktiv,CH1114873776
+ticker,name,sector,industry,markt,status,isin,waehrung
+AAPL,Apple,Technologie,Hardware,US,aktiv,,USD
+MSFT,Microsoft,Technologie,Software,US,aktiv,,USD
+ORCL,Oracle,Technologie,Software,US,aktiv,,USD
+CRM,Salesforce,Technologie,Software,US,aktiv,,USD
+ADBE,Adobe,Technologie,Software,US,aktiv,,USD
+NOW,ServiceNow,Technologie,Software,US,aktiv,,USD
+CRWD,CrowdStrike,Technologie,Cybersecurity,US,aktiv,,USD
+PANW,Palo Alto Networks,Technologie,Cybersecurity,US,aktiv,,USD
+S,SentinelOne,Technologie,Cybersecurity,US,aktiv,,USD
+ZS,Zscaler,Technologie,Cybersecurity,US,pruefen,,USD
+DDOG,Datadog,Technologie,Software,US,aktiv,,USD
+SNOW,Snowflake,Technologie,Software,US,aktiv,,USD
+DOCU,DocuSign,Technologie,Software,US,aktiv,,USD
+INTU,Intuit,Technologie,Software,US,aktiv,,USD
+NVDA,Nvidia,Halbleiter,Halbleiter,US,aktiv,,USD
+AMD,Advanced Micro Devices,Halbleiter,Halbleiter,US,aktiv,,USD
+AVGO,Broadcom,Halbleiter,Halbleiter,US,aktiv,,USD
+MU,Micron,Halbleiter,Speicher,US,aktiv,,USD
+INTC,Intel,Halbleiter,Halbleiter,US,aktiv,,USD
+QCOM,Qualcomm,Halbleiter,Halbleiter,US,aktiv,,USD
+MRVL,Marvell,Halbleiter,Halbleiter,US,aktiv,,USD
+AMAT,Applied Materials,Halbleiter,Ausrüstung,US,aktiv,,USD
+LRCX,Lam Research,Halbleiter,Ausrüstung,US,aktiv,,USD
+AMZN,Amazon,Konsum,Online-Handel,US,aktiv,,USD
+WMT,Walmart,Konsum,Handel,US,aktiv,,USD
+COST,Costco,Konsum,Handel,US,aktiv,,USD
+TGT,Target,Konsum,Handel,US,aktiv,,USD
+HD,Home Depot,Konsum,Handel,US,aktiv,,USD
+LOW,Lowe's,Konsum,Handel,US,aktiv,,USD
+ULTA,Ulta Beauty,Konsum,Handel,US,aktiv,,USD
+LULU,Lululemon,Konsum,Bekleidung,US,aktiv,,USD
+NKE,Nike,Konsum,Bekleidung,US,aktiv,,USD
+TJX,TJX,Konsum,Handel,US,aktiv,,USD
+DECK,Deckers,Konsum,Bekleidung,US,aktiv,,USD
+SBUX,Starbucks,Konsum,Gastronomie,US,aktiv,,USD
+MCD,McDonald's,Konsum,Gastronomie,US,aktiv,,USD
+CMG,Chipotle,Konsum,Gastronomie,US,aktiv,,USD
+TSLA,Tesla,Konsum,Auto,US,aktiv,,USD
+BKNG,Booking,Konsum,Reisen,US,aktiv,,USD
+LLY,Eli Lilly,Gesundheit,Pharma,US,aktiv,,USD
+NVO,Novo Nordisk,Gesundheit,Pharma,US,aktiv,,USD
+UNH,UnitedHealth,Gesundheit,Versicherung,US,aktiv,,USD
+JNJ,Johnson & Johnson,Gesundheit,Pharma,US,aktiv,,USD
+ABBV,AbbVie,Gesundheit,Pharma,US,aktiv,,USD
+ISRG,Intuitive Surgical,Gesundheit,Medizintechnik,US,aktiv,,USD
+VRTX,Vertex,Gesundheit,Biotech,US,aktiv,,USD
+CAT,Caterpillar,Industrie,Maschinen,US,aktiv,,USD
+GE,GE Aerospace,Industrie,Luftfahrt,US,aktiv,,USD
+GEV,GE Vernova,Industrie,Energietechnik,US,aktiv,,USD
+BA,Boeing,Industrie,Luftfahrt,US,aktiv,,USD
+DE,Deere,Industrie,Maschinen,US,aktiv,,USD
+UBER,Uber,Industrie,Transport,US,aktiv,,USD
+XOM,Exxon Mobil,Energie,Öl & Gas,US,aktiv,,USD
+CVX,Chevron,Energie,Öl & Gas,US,aktiv,,USD
+COP,ConocoPhillips,Energie,Öl & Gas,US,aktiv,,USD
+JPM,JPMorgan,Finanzen,Bank,US,aktiv,,USD
+GS,Goldman Sachs,Finanzen,Bank,US,aktiv,,USD
+MS,Morgan Stanley,Finanzen,Bank,US,aktiv,,USD
+BAC,Bank of America,Finanzen,Bank,US,aktiv,,USD
+V,Visa,Finanzen,Zahlungen,US,aktiv,,USD
+MA,Mastercard,Finanzen,Zahlungen,US,aktiv,,USD
+PYPL,PayPal,Finanzen,Zahlungen,US,aktiv,,USD
+HOOD,Robinhood,Finanzen,Broker,US,aktiv,,USD
+CHYM,Chime Financial,Finanzen,Zahlungsdienste/Neobank,US,aktiv,,USD
+GOOGL,Alphabet,Kommunikation,Internet,US,aktiv,,USD
+META,Meta Platforms,Kommunikation,Internet,US,aktiv,,USD
+NFLX,Netflix,Kommunikation,Medien,US,aktiv,,USD
+DIS,Disney,Kommunikation,Medien,US,aktiv,,USD
+SPOT,Spotify,Kommunikation,Medien,US,aktiv,,USD
+SPY,SPDR S&P 500 ETF,ETF,Index,US-ETF,benchmark,,USD
+QQQ,Invesco QQQ,ETF,Index,US-ETF,benchmark,,USD
+IWM,iShares Russell 2000,ETF,Index,US-ETF,benchmark,,USD
+RHM.DE,Rheinmetall,Industrie,Rüstung,XETRA,aktiv,,EUR
+DB1.DE,Deutsche Börse,Finanzen,Börse,XETRA,aktiv,,EUR
+FRE.DE,Fresenius SE,Gesundheit,Klinik/Medizintechnik,XETRA,aktiv,,EUR
+FME.DE,Fresenius Medical Care,Gesundheit,Dialyse,XETRA,aktiv,,EUR
+HEI.DE,Heidelberg Materials,Industrie,Baustoffe,XETRA,aktiv,,EUR
+SHL.DE,Siemens Healthineers,Gesundheit,Medizintechnik,XETRA,aktiv,,EUR
+G24.DE,Scout24,Kommunikation,Internet,XETRA,aktiv,,EUR
+EOAN.DE,E.ON,Energie,Versorger,XETRA,aktiv,,EUR
+DTE.DE,Deutsche Telekom,Kommunikation,Telekom,XETRA,aktiv,,EUR
+BMW.DE,BMW,Konsum,Auto,XETRA,aktiv,,EUR
+SAP.DE,SAP,Technologie,Software,XETRA,aktiv,,EUR
+BEI.DE,Beiersdorf,Konsum,Körperpflege,XETRA,aktiv,,EUR
+HNR1.DE,Hannover Rück,Finanzen,Rückversicherung,XETRA,aktiv,,EUR
+MTX.DE,MTU Aero Engines,Industrie,Luftfahrt,XETRA,aktiv,,EUR
+QIA.DE,Qiagen,Gesundheit,Diagnostik,XETRA,pruefen,,EUR
+BAYN.DE,Bayer,Gesundheit,Pharma/Agrar,XETRA,aktiv,,EUR
+CON.DE,Continental,Konsum,Autozulieferer,XETRA,aktiv,,EUR
+MBG.DE,Mercedes-Benz Group,Konsum,Auto,XETRA,aktiv,,EUR
+MRK.DE,Merck KGaA,Gesundheit,Pharma/Spezialchemie,XETRA,aktiv,,EUR
+RWE.DE,RWE,Energie,Versorger,XETRA,aktiv,,EUR
+DHL.DE,DHL Group,Industrie,Logistik,XETRA,aktiv,,EUR
+SY1.DE,Symrise,Grundstoffe,Duftstoffe/Aromen,XETRA,aktiv,,EUR
+BAS.DE,BASF,Grundstoffe,Chemie,XETRA,aktiv,,EUR
+ADS.DE,Adidas,Konsum,Bekleidung,XETRA,aktiv,,EUR
+ALV.DE,Allianz,Finanzen,Versicherung,XETRA,aktiv,,EUR
+VNA.DE,Vonovia,Immobilien,Wohnimmobilien,XETRA,aktiv,,EUR
+DTG.DE,Daimler Truck,Industrie,Nutzfahrzeuge,XETRA,aktiv,,EUR
+G1A.DE,GEA Group,Industrie,Maschinen,XETRA,aktiv,,EUR
+HEN3.DE,Henkel Vz,Konsum,Konsumgüter/Klebstoffe,XETRA,aktiv,,EUR
+MUV2.DE,Münchener Rück,Finanzen,Rückversicherung,XETRA,aktiv,,EUR
+SIE.DE,Siemens,Industrie,Automatisierung,XETRA,aktiv,,EUR
+BNR.DE,Brenntag,Grundstoffe,Chemiehandel,XETRA,aktiv,,EUR
+VOW3.DE,Volkswagen Vz,Konsum,Auto,XETRA,aktiv,,EUR
+AIR.DE,Airbus,Industrie,Luftfahrt,XETRA,aktiv,,EUR
+CBK.DE,Commerzbank,Finanzen,Bank,XETRA,aktiv,,EUR
+IFX.DE,Infineon,Halbleiter,Halbleiter,XETRA,aktiv,,EUR
+DBK.DE,Deutsche Bank,Finanzen,Bank,XETRA,aktiv,,EUR
+HOT.DE,Hochtief,Industrie,Bau,XETRA,aktiv,,EUR
+ZAL.DE,Zalando,Konsum,Online-Handel,XETRA,aktiv,,EUR
+ENR.DE,Siemens Energy,Industrie,Energietechnik,XETRA,aktiv,,EUR
+ASML.AS,ASML,Halbleiter,Ausrüstung,EU,aktiv,,EUR
+MC.PA,LVMH,Konsum,Luxus,EU,aktiv,,EUR
+RMS.PA,Hermès,Konsum,Luxus,EU,aktiv,,EUR
+OR.PA,L'Oréal,Konsum,Körperpflege,EU,aktiv,,EUR
+TTE.PA,TotalEnergies,Energie,Öl & Gas,EU,aktiv,,EUR
+SAN.PA,Sanofi,Gesundheit,Pharma,EU,aktiv,,EUR
+SU.PA,Schneider Electric,Industrie,Elektrotechnik,EU,aktiv,,EUR
+AI.PA,Air Liquide,Grundstoffe,Industriegase,EU,aktiv,,EUR
+SAF.PA,Safran,Industrie,Luftfahrt,EU,aktiv,,EUR
+EL.PA,EssilorLuxottica,Gesundheit,Optik,EU,aktiv,,EUR
+BNP.PA,BNP Paribas,Finanzen,Bank,EU,aktiv,,EUR
+CS.PA,AXA,Finanzen,Versicherung,EU,aktiv,,EUR
+ITX.MC,Inditex,Konsum,Bekleidung,EU,aktiv,,EUR
+IBE.MC,Iberdrola,Energie,Versorger,EU,aktiv,,EUR
+SAN.MC,Banco Santander,Finanzen,Bank,EU,aktiv,,EUR
+UCG.MI,UniCredit,Finanzen,Bank,EU,aktiv,,EUR
+ISP.MI,Intesa Sanpaolo,Finanzen,Bank,EU,aktiv,,EUR
+RACE.MI,Ferrari,Konsum,Auto,EU,aktiv,,EUR
+ENEL.MI,Enel,Energie,Versorger,EU,aktiv,,EUR
+INGA.AS,ING Groep,Finanzen,Bank,EU,aktiv,,EUR
+PRX.AS,Prosus,Kommunikation,Internet-Beteiligungen,EU,aktiv,,EUR
+ADYEN.AS,Adyen,Finanzen,Zahlungen,EU,aktiv,,EUR
+ABI.BR,AB InBev,Konsum,Getränke,EU,aktiv,,EUR
+EUNL.DE,iShares Core MSCI World,ETF,Welt,ETF,pruefen,,EUR
+SXR8.DE,iShares Core S&P 500,ETF,USA,ETF,pruefen,,EUR
+SXRV.DE,iShares Nasdaq 100,ETF,USA Technologie,ETF,pruefen,,EUR
+EXS1.DE,iShares Core DAX,ETF,Deutschland,ETF,pruefen,,EUR
+EXW1.DE,iShares Core EURO STOXX 50,ETF,Eurozone,ETF,pruefen,,EUR
+QDVE.DE,iShares S&P 500 Information Technology Sector,ETF,Sektor Technologie,ETF,pruefen,,EUR
+QDVG.DE,iShares S&P 500 Health Care Sector,ETF,Sektor Gesundheit,ETF,pruefen,,EUR
+QDVF.DE,iShares S&P 500 Energy Sector,ETF,Sektor Energie,ETF,pruefen,,EUR
+QDVH.DE,iShares S&P 500 Financials Sector,ETF,Sektor Finanzen,ETF,pruefen,,EUR
+VVSM.DE,VanEck Semiconductor,ETF,Thema Halbleiter,ETF,pruefen,,EUR
+IQQH.DE,iShares Global Clean Energy,ETF,Thema saubere Energie,ETF,pruefen,,EUR
+EXV1.DE,iShares STOXX Europe 600 Banks,ETF,Sektor Banken Europa,ETF,pruefen,,EUR
+XDWT.DE,Xtrackers MSCI World Information Technology,ETF,Sektor Technologie Welt,ETF,pruefen,,EUR
+A3GPMN,CoinShares Physical Bitcoin,Krypto,Bitcoin,KRYPTO-ETP,aktiv,GB00BLD4ZL17,EUR
+A3GMKD,Bitwise Physical Ethereum,Krypto,Ethereum,KRYPTO-ETP,aktiv,DE000A3GMKD7,EUR
+A3GSS0,21Shares Solana Staking,Krypto,Solana,KRYPTO-ETP,aktiv,CH1114873776,EUR
+AZN.L,AstraZeneca,Gesundheit,Pharma,EUROPA,aktiv,,GBp
+SHEL.L,Shell,Energie,Öl & Gas,EUROPA,aktiv,,GBp
+HSBA.L,HSBC,Finanzen,Banken,EUROPA,aktiv,,GBp
+ULVR.L,Unilever,Konsum,Basiskonsum,EUROPA,aktiv,,GBp
+BP.L,BP,Energie,Öl & Gas,EUROPA,aktiv,,GBp
+RIO.L,Rio Tinto,Grundstoffe,Bergbau,EUROPA,aktiv,,GBp
+GSK.L,GSK,Gesundheit,Pharma,EUROPA,aktiv,,GBp
+REL.L,RELX,Industrie,Daten & Analysen,EUROPA,aktiv,,GBp
+DGE.L,Diageo,Konsum,Getränke,EUROPA,aktiv,,GBp
+BATS.L,British American Tobacco,Konsum,Tabak,EUROPA,aktiv,,GBp
+LSEG.L,London Stock Exchange Group,Finanzen,Börsen & Daten,EUROPA,aktiv,,GBp
+NG.L,National Grid,Versorger,Strom & Netze,EUROPA,aktiv,,GBp
+BA.L,BAE Systems,Industrie,Rüstung,EUROPA,aktiv,,GBp
+RR.L,Rolls-Royce,Industrie,Luftfahrt,EUROPA,aktiv,,GBp
+GLEN.L,Glencore,Grundstoffe,Bergbau & Handel,EUROPA,aktiv,,GBp
+LLOY.L,Lloyds Banking Group,Finanzen,Banken,EUROPA,aktiv,,GBp
+BARC.L,Barclays,Finanzen,Banken,EUROPA,aktiv,,GBp
+AAL.L,Anglo American,Grundstoffe,Bergbau,EUROPA,aktiv,,GBp
+TSCO.L,Tesco,Konsum,Lebensmittelhandel,EUROPA,aktiv,,GBp
+EXPN.L,Experian,Industrie,Daten & Analysen,EUROPA,aktiv,,GBp
+PRU.L,Prudential,Finanzen,Versicherungen,EUROPA,aktiv,,GBp
+VOD.L,Vodafone,Kommunikation,Telekom,EUROPA,aktiv,,GBp
+NWG.L,NatWest,Finanzen,Banken,EUROPA,aktiv,,GBp
+III.L,3i Group,Finanzen,Beteiligungen,EUROPA,aktiv,,GBp
+HLN.L,Haleon,Konsum,Gesundheitsprodukte,EUROPA,aktiv,,GBp
+IMB.L,Imperial Brands,Konsum,Tabak,EUROPA,aktiv,,GBp
+SSE.L,SSE,Versorger,Strom & Netze,EUROPA,aktiv,,GBp
+RKT.L,Reckitt,Konsum,Haushaltsprodukte,EUROPA,aktiv,,GBp
+NESN.SW,Nestlé,Konsum,Lebensmittel,EUROPA,aktiv,,CHF
+NOVN.SW,Novartis,Gesundheit,Pharma,EUROPA,aktiv,,CHF
+ROP.SW,Roche (Genussschein),Gesundheit,Pharma,EUROPA,aktiv,,CHF
+UBSG.SW,UBS,Finanzen,Banken,EUROPA,aktiv,,CHF
+ZURN.SW,Zurich Insurance,Finanzen,Versicherungen,EUROPA,aktiv,,CHF
+ABBN.SW,ABB,Industrie,Elektrotechnik,EUROPA,aktiv,,CHF
+CFR.SW,Richemont,Konsum,Luxusgüter,EUROPA,aktiv,,CHF
+LONN.SW,Lonza,Gesundheit,Auftragsfertigung Pharma,EUROPA,aktiv,,CHF
+SIKA.SW,Sika,Grundstoffe,Bauchemie,EUROPA,aktiv,,CHF
+GIVN.SW,Givaudan,Grundstoffe,Aromen & Duftstoffe,EUROPA,aktiv,,CHF
+HOLN.SW,Holcim,Grundstoffe,Baustoffe,EUROPA,aktiv,,CHF
+ALC.SW,Alcon,Gesundheit,Medizintechnik,EUROPA,aktiv,,CHF
+PGHN.SW,Partners Group,Finanzen,Vermögensverwaltung,EUROPA,aktiv,,CHF
+SREN.SW,Swiss Re,Finanzen,Rückversicherung,EUROPA,aktiv,,CHF
+LOGN.SW,Logitech,Technologie,Hardware,EUROPA,aktiv,,CHF
+SCMN.SW,Swisscom,Kommunikation,Telekom,EUROPA,aktiv,,CHF
+GEBN.SW,Geberit,Industrie,Sanitärtechnik,EUROPA,aktiv,,CHF
+SOON.SW,Sonova,Gesundheit,Medizintechnik,EUROPA,aktiv,,CHF
+STMN.SW,Straumann,Gesundheit,Medizintechnik,EUROPA,aktiv,,CHF
+KNIN.SW,Kühne+Nagel,Industrie,Logistik,EUROPA,aktiv,,CHF
+DSV.CO,DSV,Industrie,Logistik,EUROPA,aktiv,,DKK
+MAERSK-B.CO,A.P. Møller-Mærsk,Industrie,Reederei,EUROPA,aktiv,,DKK
+VWS.CO,Vestas,Industrie,Windkraft,EUROPA,aktiv,,DKK
+ORSTED.CO,Ørsted,Versorger,Windkraft,EUROPA,aktiv,,DKK
+COLO-B.CO,Coloplast,Gesundheit,Medizintechnik,EUROPA,aktiv,,DKK
+CARL-B.CO,Carlsberg,Konsum,Getränke,EUROPA,aktiv,,DKK
+ATCO-A.ST,Atlas Copco,Industrie,Maschinenbau,EUROPA,aktiv,,SEK
+INVE-B.ST,Investor,Finanzen,Beteiligungen,EUROPA,aktiv,,SEK
+VOLV-B.ST,Volvo,Industrie,Nutzfahrzeuge,EUROPA,aktiv,,SEK
+ERIC-B.ST,Ericsson,Technologie,Netzwerktechnik,EUROPA,aktiv,,SEK
+HM-B.ST,H&M,Konsum,Bekleidung,EUROPA,aktiv,,SEK
+SAND.ST,Sandvik,Industrie,Maschinenbau,EUROPA,aktiv,,SEK
+ASSA-B.ST,Assa Abloy,Industrie,Sicherheitstechnik,EUROPA,aktiv,,SEK
+SEB-A.ST,SEB,Finanzen,Banken,EUROPA,aktiv,,SEK
+EVO.ST,Evolution,Konsum,Online-Glücksspiel,EUROPA,aktiv,,SEK
+SAAB-B.ST,Saab,Industrie,Rüstung,EUROPA,aktiv,,SEK
+HEXA-B.ST,Hexagon,Technologie,Messtechnik & Software,EUROPA,aktiv,,SEK
+EQNR.OL,Equinor,Energie,Öl & Gas,EUROPA,aktiv,,NOK
+DNB.OL,DNB,Finanzen,Banken,EUROPA,aktiv,,NOK
+NHY.OL,Norsk Hydro,Grundstoffe,Aluminium,EUROPA,aktiv,,NOK
+MOWI.OL,Mowi,Konsum,Lebensmittel,EUROPA,aktiv,,NOK
+KOG.OL,Kongsberg Gruppen,Industrie,Rüstung,EUROPA,aktiv,,NOK
+TEL.OL,Telenor,Kommunikation,Telekom,EUROPA,aktiv,,NOK
+YAR.OL,Yara,Grundstoffe,Dünger,EUROPA,aktiv,,NOK
+NOKIA.HE,Nokia,Technologie,Netzwerktechnik,EU,aktiv,,EUR
+NDA-FI.HE,Nordea,Finanzen,Banken,EU,aktiv,,EUR
+KNEBV.HE,Kone,Industrie,Aufzüge,EU,aktiv,,EUR
+SAMPO.HE,Sampo,Finanzen,Versicherungen,EU,aktiv,,EUR
+NESTE.HE,Neste,Energie,Erneuerbare Kraftstoffe,EU,aktiv,,EUR
+WRT1V.HE,Wärtsilä,Industrie,Maschinenbau,EU,aktiv,,EUR
+EXSA.DE,iShares STOXX Europe 600,ETF,Europa,ETF,pruefen,,EUR

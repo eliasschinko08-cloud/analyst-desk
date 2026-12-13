@@ -95,3 +95,4 @@ Quellen (Websuche, überwiegend Agentur-/Anbieter-Leitfäden – nur Muster übe
 - News-Auswirkung: eigene Stichwortregeln (Englisch) statt eines Sentiment-Modells; offen gelegt in `tools/desk_news.py` (`REGELN`, `NEG`, `POS`).
 - **FRED Release Calendar** (fred.stlouisfed.org/releases/calendar?vs=…&ve=…): freie HTML-Tabelle aller US-Veröffentlichungen mit Uhrzeit (US-Central), kein Schlüssel nötig; robots.txt erlaubt, Crawl-delay 1.
 - **Finnhub `/calendar/earnings`** im freien Kontingent nutzbar (Datum, bmo/amc, EPS-/Umsatzschätzung); `/calendar/economic` nur bezahlt (HTTP 403).
+- **Lucide-Icons v0.460.0** (npm lucide-static, ISC): 32 Symbole als eingebettetes SVG-Sprite in `app/desk/index.html` – keine Laufzeit-Abhängigkeit, Farbe über `currentColor` (hell/dunkel).

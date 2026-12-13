@@ -27,3 +27,12 @@ def test_short_kurslücke_und_zeitausstieg():
 def test_short_kosten_doppelt():
     assert E.cost_for("US", True) == 2 * E.cost_for("US", False)
     assert E.is_short(pd.Series({"direction": "short"})) and not E.is_short(pd.Series({"direction": "long"}))
+
+
+def test_desk_check_short_nur_im_schattenbuch():
+    from tools import desk_check as C
+    row = {"id": "D-1", "published_utc": "2026-12-14T08:00:00Z", "ticker": "ORCL", "name": "Oracle", "direction": "short",
+           "stop_pct": 0.05, "target_pct": 0.08, "max_days": 20, "conviction": 2, "category": "other", "thesis": "t", "sources": "s"}
+    uni = pd.DataFrame({"ticker": ["ORCL"], "markt": ["US"], "status": ["aktiv"]})
+    assert any("Short-Idee" in e for e in C.check_rows(pd.DataFrame([row]), uni))
+    assert not any("Short-Idee" in e for e in C.check_rows(pd.DataFrame([row]), uni, short_erlaubt=True))

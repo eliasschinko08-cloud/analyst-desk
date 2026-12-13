@@ -2251,6 +2251,8 @@ function peerViz(t,B){const F=Qd().finnhub||{},ps=[t].concat(String(B.vergleich|
    wenn Finnhub sie gegenseitig als Vergleich führt. Farbe = Rendite 1 M (Yahoo), Größe = Börsenwert (Finnhub) ---- */
 function peerNet(t,B){const F=Qd().finnhub||{},R={};(Qd().radar||[]).forEach(r=>R[r.ticker]=r);
   const ps=String(B.vergleich||'').split(' ').filter(x=>x&&x!==t).slice(0,10);if(ps.length<2)return '';
+  /* 13.12.2026: Ohne mindestens zwei Vergleichswerte mit Kursdaten sagt das Netz nichts – dann weglassen (Links stehen unter „Bewertung“) */
+  if(ps.filter(x=>R[x]).length<2)return '';
   const W=scrW(640,76),H=W<480?340:400,cx=W/2,cy=H/2,rad=Math.min(W,H)/2-56,all=[t].concat(ps);
   const mw=x=>{const b=(F[x]||{}).bewertung;return b&&b.boersenwert_mio?b.boersenwert_mio:null},mx=Math.max(...all.map(mw).filter(Boolean),1);
   const sz=x=>{const m=mw(x),v=m?10+22*Math.sqrt(m/mx):10;return x===t?Math.max(v,26):v};
@@ -2314,7 +2316,7 @@ function kurveChart(){const el=document.getElementById('m-kurve');if(!el)return;
   const n=document.getElementById('m-kurve-n');if(n)n.textContent='Renditen der Staatsanleihen USA und Euroraum (AAA) in % · '+(K.quelle||'FRED')+' · Stand '+(K.stand||'')+' · Punkte zeigen Werte'}
 /* ---- Dividenden (13.12.2026, Yahoo events=div): Rendite 12 M, letzte Ausschüttung, Summe je Jahr ---- */
 function divViz(t){const DV=(Qd().dividenden||{}),d=(DV.werte||{})[t];if(!d)return '';
-  if(!d.summe_12m&&!(d.ausschuettungen||[]).length)return '<div class="pan" style="padding:14px 20px;margin-bottom:18px"><div class="sech"><h2>Dividenden</h2></div><p class="mut" style="margin:0">Keine Ausschüttungen in den letzten 5 Jahren (Yahoo).</p></div>';
+  if(!d.summe_12m&&!(d.ausschuettungen||[]).length)return '<p class="mut" style="font-size:13px;margin:-6px 4px 18px">Dividenden: keine Ausschüttungen in den letzten 5 Jahren (Yahoo).</p>';
   const J=Object.entries(d.je_jahr||{}).sort(),mx=Math.max(...J.map(x=>x[1]),1e-9),W=scrW(420,76),bw=Math.min(60,(W-20)/Math.max(J.length,1)),H=120;
   const bars='<svg viewBox="0 0 '+W+' '+(H+20)+'">'+J.map(([y,v],i)=>{const h=v/mx*(H-22),x=10+i*bw;return '<rect x="'+(x+6)+'" y="'+(H-h)+'" width="'+(bw-12)+'" height="'+h+'" rx="3" fill="var(--acc)" opacity="'+(y===String(new Date().getFullYear())?'.45':'.85')+'"><title>'+y+': '+fmtN(v,2)+'</title></rect><text x="'+(x+bw/2)+'" y="'+(H+14)+'" text-anchor="middle">'+y+'</text><text x="'+(x+bw/2)+'" y="'+(H-h-5)+'" text-anchor="middle">'+fmtN(v,2)+'</text>'}).join('')+'</svg>';
   const L=d.letzte||{};

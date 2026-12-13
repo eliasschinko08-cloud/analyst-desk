@@ -40,6 +40,21 @@ button{font:inherit;cursor:pointer}
 .kz-h{display:none!important}
 .kz-b{display:block;width:100%;margin:8px 0 4px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--pan);color:var(--acc);font:600 14px var(--sans,inherit);cursor:pointer}
 </style>
+<style id="ui1312">/* Startseite: „Auf einen Blick“ kompakt oben (13.12.2026) */
+#v-heute .pghead{margin-bottom:6px}
+#i-broker .fig1 .n{white-space:normal;overflow-wrap:anywhere}
+#i-broker .figs{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+#v-heute .top1{margin-top:4px}
+#v-heute .top1 .sech h2{font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:var(--mut);font-weight:700}
+#v-heute .top1 #lage-n{display:none}
+#v-heute .top1 .lage{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+#v-heute .top1 .lage a{padding:12px 14px;gap:2px}
+#v-heute .top1 .lage .k{font-size:11px}
+#v-heute .top1 .lage .v{font-size:16px;line-height:1.25}
+#v-heute .top1 .lage .s{font-size:12px;line-height:1.35;max-height:2.7em;overflow:hidden}
+@media(max-width:1250px){#v-heute .top1 .lage{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){#v-heute .top1 .lage{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#v-heute .top1 .lage a{padding:10px 11px}#v-heute .top1 .lage .v{font-size:15px}}
+</style>
 </head>
 <body>
 
@@ -97,7 +112,7 @@ a.tk{text-decoration:none;border-bottom:1px dotted var(--mut)}
 a.tk:hover{border-bottom-color:var(--ink)}
 </style>
 <header class="top"><div class="wrap">
-  <div class="bar"><a class="brand" href="#heute" style="text-decoration:none"><i id="dot"></i>Analyst-Desk</a><span class="ver" title="Version der App-Oberfläche">App 12.12. b</span><button type="button" class="thm" id="thm" title="Hell/Dunkel umschalten (Taste T)">◐ Dunkel</button>
+  <div class="bar"><a class="brand" href="#heute" style="text-decoration:none"><i id="dot"></i>Analyst-Desk</a><span class="ver" title="Version der App-Oberfläche">App 13.12.</span><button type="button" class="thm" id="thm" title="Hell/Dunkel umschalten (Taste T)">◐ Dunkel</button>
     <div class="srch"><input id="q" type="search" placeholder="Wert oder Befehl … ( / , ? = Hilfe)" aria-label="Wertpapier suchen (Ticker oder Name)" autocomplete="off"><div id="qres" class="qres pan" role="listbox" hidden></div></div>
     <a class="stand" id="stand" href="#daten" title="Datenstand je Quelle – Details unter Daten">Lade Daten …</a><button class="btn ghost" id="inst" hidden>Als App installieren</button></div>
 </div><div class="tape" id="tape" aria-label="Marktzeile"></div><div class="tape nleiste" id="nleiste" aria-label="Nachrichten-Leiste"></div></header>
@@ -205,15 +220,17 @@ html[data-dense] .why{font-size:14px}
 <main class="wrap">
 
 <section class="view" id="v-heute">
-  <div class="sech pghead"><h2>Marktlage</h2><span class="mut" style="font-size:13px" id="ml-n"></span></div>
+  <div class="sech pghead"><h2>Heute</h2><span class="mut" style="font-size:13px" id="ml-n"></span></div>
+  <div class="sec top1"><div class="sech"><h2 class="h3">Auf einen Blick</h2><span class="mut" style="font-size:13px" id="lage-n">jede Kachel führt zu den Details</span></div><div class="lage" id="lage"></div></div>
+  <div class="sec"><div class="sech"><h2>Ideen</h2><span class="mut" style="font-size:13px" id="ti-n"></span></div>
+    <div id="ladders"></div><div id="ti-more"></div></div>
+  <div class="sec"><div class="sech"><h2>Marktlage</h2></div></div>
   <div class="hero">
     <div class="left"><div class="signal amp" id="signal"></div></div>
     <div class="right"><div class="mkt" id="mkt"></div><div class="pan mlx" id="mlx"></div></div>
   </div>
 
   <div class="sec"><div class="sech"><h2>Marktbreite &amp; Bewegungen</h2><span class="mut" style="font-size:13px" id="mb-n"></span></div><div id="mb"></div></div>
-  <div class="sec"><div class="sech"><h2>Ideen</h2><span class="mut" style="font-size:13px" id="ti-n"></span></div>
-    <div id="ladders"></div><div id="ti-more"></div></div>
   <div class="sec"><div class="sech"><h2>Markt-Heatmap</h2><span class="hmctl" id="hm-ctl"></span></div><div class="pan hmwrap"><div id="hm"></div><div class="hmleg" id="hm-leg"></div></div></div>
   <div class="sec"><div class="sech"><h2>Sektor-Rotation</h2><span class="mut" style="font-size:13px">Ø Rendite je Sektor (Universum, gleichgewichtet) · Klick hebt den Sektor in der Heatmap hervor</span></div><div class="pan" style="padding:14px 18px"><div class="mchart" id="rot"></div></div></div>
 
@@ -222,7 +239,6 @@ html[data-dense] .why{font-size:14px}
     <div class="pan" style="padding:16px 18px"><div class="sech"><h2>Watchlist</h2><a href="#watchlist" class="mut">alle Einträge</a></div><div id="wl-short"></div></div>
   </div>
   <div class="sec" id="sc-home-sec"><div class="sech"><h2>Scout: stärkste Kandidaten</h2><a href="#scout" class="mut">ganzer US-Markt →</a></div><div id="sc-home"></div></div>
-    <div class="sec"><div class="sech"><h2>Lagebild</h2><span class="mut" style="font-size:13px" id="lage-n">jede Kachel führt zu den Details</span></div><div class="lage" id="lage"></div></div>
 
 <style>
 .lad{padding:12px 0;border-top:1px solid var(--line)}
@@ -368,6 +384,7 @@ table.t td.r,table.t th.r{text-align:right}
 <section class="view" id="v-analysen"><div class="split"><div class="list" id="jl"></div><div class="pan reader md" id="jr"></div></div></section>
 <section class="view" id="v-akten"><div class="sech"><h2 style="font-size:34px">Akten</h2><input id="csearch" class="kin" style="width:min(320px,100%);min-height:44px" placeholder="Suchen: Ticker, Name, Sektor" aria-label="Akten durchsuchen"></div><div class="cov" id="cl"></div><div class="pan reader md" id="cr"></div></section>
 <section class="view" id="v-research"><div class="split"><div class="list" id="rl"></div><div class="pan reader md" id="rr"></div></div>
+  <div id="r-tr"></div>
   <div class="pan sec" style="padding:6px 14px"><div class="sech" style="padding-top:12px"><h2>Neue Forschung (arXiv q-fin)</h2><span class="mut" style="font-size:13px">Handel, Portfolio, Statistik · Kandidaten für die Montags-Forschung, nicht geprüft</span></div><div class="scroll"><table class="t stack" id="r-arx"></table></div><div style="height:10px"></div></div>
 </section>
 <section class="view" id="v-kalender">
@@ -494,6 +511,7 @@ details.why ul{margin:0;padding-inline-start:18px;font-size:14px}
   </div>
   <div class="grid2 sec">
     <div class="pan md" style="padding:16px 18px" id="i-gaps"></div>
+    <div id="i-broker"></div>
     <div class="pan md" style="padding:16px 18px" id="i-scal"></div>
   </div>
 </section>
@@ -2340,6 +2358,22 @@ function gmView(){const el=document.getElementById('m-gm');if(!el)return;const G
       L.zeilen.map(z=>'<tr><td data-l="Land"><b>'+E(z.land)+'</b></td>'+I.map(i=>{const v=z[i.id];return '<td class="num" data-l="'+E(i.label)+'">'+(v?fmtN(v.wert,1)+' <span class="mut" style="font-size:11px">'+v.jahr+'</span>':'–')+'</td>'}).join('')+(x=>'<td data-l="Leitindex">'+(x?E(x.name):'–')+'</td><td class="num" data-l="seit 1.1.">'+pcs(x&&x.ytd)+'</td><td class="num" data-l="1 Jahr">'+pcs(x&&x.j1)+'</td>')(IX[z.land])+'</tr>').join('')+'</tbody></table></div><p class="mut" style="font-size:12.5px;margin:6px 0 0">Leitindex: Yahoo Finance (Kursindex in Landeswährung, Stand Weltmärkte). Makro-Jahreswerte und Börse beziehen sich auf verschiedene Zeiträume – nur Überblick.</p></div>'}
   el.innerHTML=h}
 window.addEventListener('desk-data',()=>{try{gmView()}catch(e){console.error('gmView',e)}});if(window.D)try{gmView()}catch(e){}
+/* ---- Broker-/Kostenannahmen und Analystenkonferenzen (13.12.2026): bisher gesammelt, aber nicht angezeigt ---- */
+function brokerView(){const el=document.getElementById('i-broker');if(!el)return;const B=Qd().broker;if(!B||!B.broker){el.innerHTML='';return}
+  const G=B.gebuehr_je_order_eur||{},S=B.spread_je_seite||{},pc2=x=>x==null?'–':fmtN(100*x,2)+' %';
+  el.innerHTML='<div class="pan sec" style="padding:14px 18px"><div class="sech"><h2>Broker &amp; Kostenannahmen</h2><span class="mut" style="font-size:13px">Stand '+E(B.stand||'')+' · '+(B.bestaetigt?'vom Nutzer bestätigt':'<b style="color:var(--amber,#c78a1a)">noch nicht vom Nutzer bestätigt</b>')+'</span></div>'+
+    '<div class="figs"><div class="pan fig1"><div class="l">Broker</div><div class="n" style="font-size:20px">'+E(B.broker)+'</div><div class="l">'+E(B.tarif||'')+'</div></div>'+
+    '<div class="pan fig1"><div class="l">Gebühr je Order</div><div class="n num" style="font-size:20px">'+Object.entries(G).map(([k,v])=>E(k)+' '+fmtN(v,2)+' €').join(' · ')+'</div><div class="l">Standard-Handelsplatz: '+E(B.handelsplatz_standard||'–')+'</div></div>'+
+    '<div class="pan fig1"><div class="l">Spread je Seite (Annahme)</div><div class="n num" style="font-size:20px">'+pc2(S.hoch)+' – '+pc2(S.niedrig)+'</div><div class="l">hohe bis niedrige Liquidität · Limit-Puffer '+pc2(B.limit_puffer)+'</div></div>'+
+    '<div class="pan fig1"><div class="l">Risiko je Idee</div><div class="n num" style="font-size:20px">'+pc2(B.risiko_je_idee)+'</div><div class="l">max. Position '+pc2(B.max_position)+' · Rechenkapital '+fmtN(B.kapital_eur,0)+' €</div></div>'+
+    '<div class="pan fig1"><div class="l">Short-Ideen</div><div class="n" style="font-size:20px">Knock-out ≤ 10×</div><div class="l">Schwelle ≥ 1,5 × Stop-Abstand · Kosten × 2 bis zur Produktprüfung (KONZEPT 13.12.)</div></div></div>'+
+    '<p class="mut" style="font-size:12.5px;margin:8px 0 0">Keine Broker-Anbindung: Der Desk erzeugt nur Ordervorschau und Übergabetext, ausführen kann allein der Nutzer. Quellen: '+(B.quellen||[]).map(q=>'<a href="'+E(q.url)+'" target="_blank" rel="noopener">'+E(q.titel)+'</a>').join(' · ')+'</p></div>'}
+function transkriptView(){const el=document.getElementById('r-tr');if(!el)return;const T=Qd().transkripte||[];if(!T.length){el.innerHTML='';return}
+  const d=x=>x==null?'':' <span class="mut" style="font-size:11px">('+(x>=0?'+':'')+fmtN(x,2)+')</span>';
+  el.innerHTML='<div class="pan sec" style="padding:6px 14px"><div class="sech" style="padding-top:12px"><h2>Analystenkonferenzen</h2><span class="mut" style="font-size:13px">Alpha Vantage Transkript-Stimmung (−1 … +1) · Unsicherheit = Wörter wie „vielleicht“ je 1.000 · in Klammern: Veränderung zum Vorquartal</span></div><div class="scroll"><table class="t stack"><thead><tr><th>Wert</th><th>Quartal</th><th class="num">Beiträge</th><th class="num">Stimmung Firma</th><th class="num">Stimmung Analysten</th><th class="num">Unsicherheit</th><th>Abruf</th></tr></thead><tbody>'+
+    T.map(x=>'<tr><td data-l="Wert"><a href="#wert/'+encodeURIComponent(x.ticker)+'"><b>'+E(x.ticker)+'</b></a></td><td data-l="Quartal">'+E(x.quartal)+'</td><td class="num" data-l="Beiträge">'+fmtN(x.beitraege,0)+'</td><td class="num" data-l="Stimmung Firma">'+fmtN(x.stimmung_unternehmen,2)+d(x.stimmung_unternehmen_delta)+'</td><td class="num" data-l="Stimmung Analysten">'+fmtN(x.stimmung_analysten,2)+d(x.stimmung_analysten_delta)+'</td><td class="num" data-l="Unsicherheit">'+fmtN(x.unsicherheit_pro_1000,1)+d(x.unsicherheit_pro_1000_delta)+'</td><td data-l="Abruf">'+E(String(x.abgerufen_utc||'').slice(0,10))+'</td></tr>').join('')+
+    '</tbody></table></div><p class="mut" style="font-size:12.5px;margin:6px 0 10px">Nur Hintergrund für die Akten – kein Signal (nicht getestet).</p></div>'}
+window.addEventListener('desk-data',()=>{try{brokerView();transkriptView()}catch(e){console.error('brokerView/transkriptView',e)}});if(window.D)try{brokerView();transkriptView()}catch(e){}
 window.deskUI={divViz,weltView,breadth,heatmap,rechner,montecarlo,korr,depotChart,radarMap,ernViz,peerViz,peerNet,rotation,zinsChart,cotSmall};
 })();
 </script>

@@ -31,7 +31,7 @@ CATS = {"earnings", "news", "macro", "flow", "other"}
 FREIGEGEBENE_MAERKTE = {"US", "XETRA", "EU", "KRYPTO-ETP"}   # KRYPTO-ETP seit 12.12.2026 (Nutzer-Freigabe, KONZEPT-Nachtrag 12.12.)
 
 
-def check_rows(sig: pd.DataFrame, universe: pd.DataFrame) -> list[str]:
+def check_rows(sig: pd.DataFrame, universe: pd.DataFrame, short_erlaubt: bool = False) -> list[str]:
     err = []
     if list(sig.columns) != COLS:
         return [f"Spalten falsch: {list(sig.columns)}"]
@@ -48,6 +48,8 @@ def check_rows(sig: pd.DataFrame, universe: pd.DataFrame) -> list[str]:
             err.append(f"{p} Zeit ungültig")
         if r["direction"] not in ("long", "short"):
             err.append(f"{p} direction {r['direction']}")
+        if r["direction"] == "short" and not short_erlaubt:   # KONZEPT-Nachtrag 13.12.2026 (3): Shorts vorerst nur im Schattenbuch
+            err.append(f"{p} Short-Idee in signals.csv – vorerst nur als Short-Probe in shadow.csv erlaubt (KONZEPT 13.12.2026 (3))")
         s, t, m, c = float(r["stop_pct"]), float(r["target_pct"]), int(r["max_days"]), int(r["conviction"])
         if not 0.01 <= s <= 0.20:
             err.append(f"{p} Stop {s} außerhalb 1–20 %")
@@ -153,7 +155,7 @@ def main(argv=None) -> int:
     if spath.exists():
         sh = pd.read_csv(spath)
         if len(sh):
-            err += [f"Schatten {e}" for e in check_rows(sh, pd.DataFrame({"ticker": sh["ticker"]}))]
+            err += [f"Schatten {e}" for e in check_rows(sh, pd.DataFrame({"ticker": sh["ticker"]}), short_erlaubt=True)]
     rpath = p.parent / "radar_log.csv"
     if rpath.exists():
         rl = pd.read_csv(rpath)

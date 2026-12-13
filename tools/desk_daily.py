@@ -150,6 +150,7 @@ def main(argv=None):
         def g_rest():
             step("FRED-Makro", lambda: sum(1 for v in desk_sources.fetch_macro().values() if v[0] != "fehler"))
             step("US-Zinskurve 1 M–30 J (FRED)", lambda: (lambda st: sum(1 for v in st.values() if isinstance(v, int)))(__import__("tools.desk_kurve", fromlist=["laden"]).laden()))   # 13.12.2026
+            step("Dividenden (Yahoo, höchstens wöchentlich)", lambda: __import__("tools.desk_dividenden", fromlist=["laden"]).laden(__import__("pandas").read_csv(ROOT / "desk" / "universe.csv").query("status == 'aktiv'")["ticker"].tolist()))   # 13.12.2026
             # seit 12.12.2026: Bitcoin-Watchlist B1/B4 automatisch aus Tageskursen (B2/B3 ohne kostenlose Quelle)
             step("Bitcoin-Bedingungen (Kurs, B1/B4)", lambda: (lambda m: (m.laden(), {k: v for k, v in m.status().items() if k in ("stand", "schluss", "b1_text", "b4_text", "erfuellt")})[1])(__import__("tools.desk_bitcoin", fromlist=["status"])))
             step("Geopolitik-Index GPR (Caldara/Iacoviello)", desk_geo.fetch_gpr)

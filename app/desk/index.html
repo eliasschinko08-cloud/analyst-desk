@@ -1182,6 +1182,7 @@ function wert(t,K0,sub){
       c('KGV (12 M)',n(B.kgv_ttm))+c('KGV erwartet',n(B.kgv_erwartet))+c('EV/EBITDA',n(B.ev_ebitda))+c('EV/Umsatz',n(B.ev_umsatz))+c('Börsenwert',B.boersenwert_mio==null?'–':fmt(B.boersenwert_mio/1000,1)+' Mrd.')+
       c('Beta',n(B.beta,2),'Schwankung gegenüber dem Markt')+c('Dividendenrendite',n(B.dividende_pct,2,' %'))+c('Op. Marge (12 M)',n(B.op_marge_pct,1,' %'))+c('EPS-Wachstum (12 M)',n(B.eps_wachstum_pct,1,' %'))+'</div>'+
       (window.deskUI&&deskUI.peerViz?deskUI.peerViz(t,B):'')+(B.vergleich?'<p class="dnote">Vergleichswerte: '+String(B.vergleich).split(' ').map(x=>'<a href="#wert/'+encodeURIComponent(x)+'">'+esc(x)+'</a>').join(' · ')+'</p>':'')+'</div>'+(window.deskUI&&deskUI.peerNet?deskUI.peerNet(t,B):'')}}
+  h+=(window.deskUI&&deskUI.divViz?deskUI.divViz(t):'');
   const peers=(q.fundamentals||[]).filter(f=>{const v=(D.universe||[]).find(x=>x.ticker===f.ticker);return v&&v.sector===u.sector});
   const med=k=>{const v=peers.map(p=>p[k]).filter(x=>x!=null&&!isNaN(x)).sort((a,b)=>a-b);return v.length?(v.length%2?v[(v.length-1)/2]:(v[v.length/2-1]+v[v.length/2])/2):null};
   const cm=[['umsatz_yoy','Umsatz J/J',sgn],['op_marge','op. Marge',pct],['netto_marge','Netto-Marge',pct],['sue','SUE (Überraschung)',x=>fmt(x,1)],['aktien_yoy','Aktienzahl J/J',sgn]];
@@ -2005,6 +2006,10 @@ html[data-skin=term] .thm{border-radius:0;border-color:var(--acc);color:var(--ac
 .wm-sp{width:90px;height:24px;display:block}
 @media(max-width:900px){.wm-bars{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.wm-x,.wm-y{display:none}.wm-t td:first-child{max-width:120px}.wm-br{grid-template-columns:110px minmax(0,1fr) 62px}.wm-t td.wm-c{min-width:56px}}
+/* Dividenden */
+.dv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;align-items:center}
+.dv-k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.dv-k div{display:grid;gap:2px}.dv-k span{font-size:11.5px;color:var(--mut)}.dv-k b{font-size:20px;font-weight:600}.dv-k em{font-style:normal;font-size:12px;color:var(--mut)}
+@media(max-width:760px){.dv{grid-template-columns:minmax(0,1fr)}}
 /* Marktbreite */
 .mb-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .mb-t{background:var(--pan);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:14px 16px;display:grid;gap:4px;align-content:start}
@@ -2286,6 +2291,15 @@ function kurveChart(){const el=document.getElementById('m-kurve');if(!el)return;
     '<div class="hmleg" style="margin-top:6px;font-size:12px;gap:16px;display:flex;flex-wrap:wrap"><span><b style="display:inline-block;width:18px;height:3px;background:var(--ink);vertical-align:middle"></b> heute ('+E((K.stand||'').slice(8,10)+'.'+(K.stand||'').slice(5,7)+'.')+')</span><span><b style="display:inline-block;width:18px;height:2px;background:var(--ochre);vertical-align:middle"></b> vor 1 Monat</span><span><b style="display:inline-block;width:18px;border-top:2px dashed var(--mut);vertical-align:middle"></b> vor 1 Jahr</span>'+
     (K.spread_10j_2j!=null?'<span class="mut">10 J − 2 J: '+(K.spread_10j_2j>=0?'+':'')+fmtN(K.spread_10j_2j*100,0)+' Bp.</span>':'')+(K.spread_10j_3m!=null?'<span class="mut">10 J − 3 M: '+(K.spread_10j_3m>=0?'+':'')+fmtN(K.spread_10j_3m*100,0)+' Bp. (negativ = invertiert)</span>':'')+'</div>';
   const n=document.getElementById('m-kurve-n');if(n)n.textContent='Renditen der US-Staatsanleihen in % · '+(K.quelle||'FRED')+' · Stand '+(K.stand||'')+' · Punkte zeigen Werte'}
+/* ---- Dividenden (13.12.2026, Yahoo events=div): Rendite 12 M, letzte Ausschüttung, Summe je Jahr ---- */
+function divViz(t){const DV=(Qd().dividenden||{}),d=(DV.werte||{})[t];if(!d)return '';
+  if(!d.summe_12m&&!(d.ausschuettungen||[]).length)return '<div class="pan" style="padding:14px 20px;margin-bottom:18px"><div class="sech"><h2>Dividenden</h2></div><p class="mut" style="margin:0">Keine Ausschüttungen in den letzten 5 Jahren (Yahoo).</p></div>';
+  const J=Object.entries(d.je_jahr||{}).sort(),mx=Math.max(...J.map(x=>x[1]),1e-9),W=scrW(420,76),bw=Math.min(60,(W-20)/Math.max(J.length,1)),H=120;
+  const bars='<svg viewBox="0 0 '+W+' '+(H+20)+'">'+J.map(([y,v],i)=>{const h=v/mx*(H-22),x=10+i*bw;return '<rect x="'+(x+6)+'" y="'+(H-h)+'" width="'+(bw-12)+'" height="'+h+'" rx="3" fill="var(--acc)" opacity="'+(y===String(new Date().getFullYear())?'.45':'.85')+'"><title>'+y+': '+fmtN(v,2)+'</title></rect><text x="'+(x+bw/2)+'" y="'+(H+14)+'" text-anchor="middle">'+y+'</text><text x="'+(x+bw/2)+'" y="'+(H-h-5)+'" text-anchor="middle">'+fmtN(v,2)+'</text>'}).join('')+'</svg>';
+  const L=d.letzte||{};
+  return '<div class="pan" style="padding:14px 20px;margin-bottom:18px"><div class="sech"><h2>Dividenden</h2><span class="mut" style="font-size:13px">'+E(DV.quelle||'Yahoo')+' · Stand '+E(DV.stand||'')+' · Beträge in Handelswährung je Aktie</span></div>'+
+    '<div class="dv"><div class="dv-k"><div><span>Rendite 12 M</span><b class="num">'+(d.rendite_12m!=null?pc(d.rendite_12m).replace('+',''):'–')+'</b></div><div><span>Summe 12 M</span><b class="num">'+fmtN(d.summe_12m,2)+'</b><em>'+(d.anzahl_12m||0)+' Ausschüttung'+(d.anzahl_12m===1?'':'en')+'</em></div><div><span>Letzte (Ex-Tag)</span><b class="num">'+(L.betrag!=null?fmtN(L.betrag,2):'–')+'</b><em>'+E(L.ex||'')+'</em></div></div>'+
+    '<div class="mchart">'+bars+'<p class="dnote" style="margin:2px 0 0">Summe je Kalenderjahr (laufendes Jahr heller, unvollständig)</p></div></div></div>'}
 /* ---- Sektor-Rotation ---- */
 let HMSEK=null;
 function rotation(){const el=document.getElementById('rot');if(!el)return;const R=Qd().radar||[],g={};R.forEach(r=>{const k=r.sektor||'Sonstige';(g[k]=g[k]||[]).push(r)});
@@ -2308,7 +2322,7 @@ function cotSmall(){const el=document.getElementById('m-cot');if(!el)return;cons
   el.innerHTML=it.map(c=>{const V=c.verlauf,all=V.flatMap(x=>[x[1],x[2]]).filter(x=>x!=null),lo=Math.min(...all,0),hi=Math.max(...all,0),W=260,H=90,X=i=>i*(W-4)/(V.length-1)+2,Y=x=>6+(hi-x)/(hi-lo||1)*(H-18);
     const ln=(k,col)=>'<polyline fill="none" stroke="'+col+'" stroke-width="1.6" points="'+V.map((x,i)=>x[k]==null?'':X(i).toFixed(1)+','+Y(x[k]).toFixed(1)).filter(Boolean).join(' ')+'"/>';
     return '<div class="sm"><b>'+E(c.name)+'</b> <span class="mut">'+E(V[0][0].slice(0,7))+' – '+E(V[V.length-1][0].slice(0,7))+'</span><svg viewBox="0 0 '+W+' '+H+'"><line x1="0" x2="'+W+'" y1="'+Y(0)+'" y2="'+Y(0)+'" stroke="var(--line)"/>'+ln(1,'var(--moss)')+ln(2,'var(--ochre)')+'<text x="2" y="'+(H-2)+'">'+pc(lo,0)+' … '+pc(hi,0)+'</text></svg><span class="mut">zuletzt: Verwalter '+pc(V[V.length-1][1])+' · Hebel '+pc(V[V.length-1][2])+'</span></div>'}).join('')}
-window.deskUI={weltView,breadth,heatmap,rechner,montecarlo,korr,depotChart,radarMap,ernViz,peerViz,peerNet,rotation,zinsChart,cotSmall};
+window.deskUI={divViz,weltView,breadth,heatmap,rechner,montecarlo,korr,depotChart,radarMap,ernViz,peerViz,peerNet,rotation,zinsChart,cotSmall};
 })();
 </script>
 

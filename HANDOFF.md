@@ -1,4 +1,10 @@
 # HANDOFF
+> **13.12.2026 ≈ 14:30 Berlin – Entwickler-Sitzung (Nutzer am PC; „selbständig weiterarbeiten, nicht immer aufhören“):** Freigaben erledigt:
+> **api.worldbank.org, markets.newyorkfed.org nutzbar und eingebaut** (`tools/desk_geldmarkt.py`, Tageslauf g_rest, Makro-Seite „Geldmarkt USA“
+> SOFR/EFFR + Zielband + Verlauf 1 J, „Länder im Vergleich“ BIP/Inflation/Arbeitslosigkeit 12 Länder + Leitindex seit 1.1./1 J aus Weltmärkte).
+> **Cboe** (Seite 403) und **BaFin-Portal** (robots.txt `Disallow: /`) freigegeben, aber **nicht nutzbar – nicht umgehen**. Finnhub-Schlüssel erneuert
+> (Abruf ok). **Short-Produkt entschieden:** Knock-out (Turbo Short), Hebel ≤ 10, KONZEPT-Nachtrag 13.12. (2), Rechenhilfe `tools/desk_ko.py`.
+> Handy: kein Überlauf, lange Tabellen/Listen auf 15 Zeilen + „alle zeigen“. Remote Control zum PC besprochen, nicht eingerichtet (bringt wenig).
 > **13.12.2026 11:53 Berlin – Aufbau + Läufer (Nutzer: „Daten wie Bloomberg, nur kostenlos“, GitHub absuchen):** EU-Akten BAYN.DE, CON.DE,
 > QIA.DE, MRK.DE, HEN3.DE, ZAL.DE, FRE.DE, SHL.DE; Termine Bayer 24.02./Continental 02.03.2027 bestätigt; **Qiagen = Übernahmeziel (EQT 46,50 €) → „prüfen“**.
 > Neu: **Weltmärkte** (45 Märkte, `desk_welt`), **US-Zinskurve 1 M–30 J** (`desk_kurve`), **Dividenden** (`desk_dividenden`), Lückenliste

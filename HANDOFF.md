@@ -294,6 +294,12 @@
 > **Nächster Schritt (genau einer):** Aufbau-Sitzung: Coverage-Akten der nächsten Welle (JNJ, MS, BA, UNH, V, META, MSFT, …; Termine
 > beim Unternehmen bestätigen und in `desk/kalender.md` übernehmen) – Unter-Agenten ohne Alpha Vantage.
 
+## 13.12.2026 – News-Puls (Nutzer: „die news müssen live sein“)
+- Geplante Aufgabe „News-Puls“ trig_012e2yW4xwE7F749KS2v6Vz1: stündlich Mo–Fr 08–22 Uhr Berlin (kürzer erlaubt die Plattform nicht), läuft in der Läufer-Sitzung:
+  `python -m tools.desk_newslauf` → data.json veröffentlichen → Arbeitskopie zurücksetzen (kein Commit).
+- App zeigt „News-Stand HH:MM (vor X Min)“ mit Ampelpunkt. Live direkt aus der App geht nicht (Plattform sperrt fremde Server).
+- Twelve Data/Alpha Vantage als News-Quelle geprüft: unbrauchbar bzw. kostenpflichtig (siehe recherche_2026-12-12_app_daten.md).
+
 ## 13.12.2026 abends – Firmen-News für alle Werte (Nutzer: „firmennews von allen erfasst“)
 - Neu `tools/desk_firmennews.py`: US-Werte (Depot, Ideen, Watchlist, Papierdepot, ganzes US-Universum; 68) über Finnhub company-news;
   Europa-Werte (Depot außerhalb USA, XETRA/EU-Universum; 62) über GDELT per Firmenname, reihum mit Zeitbudget (Stand `data/desk/finnhub/eu_reihum.json`).

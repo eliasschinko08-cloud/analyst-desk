@@ -302,7 +302,7 @@
   `desk_news._positionen()` kennt jetzt `depot`; die News-Seite markiert diese Werte als „Depot“.
 - Deutsche Schlagzeilen-Stichwörter (senkt Prognose, Gewinnwarnung, Großauftrag …) in `desk_news`.
 - Eingebunden: desk_daily (ersetzt den alten Finnhub-Nachrichtenschritt), desk_vorschau.laden (Frühlauf), Trigger-Prompts „App veröffentlichen“ und „Frühlauf“.
-- Stand: 736 News-Einträge, 72 Werte mit Schlagzeilen. pytest 206 ok, desk_check ok, keine Konsolenfehler, kein Überlauf.
+- Stand: 736 News-Einträge, 72 Werte mit Schlagzeilen. pytest 202 ok, desk_check ok, keine Konsolenfehler, kein Überlauf.
 
 ## 07.12.2026 abends – App-Test, Ideen-Check, Backtest B5/B6
 - App-Test: alle neuen Bausteine in `data.json` und allen Ansichten, keine JS-Fehler. 8-K-Leser verwechselte Marge mit Umsatz (ULTA +40,5 % statt +7,8 %) → korrigiert, `python -m tools.desk_8k --neu-lesen`.

@@ -52,3 +52,6 @@ Tiingo); keine Marke/Oberfläche nachgebaut, nur die Funktionsbereiche. Bloomber
   erklärter Kennung nicht; ein vorgetäuschter Browser wäre eine Umgehung → nicht genutzt. Freie Alternative weiter offen.
 - Hinweis zur Prüfung: `tools/desk_termine.py` ruft den Nasdaq-Kalender mit Kennung „Mozilla/5.0“ ab (Stand vor 13.12.). Ob das zulässig
   ist, sollte geprüft werden (Nutzungsbedingungen Nasdaq); bis dahin unverändert.
+
+
+_13.12.2026 (Läufer): Prüfhinweis erledigt – `desk_termine.fetch_nasdaq` gab sich als Browser aus; der Live-Abruf ist deaktiviert (lief nicht im Tageslauf). Zahlentermine: Finnhub + Firmen-Finanzkalender._

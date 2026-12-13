@@ -69,7 +69,11 @@ def fetch_nasdaq(tage: int = 30, out: Path = OUT, get=None, pause: float = 0.4, 
     """Nasdaq-Ergebniskalender für die nächsten `tage` Werktage; nur Universumswerte (Standard)."""
     import time
     import requests
-    get = get or (lambda u: requests.get(u, headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"}, timeout=30))
+    if get is None:
+        # 13.12.2026 deaktiviert: Der Abruf gab sich als Browser aus („Mozilla/5.0“); ob Nasdaq automatisierte Abrufe erlaubt, ist
+        # nicht geklärt. Zahlentermine kommen aus Finnhub (Schlüssel freigegeben) und den Firmen-Finanzkalendern. Nur noch mit
+        # übergebenem Abrufer (Tests, gespeicherte Antworten) nutzbar.
+        return {"übersprungen": "Nasdaq-Abruf deaktiviert (13.12.2026, Zulässigkeit ungeklärt) – Finnhub/IR-Kalender nutzen"}
     now = pd.Timestamp.now("UTC").strftime("%Y-%m-%dT%H:%M:%SZ")
     uni = set(pd.read_csv(ROOT / "desk" / "universe.csv")["ticker"])
     frames, fehler = [], 0

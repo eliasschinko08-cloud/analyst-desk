@@ -77,7 +77,29 @@ def features(px: pd.DataFrame, bench: pd.DataFrame | None = None) -> dict:
             f["rs_3m"] = float((s.iloc[-1] / s.iloc[-64]) / (bb.iloc[-1] / bb.iloc[-64]) - 1)
         else:
             f["rs_3m"] = float("nan")
+    f.update(trend_vorlage(px))
     return f
+
+
+def trend_vorlage(px: pd.DataFrame) -> dict:
+    """Trend-Vorlage nach Mark Minervini (veröffentlichtes Verfahren, wie in vielen offenen Screenern, z. B.
+    github.com/RyanJHamby/stock-screener): 7 Kursbedingungen hier, die 8. (RS-Rang ≥ 70) ergänzt radar() über das
+    Universum. Short = gespiegelt („Stufe 4“). Nur Anzeige (13.12.2026) – geht in keine Punkte und keine Regel ein."""
+    c = px["close"].astype(float).reset_index(drop=True)
+    if len(c) < 222:
+        return {"tv_long": None, "tv_short": None, "tv_long_teile": "", "tv_short_teile": ""}
+    s50, s150, s200 = c.tail(50).mean(), c.tail(150).mean(), c.tail(200).mean()
+    s200_vor = c.iloc[-221:-21].mean()             # 200-Tage-Linie vor einem Monat (21 Handelstage)
+    w = px.tail(252)
+    hi, lo, x = float(w["high"].max()), float(w["low"].min()), float(c.iloc[-1])
+    lang = [("Kurs > 150T und 200T", x > s150 and x > s200), ("150T > 200T", s150 > s200), ("200T steigt (1 M)", s200 > s200_vor),
+            ("50T > 150T und 200T", s50 > s150 and s50 > s200), ("Kurs > 50T", x > s50), ("≥ 30 % über 52-W-Tief", x >= lo * 1.3),
+            ("≤ 25 % unter 52-W-Hoch", x >= hi * 0.75)]
+    kurz = [("Kurs < 150T und 200T", x < s150 and x < s200), ("150T < 200T", s150 < s200), ("200T fällt (1 M)", s200 < s200_vor),
+            ("50T < 150T und 200T", s50 < s150 and s50 < s200), ("Kurs < 50T", x < s50), ("≥ 30 % unter 52-W-Hoch", x <= hi * 0.7),
+            ("≤ 25 % über 52-W-Tief", x <= lo * 1.25)]
+    return {"tv_long": sum(ok for _, ok in lang), "tv_short": sum(ok for _, ok in kurz),
+            "tv_long_teile": " · ".join(t for t, ok in lang if ok), "tv_short_teile": " · ".join(t for t, ok in kurz if ok)}
 
 
 # ------------------------------------------------------------------ Basisrate
@@ -337,6 +359,13 @@ def radar(prices: Path = PRICES, universe: Path = ROOT / "desk" / "universe.csv"
     r = pd.DataFrame(rows)
     if not len(r):
         return r
+    # Trend-Vorlage, 8. Bedingung: RS-Rang im Universum (Perzentil der RS 3M) ≥ 70 bzw. für Short ≤ 30
+    if "rs_3m" in r and "tv_long" in r:
+        rk = r["rs_3m"].rank(pct=True) * 100
+        r["rs_rang"] = rk.round(0)
+        hl, hs = r["tv_long"].notna(), r["tv_short"].notna()
+        r.loc[hl, "tv_long"] = r.loc[hl, "tv_long"] + (rk[hl] >= 70).astype(int)
+        r.loc[hs, "tv_short"] = r.loc[hs, "tv_short"] + (rk[hs] <= 30).astype(int)
     # Branchenstärke (Research-Checkliste: zweites Muster): Median-RS 3M des Sektors, nur wenn ≥ 2 Werte mit Kursen
     if "rs_3m" in r:
         g = r.groupby("sektor")["rs_3m"]

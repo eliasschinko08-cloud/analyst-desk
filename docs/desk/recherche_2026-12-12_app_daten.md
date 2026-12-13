@@ -56,3 +56,22 @@ Nur **Muster** übernommen, kein Aussehen eines bestimmten Produkts nachgebaut.
 - [Gloomberb](https://alternativeto.net/software/gloomberb/about/) (MIT): Befehlszeile mit Kurzbefehlen, Kursmonitor, Rasterfenster.
 - [alphai-tui](https://docs.rs/alphai-tui): Kurszeile blendet bei schmaler Breite Felder aus, Kürzel und Kurs bleiben zuletzt
   → so auch im Kursmonitor (Spalten fallen stufenweise weg).
+
+## Vorbilder und offener Code (13.12.2026, Nutzer: „Andra Markets als Beispiel“, „GitHub ausführlich absuchen, Teile benutzen“)
+Regel: Code nur mit passender Lizenz (MIT/Apache/BSD, mit Quellenangabe); AGPL/GPL/BSL nur als Ideengeber. Keine fremde Marke nachbauen.
+
+| Quelle | Lizenz | Was es hat | Entscheidung |
+|---|---|---|---|
+| [Andra Markets – Live Markets](https://andramarkets.com/live-markets/) | – (Website) | Kurse, Gewinner/Verlierer, Heatmaps, Screener, Firmenzahlen, CFTC-Positionierung, Prognosemarkt-Quoten (Fed, S&P) | **Übernommen als Muster:** Marktbreite + Gewinner/Verlierer (Startseite). CFTC-Positionierung gab es schon. Seite selbst hier nicht abrufbar (Host nicht freigegeben) – Angaben laut Websuche. |
+| [Andra Markets – World](https://andramarkets.com/world/) | – | 50 Märkte auf 8 gleichen Maßen (Aktien, Währung, Anleihen, Wachstum, Inflation, Arbeitslosigkeit) | **Idee, offen:** braucht Länderdaten (Weltbank-API, kostenlos) → Freigabe des Hosts nötig. |
+| Prognosemärkte (Polymarket, öffentliche API) | – | Quoten zu Fed-Entscheid u. a. | **Idee, offen:** Host-Freigabe nötig; nur Stimmungsbild, kein Signal. |
+| [OpenTerminal (ErTasselli)](https://github.com/ErTasselli/OpenTerminal) | MIT | Widgets, Screener, Sektor-Heatmap (D3), Optionskette, Kalender, Befehlspalette | Muster bestätigt (haben wir weitgehend); Heatmap haben wir eigen (Squarified). Kein Code nötig. |
+| [openterm (ma67-ex)](https://github.com/ma67-ex/openterm) | MIT | Befehlszeile `AAPL`, `CHART TSLA`, `NEWS NVDA`, Backtest-Labor, EZB-Kurse | Befehls-Muster haben wir (DES/GP/FA/ERN/HDS/CN). |
+| [OpenTerminalUI](https://github.com/Hitheshkaranth/OpenTerminalUI) | MIT | Python/FastAPI + React, Themes, Screener, Alerts | Idee: Themes → umgesetzt als Darstellung „Terminal“. |
+| [alphai-tui](https://github.com/makeev/alphai-tui) | MIT | Kurszeile blendet Felder bei schmaler Breite aus | umgesetzt im Kursmonitor. |
+| [RyanJHamby/stock-screener](https://github.com/RyanJHamby/stock-screener), [stoneidev/stock-screener](https://github.com/stoneidev/stock-screener) | lt. README offen | Minervini-Trend-Vorlage (8 Kriterien), RS gegen SPY | **Verfahren übernommen** (öffentlich beschrieben, eigener Code): `desk_quant.trend_vorlage` Long **und gespiegelt Short**, RS-Rang im Universum; nur Anzeige. |
+| [VinhHa3723/Stock-Options-Screener](https://github.com/VinhHa3723/Stock-Options-Screener) | ungeprüft | Short-Kandidaten über RSI ≥ 70 + Bollinger | nicht übernommen: Überkauft-Short widerspricht unserem Trend-Short-Ansatz; ungeprüftes Verfahren. |
+| [Neuberg](https://github.com/KoNananachan/Neuberg) | BSL 1.1 | 516 Panels | nein (Lizenz). |
+| Finviz-artige Heatmaps ([boriskozak/stock-heatmap](https://github.com/boriskozak/stock-heatmap), [misterchlee7/market-heatmap](https://github.com/misterchlee7/market-heatmap)) | ungeprüft | Treemap | nicht nötig – eigene Treemap vorhanden. |
+
+Hinweis: Die GitHub-Code-Suche über `gh api search` erreicht von hier nur die eigenen Repositories; die Suche lief über die Websuche.

@@ -1,4 +1,8 @@
 # HANDOFF
+> **13.12.2026 11:29 Berlin – Läufer (Nutzer: Andra Markets als Vorbild, GitHub absuchen, offenen Code nutzen):** Startseite **Marktbreite &
+> Bewegungen** (gestiegen/gefallen, über 50T/200T, nahe Hoch/Tief, stärkste/schwächste des Tages). **Trend-Vorlage (Minervini)** Long + Short
+> (`desk_quant.trend_vorlage`, RS-Rang, nur Anzeige) im Radar und Kursmonitor. Quellen/Lizenzen/Entscheidungen in der Recherche-Liste.
+> **Offen:** Freigabe andramarkets.com / api.worldbank.org / gamma-api.polymarket.com (Anfrage zweimal unterbrochen).
 > **13.12.2026 10:45 Berlin – Läufer (Nutzer: „Interface weiter“, „auch Short-Ideen scouten“, Video „larpable“):**
 > **Short-Ideen ab heute** (KONZEPT-Nachtrag 13.12.): `desk_eval` gespiegelt (Stop über/Ziel unter Einstieg, Kosten × 2, Überrendite = Netto + SPY),
 > `desk_quant.radar` mit `score_short` + Short-Basisrate, `desk_check` zählt Shorts in Limits; App: Radar Long/Short-Umschalter, Kursmonitor

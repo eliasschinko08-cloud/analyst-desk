@@ -197,7 +197,7 @@ html[data-dense] .why{font-size:14px}
 @media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div class="shell"><aside class="side" aria-label="Bereiche"><nav id="nav">
-  <div class="grp"><h4>Überblick</h4><a href="#heute"><kbd>HOME</kbd>Start</a><a href="#kurse"><kbd>KM</kbd>Kursmonitor</a><a href="#makro"><kbd>WEI</kbd>Markt &amp; Makro</a><a href="#meldungen"><kbd>TOP</kbd>Meldungen</a><a href="#kalender"><kbd>ECO</kbd>Termine</a></div>
+  <div class="grp"><h4>Überblick</h4><a href="#heute"><kbd>HOME</kbd>Start</a><a href="#kurse"><kbd>KM</kbd>Kursmonitor</a><a href="#makro"><kbd>WEI</kbd>Markt &amp; Makro</a><a href="#welt"><kbd>WM</kbd>Weltmärkte</a><a href="#meldungen"><kbd>TOP</kbd>Meldungen</a><a href="#kalender"><kbd>ECO</kbd>Termine</a></div>
   <div class="grp"><h4>Ideen</h4><a href="#ideen"><kbd>IDEE</kbd>Desk-Ideen</a><a href="#papier"><kbd>PORT</kbd>Papierdepot</a><a href="#modelle"><kbd>MOD</kbd>Modelle</a><a href="#empfehlungen"><kbd>EMP</kbd>Radar</a><a href="#watchlist"><kbd>WL</kbd>Watchlist</a><a href="#depot"><kbd>DEPOT</kbd>Mein Depot</a></div>
   <div class="grp"><h4>Recherche</h4><a href="#analysen"><kbd>ANA</kbd>Analysen</a><a href="#akten"><kbd>AKT</kbd>Akten</a><a href="#research"><kbd>RES</kbd>Research</a><a href="#scout"><kbd>SCOUT</kbd>Scout (ganzer US-Markt)</a><a href="#filter"><kbd>FILTER</kbd>Screener</a><a href="#instrumente"><kbd>INST</kbd>Instrumente</a></div>
   <div class="grp"><h4>Firma</h4><a href="#tests"><kbd>BT</kbd>Strategietests</a><a href="#daten"><kbd>DQ</kbd>Daten &amp; Läufe</a><a href="#team"><kbd>REG</kbd>Regeln &amp; Team</a></div>
@@ -521,6 +521,12 @@ details.why ul{margin:0;padding-inline-start:18px;font-size:14px}
 .stp span.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .eqc svg{width:100%;height:240px;display:block}
 </style>
+<section class="view" id="v-welt">
+  <div class="sech pghead"><h2>Weltmärkte</h2><span class="mut" id="wm-n"></span></div>
+  <div class="pan wm-rk" id="wm-rk"></div>
+  <div id="wm-g"></div>
+  <p class="dnote">Quelle: Yahoo-Finance-Chartdaten (kostenlos, Tagesschluss der jeweiligen Börse, keine Echtzeit). Renditen in Prozent, Veränderung in Prozentpunkten (Pp.). Rohstoffe: vorderster Terminkontrakt. Nur Lagebild – geht in keine Regel ein.</p>
+</section>
 <section class="view" id="v-kurse">
   <div class="sech pghead"><h2>Kursmonitor</h2><span class="mut" id="km-n"></span></div>
   <div class="km"><div class="pan km-l"><div class="km-tools"><input id="km-q" type="search" placeholder="Wert oder Name suchen …" autocomplete="off"><div class="km-g" id="km-g"></div></div><div class="km-tw"><table class="t km-t" id="km-t"></table></div></div>
@@ -794,7 +800,7 @@ function team(){
   $('#team').innerHTML=md('# Das Team hinter dem Desk\n\n'+part(f,'## 1.','## 3.')+'\n'+part(k,'## Annahme-Regel','## Datenquellen')+'\n'+part(k,'## Nachtrag 05.12.2026 10:40')+'\n\n'+part(f,'## 5.'));
 }
 
-const views=['heute','kurse','modelle','scout','filter','empfehlungen','ideen','papier','depot','watchlist','instrumente','meldungen','tests','analysen','akten','research','makro','kalender','daten','team'];
+const views=['heute','kurse','welt','modelle','scout','filter','empfehlungen','ideen','papier','depot','watchlist','instrumente','meldungen','tests','analysen','akten','research','makro','kalender','daten','team'];
 function route(){
   const h=decodeURIComponent(location.hash.slice(1));
   const isW=h.startsWith('wert/')&&D;
@@ -1983,6 +1989,21 @@ html[data-skin=term] .km-g button.on{background:var(--acc);color:#000;border-col
 html[data-skin=term] .md{font-family:"Inter Tight",sans-serif;font-size:15px}
 html[data-skin=term] .srch input::placeholder,html[data-skin=term] .tape b,html[data-skin=term] .nleiste{font-family:var(--mono)}html[data-skin=term] .tape b{color:var(--acc)}
 html[data-skin=term] .thm{border-radius:0;border-color:var(--acc);color:var(--acc);font-family:var(--mono)}
+/* Weltmärkte */
+.wm-rk{padding:18px 22px;margin-bottom:18px}
+.wm-bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 28px}
+.wm-br{display:grid;grid-template-columns:150px minmax(0,1fr) 70px;gap:10px;align-items:center;font-size:13px;padding:3px 0}
+.wm-bn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wm-bn em{font-style:normal;color:var(--mut);font-size:11.5px;margin-left:6px}
+.wm-bb{position:relative;height:10px;background:var(--pan2);border-radius:999px}.wm-bb i{position:absolute;top:0;bottom:0;border-radius:999px}
+.wm-bb::after{content:'';position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--line)}
+.wm-br .num{text-align:right;font-weight:600}
+.wm-p{padding:6px 0 4px;margin-bottom:16px;overflow:hidden}.wm-sech{padding:10px 20px 0}
+.wm-tw{overflow-x:auto}.wm-t{width:100%}.wm-t td:first-child,.wm-t th:first-child{padding-left:20px!important}
+.wm-t td.wm-c{font-weight:600;min-width:70px}.wm-t td{padding-top:9px!important;padding-bottom:9px!important;vertical-align:middle}
+.wm-l{display:block;font-size:11.5px;color:var(--mut)}.wm-200{font-size:10px;margin-left:6px}
+.wm-sp{width:90px;height:24px;display:block}
+@media(max-width:900px){.wm-bars{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.wm-x,.wm-y{display:none}.wm-t td:first-child{max-width:120px}.wm-br{grid-template-columns:110px minmax(0,1fr) 62px}.wm-t td.wm-c{min-width:56px}}
 /* Marktbreite */
 .mb-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .mb-t{background:var(--pan);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:14px 16px;display:grid;gap:4px;align-content:start}
@@ -2168,7 +2189,7 @@ function depotChart(){const box=document.getElementById('pp-chart');const P=Qd()
     const s=ch.addSeries(L.LineSeries,{color:v('--mut')||'#888',lineWidth:1,lineStyle:2,title:'SPY'});s.setData(V.filter(x=>x.spy!=null).map(x=>({time:x.datum,value:x.spy})));
     a.createPriceLine({price:P.start||10000,color:v('--line')||'#ccc',lineWidth:1,lineStyle:1,axisLabelVisible:true,title:'Start'});ch.timeScale().fitContent()}).catch(()=>{})}
 
-const runAll=()=>{try{heatmap();rotation()}catch(e){console.error(e)}try{breadth()}catch(e){console.error(e)}try{cotSmall();if(location.hash==='#makro')zinsChart()}catch(e){console.error(e)}try{radarMap()}catch(e){console.error(e)}try{rechner();montecarlo();korr()}catch(e){console.error(e)}if(location.hash==='#papier')depotChart()};
+const runAll=()=>{try{heatmap();rotation()}catch(e){console.error(e)}try{breadth()}catch(e){console.error(e)}try{weltView()}catch(e){console.error(e)}try{cotSmall();if(location.hash==='#makro')zinsChart()}catch(e){console.error(e)}try{radarMap()}catch(e){console.error(e)}try{rechner();montecarlo();korr()}catch(e){console.error(e)}if(location.hash==='#papier')depotChart()};
 window.addEventListener('desk-data',()=>setTimeout(runAll,30));
 let rzW=innerWidth,rzT=0;window.addEventListener('resize',()=>{if(Math.abs(innerWidth-rzW)<40)return;clearTimeout(rzT);rzT=setTimeout(()=>{rzW=innerWidth;runAll();if(location.hash.startsWith('#wert/'))window.dispatchEvent(new HashChangeEvent('hashchange'))},250)});
 if(window.D)setTimeout(runAll,30);
@@ -2235,6 +2256,23 @@ function breadth(){const el=document.getElementById('mb');if(!el)return;const q=
     tile('Nahe 52-W-Hoch / -Tief',hi+' / '+lo,'innerhalb 3 % vom Hoch bzw. Tief',bar(hi,lo,hi+' Hoch',lo+' Tief'))+'</div>'+
     '<div class="mb-l"><div class="pan mb-p"><div class="mb-h up">▲ Stärkste des Tages</div>'+lst(s.slice(0,6),'up')+'</div><div class="pan mb-p"><div class="mb-h dn">▼ Schwächste des Tages</div>'+lst(s.slice(-6).reverse(),'dn')+'</div></div>';
   const m=document.getElementById('mb-n');if(m)m.textContent='Universum '+n+' Werte · Tagesschluss '+(dat?dat.slice(8,10)+'.'+dat.slice(5,7)+'.':'')+' (Yahoo, keine Echtzeit) · Klick öffnet den Wert'}
+/* ---- Weltmärkte (13.12.2026): Vergleichsmatrix je Gruppe + Rangliste seit Jahresbeginn; Daten tools/desk_welt.py ---- */
+function weltView(){const el=document.getElementById('wm-g');if(!el)return;const G=Qd().welt||[];if(!G.length){el.innerHTML='<p class="mut">Noch keine Weltmarkt-Daten (Tageslauf).</p>';return}
+  const LIM={d1:.02,w1:.04,m1:.08,ytd:.25,j1:.3},LIMP={d1:.1,w1:.2,m1:.4,ytd:.75,j1:1};
+  const fmtV=(z,k)=>{const v=z[k];if(v==null)return '–';return z.einheit==='%'?(v>=0?'+':'')+fmtN(v*100,0)+' Bp.':pc(v)};
+  const cell=(z,k)=>{const v=z[k],lim=(z.einheit==='%'?LIMP:LIM)[k];return '<td class="r num wm-c'+(k==='w1'?' wm-y':'')+'" style="background:'+(v==null?'transparent':rcol(v,lim))+';color:'+(v==null?'var(--mut)':Math.abs(v)/lim>.35?'#fff':'var(--ink)')+'">'+fmtV(z,k)+'</td>'};
+  const spark=v=>{if(!v||v.length<2)return '';const lo=Math.min(...v),hi=Math.max(...v),W=90,H=24,X=i=>i*(W-2)/(v.length-1)+1,Y=x=>H-2-(x-lo)/(hi-lo||1)*(H-4);const up=v[v.length-1]>=v[0];return '<svg class="wm-sp" viewBox="0 0 '+W+' '+H+'"><polyline fill="none" stroke="'+(up?'var(--moss)':'var(--brick)')+'" stroke-width="1.4" points="'+v.map((x,i)=>X(i).toFixed(1)+','+Y(x).toFixed(1)).join(' ')+'"/></svg>'};
+  const lv=(z)=>z.einheit==='%'?fmtN(z.letzter,3)+' %':fmtN(z.letzter,z.letzter<10?4:z.letzter<1000?2:0);
+  el.innerHTML=G.map(g=>'<div class="pan wm-p"><div class="sech wm-sech"><h2>'+E(g.gruppe)+'</h2></div><div class="wm-tw"><table class="t wm-t"><thead><tr><th>Markt</th><th class="r">Letzter</th><th class="r">1 T</th><th class="r wm-y">1 W</th><th class="r">1 M</th><th class="r">Seit 1.1.</th><th class="r wm-x">1 J</th><th class="wm-x">60 T</th><th class="r wm-x">Stand</th></tr></thead><tbody>'+
+    g.zeilen.map(z=>z.fehlt?'<tr><td><b>'+E(z.name)+'</b></td><td colspan="8" class="mut">'+E(z.fehlt)+'</td></tr>':
+      '<tr><td><b>'+E(z.name)+'</b>'+(z.ueber_200!=null?'<span class="wm-200 '+(z.ueber_200?'up':'dn')+'" title="'+(z.ueber_200?'über':'unter')+' der 200-Tage-Linie">'+(z.ueber_200?'▲':'▼')+'</span>':'')+(z.land?'<span class="wm-l">'+E(z.land)+'</span>':'')+'</td><td class="r num">'+lv(z)+'</td>'+cell(z,'d1')+cell(z,'w1')+cell(z,'m1')+cell(z,'ytd')+'<td class="r num wm-x">'+fmtV(z,'j1')+'</td><td class="wm-x">'+spark(z.verlauf)+'</td><td class="r num mut wm-x" style="font-size:12px">'+E(String(z.datum||'').slice(8,10)+'.'+String(z.datum||'').slice(5,7)+'.')+'</td></tr>').join('')+'</tbody></table></div></div>').join('');
+  /* Rangliste: Aktienindizes nach Veränderung seit Jahresbeginn */
+  const idx=G.filter(g=>['Amerika','Europa','Asien & Pazifik'].includes(g.gruppe)).flatMap(g=>g.zeilen.filter(z=>z.ytd!=null).map(z=>({...z,reg:g.gruppe}))).sort((a,b)=>b.ytd-a.ytd);
+  const rk=document.getElementById('wm-rk');
+  if(rk&&idx.length){const mx=Math.max(...idx.map(z=>Math.abs(z.ytd)),.05);rk.innerHTML='<div class="sech" style="margin-bottom:10px"><h2>Aktienmärkte seit Jahresbeginn</h2><span class="mut" style="font-size:13px">in Landeswährung · ▲/▼ = über/unter der 200-Tage-Linie</span></div><div class="wm-bars">'+
+    idx.map(z=>'<div class="wm-br"><span class="wm-bn">'+E(z.name)+'<em>'+E(z.land)+'</em></span><span class="wm-bb"><i style="'+(z.ytd>=0?'left:50%;width:'+(z.ytd/mx*50).toFixed(1)+'%;background:var(--moss)':'right:50%;width:'+(-z.ytd/mx*50).toFixed(1)+'%;background:var(--brick)')+'"></i></span><span class="num '+(z.ytd>=0?'up':'dn')+'">'+pc(z.ytd)+'</span></div>').join('')+'</div>'}
+  const n=G.reduce((a,g)=>a+g.zeilen.filter(z=>!z.fehlt).length,0),dt=G.flatMap(g=>g.zeilen.map(z=>z.datum)).filter(Boolean).sort().pop();
+  const m=document.getElementById('wm-n');if(m)m.textContent=n+' Märkte · Indizes, Devisen, Rohstoffe, US-Renditen, Krypto · letzter Schluss '+(dt?dt.slice(8,10)+'.'+dt.slice(5,7)+'.':'')+' (Yahoo, keine Echtzeit)'}
 /* ---- Sektor-Rotation ---- */
 let HMSEK=null;
 function rotation(){const el=document.getElementById('rot');if(!el)return;const R=Qd().radar||[],g={};R.forEach(r=>{const k=r.sektor||'Sonstige';(g[k]=g[k]||[]).push(r)});
@@ -2257,7 +2295,7 @@ function cotSmall(){const el=document.getElementById('m-cot');if(!el)return;cons
   el.innerHTML=it.map(c=>{const V=c.verlauf,all=V.flatMap(x=>[x[1],x[2]]).filter(x=>x!=null),lo=Math.min(...all,0),hi=Math.max(...all,0),W=260,H=90,X=i=>i*(W-4)/(V.length-1)+2,Y=x=>6+(hi-x)/(hi-lo||1)*(H-18);
     const ln=(k,col)=>'<polyline fill="none" stroke="'+col+'" stroke-width="1.6" points="'+V.map((x,i)=>x[k]==null?'':X(i).toFixed(1)+','+Y(x[k]).toFixed(1)).filter(Boolean).join(' ')+'"/>';
     return '<div class="sm"><b>'+E(c.name)+'</b> <span class="mut">'+E(V[0][0].slice(0,7))+' – '+E(V[V.length-1][0].slice(0,7))+'</span><svg viewBox="0 0 '+W+' '+H+'"><line x1="0" x2="'+W+'" y1="'+Y(0)+'" y2="'+Y(0)+'" stroke="var(--line)"/>'+ln(1,'var(--moss)')+ln(2,'var(--ochre)')+'<text x="2" y="'+(H-2)+'">'+pc(lo,0)+' … '+pc(hi,0)+'</text></svg><span class="mut">zuletzt: Verwalter '+pc(V[V.length-1][1])+' · Hebel '+pc(V[V.length-1][2])+'</span></div>'}).join('')}
-window.deskUI={breadth,heatmap,rechner,montecarlo,korr,depotChart,radarMap,ernViz,peerViz,peerNet,rotation,zinsChart,cotSmall};
+window.deskUI={weltView,breadth,heatmap,rechner,montecarlo,korr,depotChart,radarMap,ernViz,peerViz,peerNet,rotation,zinsChart,cotSmall};
 })();
 </script>
 

@@ -128,6 +128,7 @@ def main(argv=None):
             step("Kurslücken nachladen (höchstens 5 min)", lambda: (lambda r: {k: v for k, v in r.items() if k != "abruf"})(
                 __import__("tools.desk_luecken", fromlist=["nachladen"]).nachladen()))
             step("Indizes (Yahoo, nur Indikatoren)", lambda: desk_instruments.fetch_indices(rng="1mo"))
+            step("Weltmärkte (Yahoo: Indizes, Devisen, Rohstoffe, Renditen, Krypto)", lambda: (lambda st: sum(1 for v in st.values() if isinstance(v, int)))(__import__("tools.desk_welt", fromlist=["laden"]).laden(rng="1mo")))   # 13.12.2026
 
         def g_sec():
             step("SEC Form 4", lambda: {k: v for k, v in desk_sources.fetch_insider().items() if k != "je_ticker"})

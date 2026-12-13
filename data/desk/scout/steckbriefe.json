@@ -1,5 +1,5 @@
 {
- "erstellt": "12.12.2026 11:03",
+ "erstellt": "13.12.2026 11:38",
  "steckbriefe": [
   {
    "ticker": "RELY",
@@ -366,80 +366,73 @@
    ]
   },
   {
-   "ticker": "VNDA",
-   "firma": "Vanda Pharmaceuticals Inc.",
-   "signale": "13D neu (1×, zuletzt 2026-11-24): Polymeropoulos Mihael Hristos · Umsatz +24% CY2026Q3 · operative Marge +22 Pp. zum Vorjahresquartal",
+   "ticker": "RXO",
+   "firma": "RXO, Inc.",
+   "signale": "Umsatz +32% (Vq. +25%) CY2026Q3 · Gewinnwende (Vorjahresquartal Verlust)",
    "punkte": 4.0,
-   "schluss": 5.82,
+   "schluss": 29.3,
    "datum": "2026-12-11",
-   "trend": "über 200T",
-   "r_3m": 0.1300970873786406,
-   "abst_hoch": -0.414486921529175,
-   "umsatz_usd_20d": 14420460.968,
-   "aktivisten": [
-    {
-     "datum": "2026-11-24",
-     "melder": "Polymeropoulos Mihael Hristos",
-     "url": "https://www.sec.gov/Archives/edgar/data/1347178/0001193125-26-475804.txt"
-    }
-   ],
+   "trend": "über 200T, nahe Hoch",
+   "r_3m": 0.5056526207605343,
+   "abst_hoch": -0.0200668896321069,
+   "umsatz_usd_20d": 113466024.95,
    "umsatz": {
     "quartal": "CY2026Q3",
-    "umsatz": 69815000.0,
-    "wachstum": 0.2409790607558035,
-    "wachstum_vq": -0.0391899600684541,
-    "ergebnis": -22562000.0,
-    "ergebnis_vj": -22586000.0
+    "umsatz": 1871000000.0,
+    "wachstum": 0.3166783954961294,
+    "wachstum_vq": 0.2501761804087385,
+    "ergebnis": 3000000.0,
+    "ergebnis_vj": -14000000.0
    },
-   "sic": "Pharmaceutical Preparations",
+   "sic": "Transportation Services",
    "meldungen": [
     {
-     "form": "8-A12B",
-     "datum": "2026-12-11",
+     "form": "DEFM14A",
+     "datum": "2026-12-10",
      "items": "",
-     "url": "https://www.sec.gov/Archives/edgar/data/1347178/000119312526493943/d192762d8a12b.htm"
+     "url": "https://www.sec.gov/Archives/edgar/data/1929561/000114036126047703/ny20083642x4_defm14a.htm"
     },
     {
-     "form": "8-K",
-     "datum": "2026-12-11",
-     "items": "1.01,3.03,5.03,8.01,9.01",
-     "url": "https://www.sec.gov/Archives/edgar/data/1347178/000119312526493922/d194220d8k.htm"
-    },
-    {
-     "form": "SCHEDULE 13D",
-     "datum": "2026-11-24",
+     "form": "425",
+     "datum": "2026-12-02",
      "items": "",
-     "url": "https://www.sec.gov/Archives/edgar/data/1347178/000119312526475804/xslSCHEDULE_13D_X02/primary_doc.xml"
+     "url": "https://www.sec.gov/Archives/edgar/data/1929561/000119312526483936/d185648d425.htm"
     },
     {
-     "form": "8-K",
+     "form": "425",
      "datum": "2026-11-20",
-     "items": "1.01",
-     "url": "https://www.sec.gov/Archives/edgar/data/1347178/000162828026075166/vnda-20261116.htm"
+     "items": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1929561/000119312526468958/d167093d425.htm"
+    },
+    {
+     "form": "425",
+     "datum": "2026-11-13",
+     "items": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1929561/000119312526460664/d153907d425.htm"
+    },
+    {
+     "form": "425",
+     "datum": "2026-11-12",
+     "items": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1929561/000119312526456665/d183061d425.htm"
+    },
+    {
+     "form": "425",
+     "datum": "2026-11-10",
+     "items": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1929561/000119312526455386/d189889d425.htm"
+    },
+    {
+     "form": "425",
+     "datum": "2026-10-30",
+     "items": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1929561/000095014226002905/eh260849789_425.htm"
     },
     {
      "form": "10-Q",
      "datum": "2026-10-29",
      "items": "",
-     "url": "https://www.sec.gov/Archives/edgar/data/1347178/000134717826000002/vnda-20260930.htm"
-    },
-    {
-     "form": "8-K",
-     "datum": "2026-10-28",
-     "items": "2.02,9.01",
-     "url": "https://www.sec.gov/Archives/edgar/data/1347178/000162828026067886/vnda-20261028.htm"
-    },
-    {
-     "form": "10-Q",
-     "datum": "2026-08-06",
-     "items": "",
-     "url": "https://www.sec.gov/Archives/edgar/data/1347178/000162828026053855/vnda-20260630.htm"
-    },
-    {
-     "form": "8-K",
-     "datum": "2026-08-05",
-     "items": "2.02,9.01",
-     "url": "https://www.sec.gov/Archives/edgar/data/1347178/000162828026053308/vnda-20260805.htm"
+     "url": "https://www.sec.gov/Archives/edgar/data/1929561/000192956126000049/rxo-20260930.htm"
     }
    ]
   }

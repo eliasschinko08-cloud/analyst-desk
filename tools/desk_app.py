@@ -191,6 +191,7 @@ def quant(pdir: Path) -> dict:
         "neu": lambda: _neu(),
         "scout": lambda: __import__("tools.desk_scout", fromlist=["app_daten"]).app_daten(),       # 10.12.2026
         "monitor": lambda: __import__("tools.desk_monitor", fromlist=["monitor"]).monitor(),   # 10.12.2026
+        "welt": lambda: __import__("tools.desk_welt", fromlist=["uebersicht"]).uebersicht(),   # 13.12.2026 Weltmärkte
         "geo": lambda: GEO.overview(),
         "notenbanken": lambda: _notenbanken(),
         "arxiv": lambda: [{k: v for k, v in r.items() if k != "zusammenfassung"} for r in CB.latest(CB.DATA / "arxiv_gesehen.csv", 20)],

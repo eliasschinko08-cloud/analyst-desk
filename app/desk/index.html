@@ -397,7 +397,7 @@ table.t td.r,table.t th.r{text-align:right}
       <form class="dform" id="tf">
         <label>Depot<select id="f-depot"><option value="trading">Trading (10.000 €)</option><option value="etf">ETF-Fundament (7.000 €)</option></select></label>
         <label>Art<select id="f-typ"><option value="kauf">Kauf</option><option value="verkauf">Verkauf</option></select></label>
-        <label>Ticker / ISIN<input id="f-ticker" required maxlength="20"></label>
+        <label>Ticker / ISIN<input id="f-ticker" required maxlength="20" placeholder="Ticker wie in der App, z. B. AAPL oder SAP.DE"></label>
         <label>Name<input id="f-name" maxlength="60"></label>
         <label>Datum<input id="f-datum" type="date" required></label>
         <label>Stück<input id="f-stueck" type="number" step="any" min="0" required></label>
@@ -2437,9 +2437,11 @@ function transkriptView(){const el=document.getElementById('r-tr');if(!el)return
 window.addEventListener('desk-data',()=>{try{brokerView();transkriptView()}catch(e){console.error('brokerView/transkriptView',e)}});if(window.D)try{brokerView();transkriptView()}catch(e){}
 /* ---- News & Auswirkung (13.12.2026): alle Meldungen mit Bezug zu Depot, Ideen, Papierdepot, Watchlist + Markt; regelbasierte Einschätzung ---- */
 const NW={bez:'relevant',ri:'alle',tage:14,routine:false,tk:'',sort:'wichtig'};
+/* Depot-Eingaben (Ticker in beliebiger Schreibweise oder ISIN) auf das Desk-Kürzel abbilden */
+function deskTk(t){t=String(t||'').trim().toUpperCase();if(!t)return t;const U=(window.D||{}).universe||[];const u=U.find(x=>String(x.ticker).toUpperCase()===t)||U.find(x=>String(x.isin||'').toUpperCase()===t);return u?u.ticker:t}window.deskTk=deskTk;
 function nwHeld(){const N=Qd().news||{},P=N.positionen||{},H={};
   const add=(t,k)=>{if(!t)return;(H[t]=H[t]||new Set()).add(k)};
-  try{if(typeof positions==='function')positions().filter(p=>p.qty>1e-9).forEach(p=>add(p.ticker,'Depot'))}catch(e){}
+  try{if(typeof positions==='function')positions().filter(p=>p.qty>1e-9).forEach(p=>add(deskTk(p.ticker),'Depot'))}catch(e){}
   (P.idee||[]).forEach(t=>add(t,'Idee'));(P.papier||[]).forEach(t=>add(t,'Papier'));(P.watchlist||[]).forEach(t=>add(t,'Watchlist'));return H}
 function nwSek(){const S={};((window.D||{}).universe||[]).forEach(u=>S[u.ticker]=u.sector);return S}
 function nwBezug(x,H,heldSek){if(!x.ticker)return {k:'Markt',w:2};const h=H[x.ticker];if(h){const o=['Depot','Idee','Papier','Watchlist'].filter(k=>h.has(k));return {k:o.join(' · '),w:o[0]==='Watchlist'?2:3,direkt:true,arr:o}}
@@ -2553,7 +2555,7 @@ function morgenView(){const el=document.getElementById('mg');if(!el)return;const
   const tag=V.tag,H=(typeof nwHeld==='function')?nwHeld():{};const K=V.kennzahlen||{};
   /* Depot-Positionen aus dem Browser ergänzen (ohne Stop) */
   const pos=(V.positionen||[]).map(p=>Object.assign({},p));const da=new Set(pos.map(p=>p.ticker));
-  try{if(typeof positions==='function')positions().filter(p=>p.qty>1e-9).forEach(p=>{if(da.has(p.ticker)){pos.filter(x=>x.ticker===p.ticker).forEach(x=>x.art='Depot · '+x.art);return}pos.unshift({ticker:p.ticker,art:'Depot',k:K[p.ticker]||null,stop:null,ziel:null})})}catch(e){}
+  try{if(typeof positions==='function')positions().filter(p=>p.qty>1e-9).forEach(p=>{const t=deskTk(p.ticker);if(da.has(t)){pos.filter(x=>x.ticker===t).forEach(x=>{if(!x.art.startsWith('Depot'))x.art='Depot · '+x.art});return}da.add(t);pos.unshift({ticker:t,art:'Depot',k:K[t]||null,stop:null,ziel:null})})}catch(e){}
   const vb=V.vorboerse||[],fut=vb.filter(x=>x.gruppe==='US-Terminkontrakte'&&x.preis!=null);
   const futZeit=fut.length?fut[0].zeit_utc:null,futLive=futZeit&&futZeit.slice(0,10)>V.letzter_schluss;
   const zt=(V.zahlen||[]).filter(z=>z.datum===tag),dt=(V.us_daten||[]).filter(d=>d.datum===tag);
@@ -2607,7 +2609,7 @@ function morgenView(){const el=document.getElementById('mg');if(!el)return;const
     '<div class="pan mg-pos"><div class="sech"><h2>Deine Positionen – worauf es morgen ankommt</h2><span class="mut" style="font-size:13px">Spanne = letzter Schluss ± 1 Tagesschwankung (20 Tage) · σ = Abstand in Tagesschwankungen</span></div><div class="scroll"><table class="t stack mg-t"><thead><tr><th>Wert</th><th class="r">Letzter</th><th class="r">Normale Spanne</th><th class="r">Stop</th><th class="r">Stop berührt<br>(Modell, 1 T)</th><th class="r">Ziel</th><th>Marken</th></tr></thead><tbody>'+P2.map(prow).join('')+'</tbody></table></div></div>'+
     '<div class="sech" style="margin-top:18px"><h2>Die Woche</h2><span class="mut" style="font-size:13px">US-Daten (●●● = stark marktbewegend) · Quartalszahlen ☀ vor Eröffnung ☾ nach Schluss · <b style="color:var(--acc)">blau</b> = deine Werte, fett = Desk-Universum, sonst Umsatz ≥ 2 Mrd $</span></div><div class="mg-wo">'+woche+'</div>'+
     (wid.length?'<p class="mg-w" style="margin:8px 2px">Termin-Widerspruch: '+wid.map(z=>E(z.ticker)+' Finnhub '+mgK(z.datum)+' ↔ Desk-Kalender '+mgK(z.desk_termin)).join(' · ')+' – vor einer Entscheidung beim Unternehmen (Investor Relations) prüfen.</p>':'')+
-    '<details class="pan nw-rg"><summary>Wie entsteht diese Seite? (Quellen und Grenzen)</summary><ul class="md" style="font-size:13.5px"><li><b>Keine Prognose, kein Signal.</b> Die Seite stellt Lage, Termine und Rechengrößen zusammen; Entscheidungen folgen weiter den Desk-Regeln.</li><li>US-Wirtschaftsdaten: FRED-Veröffentlichungskalender der Fed St. Louis (Zeiten von US-Central nach Berlin umgerechnet); Auswahl und Gewicht ●–●●● sind eine feste Liste in <code>tools/desk_vorschau.py</code>. FOMC aus dem Desk-Wirtschaftskalender.</li><li>Quartalszahlen: Finnhub-Kalender (bmo/amc laut Finnhub). Weicht der Desk-Kalender ab, steht ein rotes „!“.</li><li>Vorbörse: Yahoo-Chartdaten, Stand zum Abruf – der Tageslauf und der Frühlauf bauen die Seite neu, dazwischen veraltet sie.</li><li>Normale Spanne: Standardabweichung der Tagesrenditen der letzten 20 Tage; S&amp;P 500 zusätzlich aus dem VIX (VIX ÷ √252). Rund 2 von 3 Tagen bleiben in ±1 σ, Kurslücken (z. B. nach Zahlen) sind größer.</li><li>„Stop berührt (Modell)“: 2·(1 − Φ(Abstand ÷ σ√t)), Kursverlauf ohne Trend angenommen – nur Größenordnung, nicht auf Treffer getestet; Kurslücken über den Stop hinweg sind darin nicht enthalten.</li><li>Depot-Werte aus deinem Browser-Speicher erscheinen ohne Stop/Ziel.</li></ul></details>';
+    '<details class="pan nw-rg"><summary>Wie entsteht diese Seite? (Quellen und Grenzen)</summary><ul class="md" style="font-size:13.5px"><li><b>Keine Prognose, kein Signal.</b> Die Seite stellt Lage, Termine und Rechengrößen zusammen; Entscheidungen folgen weiter den Desk-Regeln.</li><li>US-Wirtschaftsdaten: FRED-Veröffentlichungskalender der Fed St. Louis (Zeiten von US-Central nach Berlin umgerechnet); Auswahl und Gewicht ●–●●● sind eine feste Liste in <code>tools/desk_vorschau.py</code>. FOMC aus dem Desk-Wirtschaftskalender.</li><li>Quartalszahlen: Finnhub-Kalender (bmo/amc laut Finnhub). Weicht der Desk-Kalender ab, steht ein rotes „!“.</li><li>Vorbörse: Yahoo-Chartdaten, Stand zum Abruf – der Tageslauf und der Frühlauf bauen die Seite neu, dazwischen veraltet sie.</li><li>Normale Spanne: Standardabweichung der Tagesrenditen der letzten 20 Tage; S&amp;P 500 zusätzlich aus dem VIX (VIX ÷ √252). Rund 2 von 3 Tagen bleiben in ±1 σ, Kurslücken (z. B. nach Zahlen) sind größer.</li><li>„Stop berührt (Modell)“: 2·(1 − Φ(Abstand ÷ σ√t)), Kursverlauf ohne Trend angenommen – nur Größenordnung, nicht auf Treffer getestet; Kurslücken über den Stop hinweg sind darin nicht enthalten.</li><li>Werte aus „Mein Depot“ (privater App-Speicher, nur für dich) erscheinen ohne Stop/Ziel. Erkannt werden sie am Ticker wie in der App (z. B. AAPL, SAP.DE).</li></ul></details>';
 }
 window.addEventListener('desk-data',()=>{try{morgenView()}catch(e){console.error('morgenView',e)}});
 window.addEventListener('hashchange',()=>{if(location.hash==='#morgen')try{morgenView()}catch(e){console.error('morgenView',e)}});

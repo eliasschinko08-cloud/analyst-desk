@@ -13,7 +13,7 @@
 > Neu **News & Auswirkung** (`#news`, erster Menüpunkt, Befehl NEWS, Teaser oben auf Start): `tools/desk_news.py` sammelt Feed (8-K, Form 4,
 > Fed/EZB, Makro, GDELT), Pressemitteilungen, Finnhub-Schlagzeilen, Zahlentermine (≤ 21 T) und Wirtschaftskalender (≤ 10 T) und gibt jeder Meldung
 > eine **regelbasierte** Einschätzung (Richtung, Stärke 1–3, Begründung; Regeln offen in der App) – **keine Prognose, nicht auf Trefferquote getestet**.
-> Bezug: Depot (Browser-Speicher) > Idee/Papier > Markt > Watchlist > gleiche Branche. Karten je Position, Filter, „Team fragen“.
+> Bezug: Depot (privater App-Speicher data/users/<id>, nicht Browser – Korrektur 13.12.) > Idee/Papier > Markt > Watchlist > gleiche Branche. Karten je Position, Filter, „Team fragen“.
 > Neu **Weltkarte** in Weltmärkte (`app/desk/weltkarte.json`, Natural Earth 110m gemeinfrei über world-atlas/ISC, vorprojiziert mit
 > `tools/geo/weltkarte_build.mjs`): Färbung Börse 1 T/1 M/seit 1.1./1 J oder Weltbank BIP/Inflation/Arbeitslosigkeit, Hover + Klick-Details.
 > Tests 190 grün, kein Überlauf 1280/390, keine Konsolenfehler. Offene Idee: Schlagzeilen-Regeln später gegen Kursreaktion am Folgetag auswerten.

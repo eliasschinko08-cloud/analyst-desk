@@ -36,3 +36,14 @@ def test_impact_fenster_und_termine():
     assert termin["richtung"] == "Risiko" and termin["staerke"] == 3
     assert next(x for x in out["items"] if x["art"] == "Wirtschaftstermin")["staerke"] == 2
     assert out["regeln"] and set(out["positionen"]) == {"idee", "papier", "watchlist"}
+
+
+def test_markt_nachrichten(tmp_path):
+    import pandas as pd
+    p = tmp_path / "allgemein.csv"
+    pd.DataFrame([{"zeit_utc": "2026-12-12 10:00", "titel": "Fed signals rate cut pause as inflation stays sticky", "quelle": "X", "url": "u", "id": 1},
+                  {"zeit_utc": "2026-12-12 11:00", "titel": "AI is changing how shoppers find gifts", "quelle": "X", "url": "u", "id": 2},
+                  {"zeit_utc": "2026-11-01 11:00", "titel": "Oil jumps on OPEC cut", "quelle": "X", "url": "u", "id": 3}]).to_csv(p, index=False)
+    out = N._markt_nachrichten("2026-11-29", p)
+    assert len(out) == 1 and out[0]["staerke"] == 2 and out[0]["kategorie"] == "Markt"
+    assert "Zinsen/Fed" in out[0]["begruendung"] and "Inflation" in out[0]["begruendung"]

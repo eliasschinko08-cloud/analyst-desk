@@ -32,6 +32,7 @@ REGELN = [
     ("Schlagzeile mit Stichwort (Hochstufung, übertrifft, hebt an, Rekord, Rückkauf, Zulassung, Auftrag …)", "positiv, gering–mittel", "Grobe Stichwortregel; Text vor Verwendung lesen."),
     ("Notenbank (Fed / EZB), Makrodaten, Wirtschaftstermine", "Markt, unklar, mittel (Fed, CPI, Arbeitsmarkt) / gering", "Wirkt auf alle Positionen, über Zinsen besonders auf Wachstumswerte."),
     ("Geopolitik (GDELT-Konflikt-Schlagzeilen)", "Markt, unklar, gering", "Nur Hintergrund; Ampel berücksichtigt die Lage."),
+    ("Allgemeine Marktnachricht mit Thema Fed/Inflation/Zölle/Konjunktur (sonst Öl, Geopolitik, Anleihen, KI/Chips …)", "Markt, mittel (sonst gering)", "Nur Meldungen mit Markt-Stichwort; Richtung nur bei eindeutigem Stichwort."),
 ]
 
 NEG = [(r"\bdowngrad", 2, "Herabstufung"), (r"\bcuts? (its )?(guidance|forecast|outlook|price target)", 2, "Prognose/Kursziel gesenkt"),
@@ -121,6 +122,33 @@ def _feed_item(x: dict, pm: dict) -> dict | None:
     return None
 
 
+MARKT = [(r"\bfed\b|\bfomc\b|powell|rate (cut|hike)|interest rates?", "Zinsen/Fed"), (r"inflation|\bcpi\b|\bpce\b|consumer prices|producer prices", "Inflation"),
+         (r"tariff|trade war|sanction|export (ban|control)", "Zölle/Handel"), (r"recession|jobs report|payroll|unemployment|gdp", "Konjunktur"),
+         (r"\boil\b|opec|crude", "Öl"), (r"\bwar\b|attack|missile|ceasefire|military", "Geopolitik"), (r"treasury|yields?|bond market", "Anleihen"),
+         (r"\bchips?\b|semiconductor|nvidia|ai (stocks|trade|spending|capex|bubble)|data cent(er|re)", "KI/Chips"), (r"\bbanks?\b|credit market|private credit|\bdefault", "Banken/Kredit"), (r"government shutdown|debt ceiling|(u\.s\.|us|federal) budget|deficit", "US-Haushalt")]
+
+
+def _markt_nachrichten(ab: str, path: Path | None = None) -> list[dict]:
+    """Allgemeine Marktnachrichten (Finnhub general): nur Meldungen mit Markt-Stichwort, Stärke 2 bei Fed/Inflation/Zöllen/Konjunktur."""
+    p = path or ROOT / "data" / "desk" / "finnhub" / "allgemein.csv"
+    if not p.exists():
+        return []
+    out = []
+    for x in pd.read_csv(p).fillna("").to_dict("records"):
+        if str(x["zeit_utc"])[:10] < ab:
+            continue
+        t = str(x["titel"]).lower()
+        th = [lab for pat, lab in MARKT if re.search(pat, t)]
+        if not th:
+            continue
+        r, _, tr = schlagzeile(x["titel"])
+        out.append({"zeit": str(x["zeit_utc"])[:16], "ticker": None, "sektor": "", "art": "Marktnachricht", "kategorie": "Markt",
+                    "titel": x["titel"], "url": x["url"], "quelle": f"{x['quelle']} via Finnhub", "richtung": r if r != "unklar" else "unklar",
+                    "staerke": 2 if set(th) & {"Zinsen/Fed", "Inflation", "Zölle/Handel", "Konjunktur"} else 1,
+                    "begruendung": "Thema: " + ", ".join(th) + (" · Stichwort: " + ", ".join(tr) if tr else "") + " – wirkt marktweit"})
+    return out
+
+
 def _positionen() -> dict:
     out = {"idee": [], "papier": [], "watchlist": []}
     try:
@@ -170,6 +198,8 @@ def impact(q: dict, heute: date | None = None, tage: int = 14) -> dict:
                           "kategorie": "Firma", "titel": n.get("titel", ""), "url": n.get("url", ""), "quelle": (n.get("quelle") or "") + " via Finnhub",
                           "richtung": r, "staerke": s,
                           "begruendung": ("Stichwort: " + ", ".join(tr)) if tr else "Kein eindeutiges Stichwort – Text lesen"})
+    for n in _markt_nachrichten(ab):
+        items.append(n)
     for tk, t in (q.get("termine") or {}).items():
         try:
             d = date.fromisoformat(str(t.get("datum", ""))[:10])

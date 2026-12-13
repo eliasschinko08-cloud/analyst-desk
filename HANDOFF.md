@@ -1,4 +1,8 @@
 # HANDOFF
+> **13.12.2026 ≈ 19:00 Berlin – Entwickler-Sitzung:** News-Abdeckung erweitert: Finnhub-Schlagzeilen jetzt auch für offene **Papierdepot**-Werte
+> (`wichtige_werte`), neu **allgemeine Marktnachrichten** (Finnhub general → `data/desk/finnhub/allgemein.csv`, in News & Auswirkung nur mit
+> Markt-Stichwort: Fed, Inflation, Zölle, Konjunktur, Öl, Geopolitik …), und der **Frühlauf 07:37** holt vor der Eröffnung frische Schlagzeilen.
+> Lucide-Icons in der App. Depot-Werte des Nutzers liegen im privaten App-Speicher – der Server sieht sie nicht (für Firmen-Schlagzeilen bräuchte es eine Ticker-Liste).
 > **13.12.2026 17:43 Berlin – Wochenbericht KW 50:** `docs/desk/wochenberichte/2026-12-13.md`. 1/40 abgeschlossen (ULTA −6,4 %), S offen −3,3 %;
 > Papierdepot 9.944 € (−0,6 %) gegen SPY −2,7 %; Bitcoin 0/4; Research `desk/research/2026-12-13.md`. **Nächster Schritt:** Abendanalyse Mo 14.12. ORCL
 > (Messlatte EPS ≥ 1,93 $, Umsatz ≥ 21,75 Mrd. $); OR.PA-Kauf im Papierdepot zur Eröffnung Paris.

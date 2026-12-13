@@ -142,7 +142,27 @@ def wichtige_werte() -> list[str]:
     from tools import desk_quant as Q
     bald = pd.Timestamp.now() + pd.Timedelta(days=4)
     k = [t for t, v in Q.next_earnings().items() if pd.Timestamp(v["datum"]) <= bald]   # Zahlen in den nächsten Tagen (z. B. ORCL)
-    return sorted({t for t in s + w + e + k if t in us})
+    try:                                                   # 13.12.2026: offene Papierdepot-Positionen gehören dazu
+        from tools import desk_paper as PP
+        pa = [p["ticker"] for p in PP.simulate_book().get("positionen", []) if p.get("status") in ("offen", "wartet")]
+    except Exception:
+        pa = []
+    return sorted({t for t in s + w + e + k + pa if t in us})
+
+
+def allgemein(get=None) -> dict:
+    """Allgemeine Marktnachrichten (Finnhub /news?category=general, frei). Speicher: allgemein.csv, 14 Tage."""
+    rows = [{"zeit_utc": pd.Timestamp(x.get("datetime", 0), unit="s").strftime("%Y-%m-%d %H:%M"), "titel": x.get("headline"),
+             "quelle": x.get("source"), "url": x.get("url"), "id": x.get("id")} for x in (_get("news", {"category": "general"}, get) or [])]
+    if rows:
+        OUT.mkdir(parents=True, exist_ok=True)
+        p = OUT / "allgemein.csv"
+        new = pd.DataFrame(rows)
+        if p.exists():
+            new = pd.concat([pd.read_csv(p), new]).drop_duplicates(["id"], keep="last")
+        new = new[pd.to_datetime(new["zeit_utc"]) >= pd.Timestamp.now() - pd.Timedelta(days=14)]
+        new.sort_values("zeit_utc").to_csv(p, index=False)
+    return {"meldungen": len(rows)}
 
 
 def faellig(tage: int = 7, datei: str = "ueberraschungen.csv") -> bool:

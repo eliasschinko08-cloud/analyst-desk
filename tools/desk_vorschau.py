@@ -307,6 +307,12 @@ def laden(jetzt: datetime | None = None) -> dict:
             stat[name] = len(rows)
         except Exception as e:
             stat[name] = f"fehler {str(e)[:60]}"
+    try:                                              # frische Schlagzeilen vor der Eröffnung (Firmen + Markt)
+        from tools import desk_finnhub as FH
+        stat["schlagzeilen"] = FH.nachrichten(FH.wichtige_werte(), tage=2)
+        stat["markt_nachrichten"] = FH.allgemein()
+    except Exception as e:
+        stat["schlagzeilen"] = f"fehler {str(e)[:60]}"
     return stat
 
 

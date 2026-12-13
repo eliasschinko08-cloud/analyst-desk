@@ -33,3 +33,12 @@ Tiingo); keine Marke/Oberfläche nachgebaut, nur die Funktionsbereiche. Bloomber
 `api.worldbank.org` oder `api.db.nomics.world` (Länder-Makro), `markets.newyorkfed.org` (SOFR/Repo), `gamma-api.polymarket.com`
 (Prognosemärkte). Hinweise zu weiteren freien Quellen: [awesome-quant](https://github.com/wilsonfreitas/awesome-quant),
 [awesome-finance-apis](https://github.com/rahul-ai-studio/awesome-finance-apis).
+
+**Stand Freigaben 13.12.2026 (Nutzer am PC, Freigabe über die Umgebung):**
+- `api.worldbank.org` – freigegeben, Abruf geprüft (HTTP 200, BIP-Wachstum DE als JSON). Nutzbar.
+- `markets.newyorkfed.org` – freigegeben, Abruf geprüft (HTTP 200, SOFR letzter Wert). Nutzbar.
+- `cdn.cboe.com` (+ Weiterleitung `cdn-api.cboe.com`) – freigegeben, aber die Seite selbst verweigert den Abruf
+  (`AccessDenied`, HTTP 403). **Nicht nutzbar**; keine Umgehung (z. B. fremder User-Agent), Regel „keine Zugriffsbeschränkungen umgehen“.
+- `portal.mvp.bafin.de` – freigegeben, aber `robots.txt` = `User-agent: * / Disallow: /` → automatischer Abruf nicht erlaubt.
+  **Nicht nutzbar** für den Desk; Leerverkaufspositionen höchstens manuell im Browser ansehen.
+- `gamma-api.polymarket.com`, `andramarkets.com` – nicht beantragt (Läufer nennt sie in der letzten Meldung nicht mehr).

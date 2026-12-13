@@ -1,5 +1,10 @@
 # QUESTIONS – Nutzer-Entscheidungen und offene Fragen (neueste gehen vor)
 
+## 13.12.2026 ≈ 14:00 – Arbeitsweise (Nutzer im Chat)
+„bitte arbeite selbständig weiter und höre nicht immer auf“ → Arbeitsliste am Stück abarbeiten, nicht nach jedem Punkt anhalten;
+nur bei echten Entscheidungen (Freigaben, Regeln, Geld/Konten) zurückfragen; am Ende einmal zusammenfassen.
+Ebenfalls 13.12.: Nutzung des PCs per Remote Control besprochen – bringt für den Desk wenig (Läufe laufen in der Cloud), nicht eingerichtet.
+
 ## 13.12.2026 – Short-Ideen (Nutzer: „es sollen auch short ideen gescouted werden nicht nur long beides“)
 ✅ Umgesetzt als KONZEPT-Nachtrag 13.12.2026: Short-Ideen gescoutet und gewertet, gespiegelt, Kosten vorsichtig × 2 (Scalable kann Aktien
 nicht direkt leerverkaufen). **Offen für den Nutzer:** Über welches Produkt würdest du Shorts umsetzen (z. B. Knock-out, Faktor-Zertifikat)?

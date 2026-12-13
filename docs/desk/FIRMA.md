@@ -72,6 +72,13 @@ www.sec.gov, data.sec.gov): `python -m tools.desk_sources all` lädt 15 FRED-Mak
 US-Universums (inkrementell) und SEC-XBRL-Quartalszahlen. Stooq/Yahoo sind aus der Cloud nicht nutzbar (Browser-Prüfung bzw. nicht
 freigegeben) – Kurse bleiben bei Alpha Vantage.
 
+**Nachtrag 13.12.2026 – freie Quellen, Stand heute** (alle ohne Kosten; „Schlüssel“ = kostenloser Schlüssel im Schlüssel-Formular der
+Umgebung, nie im Repo): Kurse Yahoo Finance (Chart-Schnittstelle; Alpha Vantage nur Ersatz) · FRED (Makro, US-Zinskurve) ·
+SEC EDGAR (Form 4, 8-K/6-K, XBRL, 13F) · EZB Data API (Euro-Zinskurve) · Fed/EZB-RSS · CFTC (Positionierung) · FINRA (Leerverkaufsvolumen) ·
+GPR-Index, GDELT · arXiv · **New York Fed** (SOFR/EFFR, seit 13.12.) · **Weltbank** (Länder-Makro, seit 13.12.) · Finnhub (Schlüssel;
+Konsens, Kennzahlen, Vergleichswerte) · Tiingo (Schlüssel). **Nicht nutzbar:** Cboe (Seite verweigert Programme, 403), BaFin-Portal
+(robots.txt verbietet Abruf), Stooq. Abruf-Ergebnisse und Lücken: `docs/desk/bloomberg_luecken.md`.
+
 ## 4b. Ständige Erlaubnis
 Nutzer 05.12. 10:25: Eigene Verbesserungsideen selbst umsetzen. Grenzen: Annahme-Regel nicht aufweichen, Regeländerungen nur
 datiert und vorwärts, nichts was Geld kostet, keine Trades/Konten. Jede Umsetzung kurz im Plan unten vermerken.

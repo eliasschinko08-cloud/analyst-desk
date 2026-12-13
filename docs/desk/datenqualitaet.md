@@ -1,21 +1,16 @@
 # Datenqualität
 
-Stand: 12.12.2026 15:02 · Prüfregeln: `tools/desk_dq.py`
+Stand: 13.12.2026 11:53 · Prüfregeln: `tools/desk_dq.py`
 
-**1 Fehler · 8 Warnungen · 29 Hinweise**
+**0 Fehler · 4 Warnungen · 29 Hinweise**
 
 | stufe   | bereich        | datei                              | text                                                                                                          |
 |:--------|:---------------|:-----------------------------------|:--------------------------------------------------------------------------------------------------------------|
-| Fehler  | Kurse          | data/desk/prices/A3GPMN.csv        | 21 Kerzen mit OHLC-Widerspruch, z. B. 2026-01-12                                                              |
 | Warnung | Kurse          | data/desk/prices/A3GMKD.csv        | 12 Handelstage der Börse fehlen, z. B. 2024-12-24                                                             |
 | Warnung | Kurse          | data/desk/prices/A3GSS0.csv        | 12 Handelstage der Börse fehlen, z. B. 2024-12-24                                                             |
-| Warnung | Makro          | data/desk/macro/CPILFESL.csv       | letzter Wert 2026-11-01 (41 Tage, Grenze 7)                                                                   |
-| Warnung | Makro          | data/desk/macro/PAYEMS.csv         | letzter Wert 2026-11-01 (41 Tage, Grenze 7)                                                                   |
-| Warnung | Quartalszahlen | data/desk/fundamentals.csv         | CRWD: keine Umsatzreihe in XBRL (andere Tags?)                                                                |
 | Warnung | Quartalszahlen | data/desk/fundamentals.csv         | NVO: keine Umsatzreihe in XBRL (andere Tags?)                                                                 |
 | Warnung | Quartalszahlen | data/desk/fundamentals.csv         | SPOT: keine Umsatzreihe in XBRL (andere Tags?)                                                                |
-| Warnung | Quartalszahlen | data/desk/fundamentals.csv         | TJX: keine Umsatzreihe in XBRL (andere Tags?)                                                                 |
-| Hinweis | Insider        | data/desk/insider/form4.csv        | 197 gleichlautende Zeilen (oft echte Mehrfach-Teilgeschäfte, prüfen)                                          |
+| Hinweis | Insider        | data/desk/insider/form4.csv        | 209 gleichlautende Zeilen (oft echte Mehrfach-Teilgeschäfte, prüfen)                                          |
 | Hinweis | Kurse          | data/desk/prices/A3GPMN.csv        | 3 Handelstage der Börse fehlen, z. B. 2026-03-06 (andere Börse/Feiertag möglich)                              |
 | Hinweis | Kurse          | data/desk/prices/DDOG.csv          | Tagesbewegung 31% am 2026-05-07 (Zahlentag/Split? prüfen)                                                     |
 | Hinweis | Kurse          | data/desk/prices/DOCU.csv          | Tagesbewegung 28% am 2024-12-06 (Zahlentag/Split? prüfen)                                                     |
@@ -43,5 +38,5 @@ Stand: 12.12.2026 15:02 · Prüfregeln: `tools/desk_dq.py`
 | Hinweis | Quartalszahlen | data/desk/fundamentals.csv         | TSLA: Aktienzahl +19% in ≈ 1 Jahr (Übernahme/Ausgabe/Rückkauf? prüfen)                                        |
 | Hinweis | Scout          | data/desk/scout/insider_kaeufe.csv | LOOP: Kauf 3,226 Mio. $ – Tippfehler in der Meldung? (0001733547-26-000004)                                   |
 | Hinweis | Scout          | data/desk/scout/wachstum.csv       | 24 Firmen mit Umsatzänderung über 300 % (Zukauf, Abspaltung, Konzeptwechsel? z. B. XNCR, USO, FF, PGEN, PTGX) |
-| Hinweis | Scout          | data/desk/scout/wachstum.csv       | Gegenprobe mit Universums-Quartalszahlen: 49 gleiche Quartale, 0 Abweichungen > 2 Pp.                         |
+| Hinweis | Scout          | data/desk/scout/wachstum.csv       | Gegenprobe mit Universums-Quartalszahlen: 51 gleiche Quartale, 0 Abweichungen > 2 Pp.                         |
 

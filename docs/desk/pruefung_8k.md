@@ -1,16 +1,16 @@
 # Prüfung des Pressemitteilungs-Lesers (tools/desk_8k.py)
 
-Stand 12.12.2026. Vergleich der jüngsten gelesenen Ergebnis-Pressemitteilung je Wert mit den
+Stand 13.12.2026. Vergleich der jüngsten gelesenen Ergebnis-Pressemitteilung je Wert mit den
 strukturierten SEC-XBRL-Zahlen desselben Quartals (tools/desk_sources, `data/desk/fundamentals.csv`).
 Toleranz: Umsatz J/J ± 1,5 Prozentpunkte, verwässertes EPS ± 0,02 $ bzw. ± 2 %.
 
 | | Ergebnis |
 |---|---|
-| Vergleichbare Werte | 64 |
-| Umsatz J/J übereinstimmend | 29 von 43 (67 %) |
+| Vergleichbare Werte | 66 |
+| Umsatz J/J übereinstimmend | 30 von 45 (67 %) |
 | Umsatz nicht gelesen (XBRL hat ihn) | 21 |
-| EPS übereinstimmend | 23 von 25 (92 %) |
-| EPS nicht gelesen (XBRL hat ihn) | 32 |
+| EPS übereinstimmend | 24 von 26 (92 %) |
+| EPS nicht gelesen (XBRL hat ihn) | 33 |
 
 **Folgerung:** Der Textmuster-Leser trifft beim EPS meist, wenn er einen Wert findet, liest ihn aber oft nicht. Beim Umsatz
 greift er manchmal eine Sparte (Cloud, vergleichbare Flächen) statt des Gesamtumsatzes. Auch XBRL ist nicht fehlerfrei
@@ -18,7 +18,7 @@ greift er manchmal eine Sparte (Cloud, vergleichbare Flächen) statt des Gesamtu
 aus der Pressemitteilung kommen das **Prognose-Signal** und die Kernsätze (mit Link zur Quelle). Vor jeder Verwendung im
 Urteil die Quelle öffnen.
 
-## Abweichungen (15)
+## Abweichungen (16)
 
 | ticker   | quartal_ende   |   pm_umsatz |   xbrl_umsatz |   pm_eps |   xbrl_eps |
 |:---------|:---------------|------------:|--------------:|---------:|-----------:|
@@ -34,6 +34,7 @@ Urteil die Quelle öffnen.
 | SBUX     | 2026-09-27     |         7.2 |         -4.47 |   nan    |     nan    |
 | SNOW     | 2026-10-31     |       126   |         43.08 |   nan    |      -0.65 |
 | TGT      | 2026-10-31     |         5.6 |          7.11 |    10.65 |       2.65 |
+| TJX      | 2026-10-31     |         4   |          5.52 |     1.39 |       1.39 |
 | UNH      | 2026-09-30     |       -10   |         -0.41 |   nan    |       4.56 |
 | V        | 2026-09-30     |        15   |         13.19 |   nan    |     nan    |
 | VRTX     | 2026-09-30     |        10   |         11.85 |   nan    |       2.56 |

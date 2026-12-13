@@ -1,4 +1,8 @@
 # HANDOFF
+> **13.12.2026 11:53 Berlin – Aufbau + Läufer (Nutzer: „Daten wie Bloomberg, nur kostenlos“, GitHub absuchen):** EU-Akten BAYN.DE, CON.DE,
+> QIA.DE, MRK.DE, HEN3.DE, ZAL.DE, FRE.DE, SHL.DE; Termine Bayer 24.02./Continental 02.03.2027 bestätigt; **Qiagen = Übernahmeziel (EQT 46,50 €) → „prüfen“**.
+> Neu: **Weltmärkte** (45 Märkte, `desk_welt`), **US-Zinskurve 1 M–30 J** (`desk_kurve`), **Dividenden** (`desk_dividenden`), Lückenliste
+> `docs/desk/bloomberg_luecken.md`. **Nächster Schritt:** Freigaben cdn.cboe.com / api.worldbank.org / markets.newyorkfed.org (Nutzer), sonst Euro-Zinskurve (EZB).
 > **13.12.2026 11:29 Berlin – Läufer (Nutzer: Andra Markets als Vorbild, GitHub absuchen, offenen Code nutzen):** Startseite **Marktbreite &
 > Bewegungen** (gestiegen/gefallen, über 50T/200T, nahe Hoch/Tief, stärkste/schwächste des Tages). **Trend-Vorlage (Minervini)** Long + Short
 > (`desk_quant.trend_vorlage`, RS-Rang, nur Anzeige) im Radar und Kursmonitor. Quellen/Lizenzen/Entscheidungen in der Recherche-Liste.

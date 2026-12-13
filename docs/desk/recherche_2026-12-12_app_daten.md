@@ -75,3 +75,16 @@ Regel: Code nur mit passender Lizenz (MIT/Apache/BSD, mit Quellenangabe); AGPL/G
 | Finviz-artige Heatmaps ([boriskozak/stock-heatmap](https://github.com/boriskozak/stock-heatmap), [misterchlee7/market-heatmap](https://github.com/misterchlee7/market-heatmap)) | ungeprüft | Treemap | nicht nötig – eigene Treemap vorhanden. |
 
 Hinweis: Die GitHub-Code-Suche über `gh api search` erreicht von hier nur die eigenen Repositories; die Suche lief über die Websuche.
+
+## Oberfläche 13.12.2026 nachmittags (Nutzer: „alles in der App übernehmen, Interface muss besser werden, Referenzen im Web ansehen“)
+Quellen (Websuche, überwiegend Agentur-/Anbieter-Leitfäden – nur Muster übernommen):
+[AFP – Finanz-Dashboards](https://www.financialprofessionals.org/training-resources/resources/articles/Details/how-to-optimize-your-financial-dashboard-for-faster-more-confident-decision-making),
+[pixel-show – datendichte Dashboards](https://pixel-show.com/blog/designing-data-dense-dashboards), [Domo 2026](https://www.domo.com/learn/article/dashboard-design-examples-best-practices),
+[lollypop – Investment-Dashboard-UX](https://lollypop.design/blog/2026/may/investment-dashboard-ux-design-guide/?p=25057), [AdminLTE – 25 Beispiele](https://adminlte.io/blog/25-best-dashboard-design-examples-for-2026-real-products-principles/).
+| Muster | Umsetzung |
+|---|---|
+| Wichtigstes zuerst, Dashboard beantwortet eine Frage | Startseite „Heute“: **Auf einen Blick** (6 kompakte Kacheln) → **Ideen** → Marktlage → Breite/Heatmap/Rotation … |
+| Vertrauenssignale (Zeitstempel, Quelle) | bleibt: Stand je Kachel/Kasten, Quelle unter jeder Grafik |
+| Handy: umordnen statt schrumpfen | Kacheln 6 → 3 → 2 Spalten; lange Tabellen auf 15 Zeilen + „alle zeigen“ |
+| Leere Flächen vermeiden | Vergleichs-Netz nur mit ≥ 2 Vergleichswerten mit Kursdaten; „keine Dividende“ als eine Zeile |
+| Alles Gesammelte zeigen | neu sichtbar: **Broker & Kostenannahmen** (Instrumente), **Analystenkonferenzen** (Research) – damit nutzt die App alle Teile von data.json |

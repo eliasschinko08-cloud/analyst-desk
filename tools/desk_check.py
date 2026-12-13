@@ -29,7 +29,8 @@ CATS = {"earnings", "news", "macro", "flow", "other"}
 # Märkte, für die Einstieg/Kosten/Vergleichsmaßstab in tools.desk_eval festgelegt sind (KONZEPT-Nachträge 05.12. 10:55 und 10:57).
 # Erweiterung nur zusammen mit dem Auswertungs-Nachtrag (FIRMA-Aufbauplan „Auswertung für Nicht-US-Märkte“).
 FREIGEGEBENE_MAERKTE = {"US", "XETRA", "EU", "KRYPTO-ETP", "EUROPA"}   # EUROPA seit 13.12.2026 (Nutzer, Nachtrag 13.12. (4))
-SCALABLE_PFLICHT_AB = "2026-12-14"   # Nutzer 13.12.2026: „es muss auf Scalable handelbar sein“ – gilt für Ideen ab diesem Tag   # KRYPTO-ETP seit 12.12.2026 (Nutzer-Freigabe, KONZEPT-Nachtrag 12.12.)
+SCALABLE_PFLICHT_AB = "2026-12-14"
+SHORT_FREI_AB = "2026-12-14"         # Nutzer 13.12.2026: „nehme short ideen jetzt auch auf“ (KONZEPT-Nachtrag 13.12. (5))   # Nutzer 13.12.2026: „es muss auf Scalable handelbar sein“ – gilt für Ideen ab diesem Tag   # KRYPTO-ETP seit 12.12.2026 (Nutzer-Freigabe, KONZEPT-Nachtrag 12.12.)
 
 
 def _scalable(path: Path | None = None) -> dict:
@@ -60,7 +61,8 @@ def check_rows(sig: pd.DataFrame, universe: pd.DataFrame, short_erlaubt: bool = 
             err.append(f"{p} Zeit ungültig")
         if r["direction"] not in ("long", "short"):
             err.append(f"{p} direction {r['direction']}")
-        if r["direction"] == "short" and not short_erlaubt:   # KONZEPT-Nachtrag 13.12.2026 (3): Shorts vorerst nur im Schattenbuch
+        if (r["direction"] == "short" and not short_erlaubt
+                and str(r.get("published_utc", ""))[:10] < SHORT_FREI_AB):   # 13.12. (3) Schattenbuch, ab 14.12. frei (Nachtrag (5))
             err.append(f"{p} Short-Idee in signals.csv – vorerst nur als Short-Probe in shadow.csv erlaubt (KONZEPT 13.12.2026 (3))")
         s, t, m, c = float(r["stop_pct"]), float(r["target_pct"]), int(r["max_days"]), int(r["conviction"])
         if not 0.01 <= s <= 0.20:

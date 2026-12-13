@@ -33,7 +33,7 @@ Kennzahl mit Quelle. Kein Handel, keine Konten, keine Zugangsdaten – der Desk 
    Seit 10.12. spät zusätzlich je Kandidat: Rückkauf/Verwässerung (Aktienzahl zum Vorjahr) und operative Marge zum Vorjahresquartal.
    **Prognose (06.12., gilt vorwärts, keine Regeländerung):** Vor dem Eintrag in `desk/forecasts.csv` im Journal die Basisrate und die
    **Seit 13.12.2026 Long und Short:** Kandidaten aus beiden Radar-Listen prüfen (App → Radar → Long/Short; `score_short`,
-   `vorschlag_short_p_basis`, Trend-Vorlage Short). **Shorts vorerst nur als Short-Probe im Schattenbuch** (KONZEPT 13.12. (3)): Zeile in
+   `vorschlag_short_p_basis`, Trend-Vorlage Short). **Shorts ab 14.12.2026 auch als echte Idee** (KONZEPT 13.12. (5), Nutzer-Freigabe; vorher nur Short-Probe im Schattenbuch, KONZEPT 13.12. (3)): Zeile in
    `desk/shadow.csv` mit `direction=short`, ID `X-…`, „Short-Probe“ in `thesis`; Stop über, Ziel unter dem Einstieg; Knock-out-Rechnung
    `python -m tools.desk_ko <Einstieg> <Stop>` anhängen. `desk_check` lehnt Short-Zeilen in signals.csv ab.
    Break-even-Trefferquote der Idee nennen (`desk_quant.base_rate` / Radar) und begründen, warum die eigene Prognose davon abweicht.

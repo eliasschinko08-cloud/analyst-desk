@@ -30,9 +30,18 @@ def test_short_kosten_doppelt():
 
 
 def test_desk_check_short_nur_im_schattenbuch():
+    """Nachtrag 13.12. (3) galt bis 13.12.; ab 14.12. sind Short-Ideen frei (Nachtrag 13.12. (5)) – siehe Test unten."""
     from tools import desk_check as C
-    row = {"id": "D-1", "published_utc": "2026-12-14T08:00:00Z", "ticker": "ORCL", "name": "Oracle", "direction": "short",
+    row = {"id": "D-1", "published_utc": "2026-12-13T08:00:00Z", "ticker": "ORCL", "name": "Oracle", "direction": "short",
            "stop_pct": 0.05, "target_pct": 0.08, "max_days": 20, "conviction": 2, "category": "other", "thesis": "t", "sources": "s"}
     uni = pd.DataFrame({"ticker": ["ORCL"], "markt": ["US"], "status": ["aktiv"]})
     assert any("Short-Idee" in e for e in C.check_rows(pd.DataFrame([row]), uni))
     assert not any("Short-Idee" in e for e in C.check_rows(pd.DataFrame([row]), uni, short_erlaubt=True))
+
+
+def test_desk_check_short_frei_ab_14_12():
+    from tools import desk_check as C
+    row = {"id": "D-1", "published_utc": "2026-12-14T08:00:00Z", "ticker": "ORCL", "name": "Oracle", "direction": "short",
+           "stop_pct": 0.05, "target_pct": 0.08, "max_days": 20, "conviction": 2, "category": "other", "thesis": "t", "sources": "s"}
+    uni = pd.DataFrame({"ticker": ["ORCL"], "markt": ["US"], "status": ["aktiv"]})
+    assert not any("Short-Idee" in e for e in C.check_rows(pd.DataFrame([row]), uni))

@@ -210,6 +210,11 @@ def quant(pdir: Path) -> dict:
             out.setdefault("fehler", {})[k] = str(e)[:200]
     try:                                             # 13.12.2026: News & Auswirkung – braucht die übrigen Teile, daher zuletzt
         out["news"] = __import__("tools.desk_news", fromlist=["impact"]).impact(out)
+        try:                                                    # 13.12.2026: klare Einschätzung je Aktie (LONG/SHORT/NEUTRAL)
+            out["signale"] = __import__("tools.desk_signale", fromlist=["bauen"]).bauen(out)
+        except Exception as e2:
+            out["signale"] = None
+            out.setdefault("fehler", {})["signale"] = str(e2)[:200]
     except Exception as e:
         out["news"] = None
         out.setdefault("fehler", {})["news"] = str(e)[:200]

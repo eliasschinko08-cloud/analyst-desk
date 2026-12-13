@@ -294,6 +294,13 @@
 > **Nächster Schritt (genau einer):** Aufbau-Sitzung: Coverage-Akten der nächsten Welle (JNJ, MS, BA, UNH, V, META, MSFT, …; Termine
 > beim Unternehmen bestätigen und in `desk/kalender.md` übernehmen) – Unter-Agenten ohne Alpha Vantage.
 
+## 13.12.2026 abends – Signale, Short frei, Menü (Nachtrag 13.12. (5))
+- `tools/desk_signale.py` → data.json `quant.signale`; App-Seite `#signale` (erste im Menü), Kasten „Signale“ auf Start und in jeder Wertansicht.
+- Stand jetzt: 211 Werte; LONG 99 (28 umsetzbar, 70 gesperrt, 1 Desk-Idee S), SHORT 72 (30 umsetzbar, 42 gesperrt), NEUTRAL 40.
+  **Kein** umsetzbarer Wert hat „stark“: Basisrate unter Break-even (Ø 29 % vs. nötig ~41 %) – wird in der App offen gesagt.
+- Viele Sperren = „Zahlentermin unbekannt“ (Nicht-US ohne Kalender) → Verbesserung: freie Quelle für EU-Zahlentermine suchen.
+- Short-Ideen ab 14.12. in signals.csv erlaubt (`desk_check.SHORT_FREI_AB`). Menü: „Für dich“, „Markt“, „Mehr“ (aufklappbar).
+
 ## 13.12.2026 – Europa außerhalb Euro (Nachtrag 13.12. (4))
 - Universum +78: 72 × `EUROPA` (.L/.SW/.CO/.ST/.OL), 6 × Finnland (.HE) unter `EU`; neue Spalte `waehrung`; Maßstab `EXSA.DE`.
 - Ashtead (AHT.L) fehlt bei Yahoo (404), Roche läuft als `ROP.SW` (Genussschein; ROG.SW 404), Compass (CPG.L in USD notiert) und

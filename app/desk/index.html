@@ -288,13 +288,18 @@ html[data-dense] .why{font-size:14px}
 @media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div class="shell"><aside class="side" aria-label="Bereiche"><nav id="nav">
-  <div class="grp"><h4>Überblick</h4><a href="#news"><kbd>NEWS</kbd>News &amp; Auswirkung</a><a href="#morgen"><kbd>MORGEN</kbd>Nächster Börsentag</a><a href="#heute"><kbd>HOME</kbd>Start</a><a href="#kurse"><kbd>KM</kbd>Kursmonitor</a><a href="#makro"><kbd>WEI</kbd>Markt &amp; Makro</a><a href="#welt"><kbd>WM</kbd>Weltmärkte</a><a href="#meldungen"><kbd>TOP</kbd>Meldungen</a><a href="#kalender"><kbd>ECO</kbd>Termine</a></div>
-  <div class="grp"><h4>Ideen</h4><a href="#ideen"><kbd>IDEE</kbd>Desk-Ideen</a><a href="#papier"><kbd>PORT</kbd>Papierdepot</a><a href="#modelle"><kbd>MOD</kbd>Modelle</a><a href="#empfehlungen"><kbd>EMP</kbd>Radar</a><a href="#watchlist"><kbd>WL</kbd>Watchlist</a><a href="#depot"><kbd>DEPOT</kbd>Mein Depot</a></div>
-  <div class="grp"><h4>Recherche</h4><a href="#analysen"><kbd>ANA</kbd>Analysen</a><a href="#akten"><kbd>AKT</kbd>Akten</a><a href="#research"><kbd>RES</kbd>Research</a><a href="#scout"><kbd>SCOUT</kbd>Scout (ganzer US-Markt)</a><a href="#filter"><kbd>FILTER</kbd>Screener</a><a href="#instrumente"><kbd>INST</kbd>Instrumente</a></div>
-  <div class="grp"><h4>Firma</h4><a href="#tests"><kbd>BT</kbd>Strategietests</a><a href="#daten"><kbd>DQ</kbd>Daten &amp; Läufe</a><a href="#team"><kbd>REG</kbd>Regeln &amp; Team</a></div>
+  <div class="grp"><h4>Für dich</h4><a href="#signale"><kbd>SIG</kbd>Signale</a><a href="#heute"><kbd>HOME</kbd>Start</a><a href="#morgen"><kbd>MORGEN</kbd>Nächster Börsentag</a><a href="#news"><kbd>NEWS</kbd>News &amp; Auswirkung</a><a href="#ideen"><kbd>IDEE</kbd>Desk-Ideen</a><a href="#depot"><kbd>DEPOT</kbd>Mein Depot</a></div>
+  <div class="grp"><h4>Markt</h4><a href="#kurse"><kbd>KM</kbd>Kursmonitor</a><a href="#makro"><kbd>WEI</kbd>Markt &amp; Makro</a><a href="#welt"><kbd>WM</kbd>Weltmärkte</a><a href="#meldungen"><kbd>TOP</kbd>Meldungen</a><a href="#kalender"><kbd>ECO</kbd>Termine</a></div>
+  <details class="more" id="nav-mehr"><summary>Mehr</summary><div class="grp"><h4>Ideen &amp; Prüfung</h4><a href="#papier"><kbd>PORT</kbd>Papierdepot</a><a href="#empfehlungen"><kbd>EMP</kbd>Radar</a><a href="#watchlist"><kbd>WL</kbd>Watchlist</a><a href="#modelle"><kbd>MOD</kbd>Modelle</a><a href="#scout"><kbd>SCOUT</kbd>Scout (ganzer US-Markt)</a><a href="#filter"><kbd>FILTER</kbd>Screener</a><a href="#instrumente"><kbd>INST</kbd>Instrumente</a></div>
+  <div class="grp"><h4>Recherche</h4><a href="#analysen"><kbd>ANA</kbd>Analysen</a><a href="#akten"><kbd>AKT</kbd>Akten</a><a href="#research"><kbd>RES</kbd>Research</a></div>
+  <div class="grp"><h4>Firma</h4><a href="#tests"><kbd>BT</kbd>Strategietests</a><a href="#daten"><kbd>DQ</kbd>Daten &amp; Läufe</a><a href="#team"><kbd>REG</kbd>Regeln &amp; Team</a></div></details>
 <div class="keys"><b>Tasten</b><br><kbd>/</kbd> Befehl · <kbd>?</kbd> Hilfe<br><kbd>1</kbd>–<kbd>9</kbd> Bereiche oben<br><kbd>T</kbd> Hell/Dunkel/Terminal · <kbd>K</kbd> Kompakt</div><button type="button" class="thm" id="dense" style="margin:10px 10px 0">▤ Kompakt</button></nav></aside>
 <main class="wrap">
 
+<section class="view" id="v-signale">
+  <div class="sech pghead"><h2>Signale</h2><span class="mut" style="font-size:13px">klare Einschätzung je Aktie: Long, Short oder Neutral · feste Regel · Vorwärtstest, keine Anlageberatung</span></div>
+  <div id="sg"></div>
+</section>
 <section class="view" id="v-news">
   <div class="sech pghead"><h2>News &amp; Auswirkung</h2><span class="mut" style="font-size:13px">alle Meldungen mit Bezug zu Depot, Desk-Ideen, Papierdepot, Watchlist und Markt · Einschätzung nach festen Regeln – keine Prognose</span></div>
   <div id="nw"></div>
@@ -305,7 +310,7 @@ html[data-dense] .why{font-size:14px}
   <div id="mg"></div>
 </section>
 <section class="view" id="v-heute">
-  <div id="nw-teaser"></div>
+  <div id="sg-teaser"></div><div id="nw-teaser"></div>
   <div class="sech pghead"><h2>Heute</h2><span class="mut" style="font-size:13px" id="ml-n"></span></div>
   <div class="sec top1"><div class="sech"><h2 class="h3">Auf einen Blick</h2><span class="mut" style="font-size:13px" id="lage-n">jede Kachel führt zu den Details</span></div><div class="lage" id="lage"></div></div>
   <div class="sec"><div class="sech"><h2>Ideen</h2><span class="mut" style="font-size:13px" id="ti-n"></span></div>
@@ -908,7 +913,7 @@ function team(){
   $('#team').innerHTML=md('# Das Team hinter dem Desk\n\n'+part(f,'## 1.','## 3.')+'\n'+part(k,'## Annahme-Regel','## Datenquellen')+'\n'+part(k,'## Nachtrag 05.12.2026 10:40')+'\n\n'+part(f,'## 5.'));
 }
 
-const views=['news','morgen','heute','kurse','welt','modelle','scout','filter','empfehlungen','ideen','papier','depot','watchlist','instrumente','meldungen','tests','analysen','akten','research','makro','kalender','daten','team'];
+const views=['signale','news','morgen','heute','kurse','welt','modelle','scout','filter','empfehlungen','ideen','papier','depot','watchlist','instrumente','meldungen','tests','analysen','akten','research','makro','kalender','daten','team'];
 function route(){
   const h=decodeURIComponent(location.hash.slice(1));
   const isW=h.startsWith('wert/')&&D;
@@ -918,6 +923,7 @@ function route(){
   if(v==='kurse'){try{kurseView()}catch(e){console.error('kurse',e)}}
   if(isW){try{const [wt,ws]=h.slice(5).toUpperCase().split('/');wert(wt,undefined,ws)}catch(e){$('#wert').innerHTML='<p class="mut">Ansicht nicht verfügbar: '+esc(e.message)+'</p>'}}
   document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v)&&a.setAttribute('aria-current','page'));
+  {const c=document.querySelector('#nav a[aria-current]'),dm=c&&c.closest('details');if(dm)dm.open=true}
   {const cur=document.querySelector('#nav a[aria-current]'),sd=cur&&cur.closest('.side');if(sd&&sd.scrollWidth>sd.clientWidth+4){const r=cur.getBoundingClientRect(),rs=sd.getBoundingClientRect();if(r.left<rs.left+8||r.right>rs.right-8)sd.scrollLeft+=r.left-rs.left-(rs.width-r.width)/2}}
   window.scrollTo(0,0);
 }
@@ -1266,7 +1272,7 @@ function wert(t,K0,sub){
     R&&R.sperre?['gesperrt: '+R.sperre,'r']:null,u.scout?['Scout '+fmt(SK.punkte_gesamt,1)+' Punkte: '+String(SK.signale||'').split(' · ').slice(0,2).join(' · '),'y']:null,ins.cluster?['Insider-Cluster','g']:null,ins.ceo_cfo_kauf?['CEO/CFO-Kauf','g']:null,cov?['Akte vorhanden','']:null].filter(Boolean);
   const IN=(q.instrumente||[]).find(x=>x.ticker===t);if(IN)tags.push([IN.klasse+' · '+IN.region,''],['Liquidität '+IN.liquiditaet,IN.liquiditaet==='niedrig'?'y':''],['Scalable '+IN.scalable,IN.scalable==='bestätigt'?'g':'y']);
   let h='<div class="whead"><h2>'+esc(t)+'</h2><span style="font-size:20px">'+esc(u.name)+'</span><span class="mut">'+esc(u.sector)+' · '+esc(u.industry||'')+' · '+esc(u.markt)+'</span><a class="mut" href="javascript:history.back()" style="margin-inline-start:auto">← zurück</a></div>'+
-    '<div class="tags" style="margin-bottom:12px">'+tags.map(([x,c])=>'<span class="tag '+c+'">'+esc(x)+'</span>').join('')+'</div>'+
+    '<div class="tags" style="margin-bottom:12px">'+tags.map(([x,c])=>'<span class="tag '+c+'">'+esc(x)+'</span>').join('')+'</div>'+(window.sgBox?sgBox(t):'')+
     (()=>{/* Firmenkopf (12.12.2026): das Wichtigste auf einen Blick, nur vorhandene Daten */const tg=W.tag||{},FB=((q.finnhub||{})[t]||{}),Bw=FB.bewertung||{},Em=FB.empfehlung,Tm=(q.termine||{})[t],Ml=(W.meldungen||[])[0],
       I=(q.instrumente||[]).find(x=>x.ticker===t)||{},cc=I.waehrung==='EUR'?' €':I.waehrung==='USD'?' $':'',d1=tg.schluss&&tg.vortag?tg.schluss/tg.vortag-1:null,it=[];
       if(tg.schluss!=null)it.push(['Letzter Kurs',fmt(tg.schluss)+cc,'<span class="'+(d1>=0?'up':'dn')+'">'+sgn(d1)+'</span> · Schluss '+dmy(tg.datum)]);
@@ -2655,11 +2661,84 @@ window.deskUI={divViz,weltView,breadth,heatmap,rechner,montecarlo,korr,depotChar
 </script>
 
 <script>{/* Icons in Navigation, Seitenköpfen und Logo (13.12.2026) */
-const IC={news:'newspaper',morgen:'sunrise',heute:'layout-dashboard',kurse:'activity',makro:'landmark',welt:'globe',meldungen:'bell',kalender:'calendar-days',ideen:'lightbulb',papier:'notebook-pen',modelle:'sigma',empfehlungen:'radar',watchlist:'eye',depot:'wallet',analysen:'file-text',akten:'folder-open',research:'book-open',scout:'telescope',filter:'sliders-horizontal',instrumente:'briefcase',tests:'flask-conical',daten:'database',team:'users',wert:'chart-candlestick'};
+const IC={signale:'trending-up',news:'newspaper',morgen:'sunrise',heute:'layout-dashboard',kurse:'activity',makro:'landmark',welt:'globe',meldungen:'bell',kalender:'calendar-days',ideen:'lightbulb',papier:'notebook-pen',modelle:'sigma',empfehlungen:'radar',watchlist:'eye',depot:'wallet',analysen:'file-text',akten:'folder-open',research:'book-open',scout:'telescope',filter:'sliders-horizontal',instrumente:'briefcase',tests:'flask-conical',daten:'database',team:'users',wert:'chart-candlestick'};
 const ico=n=>'<svg class="ic" aria-hidden="true"><use href="#i-'+n+'"/></svg>';window.ICO=ico;window.IC=IC;
 document.querySelectorAll('#nav a[href^="#"]').forEach(a=>{const n=IC[a.getAttribute('href').slice(1)];if(n&&!a.querySelector('.ic'))a.insertAdjacentHTML('afterbegin',ico(n))});
 document.querySelectorAll('section.view').forEach(v=>{const n=IC[v.id.slice(2)];const h=v.querySelector(':scope>.sech h2, :scope>.pghead h2');if(n&&h&&!h.querySelector('.vh'))h.insertAdjacentHTML('afterbegin','<span class="vh">'+ico(n)+'</span>')});
 const b=document.querySelector('.brand');if(b&&!b.querySelector('.lg'))b.insertAdjacentHTML('afterbegin','<span class="lg">'+ico('chart-candlestick')+'</span>');
 }</script>
+<style id="sg1312">
+.side details.more>summary{cursor:pointer;list-style:none;font:600 12px/1 inherit;color:var(--mut);padding:10px 12px 6px;text-transform:none}
+.side details.more>summary::-webkit-details-marker{display:none}
+.side details.more>summary::after{content:" ▾"}.side details.more[open]>summary::after{content:" ▴"}
+@media(max-width:900px){.side details.more{display:flex;flex:none;align-items:center;border-left:1px solid var(--line);padding-left:4px}.side details.more[open]{gap:2px}.side details.more>summary{padding:8px 10px;white-space:nowrap}.side details.more .grp{border-left:0!important;padding-left:0!important}}
+.sg-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.sg-top .pan{padding:12px 14px}.sg-top b{display:block;font-size:26px;line-height:1.1}.sg-top span{font-size:13px;color:var(--mut)}
+.sg-hin{padding:12px 14px;margin-bottom:14px;font-size:14px;border-left:0}
+.sg-f{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:12px}
+.sg-f button{min-height:36px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit;font-size:14px;cursor:pointer}
+.sg-f button.on{background:var(--ink,#111);color:var(--bg,#fff);border-color:transparent}
+.sg-f input{min-height:36px;font-size:16px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:transparent;color:inherit;min-width:0;flex:1 1 160px;max-width:260px}
+.sg-b{display:inline-flex;align-items:center;gap:4px;font-weight:700;font-size:13px;padding:3px 10px;border-radius:999px;color:#fff;white-space:nowrap}
+.sg-L{background:var(--moss,#2e7d32)}.sg-S{background:var(--brick,#c62828)}.sg-N{background:transparent;color:var(--mut);border:1px solid var(--line)}
+.sg-st{font-size:12px;color:var(--mut);white-space:nowrap}.sg-st.stark{color:var(--moss)}.sg-st.gesperrt{color:var(--ochre)}
+.sg-t td{vertical-align:top}.sg-t .g{font-size:13px;color:var(--mut);max-width:360px}
+.sg-box{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:12px 14px;margin:0 0 14px}
+.sg-box .l{font-size:13px;color:var(--mut)}
+</style>
+<script>
+{
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const Q=()=>((window.D||{}).quant)||{};
+const pc=(x,d=0)=>x==null?'–':(x*100).toFixed(d).replace('.',',')+' %';
+const SG={r:'LS',s:'alle',m:'alle',q:''};
+const MK={alle:'Alle Märkte',US:'USA',XETRA:'Deutschland',EU:'Eurozone',EUROPA:'Europa ohne Euro'};
+const badge=x=>'<span class="sg-b sg-'+x.richtung[0]+'">'+(x.richtung==='LONG'?'▲ LONG':x.richtung==='SHORT'?'▼ SHORT':'● NEUTRAL')+'</span>';
+const stz=x=>x.staerke==='—'?'':'<span class="sg-st '+E(x.staerke)+'">'+E({stark:'stark – umsetzbar, Statistik dafür',mittel:'umsetzbar – Statistik dagegen',gesperrt:'gesperrt','Desk-Idee':'offene Desk-Idee'}[x.staerke]||x.staerke)+'</span>';
+const lv=x=>{if(x.richtung==='NEUTRAL'||x.stop_pct==null)return '–';const s=x.richtung==='SHORT';
+  return 'Stop '+(s?'+':'−')+pc(x.stop_pct,1)+' · Ziel '+(s?'−':'+')+pc(x.ziel_pct,1)+(x.tage?' · '+E(x.tage)+' T.':'')};
+const stat=x=>x.basisrate==null?'–':'<span title="Anteil historisch gleicher Setups, die das Ziel vor dem Stop erreichten, gegen den nötigen Anteil (Break-even nach Kosten)">'+pc(x.basisrate)+' <span class="mut">/ nötig '+pc(x.breakeven)+'</span></span>';
+function sgView(){
+  const el=document.getElementById('sg');if(!el)return;const A=Q().signale;
+  if(!A||!A.length){el.innerHTML='<p class="mut">Noch keine Einschätzungen – sie entstehen mit dem nächsten Datenlauf.</p>';return}
+  const n=(r,st)=>A.filter(x=>x.richtung===r&&(!st||st.includes(x.staerke))).length;
+  const amp=(((Q().ampel)||{}).farbe)||((((Q().vorschau)||{}).ampel)||{}).farbe||'';
+  const umsetzbar=A.filter(x=>x.richtung!=='NEUTRAL'&&['stark','mittel'].includes(x.staerke)),schwach=umsetzbar.filter(x=>!x.statistik_ok).length;
+  let L=A.filter(x=>(SG.r==='LS'?x.richtung!=='NEUTRAL':SG.r==='alle'||x.richtung===SG.r)&&(SG.s==='alle'||(SG.s==='um'?['stark','mittel','Desk-Idee'].includes(x.staerke):x.staerke===SG.s))
+    &&(SG.m==='alle'||x.markt===SG.m)&&(!SG.q||(x.ticker+' '+(x.name||'')).toLowerCase().includes(SG.q.toLowerCase())));
+  const ch=(k,v,l)=>'<button type="button" class="'+(SG[k]===v?'on':'')+'" data-k="'+k+'" data-v="'+E(v)+'">'+l+'</button>';
+  el.innerHTML='<div class="sg-top">'+
+    '<a class="pan" href="#ideen"><b class="num">'+A.filter(x=>x.staerke==='Desk-Idee').length+'</b><span>offene Desk-Ideen</span></a>'+
+    '<div class="pan"><b class="num" style="color:var(--moss)">'+n('LONG',['stark'])+' <small style="font-size:15px;color:var(--mut)">+ '+n('LONG',['mittel'])+'</small></b><span>Long stark (+ umsetzbar, Statistik dagegen)</span></div>'+
+    '<div class="pan"><b class="num" style="color:var(--brick)">'+n('SHORT',['stark'])+' <small style="font-size:15px;color:var(--mut)">+ '+n('SHORT',['mittel'])+'</small></b><span>Short stark (+ umsetzbar, Statistik dagegen)</span></div>'+
+    '<div class="pan"><b class="num">'+A.filter(x=>x.staerke==='gesperrt').length+'</b><span>gesperrt (Zahlen, Scalable, Daten)</span></div>'+
+    (amp?'<a class="pan" href="#makro"><b>'+E(amp.toUpperCase())+'</b><span>Markt-Ampel</span></a>':'')+'</div>'+
+    (schwach?'<div class="pan sg-hin"><b>Ehrlicher Hinweis:</b> Bei '+schwach+' von '+umsetzbar.length+' umsetzbaren Einschätzungen liegt die historische Trefferquote des Setups unter dem Break-even nach Kosten. Darum steht dort „Statistik dagegen“ – das ist eine Richtung, keine starke Empfehlung. Short-Ideen setzt du nur als Turbo Short mit Hebel ≤ 10 um; jede Order prüfst und bestätigst du selbst.</div>':'')+
+    '<div class="sg-f">'+ch('r','LS','Long + Short')+ch('r','LONG','▲ Long')+ch('r','SHORT','▼ Short')+ch('r','NEUTRAL','Neutral')+ch('r','alle','Alle')+'</div>'+
+    '<div class="sg-f">'+ch('s','alle','jeder Status')+ch('s','um','nur umsetzbar')+ch('s','stark','nur stark')+ch('s','gesperrt','gesperrt')+
+      Object.keys(MK).map(k=>ch('m',k,MK[k])).join('')+'<input id="sg-q" type="search" placeholder="Aktie suchen" value="'+E(SG.q)+'" aria-label="Aktie suchen"></div>'+
+    '<p class="mut" style="font-size:13px;margin:0 0 8px">'+L.length+' von '+A.length+' Aktien · sortiert: Desk-Ideen, stark, umsetzbar, gesperrt</p>'+
+    '<div class="scroll"><table class="t stack sg-t"><thead><tr><th>Aktie</th><th>Einschätzung</th><th>Stop / Ziel</th><th>Trefferquote</th><th>Warum</th></tr></thead><tbody>'+
+    L.slice(0,250).map(x=>'<tr><td data-l="Aktie"><a href="#wert/'+encodeURIComponent(x.ticker)+'"><b>'+E(x.ticker)+'</b></a><br><span class="mut" style="font-size:13px">'+E(x.name||'')+' · '+E(MK[x.markt]||x.markt||'')+'</span></td>'+
+      '<td data-l="Einschätzung">'+badge(x)+'<br>'+stz(x)+(x.richtung==='SHORT'?'<br><span class="mut" style="font-size:12px">Umsetzung: Turbo Short, Hebel ≤ 10</span>':'')+'</td>'+
+      '<td data-l="Stop / Ziel" class="num">'+lv(x)+'</td><td data-l="Trefferquote" class="num">'+(x.richtung==='NEUTRAL'?'–':stat(x))+'</td>'+
+      '<td data-l="Warum" class="g">'+E(x.quelle==='Radar'?x.grund:x.quelle+(x.grund?' · '+x.grund:''))+(x.sperren&&x.sperren.length?'<br><span style="color:var(--ochre)">Sperre: '+E(x.sperren.join(' · '))+'</span>':'')+'</td></tr>').join('')+
+    '</tbody></table></div>'+
+    '<details class="pan" style="padding:12px 14px;margin-top:14px"><summary><b>So entsteht die Einschätzung</b></summary><p style="font-size:14px">Offene Desk-Idee geht vor. Sonst aus den Radar-Punkten (0–1): <b>LONG</b> ab 0,6 Long-Punkten (relative Stärke, Nähe zum Hoch, Trend, Insider-Käufe), <b>SHORT</b> ab 0,6 Short-Punkten (schwache relative Stärke, Nähe zum Tief, Trend unter 50/200 Tagen), sonst <b>NEUTRAL</b>. <b>Gesperrt</b> bei Zahlen in den nächsten 20 Handelstagen, unbekanntem Zahlentermin, zu wenig Kursdaten oder fehlender Scalable-Handelbarkeit. <b>Stark</b> nur, wenn die historische Trefferquote des Setups den Break-even nach Kosten erreicht. Stop, Ziel und Haltedauer kommen aus dem Radar-Vorschlag (Schwankung des Werts). Veröffentlichte Desk-Ideen durchlaufen zusätzlich Team, Red Team und Risiko-Freigabe. Alles ist ein Vorwärtstest; die Annahme-Regel (40 Ideen) ist noch nicht erfüllt.</p></details>';
+  el.querySelectorAll('.sg-f button').forEach(b=>b.onclick=()=>{SG[b.dataset.k]=b.dataset.v;sgView()});
+  const q=el.querySelector('#sg-q');if(q)q.oninput=()=>{SG.q=q.value;const p=q.selectionStart;sgView();const n2=document.getElementById('sg-q');if(n2){n2.focus();try{n2.setSelectionRange(p,p)}catch(e){}}};
+}
+function sgTeaser(){const el=document.getElementById('sg-teaser');if(!el)return;const A=Q().signale||[];if(!A.length){el.innerHTML='';return}
+  const top=A.filter(x=>x.richtung!=='NEUTRAL'&&['Desk-Idee','stark','mittel'].includes(x.staerke)).slice(0,6);
+  el.innerHTML='<a class="pan sg-box" href="#signale" style="text-decoration:none;color:inherit"><span style="font-weight:700">Signale</span>'+
+    (top.length?top.map(x=>'<span>'+badge(x)+' <b>'+E(x.ticker)+'</b></span>').join(''):'<span class="mut">heute keine umsetzbare Einschätzung</span>')+'<span class="l">alle '+A.length+' Aktien →</span></a>'}
+window.sgBox=function(t){const x=(Q().signale||[]).find(y=>y.ticker===t);if(!x)return '';
+  return '<div class="pan sg-box"><span class="l">Einschätzung</span>'+badge(x)+stz(x)+'<span class="num">'+lv(x)+'</span>'+(x.richtung!=='NEUTRAL'?'<span class="l">Trefferquote '+stat(x)+'</span>':'')+
+    (x.sperren&&x.sperren.length?'<span style="color:var(--ochre);font-size:13px">Sperre: '+E(x.sperren.join(' · '))+'</span>':'')+'<a class="l" href="#signale">alle Signale →</a></div>'};
+const run=()=>{try{sgView()}catch(e){console.error('sgView',e)}try{sgTeaser()}catch(e){console.error('sgTeaser',e)}};
+window.addEventListener('desk-data',run);window.addEventListener('hashchange',()=>{if(['#signale','#heute',''].includes(location.hash))run()});
+if(window.D)run();
+}
+</script>
 </body>
 </html>

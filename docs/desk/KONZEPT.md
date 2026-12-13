@@ -239,3 +239,14 @@ Beantwortet die Frage aus dem Wochenbericht KW 50 (Vorschlag 2). Frühere Ideen 
   ist nie eine Idee. Im Markt `EUROPA` braucht jede Idee dort den Status „bestätigt“ (Quelle: Scalable-App, Scalable-Connector nur
   lesend oder `sc broker search`). Gilt auch für die Tagesidee des Papierdepots. `desk_check` prüft das.
 - Annahme-Regel unverändert; die Auswertung zeigt `EUROPA` zusätzlich als eigene Spalte.
+
+## Nachtrag 13.12.2026 (5) – Short-Ideen freigegeben; klare Einschätzung je Aktie (Nutzer 13.12.2026: „klare empfehlungen für long oder short … nehme short ideen jetzt auch auf“; gilt vorwärts)
+- **Short-Ideen ab 14.12.2026 in `desk/signals.csv` erlaubt.** Die ausdrückliche Freigabe des Nutzers ersetzt die Probezeit aus Nachtrag (3);
+  die Short-Probe im Schattenbuch läuft als Vergleich weiter. Alles andere bleibt: gleiche Säulen, Limits, Termin-Sperre, Red Team,
+  Risiko-Freigabe; Wertung gespiegelt, Kosten 2 × Long; Umsetzung nur als manuelle Übergabe per Turbo Short, Hebel ≤ 10 (Nachtrag (2)).
+  Scalable-Pflicht (Nachtrag (4)) gilt auch für Shorts.
+- **Einschätzung je Aktie (`tools/desk_signale.py`, App-Seite „Signale“):** feste Anzeigeregel, kein Ersatz für den Ideen-Prozess.
+  Offene Desk-Idee geht vor; sonst LONG ab 0,6 Long-Radarpunkten (und ≥ Short-Punkte), SHORT ab 0,6 Short-Punkten (und größer), sonst
+  NEUTRAL. „Gesperrt“ bei Radar-Sperre (Zahlen, unbekannter Termin), < 60 Kurstagen oder fehlender Scalable-Handelbarkeit.
+  „Stark“ nur, wenn die Basisrate des Setups den Break-even nach Kosten erreicht; sonst „Statistik dagegen“ – sichtbar angezeigt.
+- Annahme-Regel unverändert (40 abgeschlossene Ideen, Long und Short zusammen).

@@ -1,5 +1,10 @@
 # QUESTIONS – Nutzer-Entscheidungen und offene Fragen (neueste gehen vor)
 
+## 13.12.2026 – Klare Empfehlungen, Short-Ideen, Oberfläche
+- Nutzer: „bei den aktien … klare empfehlungen für long oder short“ → Seite „Signale“ (LONG/SHORT/NEUTRAL je Aktie, feste Regel).
+- Nutzer: **„nehme short ideen jetzt auch auf“** → Short-Ideen ab 14.12.2026 freigegeben (KONZEPT-Nachtrag 13.12. (5)); ersetzt die Probezeit aus (3).
+- Nutzer: „klarere Benutzeroberfläche“ → Menü neu: „Für dich“, „Markt“, Rest unter „Mehr“.
+
 ## 13.12.2026 – Ideen aus mehr Ländern
 - Frage: Welche Regionen zusätzlich zu USA, Deutschland, Eurozone? **Antwort Nutzer: „Europa außerhalb Euro“** (UK, Schweiz, Skandinavien).
 - Nutzer: **„es muss auf scalable handelbar sein“** → Pflicht für alle Ideen ab 14.12.2026 (KONZEPT-Nachtrag 13.12. (4)).

@@ -216,3 +216,13 @@ Beantwortet die offene Frage aus dem Nachtrag 13.12.2026 (welches Produkt für S
 - **Risiko-Hinweis bei jeder Übergabe:** Kurslücke über die Knock-out-Schwelle (z. B. nach Zahlen) = Totalverlust des Einsatzes;
   deshalb gilt die Termin-Sperre vor Zahlen für Shorts genauso.
 - Rechenhilfe: `python -m tools.desk_ko <Einstieg> <Stop>` (Hebel, Schwelle, Übergabe-Text).
+
+## Nachtrag 13.12.2026 (3) – Short-Seite zuerst nur im Schattenbuch (Nutzer 13.12.2026: „ja nur im schatten buch“; gilt vorwärts)
+Beantwortet die Frage aus dem Wochenbericht KW 50 (Vorschlag 2). Frühere Ideen und die Annahme-Regel bleiben unverändert.
+- **Vorerst keine veröffentlichte Short-Idee in `desk/signals.csv`.** Short-Kandidaten, die die Regeln erfüllen (z. B. Trend-Vorlage Short 8/8),
+  werden mit denselben Feldern (`direction` = short, Stop/Ziel/Haltedauer wie eine Idee) nur in `desk/shadow.csv` angehängt
+  (ID-Präfix `X-`, in `thesis` „Short-Probe“). Auswertung gespiegelt im Basiswert, Kosten 2 × Long wie im Nachtrag 13.12.2026.
+- **Probezeit:** mindestens **4 Wochen und mindestens 20 abgeschlossene Short-Schatteneinträge**. Danach Bericht (Trefferquote, Ø netto,
+  Vergleich mit Break-even und mit den Long-Schatteneinträgen); die erste echte Short-Idee erst nach diesem Bericht **und ausdrücklicher
+  Freigabe durch den Nutzer**. Ohne Freigabe bleibt es bei der Schattenmessung.
+- Kein Ausweichen: Wo ein Short-Kandidat die Annahme-Regel erfüllen würde, wird er trotzdem nur im Schattenbuch geführt.

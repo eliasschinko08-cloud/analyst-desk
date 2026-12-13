@@ -1,5 +1,11 @@
 # QUESTIONS – Nutzer-Entscheidungen und offene Fragen (neueste gehen vor)
 
+## 13.12.2026 ≈ 17:45 – Short-Seite nur im Schattenbuch (Chat)
+Frage aus Wochenbericht KW 50 (Läufer): erst einige Wochen nur Schattenbuch? Nutzer: **„ja nur im schatten buch“** → KONZEPT-Nachtrag 13.12.2026 (3):
+keine Short-Idee in signals.csv; Short-Kandidaten nur als `X-`-Einträge (direction short, „Short-Probe“) in shadow.csv; Probezeit ≥ 4 Wochen und
+≥ 20 abgeschlossene Fälle, dann Bericht; erste echte Short-Idee nur nach ausdrücklicher Freigabe.
+Ebenfalls 13.12.: Frühlauf „Nächster Börsentag“ werktags 07:37 freigegeben („ja“).
+
 ## 13.12.2026 ≈ 14:00 – Arbeitsweise (Nutzer im Chat)
 „bitte arbeite selbständig weiter und höre nicht immer auf“ → Arbeitsliste am Stück abarbeiten, nicht nach jedem Punkt anhalten;
 nur bei echten Entscheidungen (Freigaben, Regeln, Geld/Konten) zurückfragen; am Ende einmal zusammenfassen.

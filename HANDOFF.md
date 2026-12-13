@@ -1,4 +1,9 @@
 # HANDOFF
+> **13.12.2026 10:45 Berlin – Läufer (Nutzer: „Interface weiter“, „auch Short-Ideen scouten“, Video „larpable“):**
+> **Short-Ideen ab heute** (KONZEPT-Nachtrag 13.12.): `desk_eval` gespiegelt (Stop über/Ziel unter Einstieg, Kosten × 2, Überrendite = Netto + SPY),
+> `desk_quant.radar` mit `score_short` + Short-Basisrate, `desk_check` zählt Shorts in Limits; App: Radar Long/Short-Umschalter, Kursmonitor
+> „Short-Kandidaten“, Ideenkarten für Short. Erstbefund: alle Short-Basisraten unter Break-even. Neuer Darstellungsmodus **Terminal**
+> (Hell → Dunkel → Terminal). **Offen (QUESTIONS):** über welches Produkt würde der Nutzer Shorts umsetzen (für echte Kosten).
 > **12.12.2026 21:50 Berlin – Läufer (Nutzer: „Mach weiter“):** Wertseite: **Firmenkopf** (Kurs/Tag, Börsenwert, KGV erw., nächste Zahlen
 > + letzte 8-K, Radar, Analysten) und **Vergleichs-Netz** (Finnhub-Peers im Kreis, Farbe 1 M, Größe Börsenwert, Linien = gegenseitige Peers).
 > Kursmonitor: **Schnellmenü** je Ticker (⋯ oder Rechtsklick → DES/GP/FA/ERN/HDS/CN). **Nächster Schritt:** Wochenbericht So; Abendanalyse Mo ORCL.

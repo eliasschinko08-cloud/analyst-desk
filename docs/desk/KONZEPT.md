@@ -187,3 +187,16 @@ Forschung, Leerverkäufe, Institutionen, Telefonkonferenzen). Alle Quellen sind 
   (Regel vom 06.12. unverändert). Gilt für Radar-Einträge und Tagesideen ab diesem Commit.
 - **B6 (GPR-Spitze):** Der Tageslauf prüft täglich die vorab registrierte Kreuzung (`desk_geo.b6_status`). Ein Signal führt nur
   zu einem Schatteneintrag auf SPY (desk/README.md), nie zu einer Desk-Idee.
+
+## Nachtrag 13.12.2026 – Short-Ideen werden gescoutet und gewertet (Nutzer 13.12.2026: „es sollen auch short ideen gescouted werden nicht nur long beides“; gilt vorwärts)
+Ersetzt ab diesem Commit die Zeile „direction = long (Short-Ideen nur im Journal, nicht gewertet)“. Frühere Ideen bleiben unverändert.
+- **direction = long oder short.** Short = auf fallende Kurse. Gleiche Säulen, Limits, Termin-Sperren, Red Team und Risiko-Freigabe wie Long.
+- **Wertung gespiegelt** (`desk_eval.simulate(short=True)`): Stop **über** dem Einstieg, Ziel **darunter**; am selben Tag zählt zuerst der
+  Stop (wie bei Long, vorsichtig). Überrendite Short = Netto − (−SPY), also gegen eine gleich große Short-Position im Markt.
+- **Kosten Short = 2 × Long-Kosten** (`SHORT_KOSTEN_FAKTOR`). Grund: Scalable kann Aktien nicht direkt leerverkaufen; umsetzbar nur über
+  Derivate/Short-Produkte, deren Kosten (Spread, Finanzierung) noch nicht geprüft sind. Die Annahme ist absichtlich vorsichtig und wird
+  erst gesenkt, wenn ein konkretes, kostenloses bzw. bezahlbares Produkt mit Quelle geprüft ist.
+- **Annahme-Regel unverändert:** 40 abgeschlossene Ideen, Long und Short **zusammen**; zusätzlich werden beide Seiten getrennt angezeigt.
+- **Short-Radar** (`desk_quant.radar`, Felder `score_short`, `vorschlag_short_*`): schwache RS 3M, Nähe zum 52-W-Tief, Trend unter 50T/200T,
+  schwacher Sektor. Basisrate gespiegelt (gleiche Methode, Short-Kosten). Insider-Verkäufe zählen nicht (meist kein Signal).
+- Papierdepot (feste Regel vom 07.12.) bleibt **nur Long**; das Radar-Protokoll (B-Test des Radars) bleibt Long.

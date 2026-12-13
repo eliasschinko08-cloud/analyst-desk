@@ -32,6 +32,8 @@ Kennzahl mit Quelle. Kein Handel, keine Konten, keine Zugangsdaten – der Desk 
    aber das Scout-Protokoll. Steckbriefe der ersten 5 Kandidaten: `data/desk/scout/steckbriefe.json` bzw. App → SCOUT.
    Seit 10.12. spät zusätzlich je Kandidat: Rückkauf/Verwässerung (Aktienzahl zum Vorjahr) und operative Marge zum Vorjahresquartal.
    **Prognose (06.12., gilt vorwärts, keine Regeländerung):** Vor dem Eintrag in `desk/forecasts.csv` im Journal die Basisrate und die
+   **Seit 13.12.2026 Long und Short:** Kandidaten aus beiden Radar-Listen prüfen (App → Radar → Long/Short; `score_short`,
+   `vorschlag_short_p_basis`). Short-Zeilen in signals.csv mit `direction=short`; Stop liegt über, Ziel unter dem Einstieg.
    Break-even-Trefferquote der Idee nennen (`desk_quant.base_rate` / Radar) und begründen, warum die eigene Prognose davon abweicht.
    **Offene Ideen prüfen:** Kurs-Update nur für offene Ideen und SPY (Alpha Vantage TIME_SERIES_DAILY compact →
    `data/desk/prices/<TICKER>.csv`, Spalten date,open,high,low,close, vorhandene Zeilen behalten). Neue Nachrichten zu offenen

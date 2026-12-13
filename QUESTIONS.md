@@ -1,5 +1,10 @@
 # QUESTIONS – Nutzer-Entscheidungen und offene Fragen (neueste gehen vor)
 
+## 13.12.2026 – Short-Ideen (Nutzer: „es sollen auch short ideen gescouted werden nicht nur long beides“)
+✅ Umgesetzt als KONZEPT-Nachtrag 13.12.2026: Short-Ideen gescoutet und gewertet, gespiegelt, Kosten vorsichtig × 2 (Scalable kann Aktien
+nicht direkt leerverkaufen). **Offen für den Nutzer:** Über welches Produkt würdest du Shorts umsetzen (z. B. Knock-out, Faktor-Zertifikat)?
+Erst dann lassen sich die echten Kosten prüfen und der Faktor 2 ersetzen.
+
 ## 12.12.2026 – MT5-SwingBot pausieren (Chat ≈ 14:15)
 Nutzer: „Arbeit am MT5-Trading-Bot als geplante Aufgabe pausieren.“ Geprüft: Alle Bot-Aufgaben sind bereits deaktiviert
 („SwingBot Wartung (Cloud, Mittag)“ seit 05.12.); aktiv sind nur die vier Desk-Läufe und „App veröffentlichen“; keine Sitzung arbeitet am Bot.

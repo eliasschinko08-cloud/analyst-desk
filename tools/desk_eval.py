@@ -71,12 +71,40 @@ def entry_day(published_utc: str, markt: str = "US") -> object:
     return d
 
 
-def simulate(px: pd.DataFrame, start_idx: int, stop_pct: float, target_pct: float, max_days: int):
-    """Gibt (exit_idx, grund, Brutto-Rendite) oder None (noch offen) zurück."""
+# Short-Ideen (KONZEPT-Nachtrag 13.12.2026): gespiegelt gewertet; Kosten vorsichtig doppelt, weil Scalable Aktien nicht
+# direkt leerverkaufen kann (Umsetzung nur über Derivate/Short-Produkte, deren Kosten noch nicht geprüft sind).
+SHORT_KOSTEN_FAKTOR = 2.0
+
+
+def is_short(sig) -> bool:
+    return str(sig.get("direction", "long") if hasattr(sig, "get") else "long").strip().lower() == "short"
+
+
+def cost_for(markt: str, short: bool = False) -> float:
+    return MARKETS[markt].cost * (SHORT_KOSTEN_FAKTOR if short else 1.0)
+
+
+def simulate(px: pd.DataFrame, start_idx: int, stop_pct: float, target_pct: float, max_days: int, short: bool = False):
+    """Gibt (exit_idx, grund, Brutto-Rendite) oder None (noch offen) zurück. short=True: Stop über, Ziel unter dem
+    Einstieg, Rendite = fallender Kurs positiv (bei gleichem Tag zählt wie bei Long zuerst der Stop – vorsichtig)."""
     o, h, l, c = (px[k].to_numpy(float) for k in ("open", "high", "low", "close"))
     e = o[start_idx]
-    stop, tgt = e * (1 - stop_pct), e * (1 + target_pct)
     last = start_idx + max_days - 1
+    if short:
+        stop, tgt = e * (1 + stop_pct), e * (1 - target_pct)
+        for i in range(start_idx, min(last + 1, len(px))):
+            if i > start_idx and o[i] >= stop:
+                return i, "stop_gap", -(o[i] / e - 1)
+            if i > start_idx and o[i] <= tgt:
+                return i, "ziel_gap", -(o[i] / e - 1)
+            if h[i] >= stop:
+                return i, "stop", -stop_pct
+            if l[i] <= tgt:
+                return i, "ziel", target_pct
+        if last < len(px):
+            return last, "zeit", -(c[last] / e - 1)
+        return None
+    stop, tgt = e * (1 - stop_pct), e * (1 + target_pct)
     for i in range(start_idx, min(last + 1, len(px))):
         if i > start_idx and o[i] <= stop:
             return i, "stop_gap", o[i] / e - 1
@@ -99,7 +127,8 @@ def evaluate_signal(sig: pd.Series, px: pd.DataFrame | None, spy: pd.DataFrame |
     idx = np.searchsorted(px["date"].to_numpy(), d0)
     if idx >= len(px):
         return Outcome("open")
-    r = simulate(px, int(idx), float(sig["stop_pct"]), float(sig["target_pct"]), int(sig["max_days"]))
+    sh = is_short(sig)
+    r = simulate(px, int(idx), float(sig["stop_pct"]), float(sig["target_pct"]), int(sig["max_days"]), short=sh)
     if r is None:
         return Outcome("open", px["date"][idx])
     j, why, gross = r
@@ -111,11 +140,12 @@ def evaluate_signal(sig: pd.Series, px: pd.DataFrame | None, spy: pd.DataFrame |
             spy_ret = s.loc[xd, "close"] / s.loc[ed, "open"] - 1  # Maßstab von Einstiegs-Eröffnung bis Ausstiegstag-Schluss
         except KeyError:
             pass
-    return Outcome("closed", ed, xd, why, gross - m.cost, spy_ret)
+    return Outcome("closed", ed, xd, why, gross - cost_for(markt, sh), spy_ret)
 
 
 def placebo(sig: pd.Series, px: pd.DataFrame, rng: np.random.Generator, markt: str = "US") -> list[float]:
-    cost = MARKETS[markt].cost
+    sh = is_short(sig)
+    cost = cost_for(markt, sh)
     d0 = entry_day(sig["published_utc"], markt)
     idx = int(np.searchsorted(px["date"].to_numpy(), d0))
     md = int(sig["max_days"])
@@ -124,7 +154,7 @@ def placebo(sig: pd.Series, px: pd.DataFrame, rng: np.random.Generator, markt: s
         return []
     out = []
     for k in rng.choice(np.arange(lo, hi), N_PLACEBO, replace=False):
-        r = simulate(px, int(k), float(sig["stop_pct"]), float(sig["target_pct"]), md)
+        r = simulate(px, int(k), float(sig["stop_pct"]), float(sig["target_pct"]), md, short=sh)
         if r is not None:
             out.append(r[2] - cost)
     return out
@@ -144,7 +174,7 @@ def market_map(universe: Path | None) -> dict:
 
 def run(signals: Path, prices: Path, seed: int = 7, universe: Path | None = None) -> tuple[pd.DataFrame, dict]:
     sig = pd.read_csv(signals)
-    sig = sig[sig["direction"].str.lower() == "long"]
+    sig = sig[sig["direction"].str.lower().isin(["long", "short"])]
     mk = market_map(universe)
     bench = {k: load_prices(prices / f"{m.bench}.csv") if m.bench else None for k, m in MARKETS.items()}
     rng = np.random.default_rng(seed)
@@ -155,10 +185,13 @@ def run(signals: Path, prices: Path, seed: int = 7, universe: Path | None = None
             markt = "US"
         px = load_prices(prices / f"{s['ticker']}.csv")
         o = evaluate_signal(s, px, bench[markt], markt)
+        sh = is_short(s)
+        # Überrendite: Long = Netto − SPY; Short = Netto − (−SPY), d. h. gegen eine gleich große Short-Position im Markt
         rows.append({"id": s["id"], "ticker": s["ticker"], "markt": markt, "category": s["category"],
+                     "direction": "short" if sh else "long",
                      "conviction": s["conviction"], "status": o.status, "entry": o.entry_date, "exit": o.exit_date,
-                     "reason": o.reason, "net": o.net, "spy": o.spy, "excess": o.net - o.spy,
-                     "cost": MARKETS[markt].cost})
+                     "reason": o.reason, "net": o.net, "spy": o.spy, "excess": o.net + o.spy if sh else o.net - o.spy,
+                     "cost": cost_for(markt, sh)})
         if o.status == "closed":
             p = placebo(s, px, rng, markt)
             if p:
@@ -178,6 +211,14 @@ def run(signals: Path, prices: Path, seed: int = 7, universe: Path | None = None
             sims = np.array([rng.choice(pm, len(pm)).mean() for _ in range(1000)])
             summ["placebo_avg"] = float(pm.mean())
             summ["placebo_rang"] = float((sims < x[: len(pm)].mean()).mean())
+        # Getrennt nach Richtung (nur Anzeige; die Annahme-Regel gilt für alle Ideen zusammen)
+        for d in ("long", "short"):
+            cd = cl[cl["direction"] == d] if "direction" in cl else cl.iloc[0:0]
+            if len(cd):
+                xd = cd["excess"].dropna().to_numpy(float)
+                summ[f"{d}_n"] = int(len(cd))
+                summ[f"{d}_avg_excess"] = float(xd.mean()) if len(xd) else float("nan")
+                summ[f"{d}_treffer"] = float((cd["net"].to_numpy(float) > 0).mean())
     return res, summ
 
 
@@ -239,7 +280,7 @@ def mark_to_market(signals: Path, prices: Path, universe: Path | None = None) ->
     (nach Kosten), stop_px, ziel_px, zum_stop/zum_ziel (Abstand vom letzten Schluss in %), tage (Handelstage seit
     Einstieg inkl. Einstiegstag), rest (verbleibende Handelstage bis Zeitausstieg)."""
     sig = pd.read_csv(signals)
-    sig = sig[sig["direction"].str.lower() == "long"]
+    sig = sig[sig["direction"].str.lower().isin(["long", "short"])]
     mk = market_map(universe)
     rows = []
     for _, s in sig.iterrows():
@@ -256,27 +297,33 @@ def mark_to_market(signals: Path, prices: Path, universe: Path | None = None) ->
             # frühester Einstieg = nächster Werktag (Feiertage nicht berücksichtigt)
             rows.append({**base, "status": "wartet", "entry": str(pd.offsets.BDay().rollforward(pd.Timestamp(d0)).date())})
             continue
-        if simulate(px, idx, float(s["stop_pct"]), float(s["target_pct"]), int(s["max_days"])) is not None:
+        sh = is_short(s)
+        if simulate(px, idx, float(s["stop_pct"]), float(s["target_pct"]), int(s["max_days"]), short=sh) is not None:
             continue  # abgeschlossen → steht in der Auswertung
         e, c = float(px["open"][idx]), float(px["close"].iloc[-1])
-        stop, tgt = e * (1 - float(s["stop_pct"])), e * (1 + float(s["target_pct"]))
         n = len(px) - idx
-        rows.append({**base, "status": "offen", "entry": str(px["date"][idx]), "entry_px": e,
+        if sh:
+            stop, tgt = e * (1 + float(s["stop_pct"])), e * (1 - float(s["target_pct"]))
+            un, zs, zz = -(c / e - 1) - cost_for(markt, True), stop / c - 1, c / tgt - 1
+        else:
+            stop, tgt = e * (1 - float(s["stop_pct"])), e * (1 + float(s["target_pct"]))
+            un, zs, zz = c / e - 1 - cost_for(markt), c / stop - 1, tgt / c - 1
+        rows.append({**base, "status": "offen", "direction": "short" if sh else "long", "entry": str(px["date"][idx]), "entry_px": e,
                      "last_date": str(px["date"].iloc[-1]), "last_close": c,
-                     "unreal_net": c / e - 1 - MARKETS[markt].cost, "stop_px": stop, "ziel_px": tgt,
-                     "zum_stop": c / stop - 1, "zum_ziel": tgt / c - 1, "tage": n, "rest": int(s["max_days"]) - n,
-                     **_atr_abstand(px, c, stop, tgt, int(s["max_days"]) - n)})
+                     "unreal_net": un, "stop_px": stop, "ziel_px": tgt,
+                     "zum_stop": zs, "zum_ziel": zz, "tage": n, "rest": int(s["max_days"]) - n,
+                     **_atr_abstand(px, c, stop, tgt, int(s["max_days"]) - n, short=sh)})
     return pd.DataFrame(rows)
 
 
-def _atr_abstand(px: pd.DataFrame, c: float, stop: float, tgt: float, rest: int) -> dict:
+def _atr_abstand(px: pd.DataFrame, c: float, stop: float, tgt: float, rest: int, short: bool = False) -> dict:
     """Abstand zu Stop/Ziel in ATR(14) und ein Hinweis (12.12.2026, Verbesserungsliste Punkt 3; nur Anzeige)."""
     h, l, cl = (px[k].to_numpy(float) for k in ("high", "low", "close"))
     tr = np.maximum(h[1:] - l[1:], np.maximum(abs(h[1:] - cl[:-1]), abs(l[1:] - cl[:-1])))
     a = float(pd.Series(tr).ewm(alpha=1 / 14, adjust=False).mean().iloc[-1]) if len(tr) >= 14 else float("nan")
     if not np.isfinite(a) or a <= 0:
         return {"atr": None, "stop_atr": None, "ziel_atr": None, "hinweis": ""}
-    sa, za = (c - stop) / a, (tgt - c) / a
+    sa, za = ((stop - c) / a, (c - tgt) / a) if short else ((c - stop) / a, (tgt - c) / a)
     hw = [x for x, ok in (("nahe Stop (< 1 ATR)", sa < 1), ("nahe Ziel (< 1 ATR)", za < 1), ("Zeitausstieg in ≤ 3 Tagen", rest <= 3)) if ok]
     return {"atr": a, "stop_atr": round(sa, 2), "ziel_atr": round(za, 2), "hinweis": " · ".join(hw)}
 

@@ -78,7 +78,7 @@ def check_limits(sig: pd.DataFrame, universe: pd.DataFrame) -> list[str]:
     for i, r in sig.iterrows():
         prev = sig[sig["t"] < r["t"]]
         alive = prev[prev["t"] + pd.to_timedelta(prev["max_days"] * 1.45, unit="D") > r["t"]]
-        alive = alive[alive["direction"] == "long"]
+        alive = alive[alive["direction"].isin(["long", "short"])]
         if len(alive) >= 10:
             err.append(f"{r['id']}: bereits {len(alive)} offene Ideen (max. 10)")
         if (alive["ticker"] == r["ticker"]).any():

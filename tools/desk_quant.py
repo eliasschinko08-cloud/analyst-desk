@@ -82,7 +82,7 @@ def features(px: pd.DataFrame, bench: pd.DataFrame | None = None) -> dict:
 
 # ------------------------------------------------------------------ Basisrate
 def base_rate(px: pd.DataFrame, stop_pct: float, target_pct: float, max_days: int, before=None,
-              seed: int = 11) -> dict:
+              seed: int = 11, short: bool = False) -> dict:
     """Wahrscheinlichkeit „Ziel vor Stop/Zeitablauf“ aus der eigenen Kursgeschichte (nur Tage vor `before`).
 
     Empirisch: jeder historische Einstiegstag mit vollständigem Zeitfenster, gleiche Regeln wie die Auswertung
@@ -99,10 +99,10 @@ def base_rate(px: pd.DataFrame, stop_pct: float, target_pct: float, max_days: in
         return out
     hits, nets = [], []
     for i in range(0, len(p) - max_days):
-        r = E.simulate(p, i, stop_pct, target_pct, max_days)
+        r = E.simulate(p, i, stop_pct, target_pct, max_days, short=short)
         if r is not None:
             hits.append(r[1].startswith("ziel"))
-            nets.append(r[2] - E.COST)
+            nets.append(r[2] - E.COST * (E.SHORT_KOSTEN_FAKTOR if short else 1.0))
     out["n_emp"] = len(hits)
     if hits:
         out["p_emp"] = float(np.mean(hits))
@@ -116,9 +116,13 @@ def base_rate(px: pd.DataFrame, stop_pct: float, target_pct: float, max_days: in
     rng = np.random.default_rng(seed)
     idx = rng.integers(0, len(lr), size=(N_SIM, max_days))
     path = np.cumsum(lr[idx], axis=1)
-    up, dn = np.log(1 + target_pct), np.log(1 - stop_pct)
-    hit_up = (path + hi[idx]) >= up
-    hit_dn = (path + lo[idx]) <= dn
+    if short:   # Short: Ziel unten, Stop oben – gespiegelt
+        hit_up = (path + lo[idx]) <= np.log(1 - target_pct)
+        hit_dn = (path + hi[idx]) >= np.log(1 + stop_pct)
+    else:
+        up, dn = np.log(1 + target_pct), np.log(1 - stop_pct)
+        hit_up = (path + hi[idx]) >= up
+        hit_dn = (path + lo[idx]) <= dn
     first_up = np.where(hit_up.any(1), hit_up.argmax(1), max_days + 1)
     first_dn = np.where(hit_dn.any(1), hit_dn.argmax(1), max_days + 1)
     out["p_sim"] = float(np.mean(first_up < first_dn))      # gleicher Tag → Stop (wie Auswertung)
@@ -143,8 +147,12 @@ def suggest_levels(px: pd.DataFrame, atr_mult: float = 2.0, rr: float = 1.67, ma
     br = base_rate(px, stop, tgt, max_days)
     # Break-even-Trefferquote: p·Ziel − (1−p)·Stop − Kosten = 0 (Zeitausstiege vereinfacht ≈ 0)
     be = (stop + E.COST) / (tgt + stop)
+    # Short-Seite (13.12.2026): gleiche Abstände gespiegelt, Kosten × SHORT_KOSTEN_FAKTOR
+    bs = base_rate(px, stop, tgt, max_days, short=True)
+    bes = (stop + E.COST * E.SHORT_KOSTEN_FAKTOR) / (tgt + stop)
     return {"stop_pct": stop, "target_pct": tgt, "max_days": max_days, "p_basis": br["p_basis"],
-            "methode": br["methode"], "breakeven_p": float(be)}
+            "methode": br["methode"], "breakeven_p": float(be),
+            "short_p_basis": bs["p_basis"], "short_methode": bs["methode"], "short_breakeven_p": float(bes)}
 
 
 # ------------------------------------------------------------------ Kalender/Watchlist
@@ -297,6 +305,20 @@ def radar(prices: Path = PRICES, universe: Path = ROOT / "desk" / "universe.csv"
             sc.append((1.0 if ib["cluster"] or ib["ceo_cfo_kauf"] else 0.6) * (1.0 if opp else 0.5))
             parts.append(f"Insider-Käufe {int(ib['kaeufe'])} ({ib['kauf_usd']/1e3:,.0f} Tsd. $)" + (" – Cluster" if ib["cluster"] else "") + ("" if opp else " – Routine-Käufer"))
         score = float(np.mean(sc))
+        # Short-Punkte (13.12.2026): Spiegel der Long-Merkmale – schwache relative Stärke, nahe am 52-W-Tief, Trend unter
+        # 50T/200T. Insider-Verkäufe zählen nicht (meist Steuern/Diversifikation, kein Signal).
+        ss, sp_ = [], []
+        if np.isfinite(f.get("rs_3m", np.nan)):
+            ss.append(float(np.clip(0.5 - f["rs_3m"] / 0.4, 0, 1)))
+            sp_.append(f"RS 3M {f['rs_3m']:+.0%}")
+        if np.isfinite(f.get("abst_tief", np.nan)):
+            ss.append(float(np.clip(1 - f["abst_tief"] / 0.3, 0, 1)))
+            sp_.append(f"{f['abst_tief']:+.0%} über dem Tief")
+        if tr:
+            ss.append(float(1 - np.mean(tr)))
+            sp_.append("Trend " + "/".join(("über" if x else "unter") + l for x, l in
+                                           zip((f["ueber_sma50"], f["ueber_sma200"]), (" 50T", " 200T")) if x is not None))
+        score_short = float(np.mean(ss)) if ss else float("nan")
         sperre = ""
         ed = earn.get(t)
         if ed and today <= pd.Timestamp(ed) <= today + pd.offsets.BDay(20):
@@ -310,6 +332,7 @@ def radar(prices: Path = PRICES, universe: Path = ROOT / "desk" / "universe.csv"
         lv = suggest_levels(px)
         rows.append({"ticker": t, "name": uni.loc[t, "name"], "sektor": uni.loc[t, "sector"], "markt": uni.loc[t, "markt"],
                      "score": round(score, 3), "begruendung": " · ".join(parts), "sperre": sperre, **f,
+                     "score_short": round(score_short, 3) if np.isfinite(score_short) else None, "begruendung_short": " · ".join(sp_),
                      **{f"vorschlag_{k}": v for k, v in lv.items()}})
     r = pd.DataFrame(rows)
     if not len(r):
@@ -324,6 +347,11 @@ def radar(prices: Path = PRICES, universe: Path = ROOT / "desk" / "universe.csv"
             n = r.loc[has, "begruendung"].str.count("·") + 1
             r.loc[has, "score"] = ((r.loc[has, "score"] * n + sp) / (n + 1)).round(3)
             r.loc[has, "begruendung"] += " · Sektor RS " + r.loc[has, "sektor_rs"].map(lambda x: f"{x:+.0%}")
+            if "score_short" in r:   # Short: schwacher Sektor zählt als zusätzlicher Punkt
+                hs = has & r["score_short"].notna()
+                ns = r.loc[hs, "begruendung_short"].str.count("·") + 1
+                r.loc[hs, "score_short"] = ((r.loc[hs, "score_short"] * ns + (1 - sp[hs[has]])) / (ns + 1)).round(3)
+                r.loc[hs, "begruendung_short"] += " · Sektor RS " + r.loc[hs, "sektor_rs"].map(lambda x: f"{x:+.0%}")
     return r.sort_values("score", ascending=False).reset_index(drop=True)
 
 

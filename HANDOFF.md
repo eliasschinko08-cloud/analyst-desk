@@ -294,6 +294,16 @@
 > **Nächster Schritt (genau einer):** Aufbau-Sitzung: Coverage-Akten der nächsten Welle (JNJ, MS, BA, UNH, V, META, MSFT, …; Termine
 > beim Unternehmen bestätigen und in `desk/kalender.md` übernehmen) – Unter-Agenten ohne Alpha Vantage.
 
+## 13.12.2026 abends – Firmen-News für alle Werte (Nutzer: „firmennews von allen erfasst“)
+- Neu `tools/desk_firmennews.py`: US-Werte (Depot, Ideen, Watchlist, Papierdepot, ganzes US-Universum; 68) über Finnhub company-news;
+  Europa-Werte (Depot außerhalb USA, XETRA/EU-Universum; 62) über GDELT per Firmenname, reihum mit Zeitbudget (Stand `data/desk/finnhub/eu_reihum.json`).
+  GDELT drosselt diese Umgebung derzeit (HTTP 429) → Lauf bricht nach 2 Ablehnungen ab und macht beim nächsten Mal an derselben Stelle weiter.
+- Depot: Meine geplanten Läufe lesen den App-Speicher (db_list) und schreiben nur Kürzel;Name nach `desk/depot_ticker.txt` (keine Mengen/Preise).
+  `desk_news._positionen()` kennt jetzt `depot`; die News-Seite markiert diese Werte als „Depot“.
+- Deutsche Schlagzeilen-Stichwörter (senkt Prognose, Gewinnwarnung, Großauftrag …) in `desk_news`.
+- Eingebunden: desk_daily (ersetzt den alten Finnhub-Nachrichtenschritt), desk_vorschau.laden (Frühlauf), Trigger-Prompts „App veröffentlichen“ und „Frühlauf“.
+- Stand: 736 News-Einträge, 72 Werte mit Schlagzeilen. pytest 206 ok, desk_check ok, keine Konsolenfehler, kein Überlauf.
+
 ## 07.12.2026 abends – App-Test, Ideen-Check, Backtest B5/B6
 - App-Test: alle neuen Bausteine in `data.json` und allen Ansichten, keine JS-Fehler. 8-K-Leser verwechselte Marge mit Umsatz (ULTA +40,5 % statt +7,8 %) → korrigiert, `python -m tools.desk_8k --neu-lesen`.
 - Ideen-Check (ULTA, S, LLY, HOOD, Bitcoin 0/4, Anthropic nicht börsennotiert – Amazon-Beteiligung laut 10-Q): `desk/journal/2026-12-07_ideen-check.md`.

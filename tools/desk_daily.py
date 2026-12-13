@@ -193,7 +193,7 @@ def main(argv=None):
                 step("Finnhub: Ist/Konsens der Werte mit frischen Zahlen", lambda: desk_finnhub.lauf(_tk))
         if desk_finnhub.faellig(datei="kennzahlen.csv"):
             step("Finnhub: Bewertung + Vergleichswerte (alle US-Werte, wöchentlich)", desk_finnhub.kennzahlen)
-        step("Finnhub: Nachrichten (Ideen, Watchlist, Zahlen)", lambda: desk_finnhub.nachrichten(desk_finnhub.wichtige_werte()))
+        step("Firmen-News aller Werte (US: Finnhub, Europa: GDELT, inkl. Depot)", lambda: __import__("tools.desk_firmennews", fromlist=["laden"]).laden())   # 13.12.2026
         # Scout-Kandidaten (außerhalb des Universums): Ist/Konsens, Empfehlungen, Bewertung, Nachrichten der ersten 5 – für die Wertpapier-Seite
         def _scout_fh():
             kp = ROOT / "data" / "desk" / "scout" / "kandidaten.csv"

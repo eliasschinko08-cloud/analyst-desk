@@ -47,6 +47,17 @@ POS = [(r"\bupgrad", 2, "Hochstufung"), (r"\braises? (its )?(guidance|forecast|o
        (r"\bwins?\b.*\b(contract|deal|order)|\bawarded\b", 1, "Auftrag"), (r"\bpartnership\b", 1, "Partnerschaft"),
        (r"\bsurge|\bjumps?\b|\bsoars?\b|\brall(y|ies)\b", 1, "Kurssprung"), (r"\bacquire[sd]?\b|\btakeover\b|\bbuyout\b", 1, "Übernahme")]
 
+# 13.12.2026: deutsche Schlagzeilen (Europa-Werte kommen über GDELT oft auf Deutsch)
+NEG += [(r"herabgestuft|abgestuft|\bsenkt\b.*(prognose|ausblick|kursziel|ziel)|prognose(senkung| gesenkt)", 2, "Prognose/Kursziel gesenkt"),
+        (r"gewinnwarnung", 2, "Gewinnwarnung"), (r"verfehlt", 2, "Erwartung verfehlt"), (r"\bklage\b|verklagt", 1, "Klage"),
+        (r"ermittlung|razzia", 2, "Ermittlung"), (r"rückruf", 2, "Rückruf"), (r"bricht ein|einbruch|stürzt|absturz|sackt ab|kursrutsch", 1, "Kurssturz"),
+        (r"warnt\b", 1, "Warnung"), (r"stellenabbau|streicht .*stellen", 1, "Stellenabbau"), (r"\bverzöger", 1, "Verzögerung"),
+        (r"rücktritt|tritt zurück", 1, "Rücktritt"), (r"insolvenz|pleite", 2, "Zahlungsausfall")]
+POS += [(r"hochgestuft|heraufgestuft|\bhebt\b.*(prognose|ausblick|kursziel|ziel)|prognose(anhebung| angehoben)", 2, "Prognose/Kursziel angehoben"),
+        (r"übertrifft|übertroffen", 2, "Erwartung übertroffen"), (r"\brekord", 1, "Rekord"), (r"aktienrückkauf|rückkaufprogramm", 1, "Aktienrückkauf"),
+        (r"zulassung|genehmigt", 2, "Zulassung/Genehmigung"), (r"auftrag\b|großauftrag|erhält .*auftrag", 1, "Auftrag"),
+        (r"springt|steigt kräftig|kurssprung|haussiert", 1, "Kurssprung"), (r"übernahme|übernimmt", 1, "Übernahme"), (r"gewinnt .*klage", 1, "Rechtsstreit gewonnen")]
+
 WICHTIGE_TERMINE = ("FOMC", "Zinsentscheid", "CPI", "Arbeitsmarkt", "Payroll", "Nonfarm", "EZB")
 
 
@@ -150,7 +161,12 @@ def _markt_nachrichten(ab: str, path: Path | None = None) -> list[dict]:
 
 
 def _positionen() -> dict:
-    out = {"idee": [], "papier": [], "watchlist": []}
+    out = {"idee": [], "papier": [], "watchlist": [], "depot": []}
+    try:                                                         # Kürzel aus dem eigenen Depot (desk/depot_ticker.txt, ohne Mengen)
+        from tools.desk_firmennews import depot_lesen
+        out["depot"] = sorted({t for t, _ in depot_lesen()})
+    except Exception:
+        pass
     try:
         from tools.desk_abend import offene_ideen
         out["idee"] = sorted(set(offene_ideen()))
@@ -195,7 +211,7 @@ def impact(q: dict, heute: date | None = None, tage: int = 14) -> dict:
                 continue
             r, s, tr = schlagzeile(n.get("titel", ""))
             items.append({"zeit": str(n.get("zeit_utc", ""))[:16].replace("T", " "), "ticker": tk, "sektor": sek.get(tk, ""), "art": "Schlagzeile",
-                          "kategorie": "Firma", "titel": n.get("titel", ""), "url": n.get("url", ""), "quelle": (n.get("quelle") or "") + " via Finnhub",
+                          "kategorie": "Firma", "titel": n.get("titel", ""), "url": n.get("url", ""), "quelle": (n.get("quelle") or "") + ("" if " via " in str(n.get("quelle") or "") else " via Finnhub"),
                           "richtung": r, "staerke": s,
                           "begruendung": ("Stichwort: " + ", ".join(tr)) if tr else "Kein eindeutiges Stichwort – Text lesen"})
     for n in _markt_nachrichten(ab):

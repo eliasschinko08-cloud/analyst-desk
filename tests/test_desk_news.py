@@ -35,7 +35,7 @@ def test_impact_fenster_und_termine():
     termin = next(x for x in out["items"] if x["art"] == "Zahlentermin")
     assert termin["richtung"] == "Risiko" and termin["staerke"] == 3
     assert next(x for x in out["items"] if x["art"] == "Wirtschaftstermin")["staerke"] == 2
-    assert out["regeln"] and set(out["positionen"]) == {"idee", "papier", "watchlist"}
+    assert out["regeln"] and set(out["positionen"]) == {"idee", "papier", "watchlist", "depot"}
 
 
 def test_markt_nachrichten(tmp_path):
@@ -47,3 +47,10 @@ def test_markt_nachrichten(tmp_path):
     out = N._markt_nachrichten("2026-11-29", p)
     assert len(out) == 1 and out[0]["staerke"] == 2 and out[0]["kategorie"] == "Markt"
     assert "Zinsen/Fed" in out[0]["begruendung"] and "Inflation" in out[0]["begruendung"]
+
+
+def test_schlagzeile_deutsch():
+    from tools.desk_news import schlagzeile
+    assert schlagzeile("SAP senkt Prognose")[0] == "negativ"
+    assert schlagzeile("Allianz hebt Ausblick an")[:2] == ("positiv", 2)
+    assert schlagzeile("Rheinmetall erhält Großauftrag")[0] == "positiv"

@@ -2470,7 +2470,7 @@ function deskTk(t){t=String(t||'').trim().toUpperCase();if(!t)return t;const U=(
 function nwHeld(){const N=Qd().news||{},P=N.positionen||{},H={};
   const add=(t,k)=>{if(!t)return;(H[t]=H[t]||new Set()).add(k)};
   try{if(typeof positions==='function')positions().filter(p=>p.qty>1e-9).forEach(p=>add(deskTk(p.ticker),'Depot'))}catch(e){}
-  (P.idee||[]).forEach(t=>add(t,'Idee'));(P.papier||[]).forEach(t=>add(t,'Papier'));(P.watchlist||[]).forEach(t=>add(t,'Watchlist'));return H}
+  (P.idee||[]).forEach(t=>add(t,'Idee'));(P.papier||[]).forEach(t=>add(t,'Papier'));(P.watchlist||[]).forEach(t=>add(t,'Watchlist'));(P.depot||[]).forEach(t=>add(t,'Depot'));return H}
 function nwSek(){const S={};((window.D||{}).universe||[]).forEach(u=>S[u.ticker]=u.sector);return S}
 function nwBezug(x,H,heldSek){if(!x.ticker)return {k:'Markt',w:2};const h=H[x.ticker];if(h){const o=['Depot','Idee','Papier','Watchlist'].filter(k=>h.has(k));return {k:o.join(' · '),w:o[0]==='Watchlist'?2:3,direkt:true,arr:o}}
   if(x.sektor&&heldSek.has(x.sektor)&&x.staerke>=2)return {k:'Branche: '+x.sektor,w:1};return null}

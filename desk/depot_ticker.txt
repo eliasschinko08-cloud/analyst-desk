@@ -1,0 +1,1 @@
+# Offene Depot-Positionen des Nutzers – nur Kürzel;Name (keine Mengen/Preise). Automatisch aus dem App-Speicher.

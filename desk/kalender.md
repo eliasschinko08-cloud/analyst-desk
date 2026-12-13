@@ -1,4 +1,4 @@
-# Earnings-Kalender des Universums (nächste 6 Wochen) · Stand 2026-12-12
+# Earnings-Kalender des Universums (nächste 6 Wochen) · Stand 2026-12-13
 
 Pflege: Aufbau-Sitzung; Tages-/Abendsitzung ergänzen. **Status:** bestätigt = Unternehmensmeldung/IR; sekundär = Datenanbieter/Presse,
 vor einer Idee bestätigen. Bedeutung für den Desk: Werte mit Termin innerhalb der Haltedauer sind für Ideen gesperrt (KONZEPT,
@@ -24,6 +24,10 @@ beim Unternehmen bestätigen.
 | ≈ 28.01.2027 | – | SAP.DE | Q4/GJ26 | sekundär | [MarketScreener](https://www.marketscreener.com/quote/stock/SAP-SE-436555/calendar/) |
 | Do 28.01.2027 | Webcast 13:30–14:30 MEZ | SAN.PA | Q4/GJ26 | bestätigt (11.12.) | [Sanofi IR – Q4 results 2026](https://www.sanofi.com/en/investors/financial-results-and-events/financial-results/q4-results-2026) |
 | Do 11.02.2027 | nach Börsenschluss Paris | OR.PA | GJ26 | bestätigt (11.12.) | [L'Oréal Finanzkalender](https://www.loreal-finance.com/eng/financial-calendar) |
+| Mi 24.02.2027 | – (Finanzpressekonferenz) | BAYN.DE | GJ/Q4 2026 + Geschäftsbericht | bestätigt (13.12.) | [Bayer IR – Wichtige Termine](https://www.bayer.com/en/investors/important-dates-asm2026) |
+| Di 02.03.2027 | Bilanz-PK + Analysten-Call (Pre-Close-Call 27.01.) | CON.DE | GJ 2026 | bestätigt (13.12.) | [Continental Finanzkalender](https://www.continental.com/en/investors/events/financial-calendar) |
+
+_13.12.2026 (Aufbau): Merck KGaA (AJ Bell 05.03. vs. MarketScreener 10.03.), Qiagen (Vorjahr 04.02.), Henkel (MarketScreener 08.03.), Fresenius SE (nur Geschäftsbericht 24.03.), Siemens Healthineers (Kalender nur bis GJ26), Ferrari (AJ Bell 10.02. vs. MFN 04.02.), Inditex (Vorjahre ≈ 10.–13.03.), Zalando (Kalender nur bis 2026) – **keine Firmenbestätigung**, bleiben gesperrt._
 
 _12.12.2026 (Läufer): Zalando (≈ 12.03., AJ Bell, Prognose), Qiagen (≈ Anfang Feb., Vorjahr 04.02.), Henkel (≈ 08./09.03., MarketScreener-Prognose), Scout24 (≈ Ende Feb., Vorjahr 26.02.) – **keine Firmenbestätigung gefunden**, bleiben gesperrt. Quellen: [Zalando-Kalender](https://corporate.zalando.com/en/investor-relations/financial-calendar), [Henkel-Events](https://henkel.com/investors-and-analysts/events), [Scout24-Kalender](https://www.scout24.com/en/investor-relations/financial-events/financial-calendar)._
 

@@ -4,6 +4,8 @@
 ✅ Umgesetzt als KONZEPT-Nachtrag 13.12.2026: Short-Ideen gescoutet und gewertet, gespiegelt, Kosten vorsichtig × 2 (Scalable kann Aktien
 nicht direkt leerverkaufen). **Offen für den Nutzer:** Über welches Produkt würdest du Shorts umsetzen (z. B. Knock-out, Faktor-Zertifikat)?
 Erst dann lassen sich die echten Kosten prüfen und der Faktor 2 ersetzen.
+✅ **Entschieden 13.12.2026 (Chat, Nutzer am PC):** „ja dann machen wir knockouts bis 10x hebel“ → Open-End-Knock-out (Turbo Short), Hebel ≤ 10,
+Knock-out-Schwelle ≥ 1,5 × Stop-Abstand über dem Einstieg; KONZEPT-Nachtrag 13.12.2026 (2). Kosten-Faktor 2 bleibt, bis ein konkretes Produkt mit Quelle geprüft ist.
 
 ## 12.12.2026 – MT5-SwingBot pausieren (Chat ≈ 14:15)
 Nutzer: „Arbeit am MT5-Trading-Bot als geplante Aufgabe pausieren.“ Geprüft: Alle Bot-Aufgaben sind bereits deaktiviert

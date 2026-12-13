@@ -200,3 +200,19 @@ Ersetzt ab diesem Commit die Zeile „direction = long (Short-Ideen nur im Journ
 - **Short-Radar** (`desk_quant.radar`, Felder `score_short`, `vorschlag_short_*`): schwache RS 3M, Nähe zum 52-W-Tief, Trend unter 50T/200T,
   schwacher Sektor. Basisrate gespiegelt (gleiche Methode, Short-Kosten). Insider-Verkäufe zählen nicht (meist kein Signal).
 - Papierdepot (feste Regel vom 07.12.) bleibt **nur Long**; das Radar-Protokoll (B-Test des Radars) bleibt Long.
+
+## Nachtrag 13.12.2026 (2) – Short-Produkt: Knock-out, Hebel höchstens 10 (Nutzer 13.12.2026: „ja dann machen wir knockouts bis 10x hebel“; gilt vorwärts)
+Beantwortet die offene Frage aus dem Nachtrag 13.12.2026 (welches Produkt für Short-Ideen). Frühere Ideen bleiben unverändert.
+- **Umsetzung einer Short-Idee (nur als manuelle Übergabe, nie automatisch):** Open-End-Knock-out (Turbo Short) auf den Basiswert,
+  **Hebel beim Einstieg höchstens 10**. Faktor-Zertifikate werden für Short-Ideen nicht verwendet (tägliche Hebel-Anpassung → wegabhängig,
+  passt nicht zu Stop/Ziel über Tage bis Wochen).
+- **Knock-out-Schwelle liegt über dem Stop, nicht davor.** Der Hebel wird so gewählt, dass der Abstand Einstieg → Knock-out-Schwelle
+  mindestens **1,5 × der Abstand Einstieg → Stop** ist; ergibt das einen Hebel über 10, gilt 10. Ist der Stop so weit weg, dass nur ein
+  sehr kleiner Hebel passt, wird der kleinere Hebel genommen – der Stop wird nie enger gelegt, um mehr Hebel zu bekommen.
+- **Wertung unverändert im Basiswert** (gespiegelt, wie oben); der Hebel ändert die Ideen-Bewertung und die Annahme-Regel nicht.
+  Positionsgröße weiter nach dem Risiko bis zum Stop – der Hebel senkt nur den Kapitaleinsatz, nicht das Risiko.
+- **Kosten bleiben vorerst 2 × Long-Kosten**, bis Spread und Finanzierung eines konkreten Turbo-Short mit Quelle geprüft sind
+  (Emittenten-Produktseite/Basisprospekt). Erst dann wird der Faktor ersetzt – datiert, vorwärts.
+- **Risiko-Hinweis bei jeder Übergabe:** Kurslücke über die Knock-out-Schwelle (z. B. nach Zahlen) = Totalverlust des Einsatzes;
+  deshalb gilt die Termin-Sperre vor Zahlen für Shorts genauso.
+- Rechenhilfe: `python -m tools.desk_ko <Einstieg> <Stop>` (Hebel, Schwelle, Übergabe-Text).

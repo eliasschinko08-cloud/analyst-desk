@@ -5,6 +5,9 @@ Frage aus Wochenbericht KW 50 (Läufer): erst einige Wochen nur Schattenbuch? Nu
 keine Short-Idee in signals.csv; Short-Kandidaten nur als `X-`-Einträge (direction short, „Short-Probe“) in shadow.csv; Probezeit ≥ 4 Wochen und
 ≥ 20 abgeschlossene Fälle, dann Bericht; erste echte Short-Idee nur nach ausdrücklicher Freigabe.
 Ebenfalls 13.12.: Frühlauf „Nächster Börsentag“ werktags 07:37 freigegeben („ja“).
+Ebenfalls 13.12.: Handy-Meldung – Nutzer: „er soll mir nur die ideen aufs handy schicken, zum beispiel aktie xy long short“ → `tools/desk_push.py`
+(nur neue Desk-Ideen aus signals.csv, eine Zeile je Idee, bereits gemeldete in data/desk/push_gemeldet.csv); geprüft in „App veröffentlichen“ (14:53/23:53)
+und im Frühlauf (07:37). Keine Markt-Zusammenfassungen, keine Schatteneinträge aufs Handy.
 
 ## 13.12.2026 ≈ 14:00 – Arbeitsweise (Nutzer im Chat)
 „bitte arbeite selbständig weiter und höre nicht immer auf“ → Arbeitsliste am Stück abarbeiten, nicht nach jedem Punkt anhalten;

@@ -158,6 +158,7 @@ def main(argv=None):
             step("B6-Prüfung (GPR-Spitze, nur Schattenbuch)", lambda: (lambda b: b and {k: b[k] for k in ("stand", "ma7", "schwelle", "letzte_kreuzung", "signal")})(desk_geo.b6_status()))
             step("GDELT Nachrichtenlage (höchstens 3 min)", lambda: desk_geo.fetch_gdelt(budget_s=180))
             step("Notenbanken Fed/EZB", desk_cb.fetch_notenbanken)
+            step("Geldmarkt NY Fed (SOFR/EFFR) + Länder-Makro Weltbank", lambda: __import__("tools.desk_geldmarkt", fromlist=["laden"]).laden())   # 13.12.2026
             step("Zahlentermine Finnhub (EPS-/Umsatz-Konsens, 45 Tage)", lambda: (lambda r: {k: v for k, v in r.items() if k != "werte"})(desk_termine.fetch_finnhub()))
             # seit 12.12.2026: CFTC-Positionierung (wöchentlich neu) und EZB-Zinskurve – frei, ohne Anmeldung
             step("Positionierung CFTC + EZB-Zinskurve", lambda: __import__("tools.desk_positionierung", fromlist=["lauf"]).lauf())

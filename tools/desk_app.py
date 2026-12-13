@@ -193,6 +193,7 @@ def quant(pdir: Path) -> dict:
         "monitor": lambda: __import__("tools.desk_monitor", fromlist=["monitor"]).monitor(),   # 10.12.2026
         "welt": lambda: __import__("tools.desk_welt", fromlist=["uebersicht"]).uebersicht(),   # 13.12.2026 Weltmärkte
         "kurve": lambda: __import__("tools.desk_kurve", fromlist=["kurve"]).kurve(),   # 13.12.2026 US-Zinskurve
+        "geldmarkt": lambda: __import__("tools.desk_geldmarkt", fromlist=["uebersicht"]).uebersicht(),   # 13.12.2026 NY Fed + Weltbank
         "dividenden": lambda: __import__("tools.desk_dividenden", fromlist=["app_daten"]).app_daten(),   # 13.12.2026 DVD
         "geo": lambda: GEO.overview(),
         "notenbanken": lambda: _notenbanken(),

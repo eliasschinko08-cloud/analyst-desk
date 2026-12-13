@@ -244,4 +244,4 @@ def impact(q: dict, heute: date | None = None, tage: int = 14) -> dict:
             it["name"] = namen.get(it["ticker"], "")
             it["sektor"] = it.get("sektor") or sek.get(it["ticker"], "")
     items.sort(key=lambda x: (x["zeit"]), reverse=True)
-    return {"stand": heute.isoformat(), "tage": tage, "positionen": _positionen(), "regeln": [list(r) for r in REGELN], "items": items}
+    return {"stand": heute.isoformat(), "abgerufen": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "tage": tage, "positionen": _positionen(), "regeln": [list(r) for r in REGELN], "items": items}

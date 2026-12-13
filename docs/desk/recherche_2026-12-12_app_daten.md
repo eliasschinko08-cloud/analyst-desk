@@ -96,3 +96,11 @@ Quellen (Websuche, überwiegend Agentur-/Anbieter-Leitfäden – nur Muster übe
 - **FRED Release Calendar** (fred.stlouisfed.org/releases/calendar?vs=…&ve=…): freie HTML-Tabelle aller US-Veröffentlichungen mit Uhrzeit (US-Central), kein Schlüssel nötig; robots.txt erlaubt, Crawl-delay 1.
 - **Finnhub `/calendar/earnings`** im freien Kontingent nutzbar (Datum, bmo/amc, EPS-/Umsatzschätzung); `/calendar/economic` nur bezahlt (HTTP 403).
 - **Lucide-Icons v0.460.0** (npm lucide-static, ISC): 32 Symbole als eingebettetes SVG-Sprite in `app/desk/index.html` – keine Laufzeit-Abhängigkeit, Farbe über `currentColor` (hell/dunkel).
+
+## 13.12.2026 – Live-News: geprüfte Quellen
+- App-Seite darf keine fremden Server abrufen (CSP der Artifact-Plattform) → live nur über Connectoren der Nutzerin/des Nutzers oder über häufige Server-Läufe.
+- Alpha Vantage NEWS_SENTIMENT (Connector): Antwort „premium endpoint / rate limit“ am 13.12. → derzeit nicht nutzbar.
+- Twelve Data (Connector, Basic-Plan, 800 Credits/Tag): get_company_news für AAPL lieferte fremde Pressemitteilungen (nicht zu Apple) → unbrauchbar; SAP an XETR erst ab Grow-Plan (kostet) → nicht nutzbar.
+- Finnhub company-news (frei, Server): aktuell, US-Werte ok; Europa 403. GDELT (frei): Europa per Name, derzeit gedrosselt (429).
+- Vorgeschlagen (Kosten vor Nutzung prüfen, nur kostenlose Stufe): Bigdata.com, Financial Datasets, MT Newswires.
+- Neu `tools/desk_newslauf.py`: nur News holen + data.json bauen, 2:22 min im Test (100 Markt-, 531 Firmenmeldungen).

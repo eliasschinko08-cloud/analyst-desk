@@ -207,6 +207,11 @@ def quant(pdir: Path) -> dict:
         except Exception as e:  # ein fehlender Teil blockiert die App nicht
             out[k] = None
             out.setdefault("fehler", {})[k] = str(e)[:200]
+    try:                                             # 13.12.2026: News & Auswirkung – braucht die übrigen Teile, daher zuletzt
+        out["news"] = __import__("tools.desk_news", fromlist=["impact"]).impact(out)
+    except Exception as e:
+        out["news"] = None
+        out.setdefault("fehler", {})["news"] = str(e)[:200]
     return out
 
 

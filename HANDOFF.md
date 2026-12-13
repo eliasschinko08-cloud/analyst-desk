@@ -1,4 +1,12 @@
 # HANDOFF
+> **13.12.2026 ≈ 16:30 Berlin – Entwickler-Sitzung (Nutzer: „Weltkarte interaktiv“ + „Seite direkt am Anfang mit ALLEN relevanten News und Impact“):**
+> Neu **News & Auswirkung** (`#news`, erster Menüpunkt, Befehl NEWS, Teaser oben auf Start): `tools/desk_news.py` sammelt Feed (8-K, Form 4,
+> Fed/EZB, Makro, GDELT), Pressemitteilungen, Finnhub-Schlagzeilen, Zahlentermine (≤ 21 T) und Wirtschaftskalender (≤ 10 T) und gibt jeder Meldung
+> eine **regelbasierte** Einschätzung (Richtung, Stärke 1–3, Begründung; Regeln offen in der App) – **keine Prognose, nicht auf Trefferquote getestet**.
+> Bezug: Depot (Browser-Speicher) > Idee/Papier > Markt > Watchlist > gleiche Branche. Karten je Position, Filter, „Team fragen“.
+> Neu **Weltkarte** in Weltmärkte (`app/desk/weltkarte.json`, Natural Earth 110m gemeinfrei über world-atlas/ISC, vorprojiziert mit
+> `tools/geo/weltkarte_build.mjs`): Färbung Börse 1 T/1 M/seit 1.1./1 J oder Weltbank BIP/Inflation/Arbeitslosigkeit, Hover + Klick-Details.
+> Tests 190 grün, kein Überlauf 1280/390, keine Konsolenfehler. Offene Idee: Schlagzeilen-Regeln später gegen Kursreaktion am Folgetag auswerten.
 > **13.12.2026 ≈ 14:30 Berlin – Entwickler-Sitzung (Nutzer am PC; „selbständig weiterarbeiten, nicht immer aufhören“):** Freigaben erledigt:
 > **api.worldbank.org, markets.newyorkfed.org nutzbar und eingebaut** (`tools/desk_geldmarkt.py`, Tageslauf g_rest, Makro-Seite „Geldmarkt USA“
 > SOFR/EFFR + Zielband + Verlauf 1 J, „Länder im Vergleich“ BIP/Inflation/Arbeitslosigkeit 12 Länder + Leitindex seit 1.1./1 J aus Weltmärkte).

@@ -88,3 +88,8 @@ Quellen (Websuche, überwiegend Agentur-/Anbieter-Leitfäden – nur Muster übe
 | Handy: umordnen statt schrumpfen | Kacheln 6 → 3 → 2 Spalten; lange Tabellen auf 15 Zeilen + „alle zeigen“ |
 | Leere Flächen vermeiden | Vergleichs-Netz nur mit ≥ 2 Vergleichswerten mit Kursdaten; „keine Dividende“ als eine Zeile |
 | Alles Gesammelte zeigen | neu sichtbar: **Broker & Kostenannahmen** (Instrumente), **Analystenkonferenzen** (Research) – damit nutzt die App alle Teile von data.json |
+
+## Nachtrag 13.12.2026 – Weltkarte und News-Auswirkung
+- **world-atlas 2.0.2** (npm, ISC, Mike Bostock) – TopoJSON aus Natural Earth 1:110m (gemeinfrei); **d3-geo 3** (ISC) Projektion Natural Earth I.
+  Nur beim Bau benutzt (`tools/geo/weltkarte_build.mjs`), die App lädt fertige SVG-Pfade (`app/desk/weltkarte.json`, ≈ 117 KB) – kein Code von außen zur Laufzeit.
+- News-Auswirkung: eigene Stichwortregeln (Englisch) statt eines Sentiment-Modells; offen gelegt in `tools/desk_news.py` (`REGELN`, `NEG`, `POS`).

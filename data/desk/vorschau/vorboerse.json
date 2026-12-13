@@ -1,5 +1,5 @@
 {
-"abruf_utc": "2026-12-13 16:18",
+"abruf_utc": "2026-12-13 16:40",
 "rows": [
 {
 "gruppe": "US-Terminkontrakte",
@@ -135,11 +135,11 @@
 "gruppe": "Devisen, Rohstoffe, Krypto",
 "symbol": "BTC-USD",
 "name": "Bitcoin",
-"preis": 47785.97,
+"preis": 47484.33,
 "vortag": 47601.47,
 "einheit": "",
-"veraend": 0.003875930722307519,
-"zeit_utc": "2026-12-13 16:19"
+"veraend": -0.0024608483729599007,
+"zeit_utc": "2026-12-13 16:40"
 }
 ]
 }

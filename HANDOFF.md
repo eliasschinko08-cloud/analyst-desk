@@ -1,4 +1,7 @@
 # HANDOFF
+> **13.12.2026 17:43 Berlin – Wochenbericht KW 50:** `docs/desk/wochenberichte/2026-12-13.md`. 1/40 abgeschlossen (ULTA −6,4 %), S offen −3,3 %;
+> Papierdepot 9.944 € (−0,6 %) gegen SPY −2,7 %; Bitcoin 0/4; Research `desk/research/2026-12-13.md`. **Nächster Schritt:** Abendanalyse Mo 14.12. ORCL
+> (Messlatte EPS ≥ 1,93 $, Umsatz ≥ 21,75 Mrd. $); OR.PA-Kauf im Papierdepot zur Eröffnung Paris.
 > **13.12.2026 ≈ 17:30 Berlin – Entwickler-Sitzung (Nutzer: „detaillierte Analyse für den nächsten Börsentag, damit ich sehe, was beim Öffnen abgeht“):**
 > Neu **Nächster Börsentag** (`#morgen`, Befehl MORGEN, 2. Menüpunkt), `tools/desk_vorschau.py` (Tageslauf g_rest + desk_app → quant.vorschau):
 > Handelstag mit NYSE/Xetra-Feiertagen, Ablauf in Berliner Zeit, US-Daten aus dem **FRED-Veröffentlichungskalender** (robots erlaubt, Crawl-delay

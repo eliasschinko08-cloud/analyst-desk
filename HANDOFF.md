@@ -1,4 +1,9 @@
 # HANDOFF
+> **13.12.2026 ≈ 21:00 Berlin – Entwickler-Sitzung (Nutzer: „intuitiver, direkt Long/Short, News-Auswirkung sehen“):** Nur App-Oberfläche, keine Regeländerung.
+> Signale-Tabelle hat die Spalte **Neueste News & Auswirkung** je Aktie (aus quant.news, bevorzugt positiv/negativ/Risiko) mit Hinweis
+> „News stützt die Richtung“ / „News gegen die Richtung“, Filter News: egal/mit News/stützt/dagegen; Kopfkarten „Long/Short umsetzbar · davon stark“.
+> Start beginnt mit Karten **Long · Short · News – das Wichtigste** (Desk-Idee, Depot, Papierdepot, dann umsetzbare mit News); Wert-Seite zeigt die
+> neueste News in der Einschätzung. News-Einordnung bleibt stichwortbasiert (desk_news) – Schlagzeilen wie „2 ETFs …“ können grob eingeordnet sein.
 > **13.12.2026 ≈ 19:00 Berlin – Entwickler-Sitzung:** News-Abdeckung erweitert: Finnhub-Schlagzeilen jetzt auch für offene **Papierdepot**-Werte
 > (`wichtige_werte`), neu **allgemeine Marktnachrichten** (Finnhub general → `data/desk/finnhub/allgemein.csv`, in News & Auswirkung nur mit
 > Markt-Stichwort: Fed, Inflation, Zölle, Konjunktur, Öl, Geopolitik …), und der **Frühlauf 07:37** holt vor der Eröffnung frische Schlagzeilen.

@@ -310,8 +310,8 @@ html[data-dense] .why{font-size:14px}
   <div id="mg"></div>
 </section>
 <section class="view" id="v-heute">
-  <div id="sg-teaser"></div><div id="nw-teaser"></div>
   <div class="sech pghead"><h2>Heute</h2><span class="mut" style="font-size:13px" id="ml-n"></span></div>
+  <div id="sg-teaser"></div><div id="nw-teaser"></div>
   <div class="sec top1"><div class="sech"><h2 class="h3">Auf einen Blick</h2><span class="mut" style="font-size:13px" id="lage-n">jede Kachel führt zu den Details</span></div><div class="lage" id="lage"></div></div>
   <div class="sec"><div class="sech"><h2>Ideen</h2><span class="mut" style="font-size:13px" id="ti-n"></span></div>
     <div id="ladders"></div><div id="ti-more"></div></div>
@@ -2685,18 +2685,41 @@ const b=document.querySelector('.brand');if(b&&!b.querySelector('.lg'))b.insertA
 .sg-t td{vertical-align:top}.sg-t .g{font-size:13px;color:var(--mut);max-width:360px}
 .sg-box{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:12px 14px;margin:0 0 14px}
 .sg-box .l{font-size:13px;color:var(--mut)}
+.sg-nw{font-weight:700;font-size:12px;white-space:nowrap}.sg-nw.p{color:var(--moss,#2e7d32)}.sg-nw.n{color:var(--brick,#c62828)}.sg-nw.r{color:var(--ochre,#b26a00)}.sg-nw.u{color:var(--mut)}
+.sg-w{color:var(--ochre,#b26a00);font-size:12px;font-weight:600}.sg-ok{color:var(--moss,#2e7d32);font-size:12px;font-weight:600}
+.sg-t td.nw{max-width:320px}.sg-t td.nw a{color:inherit}
+.sg-blick{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.sg-k{display:block;padding:12px 14px;text-decoration:none;color:inherit;min-width:0;overflow-wrap:anywhere}.sg-k:hover{outline:2px solid var(--line)}
+.sg-k .num{white-space:normal}.sg-kh{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:17px}
+@media(max-width:600px){.sg-top{grid-template-columns:1fr 1fr}.sg-top b{font-size:22px}.sg-top .pan{padding:10px 12px}}
 </style>
 <script>
 {
 const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const Q=()=>((window.D||{}).quant)||{};
 const pc=(x,d=0)=>x==null?'–':(x*100).toFixed(d).replace('.',',')+' %';
-const SG={r:'LS',s:'alle',m:'alle',q:''};
+const SG={r:'LS',s:'alle',m:'alle',q:'',n:'alle'};
 const MK={alle:'Alle Märkte',US:'USA',XETRA:'Deutschland',EU:'Eurozone',EUROPA:'Europa ohne Euro'};
 const badge=x=>'<span class="sg-b sg-'+x.richtung[0]+'">'+(x.richtung==='LONG'?'▲ LONG':x.richtung==='SHORT'?'▼ SHORT':'● NEUTRAL')+'</span>';
 const stz=x=>x.staerke==='—'?'':'<span class="sg-st '+E(x.staerke)+'">'+E({stark:'stark – umsetzbar, Statistik dafür',mittel:'umsetzbar – Statistik dagegen',gesperrt:'gesperrt','Desk-Idee':'offene Desk-Idee'}[x.staerke]||x.staerke)+'</span>';
 const lv=x=>{if(x.richtung==='NEUTRAL'||x.stop_pct==null)return '–';const s=x.richtung==='SHORT';
   return 'Stop '+(s?'+':'−')+pc(x.stop_pct,1)+' · Ziel '+(s?'−':'+')+pc(x.ziel_pct,1)+(x.tage?' · '+E(x.tage)+' T.':'')};
+const NW={};function nwIdx(){const it=(Q().news||{}).items||[];if(NW._n===it.length)return NW;for(const k in NW)delete NW[k];NW._n=it.length;
+  it.forEach(i=>{if(!i.ticker)return;(NW[i.ticker]=NW[i.ticker]||[]).push(i)});
+  Object.keys(NW).forEach(k=>{if(k==='_n')return;NW[k].sort((a,b)=>String(b.zeit).localeCompare(String(a.zeit)))});return NW}
+const nwOf=t=>{const L=nwIdx()[t]||[];if(!L.length)return null;const w=L.find(i=>['positiv','negativ','Risiko'].includes(i.richtung))||L[0];
+  return {i:w,n:L.length,pos:L.filter(i=>i.richtung==='positiv').length,neg:L.filter(i=>i.richtung==='negativ').length,ris:L.filter(i=>i.richtung==='Risiko').length}};
+const nwPf=r=>r==='positiv'?'<span class="sg-nw p">▲ positiv</span>':r==='negativ'?'<span class="sg-nw n">▼ negativ</span>':r==='Risiko'?'<span class="sg-nw r">! Risiko</span>':'<span class="sg-nw u">○ unklar</span>';
+const nwKonf=(x,o)=>{if(!o||x.richtung==='NEUTRAL')return '';const r=o.i.richtung;
+  if((x.richtung==='LONG'&&r==='negativ')||(x.richtung==='SHORT'&&r==='positiv'))return '<span class="sg-w">⚠ News gegen die Richtung</span>';
+  if((x.richtung==='LONG'&&r==='positiv')||(x.richtung==='SHORT'&&r==='negativ'))return '<span class="sg-ok">✓ News stützt die Richtung</span>';
+  if(r==='Risiko')return '<span class="sg-w">⚠ Termin-Risiko</span>';return ''};
+const nwCell=(x,kurz)=>{const o=nwOf(x.ticker);if(!o)return '<span class="mut" style="font-size:13px">keine Firmennews (14 Tage)</span>';const i=o.i;
+  const t=String(i.titel||'');const tt=kurz&&t.length>90?t.slice(0,88)+'…':t;
+  return nwPf(i.richtung)+' <span class="mut" style="font-size:12px">'+E(String(i.zeit||'').slice(5,16).replace(/^(\d\d)-(\d\d)/,'$2.$1.'))+'</span><br>'+
+    (i.url?'<a href="'+E(i.url)+'" target="_blank" rel="noopener">'+E(tt)+'</a>':E(tt))+'<br><span class="mut" style="font-size:12px">'+E(i.quelle||'')+(o.n>1?' · '+o.n+' Meldungen ('+o.pos+'▲ '+o.neg+'▼)':'')+'</span>'+
+    (nwKonf(x,o)?'<br>'+nwKonf(x,o):'')};
+window.sgNews=nwCell;
 const stat=x=>x.basisrate==null?'–':'<span title="Anteil historisch gleicher Setups, die das Ziel vor dem Stop erreichten, gegen den nötigen Anteil (Break-even nach Kosten)">'+pc(x.basisrate)+' <span class="mut">/ nötig '+pc(x.breakeven)+'</span></span>';
 function sgView(){
   const el=document.getElementById('sg');if(!el)return;const A=Q().signale;
@@ -2705,23 +2728,25 @@ function sgView(){
   const amp=(((Q().ampel)||{}).farbe)||((((Q().vorschau)||{}).ampel)||{}).farbe||'';
   const umsetzbar=A.filter(x=>x.richtung!=='NEUTRAL'&&['stark','mittel'].includes(x.staerke)),schwach=umsetzbar.filter(x=>!x.statistik_ok).length;
   let L=A.filter(x=>(SG.r==='LS'?x.richtung!=='NEUTRAL':SG.r==='alle'||x.richtung===SG.r)&&(SG.s==='alle'||(SG.s==='um'?['stark','mittel','Desk-Idee'].includes(x.staerke):x.staerke===SG.s))
-    &&(SG.m==='alle'||x.markt===SG.m)&&(!SG.q||(x.ticker+' '+(x.name||'')).toLowerCase().includes(SG.q.toLowerCase())));
+    &&(SG.m==='alle'||x.markt===SG.m)&&(SG.n==='alle'||(SG.n==='ja'?!!nwOf(x.ticker):SG.n==='gegen'?/gegen|Risiko/.test(nwKonf(x,nwOf(x.ticker))):/stützt/.test(nwKonf(x,nwOf(x.ticker)))))&&(!SG.q||(x.ticker+' '+(x.name||'')).toLowerCase().includes(SG.q.toLowerCase())));
   const ch=(k,v,l)=>'<button type="button" class="'+(SG[k]===v?'on':'')+'" data-k="'+k+'" data-v="'+E(v)+'">'+l+'</button>';
   el.innerHTML='<div class="sg-top">'+
     '<a class="pan" href="#ideen"><b class="num">'+A.filter(x=>x.staerke==='Desk-Idee').length+'</b><span>offene Desk-Ideen</span></a>'+
-    '<div class="pan"><b class="num" style="color:var(--moss)">'+n('LONG',['stark'])+' <small style="font-size:15px;color:var(--mut)">+ '+n('LONG',['mittel'])+'</small></b><span>Long stark (+ umsetzbar, Statistik dagegen)</span></div>'+
-    '<div class="pan"><b class="num" style="color:var(--brick)">'+n('SHORT',['stark'])+' <small style="font-size:15px;color:var(--mut)">+ '+n('SHORT',['mittel'])+'</small></b><span>Short stark (+ umsetzbar, Statistik dagegen)</span></div>'+
-    '<div class="pan"><b class="num">'+A.filter(x=>x.staerke==='gesperrt').length+'</b><span>gesperrt (Zahlen, Scalable, Daten)</span></div>'+
+    '<div class="pan"><b class="num" style="color:var(--moss)">▲ '+n('LONG',['stark','mittel','Desk-Idee'])+'</b><span>Long umsetzbar · davon stark: '+n('LONG',['stark'])+'</span></div>'+
+    '<div class="pan"><b class="num" style="color:var(--brick)">▼ '+n('SHORT',['stark','mittel','Desk-Idee'])+'</b><span>Short umsetzbar · davon stark: '+n('SHORT',['stark'])+'</span></div>'+
+    '<div class="pan"><b class="num">'+A.filter(x=>x.richtung!=='NEUTRAL'&&nwOf(x.ticker)).length+'</b><span>mit aktuellen Firmennews</span></div>'+
+    '<div class="pan"><b class="num">'+A.filter(x=>x.staerke==='gesperrt').length+'</b><span>gesperrt (Zahlentermin, Scalable, Daten)</span></div>'+
     (amp?'<a class="pan" href="#makro"><b>'+E(amp.toUpperCase())+'</b><span>Markt-Ampel</span></a>':'')+'</div>'+
     (schwach?'<div class="pan sg-hin"><b>Ehrlicher Hinweis:</b> Bei '+schwach+' von '+umsetzbar.length+' umsetzbaren Einschätzungen liegt die historische Trefferquote des Setups unter dem Break-even nach Kosten. Darum steht dort „Statistik dagegen“ – das ist eine Richtung, keine starke Empfehlung. Short-Ideen setzt du nur als Turbo Short mit Hebel ≤ 10 um; jede Order prüfst und bestätigst du selbst.</div>':'')+
-    '<div class="sg-f">'+ch('r','LS','Long + Short')+ch('r','LONG','▲ Long')+ch('r','SHORT','▼ Short')+ch('r','NEUTRAL','Neutral')+ch('r','alle','Alle')+'</div>'+
+    '<div class="sg-f">'+ch('r','LS','Long + Short')+ch('r','LONG','▲ Long')+ch('r','SHORT','▼ Short')+ch('r','NEUTRAL','Neutral')+ch('r','alle','Alle')+'<span class="mut" style="font-size:13px;margin-left:6px">News:</span>'+ch('n','alle','egal')+ch('n','ja','mit News')+ch('n','pro','stützt')+ch('n','gegen','dagegen')+'</div>'+
     '<div class="sg-f">'+ch('s','alle','jeder Status')+ch('s','um','nur umsetzbar')+ch('s','stark','nur stark')+ch('s','gesperrt','gesperrt')+
       Object.keys(MK).map(k=>ch('m',k,MK[k])).join('')+'<input id="sg-q" type="search" placeholder="Aktie suchen" value="'+E(SG.q)+'" aria-label="Aktie suchen"></div>'+
     '<p class="mut" style="font-size:13px;margin:0 0 8px">'+L.length+' von '+A.length+' Aktien · sortiert: Desk-Ideen, stark, umsetzbar, gesperrt</p>'+
-    '<div class="scroll"><table class="t stack sg-t"><thead><tr><th>Aktie</th><th>Einschätzung</th><th>Stop / Ziel</th><th>Trefferquote</th><th>Warum</th></tr></thead><tbody>'+
+    '<div class="scroll"><table class="t stack sg-t"><thead><tr><th>Aktie</th><th>Einschätzung</th><th>Neueste News &amp; Auswirkung</th><th>Stop / Ziel · Trefferquote</th><th>Warum</th></tr></thead><tbody>'+
     L.slice(0,250).map(x=>'<tr><td data-l="Aktie"><a href="#wert/'+encodeURIComponent(x.ticker)+'"><b>'+E(x.ticker)+'</b></a><br><span class="mut" style="font-size:13px">'+E(x.name||'')+' · '+E(MK[x.markt]||x.markt||'')+'</span></td>'+
       '<td data-l="Einschätzung">'+badge(x)+'<br>'+stz(x)+(x.richtung==='SHORT'?'<br><span class="mut" style="font-size:12px">Umsetzung: Turbo Short, Hebel ≤ 10</span>':'')+'</td>'+
-      '<td data-l="Stop / Ziel" class="num">'+lv(x)+'</td><td data-l="Trefferquote" class="num">'+(x.richtung==='NEUTRAL'?'–':stat(x))+'</td>'+
+      '<td data-l="News" class="g nw">'+nwCell(x,true)+'</td>'+
+      '<td data-l="Stop / Ziel" class="num">'+lv(x)+(x.richtung==='NEUTRAL'?'':'<br><span style="font-size:13px">Treffer '+stat(x)+'</span>')+'</td>'+
       '<td data-l="Warum" class="g">'+E(x.quelle==='Radar'?x.grund:x.quelle+(x.grund?' · '+x.grund:''))+(x.sperren&&x.sperren.length?'<br><span style="color:var(--ochre)">Sperre: '+E(x.sperren.join(' · '))+'</span>':'')+'</td></tr>').join('')+
     '</tbody></table></div>'+
     '<details class="pan" style="padding:12px 14px;margin-top:14px"><summary><b>So entsteht die Einschätzung</b></summary><p style="font-size:14px">Offene Desk-Idee geht vor. Sonst aus den Radar-Punkten (0–1): <b>LONG</b> ab 0,6 Long-Punkten (relative Stärke, Nähe zum Hoch, Trend, Insider-Käufe), <b>SHORT</b> ab 0,6 Short-Punkten (schwache relative Stärke, Nähe zum Tief, Trend unter 50/200 Tagen), sonst <b>NEUTRAL</b>. <b>Gesperrt</b> bei Zahlen in den nächsten 20 Handelstagen, unbekanntem Zahlentermin, zu wenig Kursdaten oder fehlender Scalable-Handelbarkeit. <b>Stark</b> nur, wenn die historische Trefferquote des Setups den Break-even nach Kosten erreicht. Stop, Ziel und Haltedauer kommen aus dem Radar-Vorschlag (Schwankung des Werts). Veröffentlichte Desk-Ideen durchlaufen zusätzlich Team, Red Team und Risiko-Freigabe. Alles ist ein Vorwärtstest; die Annahme-Regel (40 Ideen) ist noch nicht erfüllt.</p></details>';
@@ -2729,12 +2754,20 @@ function sgView(){
   const q=el.querySelector('#sg-q');if(q)q.oninput=()=>{SG.q=q.value;const p=q.selectionStart;sgView();const n2=document.getElementById('sg-q');if(n2){n2.focus();try{n2.setSelectionRange(p,p)}catch(e){}}};
 }
 function sgTeaser(){const el=document.getElementById('sg-teaser');if(!el)return;const A=Q().signale||[];if(!A.length){el.innerHTML='';return}
-  const top=A.filter(x=>x.richtung!=='NEUTRAL'&&['Desk-Idee','stark','mittel'].includes(x.staerke)).slice(0,6);
-  el.innerHTML='<a class="pan sg-box" href="#signale" style="text-decoration:none;color:inherit"><span style="font-weight:700">Signale</span>'+
-    (top.length?top.map(x=>'<span>'+badge(x)+' <b>'+E(x.ticker)+'</b></span>').join(''):'<span class="mut">heute keine umsetzbare Einschätzung</span>')+'<span class="l">alle '+A.length+' Aktien →</span></a>'}
+  const P=(Q().news||{}).positionen||{};const mein=new Set([].concat(P.depot||[],P.idee||[],P.papier||[]));
+  const rang=x=>(x.staerke==='Desk-Idee'?0:mein.has(x.ticker)?1:x.staerke==='stark'?2:(x.staerke==='mittel'&&nwOf(x.ticker))?3:x.staerke==='mittel'?4:9);
+  const top=A.filter(x=>rang(x)<9&&(x.richtung!=='NEUTRAL'||mein.has(x.ticker))).sort((a,b)=>rang(a)-rang(b)).slice(0,8);
+  const herk=x=>x.staerke==='Desk-Idee'?'Desk-Idee':(P.depot||[]).includes(x.ticker)?'Depot':(P.papier||[]).includes(x.ticker)?'Papierdepot':'';
+  el.innerHTML='<div class="sec top1"><div class="sech"><h2>Long · Short · News – das Wichtigste</h2><a href="#signale" class="mut">alle '+A.length+' Aktien →</a></div>'+
+    '<div class="sg-blick">'+(top.length?top.map(x=>{const o=nwOf(x.ticker);return '<a class="pan sg-k" href="#wert/'+encodeURIComponent(x.ticker)+'">'+
+      '<div class="sg-kh"><b>'+E(x.ticker)+'</b>'+badge(x)+'</div><div class="mut" style="font-size:13px">'+E(x.name||'')+(herk(x)?' · <b>'+herk(x)+'</b>':'')+'</div>'+
+      '<div class="num" style="font-size:13px;margin:4px 0">'+lv(x)+'</div>'+
+      (o?'<div style="font-size:13px">'+nwPf(o.i.richtung)+' '+E(String(o.i.titel||'').slice(0,80))+(String(o.i.titel||'').length>80?'…':'')+'</div>'+(nwKonf(x,o)?'<div style="font-size:12px;margin-top:2px">'+nwKonf(x,o)+'</div>':''):'<div class="mut" style="font-size:13px">keine Firmennews</div>')+
+      '<div style="font-size:12px;margin-top:4px">'+stz(x)+'</div></a>'}).join(''):'<p class="mut">heute keine umsetzbare Einschätzung</p>')+'</div></div>'}
 window.sgBox=function(t){const x=(Q().signale||[]).find(y=>y.ticker===t);if(!x)return '';
   return '<div class="pan sg-box"><span class="l">Einschätzung</span>'+badge(x)+stz(x)+'<span class="num">'+lv(x)+'</span>'+(x.richtung!=='NEUTRAL'?'<span class="l">Trefferquote '+stat(x)+'</span>':'')+
-    (x.sperren&&x.sperren.length?'<span style="color:var(--ochre);font-size:13px">Sperre: '+E(x.sperren.join(' · '))+'</span>':'')+'<a class="l" href="#signale">alle Signale →</a></div>'};
+    (x.sperren&&x.sperren.length?'<span style="color:var(--ochre);font-size:13px">Sperre: '+E(x.sperren.join(' · '))+'</span>':'')+'<a class="l" href="#signale">alle Signale →</a>'+
+    '<div style="flex-basis:100%;font-size:14px"><span class="l">Neueste News</span><br>'+nwCell(x,false)+'</div></div>'};
 const run=()=>{try{sgView()}catch(e){console.error('sgView',e)}try{sgTeaser()}catch(e){console.error('sgTeaser',e)}};
 window.addEventListener('desk-data',run);window.addEventListener('hashchange',()=>{if(['#signale','#heute',''].includes(location.hash))run()});
 if(window.D)run();

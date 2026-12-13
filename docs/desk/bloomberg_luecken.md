@@ -18,7 +18,7 @@ Tiingo); keine Marke/Oberfläche nachgebaut, nur die Funktionsbereiche. Bloomber
 | **WEI** Weltindizes | **neu 13.12.:** 23 Indizes Amerika/Europa/Asien, Matrix 1T–1J + Rangliste | Yahoo | – |
 | **FX / WCRS** Devisen | **neu 13.12.:** Dollar-Index + 6 Paare | Yahoo, EZB | – |
 | **CMDTY / GLCO** Rohstoffe | **neu 13.12.:** WTI, Brent, Erdgas, Gold, Silber, Kupfer, Weizen, Mais | Yahoo (Terminkontrakte) | – |
-| **GC** Zinskurve | **neu 13.12.:** US 1 M–30 J (heute/vor 1 M/vor 1 J), EZB 2/10 J | FRED, EZB | Euro-Kurve komplett (EZB SDW hat alle Laufzeiten) – nächster Schritt |
+| **GC** Zinskurve | **neu 13.12.:** US 1 M–30 J (heute/vor 1 M/vor 1 J) + **Euroraum AAA 3 M–30 J** im selben Chart | FRED, EZB | – |
 | **ECO** Wirtschaftskalender | Fed/BLS/BEA-Termine mit Ist (FRED) | Fed, BLS, BEA, FRED | Euroraum-Termine (EZB/Eurostat) ergänzen |
 | **COT** Positionierung | 9 Kontrakte, 3 J Verlauf | CFTC | – |
 | **CN / TOP** Nachrichten | SEC-Meldungen, Finnhub-Firmennachrichten, Notenbanken, GDELT | SEC, Finnhub, Fed/EZB, GDELT | – |

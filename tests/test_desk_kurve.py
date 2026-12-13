@@ -15,3 +15,11 @@ def test_kurve_heute_und_vergleich(tmp_path):
 
 def test_kurve_zu_wenig_daten(tmp_path):
     assert K.kurve(tmp_path) == {}
+
+
+def test_ezb_kurve_zuordnung(tmp_path):
+    p = tmp_path / "e.csv"
+    tage = pd.bdate_range("2025-11-01", "2026-12-11")
+    pd.DataFrame({"datum": tage.strftime("%Y-%m-%d"), **{lz: [2.0 + i * 0.1] * len(tage) for i, (lz, _) in enumerate(K.EZB)}}).to_csv(p, index=False)
+    e = K.ezb_kurve(p)
+    assert e["us_id"][0] == "DGS3MO" and e["heute"][0] == 2.0 and len(e["vor_1j"]) == len(K.EZB)

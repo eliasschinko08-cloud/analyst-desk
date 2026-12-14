@@ -1,4 +1,11 @@
 # HANDOFF
+> **14.12.2026 ≈ 11:50 Berlin – Aufbau:** 14 DAX-Akten neu (SIE, ALV, DTE, IFX, RHM, MUV2, BAS, BMW, MBG, DBK, ADS, DHL, EOAN, RWE; EU jetzt 25/155).
+> **IR-Seiten sind aus dieser Umgebung nicht abrufbar** (DNS-Sperre für siemens.com usw., Abruf direkt wurde abgelehnt) → Zahlen/Termine aus Suchauszügen der
+> Firmenseiten, in Akten und Kalender als „per Suchauszug“ gekennzeichnet. Termine bestätigt: Siemens 11.02., Telekom 25.02., Munich Re 25.02., BASF 26.02.,
+> adidas 03.03., DHL 05.03.2027 (diese Werte sind im Radar nicht mehr wegen „Termin unbekannt“ gesperrt). Watchlist neu: **IFX.DE** (Rekordzahlen, Kurs −49 % vom Hoch –
+> Ursache klären) und **MUV2.DE** (Ziel 6,6 Mrd. €, RS +13 %). Datenqualität: NVO/SPOT (20-F) und H.10-Wechselkurse keine Warnung mehr; **offen: 4 Fehler**
+> GLEN.L/RKT.L/SSE.L/TSCO.L (Yahoo-Kerze 02.03.2026, Eröffnung über Hoch – keine freie Zweitquelle). README: Short-Regel (5) korrekt beschrieben.
+> App nicht veröffentlicht (Artifact-Werkzeuge fehlen in dieser Sitzung). **Nächster Schritt:** Tagesanalyse 13:39 (Shorts ab heute erlaubt; ORCL abends).
 > **14.12.2026 ≈ 08:00 Berlin – Entwickler-Sitzung (Nutzer: „3 besten Ideen für heute … nutze unsere App“):** Box **Top 3 für heute** auf Start
 > und Signale (`desk_signale.top3`, data.json quant.top3, KONZEPT-Nachtrag 14.12. (1)). Heute: BAYN.DE Long, SPOT Long, CHYM Long; bester Short
 > A3GMKD. Ampel ROT → App sagt klar: beste Kandidaten, keine Desk-Ideen. Vorher im Chat von Hand genannt: LLY/NFLX/BA (nicht regelbasiert).

@@ -95,6 +95,10 @@ def check_macro(base: Path = DATA / "macro", today: pd.Timestamp | None = None) 
     return out
 
 
+# Ausländische Emittenten (Form 20-F/6-K): Quartalsberichte als 6-K ohne XBRL, Jahresabschluss in ifrs-full (14.12.2026)
+AUSL_EMITTENTEN = {"NVO", "SPOT"}
+
+
 def check_fundamentals(path: Path = DATA / "fundamentals.csv", today: pd.Timestamp | None = None) -> list[dict]:
     today = today or pd.Timestamp.now().normalize()
     if not path.exists():
@@ -105,7 +109,11 @@ def check_fundamentals(path: Path = DATA / "fundamentals.csv", today: pd.Timesta
     for _, r in f.iterrows():
         t = r["ticker"]
         if pd.isna(r.get("quartal_ende")):
-            out.append(_f("Warnung", "Quartalszahlen", rel, f"{t}: keine Umsatzreihe in XBRL (andere Tags?)"))
+            if t in AUSL_EMITTENTEN:   # 14.12.2026: 20-F-Emittenten melden keine Quartale in XBRL – erwartbar, kein Datenfehler
+                out.append(_f("Hinweis", "Quartalszahlen", rel, f"{t}: ausländischer Emittent (20-F/6-K, IFRS) – keine Quartalsreihe in "
+                                                                 "SEC-XBRL; Quartalszahlen aus der Firmenmitteilung"))
+            else:
+                out.append(_f("Warnung", "Quartalszahlen", rel, f"{t}: keine Umsatzreihe in XBRL (andere Tags?)"))
             continue
         age = (today - pd.Timestamp(r["quartal_ende"])).days
         if age > 150:

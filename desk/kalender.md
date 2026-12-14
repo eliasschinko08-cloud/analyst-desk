@@ -1,4 +1,4 @@
-# Earnings-Kalender des Universums (nächste 6 Wochen) · Stand 2026-12-13
+# Earnings-Kalender des Universums (nächste 6 Wochen) · Stand 2026-12-14
 
 Pflege: Aufbau-Sitzung; Tages-/Abendsitzung ergänzen. **Status:** bestätigt = Unternehmensmeldung/IR; sekundär = Datenanbieter/Presse,
 vor einer Idee bestätigen. Bedeutung für den Desk: Werte mit Termin innerhalb der Haltedauer sind für Ideen gesperrt (KONZEPT,
@@ -24,8 +24,13 @@ beim Unternehmen bestätigen.
 | ≈ 28.01.2027 | – | SAP.DE | Q4/GJ26 | sekundär | [MarketScreener](https://www.marketscreener.com/quote/stock/SAP-SE-436555/calendar/) |
 | Do 28.01.2027 | Webcast 13:30–14:30 MEZ | SAN.PA | Q4/GJ26 | bestätigt (11.12.) | [Sanofi IR – Q4 results 2026](https://www.sanofi.com/en/investors/financial-results-and-events/financial-results/q4-results-2026) |
 | Do 11.02.2027 | nach Börsenschluss Paris | OR.PA | GJ26 | bestätigt (11.12.) | [L'Oréal Finanzkalender](https://www.loreal-finance.com/eng/financial-calendar) |
+| Do 11.02.2027 | – (München) | SIE.DE | Q1 GJ 2027 | bestätigt (14.12., IR-Kalender per Suchauszug) | [Siemens Finanzkalender](https://www.siemens.com/de-ch/company/investor-relations/financial-calendar) |
 | Mi 24.02.2027 | – (Finanzpressekonferenz) | BAYN.DE | GJ/Q4 2026 + Geschäftsbericht | bestätigt (13.12.) | [Bayer IR – Wichtige Termine](https://www.bayer.com/en/investors/important-dates-asm2026) |
+| Do 25.02.2027 | – | DTE.DE | Q4/GJ 2026 | bestätigt (14.12., IR-/Medienkalender per Suchauszug) | [Telekom Medienkalender](https://www.telekom.com/de/newsroom/aktuelles/medienkalender) |
+| Do 25.02.2027 | – (Bilanz-Medienkonferenz) | MUV2.DE | GJ 2026 | bestätigt (14.12., IR-Kalender per Suchauszug) | [Munich Re Finanzkalender](https://www.munichre.com/de/ir/dates/dates/index.html) |
 | Di 02.03.2027 | Bilanz-PK + Analysten-Call (Pre-Close-Call 27.01.) | CON.DE | GJ 2026 | bestätigt (13.12.) | [Continental Finanzkalender](https://www.continental.com/en/investors/events/financial-calendar) |
+
+_14.12.2026 (Aufbau): IR-Seiten aus dieser Umgebung nicht direkt abrufbar – Termine aus Suchauszügen der Firmenseiten übernommen (oben „per Suchauszug“, vor einer Idee einmal auf der Seite selbst prüfen). Ohne Firmenbestätigung, bleiben gesperrt: Allianz (MarketScreener-Prognose 11.02.2027; Vorjahre 23.–28.02.), Infineon Q1 GJ27 (MarketScreener-Prognose 09.02.2027; HV „Februar 2027“ laut Mitteilung 10.11.2026), Rheinmetall GJ26 (MarketScreener-Prognose 17.03.2027; Vorjahr 10.03.)._
 
 _13.12.2026 (Aufbau): Merck KGaA (AJ Bell 05.03. vs. MarketScreener 10.03.), Qiagen (Vorjahr 04.02.), Henkel (MarketScreener 08.03.), Fresenius SE (nur Geschäftsbericht 24.03.), Siemens Healthineers (Kalender nur bis GJ26), Ferrari (AJ Bell 10.02. vs. MFN 04.02.), Inditex (Vorjahre ≈ 10.–13.03.), Zalando (Kalender nur bis 2026) – **keine Firmenbestätigung**, bleiben gesperrt._
 

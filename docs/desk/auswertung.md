@@ -1,6 +1,6 @@
 # Analyst-Desk – Auswertung
 
-Stand: 13.12.2026 17:42
+Stand: 14.12.2026 11:01
 
 - ideen: 2
 - abgeschlossen: 1
@@ -62,9 +62,9 @@ Nach conviction:
 
 ## Schattenbuch (verworfene Kandidaten – zeigt, ob die Auswahl Wert hat)
 
-- ideen: 7
+- ideen: 9
 - abgeschlossen: 1
-- offen: 6
+- offen: 8
 - ohne_kurse: 0
 - treffer: 0.0000
 - pf: 0.0000
@@ -86,6 +86,8 @@ Nach conviction:
 | X-20261209-1 | AVGO     | US      | earnings   | long        |            1 | open     | 2026-12-10 |            |          | nan         | nan         | nan         |  0.004 |
 | X-20261210-1 | DIS      | US      | other      | long        |            1 | open     | 2026-12-10 |            |          | nan         | nan         | nan         |  0.004 |
 | X-20261210-2 | COST     | US      | earnings   | long        |            1 | open     | 2026-12-11 |            |          | nan         | nan         | nan         |  0.004 |
+| X-20261214-1 | BAYN.DE  | XETRA   | other      | long        |            1 | open     |            |            |          | nan         | nan         | nan         |  0.004 |
+| X-20261214-2 | SPOT     | US      | other      | long        |            1 | open     |            |            |          | nan         | nan         | nan         |  0.004 |
 
 Ideen minus Schatten (Ø netto): +0.0078
 

@@ -88,7 +88,7 @@ def check_macro(base: Path = DATA / "macro", today: pd.Timestamp | None = None) 
         if not len(dates):
             out.append(_f("Fehler", "Makro", f"data/desk/macro/{p.name}", "keine Werte"))
             continue
-        lim = 75 if p.stem in MONTHLY else 14 if p.stem in WEEKLY else 7
+        lim = 75 if p.stem in MONTHLY else 14 if (p.stem in WEEKLY or p.stem.startswith("DEX")) else 7   # alle DEX* = Fed H.10, wöchentlich (14.12.2026)
         age = (today - dates.max()).days
         if age > lim:
             out.append(_f("Warnung", "Makro", f"data/desk/macro/{p.name}", f"letzter Wert {dates.max().date()} ({age} Tage, Grenze {lim})"))

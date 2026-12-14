@@ -12,3 +12,10 @@ zeit,id,strategie,params,daten,n_is,pf_is,n_oos,pf_oos,pf_oos_15,urteil
 2026-12-12 11:09,B9,ear_hoch,"{""hold"": 20, ""k_atr"": 2.0, ""quelle"": ""8-K 2.02""}",61de3c3ad4a5,136,2.474,236,1.832,1.728,nicht bestanden
 2026-12-12 12:28,B10,rueckkauf,"{""hold"": 20, ""quelle"": ""dei SharesOutstanding 10-Q/10-K"", ""schwelle"": -0.02}",61de3c3ad4a5,326,1.248,334,1.304,1.226,nicht bestanden
 2026-12-12 15:17,B11,cot_hebel_tief,"{""fenster"": 156, ""hold"": 20, ""schwelle"": 0.1, ""werte"": ""SPY,QQQ""}",5f3f3f1942af,29,1.458,35,1.08,0.981,nicht bestanden
+2026-12-14 11:04,B1,rsi2_trend,"{""exit_sma"": 5, ""max_days"": 10, ""rsi_th"": 10, ""sma"": 200}",0bb6a8cd35cf,3644,0.886,4118,0.942,0.782,nicht bestanden
+2026-12-14 11:05,B2,rsi2_regime,"{""exit_sma"": 5, ""hmm_p"": 0.5, ""max_days"": 10, ""rsi_th"": 10, ""sma"": 200}",0bb6a8cd35cf,1648,0.87,3229,0.885,0.73,nicht bestanden
+2026-12-14 11:05,B3,tom,"{""first_n"": 3, ""last_n"": 1}",0bb6a8cd35cf,420,0.9,413,0.658,0.465,nicht bestanden
+2026-12-14 11:06,B4,hoch52,"{""hold"": 20, ""lookback"": 252, ""rs"": 126}",0bb6a8cd35cf,1421,1.135,1540,1.303,1.212,nicht bestanden
+2026-12-14 11:06,B5,prognose_hoch,"{""hold"": 20, ""signal"": ""angehoben""}",0bb6a8cd35cf,74,1.3,147,1.567,1.475,nicht bestanden
+2026-12-14 11:06,B5v,prognose_alle,"{""hold"": 20, ""signal"": ""alle""}",0bb6a8cd35cf,686,1.625,1148,1.151,1.092,nicht bestanden
+2026-12-14 11:06,B6,gpr_spitze,"{""hold"": 20, ""lag_bd"": 6, ""q"": 0.9, ""win"": 2520}",0bb6a8cd35cf,136,4.278,182,2.634,2.216,bestanden

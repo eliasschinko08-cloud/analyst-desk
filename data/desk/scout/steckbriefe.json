@@ -1,5 +1,5 @@
 {
- "erstellt": "13.12.2026 11:38",
+ "erstellt": "14.12.2026 10:58",
  "steckbriefe": [
   {
    "ticker": "RELY",
@@ -91,135 +91,6 @@
      "datum": "2026-05-06",
      "items": "",
      "url": "https://www.sec.gov/Archives/edgar/data/1782170/000162828026031371/rely-20260331.htm"
-    }
-   ]
-  },
-  {
-   "ticker": "XRN",
-   "firma": "Chiron Real Estate Inc.",
-   "signale": "Insider-Cluster 4 Käufer, 1.534 T$ (inkl. CEO/CFO)",
-   "punkte": 4.5,
-   "schluss": 35.09,
-   "datum": "2026-12-11",
-   "trend": "über 200T, nahe Hoch",
-   "r_3m": -0.0325337744692583,
-   "abst_hoch": -0.0921086675291072,
-   "umsatz_usd_20d": 7657386.2475,
-   "insider": [
-    {
-     "datum": "2026-12-02",
-     "insider": "Decker Mark Okey Jr",
-     "rolle": "Director/CEO and President",
-     "stueck": 3000.0,
-     "kurs": 32.1838,
-     "betrag": 96551.4,
-     "url": "https://www.sec.gov/Archives/edgar/data/1533615/0001628280-26-077478.txt"
-    },
-    {
-     "datum": "2026-12-02",
-     "insider": "Fitzgerald Charles",
-     "rolle": "Director",
-     "stueck": 30930.0,
-     "kurs": 32.4286,
-     "betrag": 1003016.6,
-     "url": "https://www.sec.gov/Archives/edgar/data/1533615/0001628280-26-077486.txt"
-    },
-    {
-     "datum": "2026-12-02",
-     "insider": "Fitzgerald Charles",
-     "rolle": "Director",
-     "stueck": 70.0,
-     "kurs": 31.64,
-     "betrag": 2214.8,
-     "url": "https://www.sec.gov/Archives/edgar/data/1533615/0001628280-26-077486.txt"
-    },
-    {
-     "datum": "2026-12-03",
-     "insider": "Fitzgerald Charles",
-     "rolle": "Director",
-     "stueck": 9125.0,
-     "kurs": 32.79,
-     "betrag": 299208.75,
-     "url": "https://www.sec.gov/Archives/edgar/data/1533615/0001628280-26-077486.txt"
-    },
-    {
-     "datum": "2026-12-03",
-     "insider": "HAWKINS PHILIP L",
-     "rolle": "Director",
-     "stueck": 3029.0,
-     "kurs": 32.8171,
-     "betrag": 99403.0,
-     "url": "https://www.sec.gov/Archives/edgar/data/1533615/0001628280-26-077715.txt"
-    },
-    {
-     "datum": "2026-12-04",
-     "insider": "Whitlock Matthew Fitzsimmons",
-     "rolle": "Chief Investment Officer",
-     "stueck": 1000.0,
-     "kurs": 33.53,
-     "betrag": 33530.0,
-     "url": "https://www.sec.gov/Archives/edgar/data/1533615/0001628280-26-077496.txt"
-    }
-   ],
-   "kaufkurs_mittel": 32.53010455104551,
-   "seit_kauf": 0.07869312085786762,
-   "umsatz": {
-    "quartal": "CY2026Q3",
-    "umsatz": 6239000.0,
-    "wachstum": NaN,
-    "wachstum_vq": 0.0468276752087228,
-    "ergebnis": NaN,
-    "ergebnis_vj": NaN
-   },
-   "sic": "Real Estate Investment Trusts",
-   "meldungen": [
-    {
-     "form": "8-K",
-     "datum": "2026-12-11",
-     "items": "1.01,7.01,9.01",
-     "url": "https://www.sec.gov/Archives/edgar/data/1533615/000162828026078520/xrn-20261211.htm"
-    },
-    {
-     "form": "8-K",
-     "datum": "2026-12-08",
-     "items": "1.01,2.01,2.03,9.01",
-     "url": "https://www.sec.gov/Archives/edgar/data/1533615/000162828026077966/xrn-20261204.htm"
-    },
-    {
-     "form": "8-K",
-     "datum": "2026-12-01",
-     "items": "1.01",
-     "url": "https://www.sec.gov/Archives/edgar/data/1533615/000162828026076537/xrn-20261127.htm"
-    },
-    {
-     "form": "8-K",
-     "datum": "2026-11-25",
-     "items": "5.02",
-     "url": "https://www.sec.gov/Archives/edgar/data/1533615/000162828026075993/xrn-20261124.htm"
-    },
-    {
-     "form": "EFFECT",
-     "datum": "2026-11-10",
-     "items": ",,",
-     "url": "https://www.sec.gov/Archives/edgar/data/1533615/999999999526003493/xslEFFECTX01/primary_doc.xml"
-    },
-    {
-     "form": "10-Q",
-     "datum": "2026-11-06",
-     "items": "",
-     "url": "https://www.sec.gov/Archives/edgar/data/1533615/000162828026071748/xrn-20260930.htm"
-    },
-    {
-     "form": "8-K/A",
-     "datum": "2026-11-05",
-     "items": "2.01,8.01,9.01",
-     "url": "https://www.sec.gov/Archives/edgar/data/1533615/000162828026071172/xrn-20261001.htm"
-    },
-    {
-     "form": "8-K",
-     "datum": "2026-11-04",
-     "items": "2.02,9.01",
-     "url": "https://www.sec.gov/Archives/edgar/data/1533615/000162828026070231/xrn-20261104.htm"
     }
    ]
   },
@@ -366,73 +237,202 @@
    ]
   },
   {
-   "ticker": "RXO",
-   "firma": "RXO, Inc.",
-   "signale": "Umsatz +32% (Vq. +25%) CY2026Q3 · Gewinnwende (Vorjahresquartal Verlust)",
-   "punkte": 4.0,
-   "schluss": 29.3,
+   "ticker": "XRN",
+   "firma": "Chiron Real Estate Inc.",
+   "signale": "Insider-Cluster 4 Käufer, 1.534 T$ (inkl. CEO/CFO)",
+   "punkte": 4.5,
+   "schluss": 35.09,
    "datum": "2026-12-11",
    "trend": "über 200T, nahe Hoch",
-   "r_3m": 0.5056526207605343,
-   "abst_hoch": -0.0200668896321069,
-   "umsatz_usd_20d": 113466024.95,
+   "r_3m": -0.0325337744692583,
+   "abst_hoch": -0.0921086675291072,
+   "umsatz_usd_20d": 7657386.2475,
+   "insider": [
+    {
+     "datum": "2026-12-02",
+     "insider": "Decker Mark Okey Jr",
+     "rolle": "Director/CEO and President",
+     "stueck": 3000.0,
+     "kurs": 32.1838,
+     "betrag": 96551.4,
+     "url": "https://www.sec.gov/Archives/edgar/data/1533615/0001628280-26-077478.txt"
+    },
+    {
+     "datum": "2026-12-02",
+     "insider": "Fitzgerald Charles",
+     "rolle": "Director",
+     "stueck": 30930.0,
+     "kurs": 32.4286,
+     "betrag": 1003016.6,
+     "url": "https://www.sec.gov/Archives/edgar/data/1533615/0001628280-26-077486.txt"
+    },
+    {
+     "datum": "2026-12-02",
+     "insider": "Fitzgerald Charles",
+     "rolle": "Director",
+     "stueck": 70.0,
+     "kurs": 31.64,
+     "betrag": 2214.8,
+     "url": "https://www.sec.gov/Archives/edgar/data/1533615/0001628280-26-077486.txt"
+    },
+    {
+     "datum": "2026-12-03",
+     "insider": "Fitzgerald Charles",
+     "rolle": "Director",
+     "stueck": 9125.0,
+     "kurs": 32.79,
+     "betrag": 299208.75,
+     "url": "https://www.sec.gov/Archives/edgar/data/1533615/0001628280-26-077486.txt"
+    },
+    {
+     "datum": "2026-12-03",
+     "insider": "HAWKINS PHILIP L",
+     "rolle": "Director",
+     "stueck": 3029.0,
+     "kurs": 32.8171,
+     "betrag": 99403.0,
+     "url": "https://www.sec.gov/Archives/edgar/data/1533615/0001628280-26-077715.txt"
+    },
+    {
+     "datum": "2026-12-04",
+     "insider": "Whitlock Matthew Fitzsimmons",
+     "rolle": "Chief Investment Officer",
+     "stueck": 1000.0,
+     "kurs": 33.53,
+     "betrag": 33530.0,
+     "url": "https://www.sec.gov/Archives/edgar/data/1533615/0001628280-26-077496.txt"
+    }
+   ],
+   "kaufkurs_mittel": 32.53010455104551,
+   "seit_kauf": 0.07869312085786762,
    "umsatz": {
     "quartal": "CY2026Q3",
-    "umsatz": 1871000000.0,
-    "wachstum": 0.3166783954961294,
-    "wachstum_vq": 0.2501761804087385,
-    "ergebnis": 3000000.0,
-    "ergebnis_vj": -14000000.0
+    "umsatz": 6239000.0,
+    "wachstum": NaN,
+    "wachstum_vq": 0.0468276752087228,
+    "ergebnis": NaN,
+    "ergebnis_vj": NaN
    },
-   "sic": "Transportation Services",
+   "sic": "Real Estate Investment Trusts",
    "meldungen": [
     {
-     "form": "DEFM14A",
-     "datum": "2026-12-10",
-     "items": "",
-     "url": "https://www.sec.gov/Archives/edgar/data/1929561/000114036126047703/ny20083642x4_defm14a.htm"
+     "form": "8-K",
+     "datum": "2026-12-11",
+     "items": "1.01,7.01,9.01",
+     "url": "https://www.sec.gov/Archives/edgar/data/1533615/000162828026078520/xrn-20261211.htm"
     },
     {
-     "form": "425",
-     "datum": "2026-12-02",
-     "items": "",
-     "url": "https://www.sec.gov/Archives/edgar/data/1929561/000119312526483936/d185648d425.htm"
+     "form": "8-K",
+     "datum": "2026-12-08",
+     "items": "1.01,2.01,2.03,9.01",
+     "url": "https://www.sec.gov/Archives/edgar/data/1533615/000162828026077966/xrn-20261204.htm"
     },
     {
-     "form": "425",
-     "datum": "2026-11-20",
-     "items": "",
-     "url": "https://www.sec.gov/Archives/edgar/data/1929561/000119312526468958/d167093d425.htm"
+     "form": "8-K",
+     "datum": "2026-12-01",
+     "items": "1.01",
+     "url": "https://www.sec.gov/Archives/edgar/data/1533615/000162828026076537/xrn-20261127.htm"
     },
     {
-     "form": "425",
-     "datum": "2026-11-13",
-     "items": "",
-     "url": "https://www.sec.gov/Archives/edgar/data/1929561/000119312526460664/d153907d425.htm"
+     "form": "8-K",
+     "datum": "2026-11-25",
+     "items": "5.02",
+     "url": "https://www.sec.gov/Archives/edgar/data/1533615/000162828026075993/xrn-20261124.htm"
     },
     {
-     "form": "425",
-     "datum": "2026-11-12",
-     "items": "",
-     "url": "https://www.sec.gov/Archives/edgar/data/1929561/000119312526456665/d183061d425.htm"
-    },
-    {
-     "form": "425",
+     "form": "EFFECT",
      "datum": "2026-11-10",
-     "items": "",
-     "url": "https://www.sec.gov/Archives/edgar/data/1929561/000119312526455386/d189889d425.htm"
-    },
-    {
-     "form": "425",
-     "datum": "2026-10-30",
-     "items": "",
-     "url": "https://www.sec.gov/Archives/edgar/data/1929561/000095014226002905/eh260849789_425.htm"
+     "items": ",,",
+     "url": "https://www.sec.gov/Archives/edgar/data/1533615/999999999526003493/xslEFFECTX01/primary_doc.xml"
     },
     {
      "form": "10-Q",
-     "datum": "2026-10-29",
+     "datum": "2026-11-06",
      "items": "",
-     "url": "https://www.sec.gov/Archives/edgar/data/1929561/000192956126000049/rxo-20260930.htm"
+     "url": "https://www.sec.gov/Archives/edgar/data/1533615/000162828026071748/xrn-20260930.htm"
+    },
+    {
+     "form": "8-K/A",
+     "datum": "2026-11-05",
+     "items": "2.01,8.01,9.01",
+     "url": "https://www.sec.gov/Archives/edgar/data/1533615/000162828026071172/xrn-20261001.htm"
+    },
+    {
+     "form": "8-K",
+     "datum": "2026-11-04",
+     "items": "2.02,9.01",
+     "url": "https://www.sec.gov/Archives/edgar/data/1533615/000162828026070231/xrn-20261104.htm"
+    }
+   ]
+  },
+  {
+   "ticker": "U",
+   "firma": "Unity Software Inc.",
+   "signale": "Umsatz +32% (Vq. +24%) CY2026Q3 · Gewinnwende (Vorjahresquartal Verlust)",
+   "punkte": 4.0,
+   "schluss": 52.69,
+   "datum": "2026-12-11",
+   "trend": "über 200T, nahe Hoch",
+   "r_3m": 0.212658227848101,
+   "abst_hoch": -0.0626223091976517,
+   "umsatz_usd_20d": 467590928.0265001,
+   "umsatz": {
+    "quartal": "CY2026Q3",
+    "umsatz": 622092000.0,
+    "wachstum": 0.3218703186256282,
+    "wachstum_vq": 0.2393138357705286,
+    "ergebnis": 121229000.0,
+    "ergebnis_vj": -126362000.0
+   },
+   "sic": "Services-Prepackaged Software",
+   "meldungen": [
+    {
+     "form": "10-Q",
+     "datum": "2026-11-05",
+     "items": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1810806/000181080626000055/unity-20260930.htm"
+    },
+    {
+     "form": "8-K",
+     "datum": "2026-11-05",
+     "items": "2.02,9.01",
+     "url": "https://www.sec.gov/Archives/edgar/data/1810806/000181080626000053/unity-20261105.htm"
+    },
+    {
+     "form": "8-K",
+     "datum": "2026-08-19",
+     "items": "5.02,7.01,9.01",
+     "url": "https://www.sec.gov/Archives/edgar/data/1810806/000181080626000046/unity-20260817.htm"
+    },
+    {
+     "form": "10-Q",
+     "datum": "2026-08-06",
+     "items": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1810806/000181080626000043/unity-20260630.htm"
+    },
+    {
+     "form": "8-K",
+     "datum": "2026-08-06",
+     "items": "2.02,9.01",
+     "url": "https://www.sec.gov/Archives/edgar/data/1810806/000181080626000041/unity-20260806.htm"
+    },
+    {
+     "form": "8-K",
+     "datum": "2026-07-27",
+     "items": "5.02",
+     "url": "https://www.sec.gov/Archives/edgar/data/1810806/000181080626000037/unity-20260727.htm"
+    },
+    {
+     "form": "8-K",
+     "datum": "2026-07-16",
+     "items": "5.02",
+     "url": "https://www.sec.gov/Archives/edgar/data/1810806/000181080626000035/unity-20260713.htm"
+    },
+    {
+     "form": "8-K",
+     "datum": "2026-05-14",
+     "items": "5.07",
+     "url": "https://www.sec.gov/Archives/edgar/data/1810806/000162828026034957/unity-20260513.htm"
     }
    ]
   }

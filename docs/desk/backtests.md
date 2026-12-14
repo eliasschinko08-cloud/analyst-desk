@@ -1,20 +1,20 @@
 # Backtest-Labor (historische Tests, keine Prognose)
 
-Stand Daten 2026-12-04 · Beginn 2016-12-05 · OOS ab 2022-01-01 · 147 Werte · Daten-Hash `fa5c4be9b236` · Regeln: `docs/desk/PREREG_2026-12-07_backtests.md` · Quelle: Yahoo Finance (Tageskerzen, 10 Jahre, um Splits bereinigt, nicht um Dividenden).
+Stand Daten 2026-12-11 · Beginn 2016-12-05 · OOS ab 2022-01-01 · 147 Werte · Daten-Hash `0bb6a8cd35cf` · Regeln: `docs/desk/PREREG_2026-12-07_backtests.md` · Quelle: Yahoo Finance (Tageskerzen, 10 Jahre, um Splits bereinigt, nicht um Dividenden).
 
-**Bisher gezählte Varianten: 7** (`desk/backtest_varianten.csv`). Je mehr Varianten, desto eher ist ein gutes Ergebnis Zufall.
+**Bisher gezählte Varianten: 13** (`desk/backtest_varianten.csv`). Je mehr Varianten, desto eher ist ein gutes Ergebnis Zufall.
 
 **Verzerrungen:** Survivorship-Bias (heutiges Universum, Pleiten fehlen → zu gute Ergebnisse, v. a. Momentum), Dividenden fehlen (Long leicht unterschätzt), Kosten modelliert, nicht gemessen; Positionen je 10 % des Kapitals, bei mehr als 10 offenen kleiner gewichtet; Gewinn am Ausstiegstag gebucht (Drawdown offener Positionen nicht enthalten).
 
 | ID | Strategie | Herkunft | IS Trades | IS Ø netto | IS PF | OOS Trades | OOS Treffer | OOS Ø netto | OOS PF | OOS PF 1,5× | OOS Rendite p. a. | OOS MaxDD | Placebo-95 % | Urteil |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| B1 | rsi2_trend | Bot K4/K36 (Connors RSI(2)) | 3644 | -0.15% | 0.89 | 4109 | 58% | -0.08% | 0.94 | 0.78 | -10.32% | 55.9% | -0.14% | **nicht bestanden** |
-| B2 | rsi2_regime | Bot K36 + K61 HMM-Regime | 1648 | -0.15% | 0.87 | 3222 | 57% | -0.16% | 0.88 | 0.73 | -11.90% | 55.1% | -0.12% | **nicht bestanden** |
-| B3 | tom | Bot K21 Turn-of-Month | 420 | -0.08% | 0.90 | 413 | 46% | -0.35% | 0.66 | 0.46 | -3.09% | 19.1% | -0.22% | **nicht bestanden** |
-| B4 | hoch52 | Desk-Radar Momentum / 52-W-Hoch | 1421 | +0.40% | 1.13 | 1536 | 52% | +0.89% | 1.30 | 1.21 | +8.15% | 24.6% | +1.54% | **nicht bestanden** |
-| B5 | prognose_hoch | SEC 8-K Anlage 99 (tools/desk_8k) | 74 | +0.77% | 1.30 | 147 | 59% | +1.57% | 1.57 | 1.47 | +4.30% | 5.9% | +2.61% | **nicht bestanden** |
-| B5v | prognose_alle | SEC 8-K Anlage 99 – Vergleich | 686 | +1.76% | 1.62 | 1148 | 50% | +0.56% | 1.15 | 1.09 | +6.72% | 29.1% | +1.52% | **nicht bestanden** |
-| B6 | gpr_spitze | GPR-Index Caldara/Iacoviello | 136 | +1.50% | 4.28 | 182 | 69% | +1.56% | 2.63 | 2.22 | +5.22% | 6.3% | +0.96% | **bestanden** |
+| B1 | rsi2_trend | Bot K4/K36 (Connors RSI(2)) | 3644 | -0.15% | 0.89 | 4118 | 58% | -0.08% | 0.94 | 0.78 | -10.15% | 55.9% | -0.12% | **nicht bestanden** |
+| B2 | rsi2_regime | Bot K36 + K61 HMM-Regime | 1648 | -0.15% | 0.87 | 3229 | 58% | -0.16% | 0.89 | 0.73 | -11.64% | 55.1% | -0.11% | **nicht bestanden** |
+| B3 | tom | Bot K21 Turn-of-Month | 420 | -0.08% | 0.90 | 413 | 46% | -0.35% | 0.66 | 0.46 | -3.08% | 19.1% | -0.22% | **nicht bestanden** |
+| B4 | hoch52 | Desk-Radar Momentum / 52-W-Hoch | 1421 | +0.40% | 1.13 | 1540 | 52% | +0.89% | 1.30 | 1.21 | +8.09% | 24.6% | +1.56% | **nicht bestanden** |
+| B5 | prognose_hoch | SEC 8-K Anlage 99 (tools/desk_8k) | 74 | +0.77% | 1.30 | 147 | 59% | +1.57% | 1.57 | 1.47 | +4.28% | 5.9% | +2.57% | **nicht bestanden** |
+| B5v | prognose_alle | SEC 8-K Anlage 99 – Vergleich | 686 | +1.76% | 1.62 | 1148 | 50% | +0.56% | 1.15 | 1.09 | +6.69% | 29.1% | +1.47% | **nicht bestanden** |
+| B6 | gpr_spitze | GPR-Index Caldara/Iacoviello | 136 | +1.50% | 4.28 | 182 | 69% | +1.56% | 2.63 | 2.22 | +5.20% | 6.3% | +0.98% | **bestanden** |
 
 ## B1 rsi2_trend – nicht bestanden
 
@@ -33,13 +33,13 @@ Gründe: PF OOS bei 1,5× Kosten 0.78 (≤ 1,1); Nettogewinn ≤ 0 oder ein Trad
 | 2023 | 962 | +0.14% | 62% |
 | 2024 | 1060 | +0.09% | 58% |
 | 2025 | 822 | -0.22% | 56% |
-| 2026 | 828 | +0.27% | 60% |
+| 2026 | 837 | +0.27% | 60% |
 
 ## B2 rsi2_regime – nicht bestanden
 
 Regel: wie B1, nur wenn der Markt-Maßstab im ruhigen Zustand ist (P(Hoch-Varianz) < 0,5, HMM walk-forward) · Universum: Einzelaktien (131 Werte mit Trades) · Parameter `{"rsi_th": 10, "sma": 200, "exit_sma": 5, "max_days": 10, "hmm_p": 0.5}`
 
-Gründe: PF OOS bei 1,5× Kosten 0.73 (≤ 1,1); Ø OOS -0.16% nicht über Placebo-95 % -0.12%; Nettogewinn ≤ 0 oder ein Trade > 50 % davon.
+Gründe: PF OOS bei 1,5× Kosten 0.73 (≤ 1,1); Ø OOS -0.16% nicht über Placebo-95 % -0.11%; Nettogewinn ≤ 0 oder ein Trade > 50 % davon.
 
 | Jahr | Trades | Ø netto | Treffer |
 |---|---|---|---|
@@ -50,7 +50,7 @@ Gründe: PF OOS bei 1,5× Kosten 0.73 (≤ 1,1); Ø OOS -0.16% nicht über Place
 | 2023 | 736 | -0.01% | 61% |
 | 2024 | 941 | +0.04% | 58% |
 | 2025 | 664 | -0.47% | 55% |
-| 2026 | 680 | +0.32% | 61% |
+| 2026 | 687 | +0.33% | 61% |
 
 ## B3 tom – nicht bestanden
 
@@ -75,7 +75,7 @@ Gründe: PF OOS bei 1,5× Kosten 0.46 (≤ 1,1); Ø OOS -0.35% nicht über Place
 
 Regel: Schluss auf 252-Tage-Hoch und 126-Tage-Rendite über Maßstab → 20 Tage halten · Universum: Einzelaktien (131 Werte mit Trades) · Parameter `{"lookback": 252, "rs": 126, "hold": 20}`
 
-Gründe: Ø OOS +0.89% nicht über Placebo-95 % +1.54%.
+Gründe: Ø OOS +0.89% nicht über Placebo-95 % +1.56%.
 
 | Jahr | Trades | Ø netto | Treffer |
 |---|---|---|---|
@@ -87,13 +87,13 @@ Gründe: Ø OOS +0.89% nicht über Placebo-95 % +1.54%.
 | 2023 | 314 | +0.07% | 48% |
 | 2024 | 458 | +1.85% | 58% |
 | 2025 | 354 | +1.23% | 55% |
-| 2026 | 296 | +1.05% | 48% |
+| 2026 | 300 | +1.02% | 48% |
 
 ## B5 prognose_hoch – nicht bestanden
 
 Regel: Pressemitteilung mit Prognose „angehoben“ → Kauf Eröffnung nach der Meldung, Verkauf Eröffnung 20 Tage später · Universum: US-Einzelaktien (36 Werte mit Trades) · Parameter `{"signal": "angehoben", "hold": 20}`
 
-Gründe: Ø OOS +1.57% nicht über Placebo-95 % +2.61%.
+Gründe: Ø OOS +1.57% nicht über Placebo-95 % +2.57%.
 
 | Jahr | Trades | Ø netto | Treffer |
 |---|---|---|---|
@@ -112,7 +112,7 @@ Gründe: Ø OOS +1.57% nicht über Placebo-95 % +2.61%.
 
 Regel: jede Ergebnis-Pressemitteilung, gleiche Ausführung (Vergleich zu B5) · Universum: US-Einzelaktien (66 Werte mit Trades) · Parameter `{"signal": "alle", "hold": 20}`
 
-Gründe: PF OOS bei 1,5× Kosten 1.09 (≤ 1,1); Ø OOS +0.56% nicht über Placebo-95 % +1.52%.
+Gründe: PF OOS bei 1,5× Kosten 1.09 (≤ 1,1); Ø OOS +0.56% nicht über Placebo-95 % +1.47%.
 
 | Jahr | Trades | Ø netto | Treffer |
 |---|---|---|---|

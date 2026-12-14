@@ -250,3 +250,13 @@ Beantwortet die Frage aus dem Wochenbericht KW 50 (Vorschlag 2). Frühere Ideen 
   NEUTRAL. „Gesperrt“ bei Radar-Sperre (Zahlen, unbekannter Termin), < 60 Kurstagen oder fehlender Scalable-Handelbarkeit.
   „Stark“ nur, wenn die Basisrate des Setups den Break-even nach Kosten erreicht; sonst „Statistik dagegen“ – sichtbar angezeigt.
 - Annahme-Regel unverändert (40 abgeschlossene Ideen, Long und Short zusammen).
+
+## Nachtrag 14.12.2026 (1) – Top 3 für den Tag (Nutzer 14.12.2026: „liste von den 3 besten ideen für heute … nutze dafür unsere app“; gilt vorwärts)
+- **Feste Anzeigeregel** in `tools/desk_signale.py` (`top3`), App: oben auf Start und Signale. Kandidaten = Einschätzungen
+  LONG/SHORT mit Stärke „stark“ oder „mittel“ (umsetzbar, keine Sperre, keine schon offene Desk-Idee). Raus, wenn die neueste
+  gerichtete Firmennews der letzten 3 Tage gegen die Richtung spricht. Rang nach Basisrate ÷ Break-even, bei Gleichstand nach
+  Radar-Punkten; höchstens eine Aktie je Sektor. Stop/Ziel in Preisen = letzter Schluss × Radar-Abstand.
+- Die Liste ist **kein Ersatz** für Team, Red Team und Risiko-Freigabe und keine Desk-Idee in `desk/signals.csv`. Bei
+  Markt-Ampel ROT zeigt die App ausdrücklich, dass die Rot-Regel (nur sehr starker Einzelanlass) nicht erfüllt ist.
+- Annahme-Regel unverändert.
+

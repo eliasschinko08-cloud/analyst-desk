@@ -1,4 +1,7 @@
 # HANDOFF
+> **14.12.2026 ≈ 08:00 Berlin – Entwickler-Sitzung (Nutzer: „3 besten Ideen für heute … nutze unsere App“):** Box **Top 3 für heute** auf Start
+> und Signale (`desk_signale.top3`, data.json quant.top3, KONZEPT-Nachtrag 14.12. (1)). Heute: BAYN.DE Long, SPOT Long, CHYM Long; bester Short
+> A3GMKD. Ampel ROT → App sagt klar: beste Kandidaten, keine Desk-Ideen. Vorher im Chat von Hand genannt: LLY/NFLX/BA (nicht regelbasiert).
 > **13.12.2026 ≈ 21:00 Berlin – Entwickler-Sitzung (Nutzer: „intuitiver, direkt Long/Short, News-Auswirkung sehen“):** Nur App-Oberfläche, keine Regeländerung.
 > Signale-Tabelle hat die Spalte **Neueste News & Auswirkung** je Aktie (aus quant.news, bevorzugt positiv/negativ/Risiko) mit Hinweis
 > „News stützt die Richtung“ / „News gegen die Richtung“, Filter News: egal/mit News/stützt/dagegen; Kopfkarten „Long/Short umsetzbar · davon stark“.

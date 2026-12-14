@@ -96,3 +96,66 @@ def offene_ideen(signals: Path = ROOT / "desk" / "signals.csv") -> dict:
 def bauen(q: dict) -> list[dict]:
     from tools.desk_check import _scalable
     return einschaetzen(q.get("radar") or [], offene_ideen(), _scalable())
+
+
+# --- Top 3 für den Tag (Nutzer 14.12.2026: „die 3 besten Ideen für heute … nutze dafür unsere App“) -------------------------
+# Feste Anzeigeregel (KONZEPT-Nachtrag 14.12.2026 (1)); kein Ersatz für Team, Red Team und Risiko-Freigabe:
+# 1. Kandidaten: Einschätzung LONG oder SHORT, umsetzbar („stark“ oder „mittel“), keine bereits offene Desk-Idee.
+# 2. Raus, wenn die neueste gerichtete Firmennews der letzten NEWS_TAGE Tage gegen die Richtung spricht.
+# 3. Rang: Basisrate / Break-even (wie nah die historische Trefferquote an der nötigen liegt), bei Gleichstand die Punkte.
+# 4. Höchstens eine Aktie je Sektor (Streuung).
+NEWS_TAGE = 3
+
+
+def heute_berlin() -> str:
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    return datetime.now(ZoneInfo("Europe/Berlin")).date().isoformat()
+
+
+def _news_gegen(x: dict, items: list[dict], heute: str) -> dict | None:
+    from datetime import date, timedelta
+    try:
+        grenze = (date.fromisoformat(heute) - timedelta(days=NEWS_TAGE)).isoformat()
+    except ValueError:
+        grenze = ""
+    L = sorted((i for i in items if i.get("ticker") == x["ticker"] and i.get("richtung") in ("positiv", "negativ")
+                and str(i.get("zeit", ""))[:10] >= grenze), key=lambda i: str(i.get("zeit", "")), reverse=True)
+    if not L:
+        return None
+    r = L[0]["richtung"]
+    if (x["richtung"] == "LONG" and r == "negativ") or (x["richtung"] == "SHORT" and r == "positiv"):
+        return L[0]
+    return None
+
+
+def top3(signale: list[dict], news_items: list[dict] | None = None, heute: str = "", n: int = 3) -> dict:
+    news_items = news_items or []
+    kand, raus = [], []
+    for x in signale or []:
+        if x["richtung"] == "NEUTRAL" or x["staerke"] not in ("stark", "mittel"):
+            continue
+        g = _news_gegen(x, news_items, heute)
+        if g:
+            raus.append({"ticker": x["ticker"], "grund": f"News gegen die Richtung: {str(g.get('titel', ''))[:90]}"})
+            continue
+        q = (x["basisrate"] / x["breakeven"]) if x.get("basisrate") is not None and x.get("breakeven") else 0.0
+        kand.append((q, max(x.get("punkte_long") or 0, x.get("punkte_short") or 0), x))
+    kand.sort(key=lambda k: (-k[0], -k[1]))
+    wahl, sektoren = [], set()
+    for q, _, x in kand:
+        sek = x.get("sektor") or x["ticker"]
+        if sek in sektoren:
+            continue
+        sektoren.add(sek)
+        c, sh = x.get("schluss"), x["richtung"] == "SHORT"
+        preis = (lambda p: round(c * (1 + p), 2) if c and p is not None else None)
+        wahl.append({**x, "quote": round(q, 3),
+                     "stop_preis": preis(x["stop_pct"] if sh else -x["stop_pct"]) if x.get("stop_pct") is not None else None,
+                     "ziel_preis": preis(-x["ziel_pct"] if sh else x["ziel_pct"]) if x.get("ziel_pct") is not None else None})
+        if len(wahl) == n:
+            break
+    bester_short = next(({"ticker": x["ticker"], "name": x.get("name"), "quote": round(q, 3)} for q, _, x in kand
+                         if x["richtung"] == "SHORT"), None)
+    return {"stand": heute, "liste": wahl, "bester_short": bester_short, "kandidaten": len(kand), "raus_news": raus[:10],
+            "regel": "umsetzbar · keine News gegen die Richtung (3 Tage) · Rang nach Trefferquote ÷ nötige Quote · max. 1 je Sektor"}

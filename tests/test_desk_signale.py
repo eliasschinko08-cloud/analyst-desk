@@ -25,3 +25,18 @@ def test_regel():
 def test_reihenfolge():
     out = S.einschaetzen([_r("N", 0.1, 0.1), _r("SH", 0.2, 0.9), _r("L", 0.8, 0.2)])
     assert [x["ticker"] for x in out] == ["SH", "L", "N"]
+
+
+def test_top3_regel():
+    def x(t, r, p, be=0.4, sek="A", st="mittel"):
+        return {"ticker": t, "richtung": r, "staerke": st, "basisrate": p, "breakeven": be, "sektor": sek,
+                "punkte_long": 0.8, "punkte_short": 0.1, "stop_pct": 0.05, "ziel_pct": 0.1, "schluss": 100.0}
+    sig = [x("A1", "LONG", 0.36, sek="A"), x("A2", "LONG", 0.35, sek="A"), x("B", "SHORT", 0.30, sek="B"),
+           x("C", "LONG", 0.39, sek="C"), x("D", "LONG", 0.38, sek="D"), x("G", "LONG", 0.5, sek="G", st="gesperrt"),
+           x("I", "LONG", 0.5, sek="I", st="Desk-Idee")]
+    news = [{"ticker": "C", "zeit": "2026-12-13 10:00", "richtung": "negativ", "titel": "Gewinnwarnung"}]
+    T = S.top3(sig, news, "2026-12-14")
+    assert [y["ticker"] for y in T["liste"]] == ["D", "A1", "B"]        # C raus (News dagegen), A2 raus (Sektor A schon belegt)
+    assert T["raus_news"][0]["ticker"] == "C"
+    assert T["liste"][2]["stop_preis"] == 105.0 and T["liste"][2]["ziel_preis"] == 90.0   # Short: Stop über, Ziel unter dem Kurs
+    assert T["liste"][0]["stop_preis"] == 95.0

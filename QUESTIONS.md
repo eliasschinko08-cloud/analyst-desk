@@ -1,5 +1,9 @@
 # QUESTIONS – Nutzer-Entscheidungen und offene Fragen (neueste gehen vor)
 
+## 14.12.2026 – Top 3 für den Tag
+- Nutzer: „liste von den 3 besten ideen für heute am montag nach der markteröffnung long oder short egal“ und „nutze dafür natürlich unsere app“
+  → Box „Top 3 für heute“ (feste Regel, KONZEPT-Nachtrag 14.12. (1)).
+
 ## 13.12.2026 – Klare Empfehlungen, Short-Ideen, Oberfläche
 - Nutzer: „bei den aktien … klare empfehlungen für long oder short“ → Seite „Signale“ (LONG/SHORT/NEUTRAL je Aktie, feste Regel).
 - Nutzer: **„nehme short ideen jetzt auch auf“** → Short-Ideen ab 14.12.2026 freigegeben (KONZEPT-Nachtrag 13.12. (5)); ersetzt die Probezeit aus (3).

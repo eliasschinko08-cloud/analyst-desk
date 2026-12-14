@@ -2688,6 +2688,10 @@ const b=document.querySelector('.brand');if(b&&!b.querySelector('.lg'))b.insertA
 .sg-nw{font-weight:700;font-size:12px;white-space:nowrap}.sg-nw.p{color:var(--moss,#2e7d32)}.sg-nw.n{color:var(--brick,#c62828)}.sg-nw.r{color:var(--ochre,#b26a00)}.sg-nw.u{color:var(--mut)}
 .sg-w{color:var(--ochre,#b26a00);font-size:12px;font-weight:600}.sg-ok{color:var(--moss,#2e7d32);font-size:12px;font-weight:600}
 .sg-t td.nw{max-width:320px}.sg-t td.nw a{color:inherit}
+.t3g{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.t3k{display:block;padding:14px 16px;text-decoration:none;color:inherit;min-width:0;overflow-wrap:anywhere;border-top:3px solid var(--ink,#111)}
+.t3n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink,#111);color:var(--bg,#fff);font-size:13px;font-weight:700}
+.t3t{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}.t3t td{padding:3px 0;border-bottom:1px solid var(--line)}.t3t td.num{text-align:right;white-space:normal}
 .sg-blick{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
 .sg-k{display:block;padding:12px 14px;text-decoration:none;color:inherit;min-width:0;overflow-wrap:anywhere}.sg-k:hover{outline:2px solid var(--line)}
 .sg-k .num{white-space:normal}.sg-kh{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:17px}
@@ -2730,7 +2734,7 @@ function sgView(){
   let L=A.filter(x=>(SG.r==='LS'?x.richtung!=='NEUTRAL':SG.r==='alle'||x.richtung===SG.r)&&(SG.s==='alle'||(SG.s==='um'?['stark','mittel','Desk-Idee'].includes(x.staerke):x.staerke===SG.s))
     &&(SG.m==='alle'||x.markt===SG.m)&&(SG.n==='alle'||(SG.n==='ja'?!!nwOf(x.ticker):SG.n==='gegen'?/gegen|Risiko/.test(nwKonf(x,nwOf(x.ticker))):/stützt/.test(nwKonf(x,nwOf(x.ticker)))))&&(!SG.q||(x.ticker+' '+(x.name||'')).toLowerCase().includes(SG.q.toLowerCase())));
   const ch=(k,v,l)=>'<button type="button" class="'+(SG[k]===v?'on':'')+'" data-k="'+k+'" data-v="'+E(v)+'">'+l+'</button>';
-  el.innerHTML='<div class="sg-top">'+
+  el.innerHTML=t3Html()+'<div class="sg-top">'+
     '<a class="pan" href="#ideen"><b class="num">'+A.filter(x=>x.staerke==='Desk-Idee').length+'</b><span>offene Desk-Ideen</span></a>'+
     '<div class="pan"><b class="num" style="color:var(--moss)">▲ '+n('LONG',['stark','mittel','Desk-Idee'])+'</b><span>Long umsetzbar · davon stark: '+n('LONG',['stark'])+'</span></div>'+
     '<div class="pan"><b class="num" style="color:var(--brick)">▼ '+n('SHORT',['stark','mittel','Desk-Idee'])+'</b><span>Short umsetzbar · davon stark: '+n('SHORT',['stark'])+'</span></div>'+
@@ -2753,12 +2757,33 @@ function sgView(){
   el.querySelectorAll('.sg-f button').forEach(b=>b.onclick=()=>{SG[b.dataset.k]=b.dataset.v;sgView()});
   const q=el.querySelector('#sg-q');if(q)q.oninput=()=>{SG.q=q.value;const p=q.selectionStart;sgView();const n2=document.getElementById('sg-q');if(n2){n2.focus();try{n2.setSelectionRange(p,p)}catch(e){}}};
 }
+function t3Html(){const T=Q().top3;if(!T||!T.liste)return '';const amp=String(((window.D||{}).ampel)||'').toUpperCase();
+  const OPEN={US:'15:30 Uhr (New York)',XETRA:'09:00 Uhr (Xetra)',EU:'09:00 Uhr',EUROPA:'09:00–09:30 Uhr',['KRYPTO-ETP']:'09:00 Uhr'};
+  const CUR={US:' $',XETRA:' €',EU:' €'};const f=(v,m)=>v==null?'–':Number(v).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+(CUR[m]||'');
+  const L=T.liste;
+  return '<div class="sec t3"><div class="sech"><h2>Top 3 für heute</h2><span class="mut" style="font-size:13px">feste Regel: '+E(T.regel)+' · '+T.kandidaten+' Kandidaten</span></div>'+
+   (amp.startsWith('ROT')?'<div class="pan sg-hin" style="border-left:4px solid var(--brick)"><b>Markt-Ampel ROT:</b> Nach Desk-Regel gibt es bei Rot nur Ideen mit sehr starkem Einzelanlass – den hat keiner dieser Werte. Und bei allen liegt die Trefferquote unter der nötigen. Das sind die <b>besten Kandidaten</b>, keine geprüften Desk-Ideen.</div>':'')+
+   (L.length?'<div class="t3g">'+L.map((x,i)=>{const o=nwOf(x.ticker);return '<a class="pan t3k" href="#wert/'+encodeURIComponent(x.ticker)+'">'+
+     '<div class="sg-kh"><span><span class="t3n">'+(i+1)+'</span> <b>'+E(x.ticker)+'</b></span>'+badge(x)+'</div>'+
+     '<div class="mut" style="font-size:13px">'+E(x.name||'')+' · '+E(MK[x.markt]||x.markt||'')+' · '+E(x.sektor||'')+'</div>'+
+     '<table class="t3t"><tr><td>Schluss '+E(String(x.datum||'').slice(8,10)+'.'+String(x.datum||'').slice(5,7)+'.')+'</td><td class="num">'+f(x.schluss,x.markt)+'</td></tr>'+
+     '<tr><td>Stop</td><td class="num" style="color:var(--brick)">'+f(x.stop_preis,x.markt)+' <span class="mut">('+(x.richtung==='SHORT'?'+':'−')+pc(x.stop_pct,1)+')</span></td></tr>'+
+     '<tr><td>Ziel</td><td class="num" style="color:var(--moss)">'+f(x.ziel_preis,x.markt)+' <span class="mut">('+(x.richtung==='SHORT'?'−':'+')+pc(x.ziel_pct,1)+')</span></td></tr>'+
+     '<tr><td>Haltedauer</td><td class="num">bis '+E(x.tage||'–')+' Handelstage</td></tr><tr><td>Trefferquote</td><td class="num">'+stat(x)+'</td></tr>'+
+     '<tr><td>Eröffnung</td><td>'+E(OPEN[x.markt]||'–')+'</td></tr></table>'+
+     '<div style="font-size:13px;margin-top:6px">'+E(x.grund||'')+'</div>'+
+     (o?'<div style="font-size:13px;margin-top:6px">'+nwPf(o.i.richtung)+' '+E(String(o.i.titel||'').slice(0,90))+'</div>':'')+
+     '<div class="mut" style="font-size:12px;margin-top:6px">'+(x.richtung==='SHORT'?'Umsetzung: Turbo Short, Hebel ≤ 10 · ':'')+'Liegt der Kurs zur Eröffnung schon hinter Stop oder Ziel: auslassen.</div></a>'}).join('')+'</div>'
+   :'<p class="mut">Heute erfüllt keine Aktie die Regel.</p>')+
+   (T.bester_short&&!L.some(x=>x.richtung==='SHORT')?'<p class="mut" style="font-size:13px;margin:8px 0 0">Bester Short-Kandidat: <a href="#wert/'+encodeURIComponent(T.bester_short.ticker)+'"><b>'+E(T.bester_short.ticker)+'</b></a> '+E(T.bester_short.name||'')+' (Trefferquote '+pc(T.bester_short.quote*1,0).replace(' %','')+' % der nötigen)</p>':'')+
+   '<p class="mut" style="font-size:12px;margin:6px 0 0">Vorwärtstest, keine Anlageberatung. Die App löst keine Order aus – du prüfst und bestätigst jede Order selbst bei Scalable.</p></div>'}
+window.t3Html=t3Html;
 function sgTeaser(){const el=document.getElementById('sg-teaser');if(!el)return;const A=Q().signale||[];if(!A.length){el.innerHTML='';return}
   const P=(Q().news||{}).positionen||{};const mein=new Set([].concat(P.depot||[],P.idee||[],P.papier||[]));
   const rang=x=>(x.staerke==='Desk-Idee'?0:mein.has(x.ticker)?1:x.staerke==='stark'?2:(x.staerke==='mittel'&&nwOf(x.ticker))?3:x.staerke==='mittel'?4:9);
   const top=A.filter(x=>rang(x)<9&&(x.richtung!=='NEUTRAL'||mein.has(x.ticker))).sort((a,b)=>rang(a)-rang(b)).slice(0,8);
   const herk=x=>x.staerke==='Desk-Idee'?'Desk-Idee':(P.depot||[]).includes(x.ticker)?'Depot':(P.papier||[]).includes(x.ticker)?'Papierdepot':'';
-  el.innerHTML='<div class="sec top1"><div class="sech"><h2>Long · Short · News – das Wichtigste</h2><a href="#signale" class="mut">alle '+A.length+' Aktien →</a></div>'+
+  el.innerHTML=t3Html()+'<div class="sec top1"><div class="sech"><h2>Long · Short · News – das Wichtigste</h2><a href="#signale" class="mut">alle '+A.length+' Aktien →</a></div>'+
     '<div class="sg-blick">'+(top.length?top.map(x=>{const o=nwOf(x.ticker);return '<a class="pan sg-k" href="#wert/'+encodeURIComponent(x.ticker)+'">'+
       '<div class="sg-kh"><b>'+E(x.ticker)+'</b>'+badge(x)+'</div><div class="mut" style="font-size:13px">'+E(x.name||'')+(herk(x)?' · <b>'+herk(x)+'</b>':'')+'</div>'+
       '<div class="num" style="font-size:13px;margin:4px 0">'+lv(x)+'</div>'+

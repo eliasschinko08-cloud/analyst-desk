@@ -1,4 +1,8 @@
 # HANDOFF
+> **14.12.2026 ≈ 20:55 Berlin – Läufer (Nutzer: „Warum geht es nicht, bitte fixen“):** Veröffentlichen ging nicht, weil die geplanten Läufe
+> `mcp__claude-artifacts__*` aufrufen – die gibt es in dieser Sitzung nicht. Behoben: Die App ist über das Werkzeug **Artifact** erreichbar
+> (https://claude.ai/artifact/DTifeZEKsLKBjswzkm2Tqk, gleiche App). Test-Puls um 20:5x Berlin veröffentlicht (**Version 56**, nur data.json). Prompts von
+> News-Puls, Aufbau, Tages- und Abendanalyse umgestellt (publish mit url + index.html + data.json + geänderte kurse/*.json; bei neuerer Live-Seite nie erzwingen).
 > **14.12.2026 ≈ 11:50 Berlin – Aufbau:** 14 DAX-Akten neu (SIE, ALV, DTE, IFX, RHM, MUV2, BAS, BMW, MBG, DBK, ADS, DHL, EOAN, RWE; EU jetzt 25/155).
 > **IR-Seiten sind aus dieser Umgebung nicht abrufbar** (DNS-Sperre für siemens.com usw., Abruf direkt wurde abgelehnt) → Zahlen/Termine aus Suchauszügen der
 > Firmenseiten, in Akten und Kalender als „per Suchauszug“ gekennzeichnet. Termine bestätigt: Siemens 11.02., Telekom 25.02., Munich Re 25.02., BASF 26.02.,

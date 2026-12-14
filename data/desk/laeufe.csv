@@ -32,3 +32,6 @@ start_utc,ende_utc,art,modus,schritte_ok,schritte_fehler,fehler
 2026-12-14T09:51:22Z,,Aufbau,online-start,,,
 2026-12-14T09:51:22Z,2026-12-14T10:06:21Z,Aufbau,online,43,0,
 2026-12-14T10:10:02Z,2026-12-14T10:10:22Z,Aufbau,offline,8,0,
+2026-12-14T12:39:37Z,,Tagesanalyse,online-start,,,
+2026-12-14T12:39:37Z,2026-12-14T12:55:13Z,Tagesanalyse,online,40,0,
+2026-12-14T12:57:06Z,2026-12-14T12:57:27Z,Tagesanalyse,offline,8,0,

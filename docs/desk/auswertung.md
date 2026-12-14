@@ -1,6 +1,6 @@
 # Analyst-Desk – Auswertung
 
-Stand: 14.12.2026 11:10
+Stand: 14.12.2026 13:57
 
 - ideen: 2
 - abgeschlossen: 1
@@ -93,9 +93,9 @@ Ideen minus Schatten (Ø netto): +0.0078
 
 ## Radar-Protokoll (Quant-Vorauswahl ohne Analysten – zählt nicht für die Annahme-Regel)
 
-- ideen: 17
+- ideen: 22
 - abgeschlossen: 2
-- offen: 15
+- offen: 20
 - ohne_kurse: 0
 - treffer: 0.0000
 - pf: 0.0000
@@ -127,6 +127,11 @@ Ideen minus Schatten (Ø netto): +0.0078
 | R-20261211-3 | COST     | US      | other      | long        |            1 | open     | 2026-12-11 |            |          | nan         | nan         | nan         |  0.004 |
 | R-20261211-4 | V        | US      | other      | long        |            1 | open     | 2026-12-11 |            |          | nan         | nan         | nan         |  0.004 |
 | R-20261211-5 | MA       | US      | other      | long        |            1 | open     | 2026-12-11 |            |          | nan         | nan         | nan         |  0.004 |
+| R-20261214-1 | CON.DE   | XETRA   | other      | long        |            1 | open     |            |            |          | nan         | nan         | nan         |  0.004 |
+| R-20261214-2 | BAYN.DE  | XETRA   | other      | long        |            1 | open     |            |            |          | nan         | nan         | nan         |  0.004 |
+| R-20261214-3 | MCD      | US      | other      | long        |            1 | open     |            |            |          | nan         | nan         | nan         |  0.004 |
+| R-20261214-4 | GE       | US      | other      | long        |            1 | open     |            |            |          | nan         | nan         | nan         |  0.004 |
+| R-20261214-5 | PANW     | US      | other      | long        |            1 | open     |            |            |          | nan         | nan         | nan         |  0.004 |
 
 Ideen minus Radar (Ø netto): +0.0044
 

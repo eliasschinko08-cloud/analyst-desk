@@ -1,19 +1,19 @@
 {
-"abruf_utc": "2026-12-13 16:40",
+"abruf_utc": "2026-12-14 06:37",
 "rows": [
 {
 "ticker": "CCL",
 "datum": "2026-12-18",
 "zeit": "bmo",
-"eps_schaetzung": 0.2214,
-"umsatz_schaetzung": 6457063320
+"eps_schaetzung": 0.224,
+"umsatz_schaetzung": 6460486563
 },
 {
 "ticker": "DRI",
 "datum": "2026-12-18",
 "zeit": "bmo",
-"eps_schaetzung": 2.2831,
-"umsatz_schaetzung": 3304317010
+"eps_schaetzung": 2.283,
+"umsatz_schaetzung": 3304962672
 },
 {
 "ticker": "SIF",
@@ -33,8 +33,8 @@
 "ticker": "ACN",
 "datum": "2026-12-17",
 "zeit": "bmo",
-"eps_schaetzung": 3.9896,
-"umsatz_schaetzung": 19577876107
+"eps_schaetzung": 3.9838,
+"umsatz_schaetzung": 19552155336
 },
 {
 "ticker": "AVO",
@@ -69,14 +69,14 @@
 "datum": "2026-12-17",
 "zeit": "",
 "eps_schaetzung": 0.3477,
-"umsatz_schaetzung": 2951307940
+"umsatz_schaetzung": 2953240868
 },
 {
 "ticker": "CTAS",
 "datum": "2026-12-17",
 "zeit": "bmo",
-"eps_schaetzung": 1.393,
-"umsatz_schaetzung": 3089232863
+"eps_schaetzung": 1.3942,
+"umsatz_schaetzung": 3088940460
 },
 {
 "ticker": "CTOR",
@@ -131,15 +131,15 @@
 "ticker": "KMX",
 "datum": "2026-12-17",
 "zeit": "bmo",
-"eps_schaetzung": 0.4653,
-"umsatz_schaetzung": 6679597710
+"eps_schaetzung": 0.4592,
+"umsatz_schaetzung": 6701101105
 },
 {
 "ticker": "LMNR",
 "datum": "2026-12-17",
 "zeit": "",
-"eps_schaetzung": 0.0791,
-"umsatz_schaetzung": 34923525
+"eps_schaetzung": 0.0689,
+"umsatz_schaetzung": 35484525
 },
 {
 "ticker": "MB",
@@ -159,8 +159,8 @@
 "ticker": "MU",
 "datum": "2026-12-17",
 "zeit": "amc",
-"eps_schaetzung": 39.3915,
-"umsatz_schaetzung": 63819965208
+"eps_schaetzung": 39.3884,
+"umsatz_schaetzung": 63849053984
 },
 {
 "ticker": "OTLK",
@@ -173,8 +173,8 @@
 "ticker": "PAYX",
 "datum": "2026-12-17",
 "zeit": "",
-"eps_schaetzung": 1.3009,
-"umsatz_schaetzung": 1654488603
+"eps_schaetzung": 1.2992,
+"umsatz_schaetzung": 1659208204
 },
 {
 "ticker": "RYSMF",
@@ -188,7 +188,7 @@
 "datum": "2026-12-17",
 "zeit": "amc",
 "eps_schaetzung": 3.5904,
-"umsatz_schaetzung": 571263750
+"umsatz_schaetzung": 571212750
 },
 {
 "ticker": "SODI",
@@ -229,8 +229,8 @@
 "ticker": "LEN",
 "datum": "2026-12-16",
 "zeit": "amc",
-"eps_schaetzung": 1.5028,
-"umsatz_schaetzung": 8927871305
+"eps_schaetzung": 1.4935,
+"umsatz_schaetzung": 8905113126
 },
 {
 "ticker": "MLKN",
@@ -243,8 +243,8 @@
 "ticker": "NKE",
 "datum": "2026-12-16",
 "zeit": "amc",
-"eps_schaetzung": 0.3801,
-"umsatz_schaetzung": 11218942013
+"eps_schaetzung": 0.3852,
+"umsatz_schaetzung": 11210844601
 },
 {
 "ticker": "PKTX",
@@ -334,8 +334,8 @@
 "ticker": "GIS",
 "datum": "2026-12-15",
 "zeit": "",
-"eps_schaetzung": 0.9483,
-"umsatz_schaetzung": 4757089839
+"eps_schaetzung": 0.9441,
+"umsatz_schaetzung": 4756490717
 },
 {
 "ticker": "GNSS",
@@ -348,8 +348,8 @@
 "ticker": "HEI",
 "datum": "2026-12-15",
 "zeit": "amc",
-"eps_schaetzung": 1.6618,
-"umsatz_schaetzung": 1444866711
+"eps_schaetzung": 1.6647,
+"umsatz_schaetzung": 1446453673
 },
 {
 "ticker": "HUBC",
@@ -369,22 +369,15 @@
 "ticker": "NDSN",
 "datum": "2026-12-15",
 "zeit": "amc",
-"eps_schaetzung": 3.5292,
-"umsatz_schaetzung": 845543076
+"eps_schaetzung": 3.5324,
+"umsatz_schaetzung": 845719230
 },
 {
 "ticker": "TTC",
 "datum": "2026-12-15",
 "zeit": "amc",
-"eps_schaetzung": 0.9831,
-"umsatz_schaetzung": 1119134873
-},
-{
-"ticker": "VERU",
-"datum": "2026-12-15",
-"zeit": "amc",
-"eps_schaetzung": -0.3094,
-"umsatz_schaetzung": 0
+"eps_schaetzung": 0.9848,
+"umsatz_schaetzung": 1120178546
 },
 {
 "ticker": "WOR",
@@ -485,13 +478,6 @@
 "umsatz_schaetzung": null
 },
 {
-"ticker": "IMPP",
-"datum": "2026-12-14",
-"zeit": "",
-"eps_schaetzung": 1.173,
-"umsatz_schaetzung": 75276000
-},
-{
 "ticker": "INHD",
 "datum": "2026-12-14",
 "zeit": "",
@@ -537,8 +523,8 @@
 "ticker": "ORCL",
 "datum": "2026-12-14",
 "zeit": "amc",
-"eps_schaetzung": 1.9338,
-"umsatz_schaetzung": 21747851113
+"eps_schaetzung": 1.9322,
+"umsatz_schaetzung": 21741804991
 },
 {
 "ticker": "PLCE",

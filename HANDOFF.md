@@ -1,5 +1,5 @@
 # HANDOFF
-> **17.12.2026 ≈ 23:30 Berlin – Haupt-Sitzung (Nutzer: „3 Positionen mit der App vorschlagen, nachts weiterarbeiten“):** Top 3 schließt jetzt
+> **17.12.2026 ≈ 21:45 Berlin – Haupt-Sitzung (Nutzer: „3 Positionen mit der App vorschlagen, nachts weiterarbeiten“):** Top 3 schließt jetzt
 > vom Red Team abgelehnte Werte 14 Tage aus (shadow.csv „Red Team Einwand schwer“); Urteile je Kandidat in `desk/top3_pruefung.csv`, sichtbar auf den Top-3-Karten.
 > **6 Kandidaten geprüft, alle „Einwand schwer“** (CHYM, G1A.DE, LLY, PLTR, ABI.BR, MRK.DE → X-20261217-1…6); gemeinsamer Grund: Basisrate < Break-even,
 > Ampel ROT, kein frischer Anlass. **0 von 89 umsetzbaren Kandidaten mit statistischem Vorsprung** → App zeigt „Heute keine Position · Top 3 zur Beobachtung“.

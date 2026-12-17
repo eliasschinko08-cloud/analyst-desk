@@ -1,9 +1,12 @@
 # CDNS – Cadence Design Systems  (Halbleiter · Chip-Design-Software) · zuletzt aktualisiert: 2026-12-17
 
-> **Entwurf (automatisch, `tools/desk_akte.py`)** – nur belegte Daten; These, Risiken und Bewertungsurteil schreibt ein Analyst.
+> Entwurf aus belegten Daten (`tools/desk_akte.py`); These/Risiken/Urteil in der Nachtschicht 18.12.2026 aus denselben Daten ergänzt (Regel-Text, jede Zahl mit Quelle) – keine Desk-Idee. Qualitative Einordnung (Wettbewerb, Produkte) noch offen.
 
 ## These (2–4 Sätze, falsifizierbar)
-offen (Entwurf).
+Cadence Design Systems wuchs im Quartal bis 2026-09-30 um 22,0 % J/J auf 1,63 Mrd. $ (SEC XBRL), op. Marge 26,2 % – Platz 14 von 18 unter den neuen US-Tech-Werten.
+Ausblick laut Desk-Leser der letzten Pressemitteilung: angehoben.
+Bewertung: KGV erwartet 34,1, EV/Umsatz 13,7 (Finnhub, 17.12.).
+Der Kurs liegt 7 % unter dem 200-Tage-Schnitt (329,30, Radar 2026-12-16) – der Markt glaubt die Zahlen nicht. Eine Kauf-These gilt erst nach einem Schluss darüber; bestätigt wird die Skepsis, wenn bei den Zahlen am 2027-02-16 das Wachstum unter ≈ 15 % J/J fällt.
 
 ## Kennzahlen (letztes Quartal, Quelle)
 | Umsatz | Wachstum J/J | Bruttomarge | op. Marge | EPS (bereinigt) | FCF | Nettoverschuldung |
@@ -29,7 +32,13 @@ Aktienzahl +0,8 % zum Vorjahr (XBRL). Analysten (Finnhub, 2026-12-01): 28 Kaufen
 Radar: Score 0,33 – RS 3M +20% · -26% vom Hoch (252 T) · Trend unter 50T/unter 200T · Sektor RS -12%; Schluss 307,23 (2026-12-16), ATR 3,9 %.
 
 ## Risiken / Invalidierung
-offen (Entwurf).
+- **Schwankung:** Beta 1,02 (Finnhub), 20-Tage-Volatilität 55 % p. a., ATR 3,9 % (Radar 2026-12-16).
+- **Insider (90 Tage, SEC Form 4):** 9 Verkäufe über 5,4 Mio. $, davon ohne 10b5-1-Plan 0,3 Mio. $; keine Käufe am Markt.
+- **Termin:** Zahlen 2027-02-16 (Finnhub-Kalender, nicht bestätigt) – Ideen, deren 20 Handelstage darüber reichen, sind gesperrt.
+- **Abwärtstrend:** Schluss 307,23 unter 50- und/oder 200-Tage-Schnitt (318,26 / 329,30, Radar 2026-12-16); 26 % unter dem Hoch.
+
+## Urteil (18.12.2026)
+Radar-Einschätzung NEUTRAL „—“ (Punkte Long 0,33 / Short 0,56; RS 3M +20% · -26% vom Hoch (252 T) · Trend unter 50T/unter 200T · Sektor RS -12%). Trefferquote des Setups 22 % gegen nötige 39 % – **keine Desk-Idee**. Bei Markt-Ampel ROT ohnehin nur mit sehr starkem Einzelanlass. Analysten 28/2/0 (Kaufen/Halten/Verkaufen, Finnhub).
 
 ## Desk-Historie (Ideen-IDs mit Ergebnis)
 Keine.

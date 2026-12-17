@@ -1,9 +1,12 @@
 # COIN – Coinbase  (Finanzen · Krypto-Börse) · zuletzt aktualisiert: 2026-12-17
 
-> **Entwurf (automatisch, `tools/desk_akte.py`)** – nur belegte Daten; These, Risiken und Bewertungsurteil schreibt ein Analyst.
+> Entwurf aus belegten Daten (`tools/desk_akte.py`); These/Risiken/Urteil in der Nachtschicht 18.12.2026 aus denselben Daten ergänzt (Regel-Text, jede Zahl mit Quelle) – keine Desk-Idee. Qualitative Einordnung (Wettbewerb, Produkte) noch offen.
 
 ## These (2–4 Sätze, falsifizierbar)
-offen (Entwurf).
+Coinbase wuchs im Quartal bis 2026-09-30 um -35,0 % J/J auf 1,22 Mrd. $ (SEC XBRL), op. Marge 5,1 % – Platz 18 von 18 unter den neuen US-Tech-Werten.
+Ausblick laut Desk-Leser der letzten Pressemitteilung: gesenkt.
+Bewertung: KGV erwartet 64,0, EV/Umsatz 3,7 (Finnhub, 17.12.).
+Der Kurs liegt 48 % unter dem 200-Tage-Schnitt (166,72, Radar 2026-12-16) – der Markt glaubt die Zahlen nicht. Eine Kauf-These gilt erst nach einem Schluss darüber; bestätigt wird die Skepsis, wenn bei den Zahlen am 2027-02-03 das Wachstum unter ≈ 0 % J/J fällt.
 
 ## Kennzahlen (letztes Quartal, Quelle)
 | Umsatz | Wachstum J/J | Bruttomarge | op. Marge | EPS (bereinigt) | FCF | Nettoverschuldung |
@@ -29,7 +32,14 @@ Aktienzahl – zum Vorjahr (XBRL). Analysten (Finnhub, 2026-12-01): 33 Kaufen / 
 Radar: Score 0,08 – RS 3M -45% · -67% vom Hoch (252 T) · Trend unter 50T/unter 200T · Sektor RS -7%; Schluss 86,57 (2026-12-16), ATR 8,3 %.
 
 ## Risiken / Invalidierung
-offen (Entwurf).
+- **Bewertung:** EV/Umsatz 3,7, KGV erw. 64,0 – Enttäuschungen werden stark bestraft (Finnhub).
+- **Schwankung:** Beta 3,42 (Finnhub), 20-Tage-Volatilität 84 % p. a., ATR 8,3 % (Radar 2026-12-16).
+- **Insider (90 Tage, SEC Form 4):** 4 Verkäufe über 13,5 Mio. $, alle in 10b5-1-Plänen; keine Käufe am Markt.
+- **Termin:** Zahlen 2027-02-03 (Finnhub-Kalender, nicht bestätigt) – Ideen, deren 20 Handelstage darüber reichen, sind gesperrt.
+- **Abwärtstrend:** Schluss 86,57 unter 50- und/oder 200-Tage-Schnitt (133,82 / 166,72, Radar 2026-12-16); 67 % unter dem Hoch.
+
+## Urteil (18.12.2026)
+Radar-Einschätzung SHORT „mittel“ (Punkte Long 0,08 / Short 0,90; RS 3M -45% · -67% vom Hoch (252 T) · Trend unter 50T/unter 200T · Sektor RS -7%). Trefferquote des Setups 18 % gegen nötige 39 % – **keine Desk-Idee**. Bei Markt-Ampel ROT ohnehin nur mit sehr starkem Einzelanlass. Analysten 33/12/3 (Kaufen/Halten/Verkaufen, Finnhub).
 
 ## Desk-Historie (Ideen-IDs mit Ergebnis)
 Keine.

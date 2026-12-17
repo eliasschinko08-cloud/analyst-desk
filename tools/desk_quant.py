@@ -190,6 +190,8 @@ def earnings_dates(path: Path = ROOT / "desk" / "kalender.md") -> dict:
 
 
 # ------------------------------------------------------------------ Insider
+SAMMEL_MIN = 5   # 18.12.2026: ab so vielen Käufern mit gleichem Tag und Preis gilt ein Kauf als Programm (KONZEPT-Nachtrag 18.12. (1))
+
 def insider_summary(path: Path = ROOT / "data" / "desk" / "insider" / "form4.csv", days: int = 90,
                     asof=None) -> pd.DataFrame:
     """Je Ticker: Open-Market-Käufe (Code P) und Verkäufe (S) der letzten `days` Tage, Cluster-Kennzeichen
@@ -204,6 +206,10 @@ def insider_summary(path: Path = ROOT / "data" / "desk" / "insider" / "form4.csv
     rows = []
     for t, g in d.groupby("ticker"):
         buy = g[(g["code"] == "P") & (g["ad"] == "A")]
+        # 18.12.2026: Sammelkäufe (≥ SAMMEL_MIN Insider am selben Tag zum selben Preis, z. B. TSMC-Mitarbeiterprogramm) sind kein Signal
+        if len(buy) and "price" in buy:
+            n_gl = buy.groupby(["trade_date", "price"])["insider"].transform("nunique")
+            buy = buy[n_gl < SAMMEL_MIN]
         sell = g[g["code"] == "S"]
         cluster = False
         if len(buy):

@@ -1,9 +1,12 @@
 # CSCO – Cisco  (Technologie · Netzwerktechnik) · zuletzt aktualisiert: 2026-12-17
 
-> **Entwurf (automatisch, `tools/desk_akte.py`)** – nur belegte Daten; These, Risiken und Bewertungsurteil schreibt ein Analyst.
+> Entwurf aus belegten Daten (`tools/desk_akte.py`); These/Risiken/Urteil in der Nachtschicht 18.12.2026 aus denselben Daten ergänzt (Regel-Text, jede Zahl mit Quelle) – keine Desk-Idee. Qualitative Einordnung (Wettbewerb, Produkte) noch offen.
 
 ## These (2–4 Sätze, falsifizierbar)
-offen (Entwurf).
+Cisco wuchs im Quartal bis 2026-10-24 um 24,4 % J/J auf 18,52 Mrd. $ (SEC XBRL), op. Marge 30,2 % – Platz 13 von 18 unter den neuen US-Tech-Werten.
+Ausblick laut Desk-Leser der letzten Pressemitteilung: angehoben.
+Bewertung: KGV erwartet 20,0, EV/Umsatz 7,4 (Finnhub, 17.12.).
+Falsch, wenn das Wachstum bei den Zahlen am 2027-02-09 (Finnhub-Kalender) unter ≈ 17 % J/J fällt oder der Kurs unter den 200-Tage-Schnitt (105,09 am 2026-12-16) schließt.
 
 ## Kennzahlen (letztes Quartal, Quelle)
 | Umsatz | Wachstum J/J | Bruttomarge | op. Marge | EPS (bereinigt) | FCF | Nettoverschuldung |
@@ -29,7 +32,13 @@ Aktienzahl -0,2 % zum Vorjahr (XBRL). Analysten (Finnhub, 2026-12-01): 25 Kaufen
 Radar: Score 0,82 – RS 3M +19% · -8% vom Hoch (252 T) · Trend über 50T/über 200T · Sektor RS +2%; Schluss 120,15 (2026-12-16), ATR 4,1 %.
 
 ## Risiken / Invalidierung
-offen (Entwurf).
+- **Schwankung:** Beta 0,79 (Finnhub), 20-Tage-Volatilität 50 % p. a., ATR 4,1 % (Radar 2026-12-16).
+- **Insider (90 Tage, SEC Form 4):** 11 Verkäufe über 49,8 Mio. $, alle in 10b5-1-Plänen; keine Käufe am Markt.
+- **Termin:** Zahlen 2027-02-09 (Finnhub-Kalender, nicht bestätigt) – Ideen, deren 20 Handelstage darüber reichen, sind gesperrt.
+- **Invalidierung technisch:** Schluss unter dem 200-Tage-Schnitt (105,09 am 2026-12-16; Schluss 120,15).
+
+## Urteil (18.12.2026)
+Radar-Einschätzung LONG „mittel“ (Punkte Long 0,82 / Short 0,12; RS 3M +19% · -8% vom Hoch (252 T) · Trend über 50T/über 200T · Sektor RS +2%). Trefferquote des Setups 13 % gegen nötige 39 % – **keine Desk-Idee**. Bei Markt-Ampel ROT ohnehin nur mit sehr starkem Einzelanlass. Analysten 25/10/0 (Kaufen/Halten/Verkaufen, Finnhub).
 
 ## Desk-Historie (Ideen-IDs mit Ergebnis)
 Keine.

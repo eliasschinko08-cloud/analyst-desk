@@ -1,9 +1,12 @@
 # SMCI – Super Micro Computer  (Technologie · Server/KI-Hardware) · zuletzt aktualisiert: 2026-12-17
 
-> **Entwurf (automatisch, `tools/desk_akte.py`)** – nur belegte Daten; These, Risiken und Bewertungsurteil schreibt ein Analyst.
+> Entwurf aus belegten Daten (`tools/desk_akte.py`); These/Risiken/Urteil in der Nachtschicht 18.12.2026 aus denselben Daten ergänzt (Regel-Text, jede Zahl mit Quelle) – keine Desk-Idee. Qualitative Einordnung (Wettbewerb, Produkte) noch offen.
 
 ## These (2–4 Sätze, falsifizierbar)
-offen (Entwurf).
+Super Micro Computer wuchs im Quartal bis 2026-09-30 um 297,5 % J/J auf 19,95 Mrd. $ (SEC XBRL), op. Marge 10,4 % – Platz 1 von 18 unter den neuen US-Tech-Werten.
+Ausblick laut Desk-Leser der letzten Pressemitteilung: keines.
+Bewertung: KGV erwartet 6,7, EV/Umsatz 0,3 (Finnhub, 17.12.).
+Der Kurs liegt 27 % unter dem 200-Tage-Schnitt (31,66, Radar 2026-12-16) – der Markt glaubt die Zahlen nicht. Eine Kauf-These gilt erst nach einem Schluss darüber; bestätigt wird die Skepsis, wenn bei den Zahlen am 2027-02-01 das Wachstum unter ≈ 208 % J/J fällt.
 
 ## Kennzahlen (letztes Quartal, Quelle)
 | Umsatz | Wachstum J/J | Bruttomarge | op. Marge | EPS (bereinigt) | FCF | Nettoverschuldung |
@@ -29,7 +32,13 @@ Aktienzahl +10,4 % zum Vorjahr (XBRL). Analysten (Finnhub, 2026-12-01): 4 Kaufen
 Radar: Score 0,14 – RS 3M -37% · -55% vom Hoch (252 T) · Trend unter 50T/unter 200T · Sektor RS +2%; Schluss 23,04 (2026-12-16), ATR 6,9 %.
 
 ## Risiken / Invalidierung
-offen (Entwurf).
+- **Schwankung:** Beta 2,36 (Finnhub), 20-Tage-Volatilität 93 % p. a., ATR 6,9 % (Radar 2026-12-16).
+- **Insider (90 Tage, SEC Form 4):** 2 Verkäufe über 9,0 Mio. $, alle in 10b5-1-Plänen; Käufe am Markt 50 Tsd. $.
+- **Termin:** Zahlen 2027-02-01 (Finnhub-Kalender, nicht bestätigt) – Ideen, deren 20 Handelstage darüber reichen, sind gesperrt.
+- **Abwärtstrend:** Schluss 23,04 unter 50- und/oder 200-Tage-Schnitt (29,08 / 31,66, Radar 2026-12-16); 55 % unter dem Hoch.
+
+## Urteil (18.12.2026)
+Radar-Einschätzung SHORT „mittel“ (Punkte Long 0,23 / Short 0,71; RS 3M -37% · -55% vom Hoch (252 T) · Trend unter 50T/unter 200T · Insider-Käufe 1 (50 Tsd. $) · Sektor RS +2%). Trefferquote des Setups 25 % gegen nötige 40 % – **keine Desk-Idee**. Bei Markt-Ampel ROT ohnehin nur mit sehr starkem Einzelanlass. Analysten 4/14/7 (Kaufen/Halten/Verkaufen, Finnhub).
 
 ## Desk-Historie (Ideen-IDs mit Ergebnis)
 Keine.

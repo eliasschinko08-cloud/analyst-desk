@@ -1,9 +1,12 @@
 # MDB – MongoDB  (Technologie · Software) · zuletzt aktualisiert: 2026-12-17
 
-> **Entwurf (automatisch, `tools/desk_akte.py`)** – nur belegte Daten; These, Risiken und Bewertungsurteil schreibt ein Analyst.
+> Entwurf aus belegten Daten (`tools/desk_akte.py`); These/Risiken/Urteil in der Nachtschicht 18.12.2026 aus denselben Daten ergänzt (Regel-Text, jede Zahl mit Quelle) – keine Desk-Idee. Qualitative Einordnung (Wettbewerb, Produkte) noch offen.
 
 ## These (2–4 Sätze, falsifizierbar)
-offen (Entwurf).
+MongoDB wuchs im Quartal bis 2026-10-31 um 24,4 % J/J auf 0,78 Mrd. $ (SEC XBRL), op. Marge 4,4 % – Platz 12 von 18 unter den neuen US-Tech-Werten.
+Ausblick laut Desk-Leser der letzten Pressemitteilung: angehoben.
+Bewertung: KGV erwartet 46,7, EV/Umsatz 6,8 (Finnhub, 17.12.).
+Der Kurs liegt 21 % unter dem 200-Tage-Schnitt (328,20, Radar 2026-12-16) – der Markt glaubt die Zahlen nicht. Eine Kauf-These gilt erst nach einem Schluss darüber; bestätigt wird die Skepsis, wenn bei den Zahlen am 2027-03-01 das Wachstum unter ≈ 17 % J/J fällt.
 
 ## Kennzahlen (letztes Quartal, Quelle)
 | Umsatz | Wachstum J/J | Bruttomarge | op. Marge | EPS (bereinigt) | FCF | Nettoverschuldung |
@@ -29,7 +32,13 @@ Aktienzahl -1,1 % zum Vorjahr (XBRL). Analysten (Finnhub, 2026-12-01): 41 Kaufen
 Radar: Score 0,14 – RS 3M -28% · -45% vom Hoch (252 T) · Trend unter 50T/unter 200T · Sektor RS +2%; Schluss 259,25 (2026-12-16), ATR 6,3 %.
 
 ## Risiken / Invalidierung
-offen (Entwurf).
+- **Schwankung:** Beta 1,74 (Finnhub), 20-Tage-Volatilität 93 % p. a., ATR 6,3 % (Radar 2026-12-16).
+- **Insider (90 Tage, SEC Form 4):** 7 Verkäufe über 19,9 Mio. $, alle in 10b5-1-Plänen; keine Käufe am Markt.
+- **Termin:** Zahlen 2027-03-01 (Finnhub-Kalender, nicht bestätigt) – Ideen, deren 20 Handelstage darüber reichen, sind gesperrt.
+- **Abwärtstrend:** Schluss 259,25 unter 50- und/oder 200-Tage-Schnitt (325,33 / 328,20, Radar 2026-12-16); 45 % unter dem Hoch.
+
+## Urteil (18.12.2026)
+Radar-Einschätzung SHORT „mittel“ (Punkte Long 0,14 / Short 0,70; RS 3M -28% · -45% vom Hoch (252 T) · Trend unter 50T/unter 200T · Sektor RS +2%). Trefferquote des Setups 19 % gegen nötige 40 % – **keine Desk-Idee**. Bei Markt-Ampel ROT ohnehin nur mit sehr starkem Einzelanlass. Analysten 41/8/0 (Kaufen/Halten/Verkaufen, Finnhub).
 
 ## Desk-Historie (Ideen-IDs mit Ergebnis)
 Keine.

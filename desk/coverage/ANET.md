@@ -1,9 +1,12 @@
 # ANET – Arista Networks  (Technologie · Netzwerktechnik) · zuletzt aktualisiert: 2026-12-17
 
-> **Entwurf (automatisch, `tools/desk_akte.py`)** – nur belegte Daten; These, Risiken und Bewertungsurteil schreibt ein Analyst.
+> Entwurf aus belegten Daten (`tools/desk_akte.py`); These/Risiken/Urteil in der Nachtschicht 18.12.2026 aus denselben Daten ergänzt (Regel-Text, jede Zahl mit Quelle) – keine Desk-Idee. Qualitative Einordnung (Wettbewerb, Produkte) noch offen.
 
 ## These (2–4 Sätze, falsifizierbar)
-offen (Entwurf).
+Arista Networks wuchs im Quartal bis 2026-09-30 um 58,5 % J/J auf 3,66 Mrd. $ (SEC XBRL), op. Marge 44,9 % – Platz 4 von 18 unter den neuen US-Tech-Werten.
+Ausblick laut Desk-Leser der letzten Pressemitteilung: keines.
+Bewertung: KGV erwartet 46,7, EV/Umsatz 20,0 (Finnhub, 17.12.).
+Falsch, wenn das Wachstum bei den Zahlen am 2027-02-10 (Finnhub-Kalender) unter ≈ 41 % J/J fällt oder der Kurs unter den 200-Tage-Schnitt (173,09 am 2026-12-16) schließt.
 
 ## Kennzahlen (letztes Quartal, Quelle)
 | Umsatz | Wachstum J/J | Bruttomarge | op. Marge | EPS (bereinigt) | FCF | Nettoverschuldung |
@@ -29,7 +32,14 @@ Aktienzahl +0,3 % zum Vorjahr (XBRL). Analysten (Finnhub, 2026-12-01): 35 Kaufen
 Radar: Score 0,79 – RS 3M +12% · -6% vom Hoch (252 T) · Trend über 50T/über 200T · Sektor RS +2%; Schluss 204,11 (2026-12-16), ATR 5,3 %.
 
 ## Risiken / Invalidierung
-offen (Entwurf).
+- **Bewertung:** EV/Umsatz 20,0, KGV erw. 46,7 – Enttäuschungen werden stark bestraft (Finnhub).
+- **Schwankung:** Beta 1,48 (Finnhub), 20-Tage-Volatilität 76 % p. a., ATR 5,3 % (Radar 2026-12-16).
+- **Insider (90 Tage, SEC Form 4):** 12 Verkäufe über 398,6 Mio. $, alle in 10b5-1-Plänen; keine Käufe am Markt.
+- **Termin:** Zahlen 2027-02-10 (Finnhub-Kalender, nicht bestätigt) – Ideen, deren 20 Handelstage darüber reichen, sind gesperrt.
+- **Invalidierung technisch:** Schluss unter dem 200-Tage-Schnitt (173,09 am 2026-12-16; Schluss 204,11).
+
+## Urteil (18.12.2026)
+Radar-Einschätzung LONG „mittel“ (Punkte Long 0,79 / Short 0,16; RS 3M +12% · -6% vom Hoch (252 T) · Trend über 50T/über 200T · Sektor RS +2%). Trefferquote des Setups 27 % gegen nötige 39 % – **keine Desk-Idee**. Bei Markt-Ampel ROT ohnehin nur mit sehr starkem Einzelanlass. Analysten 35/1/0 (Kaufen/Halten/Verkaufen, Finnhub).
 
 ## Desk-Historie (Ideen-IDs mit Ergebnis)
 Keine.

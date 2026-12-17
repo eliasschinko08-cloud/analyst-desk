@@ -1,9 +1,12 @@
 # TXN – Texas Instruments  (Halbleiter · Halbleiter) · zuletzt aktualisiert: 2026-12-17
 
-> **Entwurf (automatisch, `tools/desk_akte.py`)** – nur belegte Daten; These, Risiken und Bewertungsurteil schreibt ein Analyst.
+> Entwurf aus belegten Daten (`tools/desk_akte.py`); These/Risiken/Urteil in der Nachtschicht 18.12.2026 aus denselben Daten ergänzt (Regel-Text, jede Zahl mit Quelle) – keine Desk-Idee. Qualitative Einordnung (Wettbewerb, Produkte) noch offen.
 
 ## These (2–4 Sätze, falsifizierbar)
-offen (Entwurf).
+Texas Instruments wuchs im Quartal bis 2026-09-30 um 27,7 % J/J auf 6,05 Mrd. $ (SEC XBRL), op. Marge 47,5 % – Platz 10 von 18 unter den neuen US-Tech-Werten.
+Ausblick laut Desk-Leser der letzten Pressemitteilung: keines.
+Bewertung: KGV erwartet 27,0, EV/Umsatz 11,8 (Finnhub, 17.12.).
+Falsch, wenn das Wachstum bei den Zahlen am 2027-01-25 (Finnhub-Kalender) unter ≈ 19 % J/J fällt oder der Kurs unter den 200-Tage-Schnitt (271,42 am 2026-12-16) schließt.
 
 ## Kennzahlen (letztes Quartal, Quelle)
 | Umsatz | Wachstum J/J | Bruttomarge | op. Marge | EPS (bereinigt) | FCF | Nettoverschuldung |
@@ -29,7 +32,13 @@ Aktienzahl +0,6 % zum Vorjahr (XBRL). Analysten (Finnhub, 2026-12-01): 24 Kaufen
 Radar: Score 0,50 – RS 3M +16% · -18% vom Hoch (252 T) · Trend unter 50T/über 200T · Sektor RS -12%; Schluss 273,26 (2026-12-16), ATR 4,3 %.
 
 ## Risiken / Invalidierung
-offen (Entwurf).
+- **Schwankung:** Beta 1,45 (Finnhub), 20-Tage-Volatilität 82 % p. a., ATR 4,3 % (Radar 2026-12-16).
+- **Insider (90 Tage, SEC Form 4):** 5 Verkäufe über 9,1 Mio. $, davon ohne 10b5-1-Plan 9,1 Mio. $; keine Käufe am Markt.
+- **Termin:** Zahlen 2027-01-25 (Finnhub-Kalender, nicht bestätigt) – Ideen, deren 20 Handelstage darüber reichen, sind gesperrt.
+- **Invalidierung technisch:** Schluss unter dem 200-Tage-Schnitt (271,42 am 2026-12-16; Schluss 273,26).
+
+## Urteil (18.12.2026)
+Radar-Einschätzung NEUTRAL „—“ (Punkte Long 0,50 / Short 0,35; RS 3M +16% · -18% vom Hoch (252 T) · Trend unter 50T/über 200T · Sektor RS -12%). Trefferquote des Setups 23 % gegen nötige 39 % – **keine Desk-Idee**. Bei Markt-Ampel ROT ohnehin nur mit sehr starkem Einzelanlass. Analysten 24/13/2 (Kaufen/Halten/Verkaufen, Finnhub).
 
 ## Desk-Historie (Ideen-IDs mit Ergebnis)
 Keine.

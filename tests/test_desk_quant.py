@@ -122,3 +122,13 @@ def test_next_earnings_same_quarter_last_year(tmp_path):
     p = tmp_path / "e.csv"
     ev.to_csv(p, index=False)
     assert Q.next_earnings_estimate(p, today="2026-12-06")["AAA"] == "2027-01-24"   # Q4 wie im Vorjahr, nicht +91 Tage
+
+
+def test_insider_sammelkauf_zaehlt_nicht(tmp_path):
+    rows = [{"ticker": "TSM", "filed": "2026-12-08", "trade_date": "2026-12-07", "code": "P", "ad": "A", "value_usd": 4e3,
+             "insider": f"VP{i}", "role": "VP", "shares": 50, "price": 70.14} for i in range(6)]
+    rows.append({"ticker": "TSM", "filed": "2026-12-08", "trade_date": "2026-12-05", "code": "P", "ad": "A", "value_usd": 2e5,
+                 "insider": "CEO X", "role": "Chief Executive Officer", "shares": 1000, "price": 200.0})
+    pd.DataFrame(rows).to_csv(tmp_path / "f.csv", index=False)
+    s = Q.insider_summary(tmp_path / "f.csv", asof="2026-12-10").set_index("ticker")
+    assert s.loc["TSM", "kaeufe"] == 1 and not bool(s.loc["TSM", "cluster"])

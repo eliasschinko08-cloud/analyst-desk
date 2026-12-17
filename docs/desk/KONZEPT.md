@@ -278,3 +278,8 @@ Beantwortet die Frage aus dem Wochenbericht KW 50 (Vorschlag 2). Frühere Ideen 
 - Hat kein umsetzbarer Kandidat eine Basisrate ≥ Break-even, zeigt die App „Heute keine Position“ und die Top 3 nur als Beobachtung.
 - Firmen-Schlagzeilen (Finnhub-Feed) zählen für den News-Ausschluss nur, wenn sie den Wert nennen; SEC-/Insider-Meldungen immer.
 - Annahme-Regel, Säulen und Limits unverändert.
+
+## Nachtrag 18.12.2026 (1) – Insider-Sammelkäufe (Datenqualität; gilt vorwärts)
+- Kaufen ≥ 5 verschiedene Insider am selben Tag zum selben Preis, gilt das als Programm (z. B. TSMC-Mitarbeiterkäufe zu 70,14 $ = Taiwan-Aktie,
+  1 ADR = 5 Aktien) und zählt nicht als Insider-Kauf/Cluster (`desk_quant.SAMMEL_MIN`). Anlass: TSM stand mit „98 Käufe – Cluster“ im Radar.
+- Annahme-Regel, Säulen und Limits unverändert.

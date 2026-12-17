@@ -1,9 +1,12 @@
 # VRT – Vertiv  (Industrie · Rechenzentrumstechnik) · zuletzt aktualisiert: 2026-12-17
 
-> **Entwurf (automatisch, `tools/desk_akte.py`)** – nur belegte Daten; These, Risiken und Bewertungsurteil schreibt ein Analyst.
+> Entwurf aus belegten Daten (`tools/desk_akte.py`); These/Risiken/Urteil in der Nachtschicht 18.12.2026 aus denselben Daten ergänzt (Regel-Text, jede Zahl mit Quelle) – keine Desk-Idee. Qualitative Einordnung (Wettbewerb, Produkte) noch offen.
 
 ## These (2–4 Sätze, falsifizierbar)
-offen (Entwurf).
+Vertiv wuchs im Quartal bis 2026-09-30 um 61,2 % J/J auf 4,31 Mrd. $ (SEC XBRL), op. Marge 22,8 % – Platz 3 von 18 unter den neuen US-Tech-Werten.
+Ausblick laut Desk-Leser der letzten Pressemitteilung: angehoben.
+Bewertung: KGV erwartet 26,9, EV/Umsatz 4,6 (Finnhub, 17.12.).
+Der Kurs liegt 32 % unter dem 200-Tage-Schnitt (266,75, Radar 2026-12-16) – der Markt glaubt die Zahlen nicht. Eine Kauf-These gilt erst nach einem Schluss darüber; bestätigt wird die Skepsis, wenn bei den Zahlen am 2027-02-09 das Wachstum unter ≈ 43 % J/J fällt.
 
 ## Kennzahlen (letztes Quartal, Quelle)
 | Umsatz | Wachstum J/J | Bruttomarge | op. Marge | EPS (bereinigt) | FCF | Nettoverschuldung |
@@ -29,7 +32,13 @@ Aktienzahl +0,7 % zum Vorjahr (XBRL). Analysten (Finnhub, 2026-12-01): 31 Kaufen
 Radar: Score 0,13 – RS 3M -18% · -52% vom Hoch (252 T) · Trend unter 50T/unter 200T · Sektor RS -2%; Schluss 181,13 (2026-12-16), ATR 6,4 %.
 
 ## Risiken / Invalidierung
-offen (Entwurf).
+- **Schwankung:** Beta 2,18 (Finnhub), 20-Tage-Volatilität 96 % p. a., ATR 6,4 % (Radar 2026-12-16).
+- **Insider (90 Tage, SEC Form 4):** 1 Verkäufe über 3,1 Mio. $, alle in 10b5-1-Plänen; keine Käufe am Markt.
+- **Termin:** Zahlen 2027-02-09 (Finnhub-Kalender, nicht bestätigt) – Ideen, deren 20 Handelstage darüber reichen, sind gesperrt.
+- **Abwärtstrend:** Schluss 181,13 unter 50- und/oder 200-Tage-Schnitt (201,24 / 266,75, Radar 2026-12-16); 52 % unter dem Hoch.
+
+## Urteil (18.12.2026)
+Radar-Einschätzung SHORT „mittel“ (Punkte Long 0,13 / Short 0,69; RS 3M -18% · -52% vom Hoch (252 T) · Trend unter 50T/unter 200T · Sektor RS -2%). Trefferquote des Setups 21 % gegen nötige 40 % – **keine Desk-Idee**. Bei Markt-Ampel ROT ohnehin nur mit sehr starkem Einzelanlass. Analysten 31/6/1 (Kaufen/Halten/Verkaufen, Finnhub).
 
 ## Desk-Historie (Ideen-IDs mit Ergebnis)
 Keine.

@@ -1,9 +1,12 @@
 # NET – Cloudflare  (Technologie · Cloud/Sicherheit) · zuletzt aktualisiert: 2026-12-17
 
-> **Entwurf (automatisch, `tools/desk_akte.py`)** – nur belegte Daten; These, Risiken und Bewertungsurteil schreibt ein Analyst.
+> Entwurf aus belegten Daten (`tools/desk_akte.py`); These/Risiken/Urteil in der Nachtschicht 18.12.2026 aus denselben Daten ergänzt (Regel-Text, jede Zahl mit Quelle) – keine Desk-Idee. Qualitative Einordnung (Wettbewerb, Produkte) noch offen.
 
 ## These (2–4 Sätze, falsifizierbar)
-offen (Entwurf).
+Cloudflare wuchs im Quartal bis 2026-09-30 um 39,2 % J/J auf 0,78 Mrd. $ (SEC XBRL), op. Marge -8,7 % – Platz 7 von 18 unter den neuen US-Tech-Werten.
+Ausblick laut Desk-Leser der letzten Pressemitteilung: keines.
+Bewertung: KGV erwartet 246,7, EV/Umsatz 46,0 (Finnhub, 17.12.).
+Falsch, wenn das Wachstum bei den Zahlen am 2027-02-08 (Finnhub-Kalender) unter ≈ 27 % J/J fällt oder der Kurs unter den 200-Tage-Schnitt (269,20 am 2026-12-16) schließt.
 
 ## Kennzahlen (letztes Quartal, Quelle)
 | Umsatz | Wachstum J/J | Bruttomarge | op. Marge | EPS (bereinigt) | FCF | Nettoverschuldung |
@@ -29,7 +32,14 @@ Aktienzahl – zum Vorjahr (XBRL). Analysten (Finnhub, 2026-12-01): 31 Kaufen / 
 Radar: Score 0,77 – RS 3M +14% · -10% vom Hoch (252 T) · Trend über 50T/über 200T · Sektor RS +2%; Schluss 348,51 (2026-12-16), ATR 8,1 %.
 
 ## Risiken / Invalidierung
-offen (Entwurf).
+- **Bewertung:** EV/Umsatz 46,0, KGV erw. 246,7 – Enttäuschungen werden stark bestraft (Finnhub).
+- **Schwankung:** Beta 1,26 (Finnhub), 20-Tage-Volatilität 98 % p. a., ATR 8,1 % (Radar 2026-12-16).
+- **Insider (90 Tage, SEC Form 4):** 12 Verkäufe über 76,0 Mio. $, alle in 10b5-1-Plänen; keine Käufe am Markt.
+- **Termin:** Zahlen 2027-02-08 (Finnhub-Kalender, nicht bestätigt) – Ideen, deren 20 Handelstage darüber reichen, sind gesperrt.
+- **Invalidierung technisch:** Schluss unter dem 200-Tage-Schnitt (269,20 am 2026-12-16; Schluss 348,51).
+
+## Urteil (18.12.2026)
+Radar-Einschätzung LONG „mittel“ (Punkte Long 0,76 / Short 0,15; RS 3M +14% · -10% vom Hoch (252 T) · Trend über 50T/über 200T · Sektor RS +2%). Trefferquote des Setups 21 % gegen nötige 38 % – **keine Desk-Idee**. Bei Markt-Ampel ROT ohnehin nur mit sehr starkem Einzelanlass. Analysten 31/7/2 (Kaufen/Halten/Verkaufen, Finnhub).
 
 ## Desk-Historie (Ideen-IDs mit Ergebnis)
 Keine.

@@ -1,9 +1,12 @@
 # KLAC – KLA  (Halbleiter · Ausrüstung) · zuletzt aktualisiert: 2026-12-17
 
-> **Entwurf (automatisch, `tools/desk_akte.py`)** – nur belegte Daten; These, Risiken und Bewertungsurteil schreibt ein Analyst.
+> Entwurf aus belegten Daten (`tools/desk_akte.py`); These/Risiken/Urteil in der Nachtschicht 18.12.2026 aus denselben Daten ergänzt (Regel-Text, jede Zahl mit Quelle) – keine Desk-Idee. Qualitative Einordnung (Wettbewerb, Produkte) noch offen.
 
 ## These (2–4 Sätze, falsifizierbar)
-offen (Entwurf).
+KLA wuchs im Quartal bis 2026-09-30 um 28,9 % J/J auf 4,14 Mrd. $ (SEC XBRL) – Platz 9 von 18 unter den neuen US-Tech-Werten.
+Ausblick laut Desk-Leser der letzten Pressemitteilung: keines.
+Bewertung: KGV erwartet 25,6, EV/Umsatz 12,9 (Finnhub, 17.12.).
+Der Kurs liegt 22 % unter dem 200-Tage-Schnitt (181,32, Radar 2026-12-16) – der Markt glaubt die Zahlen nicht. Eine Kauf-These gilt erst nach einem Schluss darüber; bestätigt wird die Skepsis, wenn bei den Zahlen am 2027-01-27 das Wachstum unter ≈ 20 % J/J fällt.
 
 ## Kennzahlen (letztes Quartal, Quelle)
 | Umsatz | Wachstum J/J | Bruttomarge | op. Marge | EPS (bereinigt) | FCF | Nettoverschuldung |
@@ -29,7 +32,13 @@ Aktienzahl – zum Vorjahr (XBRL). Analysten (Finnhub, 2026-12-01): 24 Kaufen / 
 Radar: Score 0,12 – RS 3M -9% · -54% vom Hoch (252 T) · Trend unter 50T/unter 200T · Sektor RS -12%; Schluss 140,91 (2026-12-16), ATR 5,8 %.
 
 ## Risiken / Invalidierung
-offen (Entwurf).
+- **Schwankung:** Beta 1,50 (Finnhub), 20-Tage-Volatilität 93 % p. a., ATR 5,8 % (Radar 2026-12-16).
+- **Insider (90 Tage, SEC Form 4):** 3 Verkäufe über 27,8 Mio. $, alle in 10b5-1-Plänen; keine Käufe am Markt.
+- **Termin:** Zahlen 2027-01-27 (Finnhub-Kalender, nicht bestätigt) – Ideen, deren 20 Handelstage darüber reichen, sind gesperrt.
+- **Abwärtstrend:** Schluss 140,91 unter 50- und/oder 200-Tage-Schnitt (153,38 / 181,32, Radar 2026-12-16); 54 % unter dem Hoch.
+
+## Urteil (18.12.2026)
+Radar-Einschätzung SHORT „mittel“ (Punkte Long 0,12 / Short 0,71; RS 3M -9% · -54% vom Hoch (252 T) · Trend unter 50T/unter 200T · Sektor RS -12%). Trefferquote des Setups 14 % gegen nötige 40 % – **keine Desk-Idee**. Bei Markt-Ampel ROT ohnehin nur mit sehr starkem Einzelanlass. Analysten 24/8/1 (Kaufen/Halten/Verkaufen, Finnhub).
 
 ## Desk-Historie (Ideen-IDs mit Ergebnis)
 Keine.

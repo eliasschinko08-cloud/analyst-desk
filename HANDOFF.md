@@ -1,4 +1,8 @@
 # HANDOFF
+> **18.12.2026 ≈ 00:45 Berlin – Nachtschicht (Haupt-Sitzung):** These/Risiken/Urteil für die **19 übrigen US-Tech-Akten** ergänzt (Regel-Text aus belegten
+> Daten: SEC XBRL, Pressemitteilung, Finnhub, Form 4, Radar; qualitative Einordnung noch offen). Alle 19: **keine Desk-Idee** (Trefferquote < nötig).
+> TSMC ohne XBRL-Quartalswachstum (Form 6-K) – offen. **Radar-Fehler behoben:** TSMC-Mitarbeiter-Sammelkäufe zählten als Insider-Cluster
+> (98 Käufe); jetzt zählen ≥ 5 Käufer mit gleichem Tag/Preis nicht (KONZEPT-Nachtrag 18.12. (1)); bei TSM bleiben 5 echte Käufe (u. a. Direktoren Burns, Splinter).
 > **17.12.2026 ≈ 21:45 Berlin – Haupt-Sitzung (Nutzer: „3 Positionen mit der App vorschlagen, nachts weiterarbeiten“):** Top 3 schließt jetzt
 > vom Red Team abgelehnte Werte 14 Tage aus (shadow.csv „Red Team Einwand schwer“); Urteile je Kandidat in `desk/top3_pruefung.csv`, sichtbar auf den Top-3-Karten.
 > **6 Kandidaten geprüft, alle „Einwand schwer“** (CHYM, G1A.DE, LLY, PLTR, ABI.BR, MRK.DE → X-20261217-1…6); gemeinsamer Grund: Basisrate < Break-even,

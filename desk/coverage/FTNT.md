@@ -1,9 +1,12 @@
 # FTNT – Fortinet  (Technologie · Cybersecurity) · zuletzt aktualisiert: 2026-12-17
 
-> **Entwurf (automatisch, `tools/desk_akte.py`)** – nur belegte Daten; These, Risiken und Bewertungsurteil schreibt ein Analyst.
+> Entwurf aus belegten Daten (`tools/desk_akte.py`); These/Risiken/Urteil in der Nachtschicht 18.12.2026 aus denselben Daten ergänzt (Regel-Text, jede Zahl mit Quelle) – keine Desk-Idee. Qualitative Einordnung (Wettbewerb, Produkte) noch offen.
 
 ## These (2–4 Sätze, falsifizierbar)
-offen (Entwurf).
+Fortinet wuchs im Quartal bis 2026-09-30 um 20,5 % J/J auf 2,08 Mrd. $ (SEC XBRL), op. Marge 33,9 % – Platz 15 von 18 unter den neuen US-Tech-Werten.
+Ausblick laut Desk-Leser der letzten Pressemitteilung: angehoben.
+Bewertung: KGV erwartet 35,6, EV/Umsatz 15,8 (Finnhub, 17.12.).
+Falsch, wenn das Wachstum bei den Zahlen am 2027-02-03 (Finnhub-Kalender) unter ≈ 14 % J/J fällt oder der Kurs unter den 200-Tage-Schnitt (138,50 am 2026-12-16) schließt.
 
 ## Kennzahlen (letztes Quartal, Quelle)
 | Umsatz | Wachstum J/J | Bruttomarge | op. Marge | EPS (bereinigt) | FCF | Nettoverschuldung |
@@ -29,7 +32,14 @@ Aktienzahl -1,2 % zum Vorjahr (XBRL). Analysten (Finnhub, 2026-12-01): 12 Kaufen
 Radar: Score 0,73 – RS 3M +11% · -12% vom Hoch (252 T) · Trend über 50T/über 200T · Sektor RS +2%; Schluss 174,13 (2026-12-16), ATR 6,3 %.
 
 ## Risiken / Invalidierung
-offen (Entwurf).
+- **Bewertung:** EV/Umsatz 15,8, KGV erw. 35,6 – Enttäuschungen werden stark bestraft (Finnhub).
+- **Schwankung:** Beta 0,81 (Finnhub), 20-Tage-Volatilität 73 % p. a., ATR 6,3 % (Radar 2026-12-16).
+- **Insider (90 Tage, SEC Form 4):** 6 Verkäufe über 21,4 Mio. $, alle in 10b5-1-Plänen; keine Käufe am Markt.
+- **Termin:** Zahlen 2027-02-03 (Finnhub-Kalender, nicht bestätigt) – Ideen, deren 20 Handelstage darüber reichen, sind gesperrt.
+- **Invalidierung technisch:** Schluss unter dem 200-Tage-Schnitt (138,50 am 2026-12-16; Schluss 174,13).
+
+## Urteil (18.12.2026)
+Radar-Einschätzung LONG „mittel“ (Punkte Long 0,73 / Short 0,17; RS 3M +11% · -12% vom Hoch (252 T) · Trend über 50T/über 200T · Sektor RS +2%). Trefferquote des Setups 11 % gegen nötige 39 % – **keine Desk-Idee**. Bei Markt-Ampel ROT ohnehin nur mit sehr starkem Einzelanlass. Analysten 12/33/6 (Kaufen/Halten/Verkaufen, Finnhub).
 
 ## Desk-Historie (Ideen-IDs mit Ergebnis)
 Keine.

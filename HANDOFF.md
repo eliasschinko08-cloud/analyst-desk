@@ -1,4 +1,8 @@
 # HANDOFF
+> **17.12.2026 ≈ 05:55 Berlin – Haupt-Sitzung:** Die Läufer-Sitzung hatte das **wöchentliche Nutzungslimit** erreicht (Status „weekly limit,
+> resets 23:00 UTC“) → Tages-/Abendanalyse 15./16.12., News-Pulse und Aufbau 16.12. sind ausgefallen (keine Ideen, keine Journale).
+> Nachgeholt: `desk_daily --no-radar --ohne-scout --art nachholen` (Kurse bis 16.12.; ✗ nur arXiv-Zeitüberschreitung), Commit 7f6c786,
+> App-Daten + 230 Kursdateien aktualisiert. Hinweis: ORCL-Zahlen 14.12. (+38 % Umsatz J/J, 15.12. +9,9 %); AVGO-Watchlist B1 erfüllt.
 > **14.12.2026 ≈ 20:55 Berlin – Läufer (Nutzer: „Warum geht es nicht, bitte fixen“):** Veröffentlichen ging nicht, weil die geplanten Läufe
 > `mcp__claude-artifacts__*` aufrufen – die gibt es in dieser Sitzung nicht. Behoben: Die App ist über das Werkzeug **Artifact** erreichbar
 > (https://claude.ai/artifact/DTifeZEKsLKBjswzkm2Tqk, gleiche App). Test-Puls um 20:5x Berlin veröffentlicht (**Version 56**, nur data.json). Prompts von

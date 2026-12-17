@@ -260,3 +260,13 @@ Beantwortet die Frage aus dem Wochenbericht KW 50 (Vorschlag 2). Frühere Ideen 
   Markt-Ampel ROT zeigt die App ausdrücklich, dass die Rot-Regel (nur sehr starker Einzelanlass) nicht erfüllt ist.
 - Annahme-Regel unverändert.
 
+## Nachtrag 17.12.2026 (1) – Zahlentermine Europa über das US-Kürzel (Datenquelle; gilt vorwärts)
+- Finnhub (kostenloser Plan) gibt Ergebnistermine je Symbol nur für US-Kürzel heraus; über das ADR-/OTC-Kürzel liefert es die Zeilen
+  der **Heimatnotiz** (z. B. SAP → SAP.DE). Zuordnung in `desk/adr_map.csv`, jedes Paar am 17.12. über das Finnhub-Firmenprofil geprüft
+  (134 Werte; 129 mit Termin). Tageslauf-Schritt „Zahlentermine Europa über ADR-Kürzel“ (`desk_termine.fetch_finnhub_adr`, ≤ 40 Werte je Lauf,
+  je Wert höchstens wöchentlich).
+- Ein künftiger Termin aus dieser Quelle hebt die Sperre „Zahlentermin unbekannt“ auf; ein Termin in ≤ 20 Handelstagen **sperrt** wie
+  bisher. Die Quelle ist **sekundär**: Vor einer Desk-Idee in einem solchen Wert den Termin auf der IR-Seite bzw. per Suchauszug bestätigen
+  und in `desk/kalender.md` eintragen (bestätigte Termine gehen vor).
+- Annahme-Regel, Säulen und Limits unverändert.
+

@@ -1,4 +1,8 @@
 # HANDOFF
+> **17.12.2026 ≈ 12:40 Berlin – Haupt-Sitzung (Nutzer: „selbständig weiterarbeiten“):** **Europa-Zahlentermine über US-Kürzel** (KONZEPT-Nachtrag
+> 17.12. (1)): `desk/adr_map.csv` (134 geprüfte Paare), `desk_termine.fetch_finnhub_adr` im Tageslauf. 129 EU-Werte haben jetzt Termine
+> (sekundär). Radar-Sperre „Zahlentermin unbekannt“ 129 → 12; Signale gesperrt 109 → 65, „mittel“ 55 → 99. Größter Rest: **Scalable nicht
+> bestätigt (72, UK/CH/Nordics)** – braucht den Nutzer. Sperr-Text nennt jetzt die echte Kalenderquelle statt fest „Alpha Vantage“.
 > **17.12.2026 ≈ 05:55 Berlin – Haupt-Sitzung:** Die Läufer-Sitzung hatte das **wöchentliche Nutzungslimit** erreicht (Status „weekly limit,
 > resets 23:00 UTC“) → Tages-/Abendanalyse 15./16.12., News-Pulse und Aufbau 16.12. sind ausgefallen (keine Ideen, keine Journale).
 > Nachgeholt: `desk_daily --no-radar --ohne-scout --art nachholen` (Kurse bis 16.12.; ✗ nur arXiv-Zeitüberschreitung), Commit 7f6c786,

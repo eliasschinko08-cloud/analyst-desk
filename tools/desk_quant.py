@@ -346,10 +346,11 @@ def radar(prices: Path = PRICES, universe: Path = ROOT / "desk" / "universe.csv"
         if ed and today <= pd.Timestamp(ed) <= today + pd.offsets.BDay(20):
             sperre = f"Zahlen {ed}"
         elif not ed and nas.get(t) and pd.Timestamp(nas[t]["datum"]) <= today + pd.offsets.BDay(20):
-            sperre = f"Zahlen {nas[t]['datum']} ({nas[t]['zeit']}, Alpha-Vantage-Kalender)"
+            sperre = f"Zahlen {nas[t]['datum']} ({nas[t]['zeit']}, {str(nas[t].get('quelle') or 'Kalender').split(',')[0]})"   # Quelle statt fest „Alpha Vantage“ (17.12.2026)
         elif not ed and not nas.get(t) and est.get(t) and today - pd.Timedelta(days=7) <= pd.Timestamp(est[t]) <= today + pd.offsets.BDay(21):
             sperre = f"Zahlen ≈ {est[t]} (geschätzt aus SEC 8-K)"
-        elif mk not in ("US", "KRYPTO-ETP") and not (ed and pd.Timestamp(ed) >= today):   # Krypto-ETP ohne Zahlen (12.12.2026)
+        elif mk not in ("US", "KRYPTO-ETP") and not (ed and pd.Timestamp(ed) >= today) \
+                and not (nas.get(t) and pd.Timestamp(nas[t]["datum"]) >= today):   # Krypto-ETP ohne Zahlen (12.12.2026); ADR-Termin zählt seit 17.12.2026
             sperre = "Zahlentermin unbekannt (keine SEC-Meldungen) – erst im Kalender eintragen"   # seit 06.12.2026 spät
         lv = suggest_levels(px)
         rows.append({"ticker": t, "name": uni.loc[t, "name"], "sektor": uni.loc[t, "sector"], "markt": uni.loc[t, "markt"],
@@ -521,7 +522,7 @@ def next_earnings(today=None) -> dict:
     up = TM.upcoming(today=today)
     for t, v in up.items():
         q = str(v.get("quelle") or "Alpha Vantage")
-        name = "Finnhub-Kalender" if q.startswith("Finnhub") else "Nasdaq-Kalender" if q.startswith("Nasdaq") else "Alpha-Vantage-Kalender"
+        name = "Finnhub über ADR (sekundär)" if q.startswith("Finnhub (ADR") else "Finnhub-Kalender" if q.startswith("Finnhub") else "Nasdaq-Kalender" if q.startswith("Nasdaq") else "Alpha-Vantage-Kalender"
         out[t] = {"datum": v["datum"], "quelle": name, "zeit": v["zeit"], "eps_konsens": v["eps_konsens"],
                   "konsens_quelle": q}   # seit 12.12.2026: Herkunft genau (Finnhub inkl. Umsatz-Konsens)
     for t, d in earnings_dates().items():

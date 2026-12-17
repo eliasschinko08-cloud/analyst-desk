@@ -20,6 +20,8 @@ import argparse
 import io
 from pathlib import Path
 
+import time
+
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -121,6 +123,56 @@ def fetch_finnhub(tage: int = 45, out: Path = OUT, get=None) -> dict:
     new = parse_finnhub(r.json(), now)
     new = new[new["ticker"].isin(uni)]
     return {**_merge(new, out), "tage": tage}
+
+
+ADR_MAP = ROOT / "desk" / "adr_map.csv"
+
+
+def fetch_finnhub_adr(tage: int = 150, out: Path = OUT, get=None, max_werte: int = 40, alter_tage: int = 7,
+                      pause: float = 1.1, karte: Path = ADR_MAP) -> dict:
+    """Zahlentermine europäischer Werte über ihr US-Kürzel (ADR/OTC), seit 17.12.2026. Finnhub kostenlos liefert den
+    Kalender je Symbol nur für US-Kürzel (EU-Börsenkürzel → HTTP 403). Die Zuordnung in desk/adr_map.csv ist je Paar über
+    das Finnhub-Firmenprofil geprüft. Termine sind SEKUNDÄR (gleiche Firma, US-Notiz) – vor einer Idee auf der IR-Seite
+    bestätigen. Je Lauf höchstens `max_werte` Werte, deren letzter Abruf älter als `alter_tage` ist (Kontingent schonen)."""
+    from tools import desk_finnhub as F
+    if not karte.exists():
+        return {"fehler": "keine ADR-Zuordnung"}
+    m = pd.read_csv(karte)
+    now = pd.Timestamp.now("UTC")
+    alt = {}
+    if out.exists():
+        d = pd.read_csv(out)
+        d = d[d["quelle"].astype(str).str.startswith("Finnhub (ADR")]
+        alt = d.groupby("ticker")["abgerufen_utc"].max().to_dict()
+    def faellig(t):
+        a = alt.get(t)
+        return a is None or (now - pd.Timestamp(a)) > pd.Timedelta(days=alter_tage)
+    m = m[m["ticker"].map(faellig)]
+    m = m.assign(_a=m["ticker"].map(lambda t: alt.get(t, ""))).sort_values("_a").head(max_werte)
+    a = now.tz_localize(None).normalize()
+    stamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+    rows, fehler, leer = [], [], []
+    for i, (t, adr) in enumerate(zip(m["ticker"], m["adr"])):
+        try:
+            js = F._get("calendar/earnings", {"symbol": adr, "from": a.strftime("%Y-%m-%d"),
+                                              "to": (a + pd.Timedelta(days=tage)).strftime("%Y-%m-%d")}, get)
+        except RuntimeError as e:
+            fehler.append(f"{t}: {e}")
+            if "Kontingent" in str(e):
+                break
+            continue
+        df = parse_finnhub(js, stamp)        # Einzelabfrage: Finnhub liefert oft die Zeilen der Heimatnotiz (z. B. SAP.DE)
+        if not len(df):
+            leer.append(t)
+        geliefert = "/".join(sorted(df["ticker"].unique()))
+        df = df.assign(ticker=t, quelle=f"Finnhub (ADR {adr}" + (f" → {geliefert}" if geliefert and geliefert != str(adr).upper() else "")
+                       + "), sekundär")
+        rows.append(df)
+        if pause and get is None and i < len(m) - 1:
+            time.sleep(pause)
+    new = pd.concat(rows) if rows else pd.DataFrame(columns=COLS)
+    res = _merge(new, out) if len(new) else {"eingespielt": 0, "werte": []}
+    return {**res, "abgefragt": len(m), "ohne_termin": leer, "fehler": fehler[:5]}
 
 
 def _merge(new: pd.DataFrame, out: Path) -> dict:

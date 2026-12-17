@@ -162,6 +162,7 @@ def main(argv=None):
             step("Geldmarkt NY Fed (SOFR/EFFR) + Länder-Makro Weltbank", lambda: __import__("tools.desk_geldmarkt", fromlist=["laden"]).laden())   # 13.12.2026
             step("Vorschau nächster Börsentag (FRED-Kalender, Finnhub-Zahlen, Vorbörse)", lambda: __import__("tools.desk_vorschau", fromlist=["laden"]).laden())   # 13.12.2026
             step("Zahlentermine Finnhub (EPS-/Umsatz-Konsens, 45 Tage)", lambda: (lambda r: {k: v for k, v in r.items() if k != "werte"})(desk_termine.fetch_finnhub()))
+            step("Zahlentermine Europa über ADR-Kürzel (Finnhub, sekundär, ≤ 40 Werte)", lambda: (lambda r: {k: v for k, v in r.items() if k != "werte"})(desk_termine.fetch_finnhub_adr()))   # 17.12.2026
             # seit 12.12.2026: CFTC-Positionierung (wöchentlich neu) und EZB-Zinskurve – frei, ohne Anmeldung
             step("Positionierung CFTC + EZB-Zinskurve", lambda: __import__("tools.desk_positionierung", fromlist=["lauf"]).lauf())
             step("arXiv-Neuerscheinungen (q-fin)", desk_cb.fetch_arxiv)

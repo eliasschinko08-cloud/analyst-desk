@@ -44,3 +44,11 @@ def test_finnhub_adr_ordnet_heimatwert_zu(tmp_path, monkeypatch):
     # zweiter Lauf: SAP ist frisch abgerufen und wird übersprungen, BA.L (kein Termin) erneut gefragt
     r2 = T.fetch_finnhub_adr(out=out, get=get, karte=karte, pause=0)
     assert r2["abgefragt"] == 1
+
+
+def test_termin_zweifel_liest_liste(tmp_path):
+    from tools import desk_quant as Q
+    p = tmp_path / "z.csv"
+    p.write_text('ticker,seit,grund\nBMW.DE,2026-12-17,"Quellen widersprechen"\n')
+    assert Q.termin_zweifel(p) == {"BMW.DE": "Quellen widersprechen"}
+    assert Q.termin_zweifel(tmp_path / "fehlt.csv") == {}

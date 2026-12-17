@@ -299,6 +299,7 @@ def radar(prices: Path = PRICES, universe: Path = ROOT / "desk" / "universe.csv"
     est = next_earnings_estimate()
     from tools import desk_termine as TM          # Alpha-Vantage-Kalender (seit 07.12.2026, vor der Schätzung)
     nas = TM.upcoming()
+    zweifel = termin_zweifel()      # 17.12.2026: Quellen widersprechen → gesperrt bis bestätigt
     today = pd.Timestamp.now().normalize()
     rows = []
     for p in sorted(prices.glob("*.csv")):
@@ -345,6 +346,8 @@ def radar(prices: Path = PRICES, universe: Path = ROOT / "desk" / "universe.csv"
         ed = earn.get(t)
         if ed and today <= pd.Timestamp(ed) <= today + pd.offsets.BDay(20):
             sperre = f"Zahlen {ed}"
+        elif t in zweifel and not (ed and pd.Timestamp(ed) >= today):
+            sperre = f"Zahlentermin zweifelhaft ({zweifel[t]}) – erst bestätigen"
         elif not ed and nas.get(t) and pd.Timestamp(nas[t]["datum"]) <= today + pd.offsets.BDay(20):
             sperre = f"Zahlen {nas[t]['datum']} ({nas[t]['zeit']}, {str(nas[t].get('quelle') or 'Kalender').split(',')[0]})"   # Quelle statt fest „Alpha Vantage“ (17.12.2026)
         elif not ed and not nas.get(t) and est.get(t) and today - pd.Timedelta(days=7) <= pd.Timestamp(est[t]) <= today + pd.offsets.BDay(21):
@@ -511,6 +514,16 @@ def earnings_reactions(path: Path = ROOT / "data" / "desk" / "earnings_8k.csv", 
             r["ueber_5"] = r["drift_5"] - r["spy_5"]
             rows.append(r)
     return pd.DataFrame(rows, columns=cols).sort_values("reaktionstag", ascending=False) if rows else pd.DataFrame(columns=cols)
+
+
+def termin_zweifel(path=None) -> dict:
+    """desk/termin_zweifel.csv: Werte, bei denen sich Terminquellen widersprechen (17.12.2026). Sperre, bis ein bestätigter
+    Termin in desk/kalender.md steht."""
+    p = path or (ROOT / "desk" / "termin_zweifel.csv")
+    if not Path(p).exists():
+        return {}
+    d = pd.read_csv(p)
+    return dict(zip(d["ticker"], d["grund"].astype(str)))
 
 
 def next_earnings(today=None) -> dict:

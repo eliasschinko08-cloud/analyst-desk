@@ -1,4 +1,7 @@
 # HANDOFF
+> **17.12.2026 ≈ 20:30 Berlin – Haupt-Sitzung:** BMW-Verdacht bestätigt (IR-Eventseite-Pfad `…/2027/3/11/bmw-group-bericht-2026`, Finnhub 07.01. falsch).
+> Neu `desk/termin_zweifel.csv` + Sperre „Zahlentermin zweifelhaft – erst bestätigen“ (BMW, ALV, DBK, IFX: Quellen widersprechen; entspricht der Aufbau-Notiz
+> 14.12. in kalender.md). Aufbau: Termin bestätigen → in kalender.md eintragen → Zeile aus termin_zweifel.csv löschen (Löschen ist hier erlaubt, keine Append-only-Datei).
 > **17.12.2026 ≈ 15:30 Berlin – Haupt-Sitzung, Liste 17.12. (Nutzer: „Liste erstellen und selbständig abarbeiten“):** (1) **Gegenprobe ADR-Termine:**
 > 10/10 bestätigte Termine aus `desk/kalender.md` stimmen exakt (SAN.PA, OR.PA, SIE, BAYN, DTE, MUV2, BAS, CON, ADS, DHL). **Verdächtig: BMW.DE**
 > (Finnhub 07.01. und 12.04.2027 – Jahreszahlen sonst März) → vor jeder BMW-Idee IR-Termin bestätigen. (2) +7 Zuordnungen (G24, PGHN, KOG, HOT,

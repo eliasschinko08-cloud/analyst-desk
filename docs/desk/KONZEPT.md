@@ -269,4 +269,5 @@ Beantwortet die Frage aus dem Wochenbericht KW 50 (Vorschlag 2). Frühere Ideen 
   bisher. Die Quelle ist **sekundär**: Vor einer Desk-Idee in einem solchen Wert den Termin auf der IR-Seite bzw. per Suchauszug bestätigen
   und in `desk/kalender.md` eintragen (bestätigte Termine gehen vor).
 - Annahme-Regel, Säulen und Limits unverändert.
-
+- Ergänzung 17.12.2026 (abends): Widersprechen sich Terminquellen (ADR-Termin gegen IR-Hinweis, Prognose oder Vorjahr), steht der Wert in
+  `desk/termin_zweifel.csv` und bleibt **gesperrt**, bis ein bestätigter Termin in `desk/kalender.md` steht (aktuell BMW, ALV, DBK, IFX).

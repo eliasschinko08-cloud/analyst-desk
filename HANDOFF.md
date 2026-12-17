@@ -1,4 +1,12 @@
 # HANDOFF
+> **17.12.2026 ≈ 22:00 Berlin – Haupt-Sitzung (Nutzer: „App vorantreiben/optimieren“, dann „Hauptaugenmerk Analyse in der App, viel US-Tech wie Palantir“):**
+> **App schneller:** teure Seiten (Filter, Empfehlungen, Makro, Instrumente, Scout, Daten, Meldungen) werden erst beim ersten Öffnen gebaut → Start 38.500 → 17.000
+> DOM-Elemente, Texte aller 24 Seiten im Vorher/Nachher-Vergleich gleich. Handy: Kopfbereich scrollt mit (vorher dauerhaft ~30 % des Bildschirms).
+> **Universum +20 US-Tech** (PLTR, APP, ARM, TSM, ANET, NET, SHOP, MDB, FTNT, SNPS, CDNS, KLAC, TXN, IBM, CSCO, WDAY, COIN, SMCI, DELL, VRT): Kurse 2 J. (Yahoo),
+> Termine/Analysten/Bewertung/Überraschungen/News (Finnhub). Noch **keine Akten** – Aufbau: Akten-Entwürfe (`desk_akte`) für diese 20, PLTR zuerst.
+> **Neue App-Seite „US-Tech“** (Menü „Für dich“): 50 US-Tech-Werte mit Einschätzung, Kurs/Trend/RS, Analysten-Anteil Kaufen, KGV erw., Marge, EPS-Überraschungen,
+> nächster Zahlentermin, neueste News; Gruppen (KI & Chips, Infrastruktur, Software, Cyber, Plattformen, Fintech), Sortierung. Nutzer-Wunsch: Analysen künftig
+> in der App, nicht im Chat.
 > **17.12.2026 ≈ 20:30 Berlin – Haupt-Sitzung:** BMW-Verdacht bestätigt (IR-Eventseite-Pfad `…/2027/3/11/bmw-group-bericht-2026`, Finnhub 07.01. falsch).
 > Neu `desk/termin_zweifel.csv` + Sperre „Zahlentermin zweifelhaft – erst bestätigen“ (BMW, ALV, DBK, IFX: Quellen widersprechen; entspricht der Aufbau-Notiz
 > 14.12. in kalender.md). Aufbau: Termin bestätigen → in kalender.md eintragen → Zeile aus termin_zweifel.csv löschen (Löschen ist hier erlaubt, keine Append-only-Datei).

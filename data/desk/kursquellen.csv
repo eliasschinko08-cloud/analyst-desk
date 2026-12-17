@@ -17,6 +17,9 @@ ALV.DE,Yahoo Finance,0.0,2026-12-17
 AMAT,Yahoo Finance,0.0,2026-12-17
 AMD,Yahoo Finance,0.0,2026-12-17
 AMZN,Yahoo Finance,0.0,2026-12-17
+ANET,Yahoo Finance,,2026-12-17
+APP,Yahoo Finance,,2026-12-17
+ARM,Yahoo Finance,,2026-12-17
 ASML.AS,Yahoo Finance,0.0,2026-12-17
 ASSA-B.ST,Yahoo Finance,0.0,2026-12-17
 ATCO-A.ST,Yahoo Finance,0.0,2026-12-17
@@ -38,9 +41,11 @@ BP.L,Yahoo Finance,0.0,2026-12-17
 CARL-B.CO,Yahoo Finance,0.0,2026-12-17
 CAT,Yahoo Finance,0.0,2026-12-17
 CBK.DE,Yahoo Finance,0.0,2026-12-17
+CDNS,Yahoo Finance,,2026-12-17
 CFR.SW,Yahoo Finance,0.0,2026-12-17
 CHYM,Alpha Vantage + Yahoo Finance,0.0,2026-12-17
 CMG,Yahoo Finance,0.0,2026-12-17
+COIN,Yahoo Finance,,2026-12-17
 COLO-B.CO,Yahoo Finance,0.0,2026-12-17
 CON.DE,Yahoo Finance,0.0,2026-12-17
 COP,Yahoo Finance,0.0,2026-12-17
@@ -48,12 +53,14 @@ COST,Yahoo Finance,0.0,2026-12-17
 CRM,Yahoo Finance,0.0,2026-12-17
 CRWD,Yahoo Finance,0.0,2026-12-17
 CS.PA,Yahoo Finance,0.0,2026-12-17
+CSCO,Yahoo Finance,,2026-12-17
 CVX,Yahoo Finance,0.0,2026-12-17
 DB1.DE,Yahoo Finance,0.0,2026-12-17
 DBK.DE,Yahoo Finance,0.0,2026-12-17
 DDOG,Yahoo Finance,0.0,2026-12-17
 DE,Yahoo Finance,0.0,2026-12-17
 DECK,Yahoo Finance,0.0,2026-12-17
+DELL,Yahoo Finance,,2026-12-17
 DGE.L,Yahoo Finance,0.0,2026-12-17
 DHL.DE,Yahoo Finance,0.0,2026-12-17
 DIS,Yahoo Finance,0.0,2026-12-17
@@ -77,6 +84,7 @@ EXV1.DE,Yahoo Finance,0.0,2026-12-17
 EXW1.DE,Yahoo Finance,0.0,2026-12-17
 FME.DE,Yahoo Finance,0.0,2026-12-17
 FRE.DE,Yahoo Finance,0.0,2026-12-17
+FTNT,Yahoo Finance,,2026-12-17
 G1A.DE,Yahoo Finance,0.0,2026-12-17
 G24.DE,Yahoo Finance,0.0,2026-12-17
 GE,Yahoo Finance,0.0,2026-12-17
@@ -99,6 +107,7 @@ HOOD,Yahoo Finance,0.0,2026-12-17
 HOT.DE,Yahoo Finance,0.0,2026-12-17
 HSBA.L,Yahoo Finance,0.0,2026-12-17
 IBE.MC,Yahoo Finance,0.0,2026-12-17
+IBM,Yahoo Finance,,2026-12-17
 IFX.DE,Yahoo Finance,0.0,2026-12-17
 III.L,Yahoo Finance,0.0,2026-12-17
 IMB.L,Yahoo Finance,0.0,2026-12-17
@@ -113,6 +122,7 @@ ITX.MC,Yahoo Finance,0.0,2026-12-17
 IWM,Yahoo Finance,0.0,2026-12-17
 JNJ,Yahoo Finance,0.0,2026-12-17
 JPM,Yahoo Finance,0.0,2026-12-17
+KLAC,Yahoo Finance,,2026-12-17
 KNEBV.HE,Yahoo Finance,0.0,2026-12-17
 KNIN.SW,Yahoo Finance,0.0,2026-12-17
 KOG.OL,Yahoo Finance,0.0,2026-12-17
@@ -129,6 +139,7 @@ MAERSK-B.CO,Yahoo Finance,0.0,2026-12-17
 MBG.DE,Yahoo Finance,0.0,2026-12-17
 MC.PA,Yahoo Finance,0.0,2026-12-17
 MCD,Yahoo Finance,0.0,2026-12-17
+MDB,Yahoo Finance,,2026-12-17
 META,Yahoo Finance,0.0,2026-12-17
 MOWI.OL,Yahoo Finance,0.0,2026-12-17
 MRK.DE,Yahoo Finance,0.0,2026-12-17
@@ -141,6 +152,7 @@ MUV2.DE,Yahoo Finance,0.0,2026-12-17
 NDA-FI.HE,Yahoo Finance,0.0,2026-12-17
 NESN.SW,Yahoo Finance,0.0,2026-12-17
 NESTE.HE,Yahoo Finance,0.0,2026-12-17
+NET,Yahoo Finance,,2026-12-17
 NFLX,Alpha Vantage + Yahoo Finance,0.0,2026-12-17
 NG.L,Yahoo Finance,0.0,2026-12-17
 NHY.OL,Yahoo Finance,0.0,2026-12-17
@@ -156,6 +168,7 @@ ORCL,Yahoo Finance,0.0,2026-12-17
 ORSTED.CO,Yahoo Finance,0.0,2026-12-17
 PANW,Yahoo Finance,0.0,2026-12-17
 PGHN.SW,Yahoo Finance,0.0,2026-12-17
+PLTR,Yahoo Finance,,2026-12-17
 PRU.L,Yahoo Finance,0.0,2026-12-17
 PRX.AS,Yahoo Finance,0.0,2026-12-17
 PYPL,Yahoo Finance,0.0,2026-12-17
@@ -188,9 +201,12 @@ SCMN.SW,Yahoo Finance,0.0,2026-12-17
 SEB-A.ST,Yahoo Finance,0.0,2026-12-17
 SHEL.L,Yahoo Finance,0.0,2026-12-17
 SHL.DE,Yahoo Finance,0.0,2026-12-17
+SHOP,Yahoo Finance,,2026-12-17
 SIE.DE,Yahoo Finance,0.0,2026-12-17
 SIKA.SW,Yahoo Finance,0.0,2026-12-17
+SMCI,Yahoo Finance,,2026-12-17
 SNOW,Yahoo Finance,0.0,2026-12-17
+SNPS,Yahoo Finance,,2026-12-17
 SOON.SW,Yahoo Finance,0.0,2026-12-17
 SPOT,Yahoo Finance,0.0,2026-12-17
 SPY,Alpha Vantage + Yahoo Finance,0.0,2026-12-17
@@ -206,7 +222,9 @@ TGT,Yahoo Finance,0.0,2026-12-17
 TJX,Yahoo Finance,0.0,2026-12-17
 TSCO.L,Yahoo Finance,0.0,2026-12-17
 TSLA,Yahoo Finance,0.0,2026-12-17
+TSM,Yahoo Finance,,2026-12-17
 TTE.PA,Yahoo Finance,0.0,2026-12-17
+TXN,Yahoo Finance,,2026-12-17
 UBER,Yahoo Finance,0.0,2026-12-17
 UBSG.SW,Yahoo Finance,0.0,2026-12-17
 UCG.MI,Yahoo Finance,0.0,2026-12-17
@@ -218,9 +236,11 @@ VNA.DE,Yahoo Finance,0.0,2026-12-17
 VOD.L,Yahoo Finance,0.0,2026-12-17
 VOLV-B.ST,Yahoo Finance,0.0,2026-12-17
 VOW3.DE,Yahoo Finance,0.0,2026-12-17
+VRT,Yahoo Finance,,2026-12-17
 VRTX,Yahoo Finance,0.0,2026-12-17
 VVSM.DE,Yahoo Finance,0.0,2026-12-17
 VWS.CO,Yahoo Finance,0.0,2026-12-17
+WDAY,Yahoo Finance,,2026-12-17
 WMT,Yahoo Finance,0.0,2026-12-17
 WRT1V.HE,Yahoo Finance,0.0,2026-12-17
 XDWT.DE,Yahoo Finance,0.0,2026-12-17

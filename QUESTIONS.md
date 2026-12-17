@@ -1,5 +1,10 @@
 # QUESTIONS – Nutzer-Entscheidungen und offene Fragen (neueste gehen vor)
 
+## 17.12.2026 – Schwerpunkt App und US-Tech
+- Nutzer: „besonders jetzt am Vorantreiben der App arbeiten und diese optimieren“ und **„Hauptaugenmerk ab jetzt nur auf App-Analyse von Aktien – nicht hier im Chat
+  bzw. Code, sondern alles in der App intern; viel Augenmerk auf US-Tech-Firmen wie Palantir“** → Analysen/Ergebnisse gehören in die App (Seiten, Akten), der Chat
+  bleibt kurz. Universum +20 US-Tech, App-Seite „US-Tech“.
+
 ## 14.12.2026 – Top 3 für den Tag
 - Nutzer: „liste von den 3 besten ideen für heute am montag nach der markteröffnung long oder short egal“ und „nutze dafür natürlich unsere app“
   → Box „Top 3 für heute“ (feste Regel, KONZEPT-Nachtrag 14.12. (1)).

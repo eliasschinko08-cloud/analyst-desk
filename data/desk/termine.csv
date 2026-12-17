@@ -4,6 +4,7 @@ ORCL,2026-12-14,nach Börse,Q2/2027,1.9322,2026-12-14T12:49:27Z,"Finnhub, Umsatz
 NKE,2026-12-16,nach Börse,Q2/2027,0.3852,2026-12-14T12:49:27Z,"Finnhub, Umsatz-Konsens 11.21 Mrd."
 MU,2026-12-17,nach Börse,Q1/2027,39.3884,2026-12-17T12:50:24Z,"Finnhub, Umsatz-Konsens 63.85 Mrd."
 BMW.DE,2027-01-07,nach Börse,Q4/2026,0.7474,2026-12-17T11:27:18Z,"Finnhub (ADR BMWYY → BMW.DE), sekundär"
+TSM,2027-01-13,vor Börse,Q4/2026,33.4763,2026-12-17T19:42:26Z,Finnhub-Kalender (je Symbol)
 BP.L,2027-01-14,nach Börse,Q4/2026,0.3799,2026-12-17T11:27:18Z,"Finnhub (ADR BP → BP.L), sekundär"
 CFR.SW,2027-01-14,unbekannt,Q3/2027,,2026-12-17T11:27:18Z,"Finnhub (ADR CFRUY → CFR.SW), sekundär"
 JPM,2027-01-14,nach Börse,Q4/2026,5.873,2026-12-17T12:50:24Z,"Finnhub, Umsatz-Konsens 51.74 Mrd."
@@ -18,7 +19,9 @@ ERIC-B.ST,2027-01-21,nach Börse,Q4/2026,2.7302,2026-12-17T11:27:18Z,"Finnhub (A
 INVE-B.ST,2027-01-22,unbekannt,Q4/2026,,2026-12-17T19:06:59Z,"Finnhub (ADR IVSBF → INVE B.ST), sekundär"
 BA,2027-01-25,nach Börse,Q4/2026,-0.8492,2026-12-17T12:50:24Z,"Finnhub, Umsatz-Konsens 26.30 Mrd."
 MC.PA,2027-01-25,nach Börse,Q4/2026,12.2995,2026-12-17T11:27:18Z,"Finnhub (ADR LVMUY → MC.PA), sekundär"
+TXN,2027-01-25,nach Börse,Q4/2026,2.6504,2026-12-17T19:42:26Z,Finnhub-Kalender (je Symbol)
 UNH,2027-01-25,nach Börse,Q4/2026,2.2913,2026-12-17T12:50:24Z,"Finnhub, Umsatz-Konsens 113.46 Mrd."
+IBM,2027-01-26,nach Börse,Q4/2026,4.6775,2026-12-17T19:42:26Z,Finnhub-Kalender (je Symbol)
 JNJ,2027-01-26,nach Börse,Q4/2026,2.5197,2026-12-17T12:50:24Z,"Finnhub, Umsatz-Konsens 26.65 Mrd."
 LRCX,2027-01-26,unbekannt,Q2/2027,2.3881,2026-12-17T12:50:24Z,"Finnhub, Umsatz-Konsens 8.80 Mrd."
 META,2027-01-26,nach Börse,Q4/2026,8.5385,2026-12-17T12:50:24Z,"Finnhub, Umsatz-Konsens 76.73 Mrd."
@@ -31,6 +34,7 @@ ASML.AS,2027-01-27,nach Börse,Q4/2026,15.4758,2026-12-17T11:27:18Z,"Finnhub (AD
 DECK,2027-01-27,unbekannt,Q3/2027,3.6504,2026-12-17T12:50:24Z,"Finnhub, Umsatz-Konsens 2.02 Mrd."
 GEV,2027-01-27,vor Börse,Q4/2026,6.8777,2026-12-17T12:50:24Z,"Finnhub, Umsatz-Konsens 14.01 Mrd."
 GIVN.SW,2027-01-27,nach Börse,Q4/2026,75.8059,2026-12-17T11:27:18Z,"Finnhub (ADR GVDNY → GIVN.SW), sekundär"
+KLAC,2027-01-27,unbekannt,Q2/2027,1.4817,2026-12-17T19:42:26Z,Finnhub-Kalender (je Symbol)
 LONN.SW,2027-01-27,nach Börse,Q4/2026,9.8348,2026-12-17T11:27:18Z,"Finnhub (ADR LZAGY → LONN.SW), sekundär"
 MA,2027-01-27,nach Börse,Q4/2026,5.2736,2026-12-17T12:50:24Z,"Finnhub, Umsatz-Konsens 10.21 Mrd."
 SAND.ST,2027-01-27,nach Börse,Q4/2026,5.4508,2026-12-17T11:27:18Z,"Finnhub (ADR SDVKY → SAND.ST), sekundär"
@@ -52,13 +56,18 @@ SAP.DE,2027-01-28,nach Börse,Q4/2026,2.0201,2026-12-17T11:27:18Z,"Finnhub (ADR 
 XOM,2027-01-28,unbekannt,Q4/2026,4.1061,2026-12-17T12:50:24Z,"Finnhub, Umsatz-Konsens 120.10 Mrd."
 KNEBV.HE,2027-01-29,nach Börse,Q4/2026,0.6539,2026-12-17T11:27:18Z,"Finnhub (ADR KNYJY → KNEBV.HE), sekundär"
 ISP.MI,2027-02-01,unbekannt,Q4/2026,0.1242,2026-12-17T11:27:18Z,"Finnhub (ADR ISNPY → ISP.MI), sekundär"
+PLTR,2027-02-01,nach Börse,Q4/2026,0.5336,2026-12-17T19:42:26Z,Finnhub-Kalender (je Symbol)
+SMCI,2027-02-01,unbekannt,Q2/2027,1.7819,2026-12-17T19:42:26Z,Finnhub-Kalender (je Symbol)
+ARM,2027-02-02,unbekannt,Q3/2027,0.5698,2026-12-17T19:42:26Z,Finnhub-Kalender (je Symbol)
 BNP.PA,2027-02-02,nach Börse,Q4/2026,2.7793,2026-12-17T11:27:18Z,"Finnhub (ADR BNPQY → BNP.PA), sekundär"
 DSV.CO,2027-02-02,nach Börse,Q4/2026,18.5585,2026-12-17T11:27:18Z,"Finnhub (ADR DSDVY → DSV.CO), sekundär"
 EXPN.L,2027-02-02,unbekannt,Q3/2027,,2026-12-17T11:27:18Z,"Finnhub (ADR EXPGY → EXPN.L), sekundär"
 QIA.DE,2027-02-02,nach Börse,Q4/2026,0.6657,2026-12-17T11:24:13Z,"Finnhub (ADR QGEN), sekundär"
+COIN,2027-02-03,nach Börse,Q4/2026,-0.2548,2026-12-17T19:42:26Z,Finnhub-Kalender (je Symbol)
 ENEL.MI,2027-02-03,nach Börse,Q4/2026,0.1596,2026-12-17T11:27:18Z,"Finnhub (ADR ENLAY → ENEL.MI), sekundär"
 EQNR.OL,2027-02-03,nach Börse,Q4/2026,1.9008,2026-12-17T11:27:18Z,"Finnhub (ADR EQNR → EQNR.OL), sekundär"
 EVO.ST,2027-02-03,nach Börse,Q4/2026,1.4529,2026-12-17T11:27:18Z,"Finnhub (ADR EVVTY → EVO.ST), sekundär"
+FTNT,2027-02-03,nach Börse,Q4/2026,0.9575,2026-12-17T19:42:26Z,Finnhub-Kalender (je Symbol)
 GSK.L,2027-02-03,nach Börse,Q4/2026,0.29,2026-12-17T11:27:18Z,"Finnhub (ADR GSK → GSK.L), sekundär"
 IFX.DE,2027-02-03,unbekannt,Q1/2027,0.6027,2026-12-17T11:27:18Z,"Finnhub (ADR IFNNY → IFX.DE), sekundär"
 MAERSK-B.CO,2027-02-03,nach Börse,Q4/2026,196.3563,2026-12-17T11:27:18Z,"Finnhub (ADR AMKBY → MAERSK B.CO), sekundär"
@@ -75,15 +84,21 @@ SHL.DE,2027-02-04,unbekannt,Q1/2027,0.509,2026-12-17T11:27:18Z,"Finnhub (ADR SMM
 ORSTED.CO,2027-02-05,nach Börse,Q4/2026,5.1268,2026-12-17T11:27:18Z,"Finnhub (ADR DNNGY → ORSTED.CO), sekundär"
 SAAB-B.ST,2027-02-05,nach Börse,Q4/2026,5.8545,2026-12-17T11:27:18Z,"Finnhub (ADR SAABY → SAAB B.ST), sekundär"
 WRT1V.HE,2027-02-05,nach Börse,Q4/2026,0.3457,2026-12-17T11:27:18Z,"Finnhub (ADR WRTBY → WRT1V.HE), sekundär"
+NET,2027-02-08,nach Börse,Q4/2026,0.4352,2026-12-17T19:42:26Z,Finnhub-Kalender (je Symbol)
 RACE.MI,2027-02-08,nach Börse,Q4/2026,2.5526,2026-12-17T11:27:18Z,"Finnhub (ADR RACE → RACE.MI), sekundär"
 UCG.MI,2027-02-08,unbekannt,Q4/2026,1.8177,2026-12-17T11:27:18Z,"Finnhub (ADR UNCRY → UCG.MI), sekundär"
+APP,2027-02-09,nach Börse,Q4/2026,4.7232,2026-12-17T19:42:26Z,Finnhub-Kalender (je Symbol)
 AZN.L,2027-02-09,nach Börse,Q4/2026,2.3839,2026-12-17T11:27:18Z,"Finnhub (ADR AZN → AZN.L), sekundär"
 BARC.L,2027-02-09,nach Börse,Q4/2026,0.0876,2026-12-17T11:27:18Z,"Finnhub (ADR BCS → BARC.L), sekundär"
 CARL-B.CO,2027-02-09,nach Börse,Q4/2026,13.1967,2026-12-17T11:27:18Z,"Finnhub (ADR CABGY → CARL B.CO), sekundär"
 COLO-B.CO,2027-02-09,unbekannt,Q1/2027,6.4694,2026-12-17T11:27:18Z,"Finnhub (ADR CLPBY → COLO B.CO), sekundär"
+CSCO,2027-02-09,unbekannt,Q2/2027,1.3727,2026-12-17T19:42:26Z,Finnhub-Kalender (je Symbol)
 EL.PA,2027-02-09,nach Börse,Q4/2026,3.4126,2026-12-17T11:27:18Z,"Finnhub (ADR ESLOY → EL.PA), sekundär"
 LOGN.SW,2027-02-09,unbekannt,Q3/2027,1.7334,2026-12-17T11:27:18Z,"Finnhub (ADR LOGI → LOGN.SW), sekundär"
 SAF.PA,2027-02-09,nach Börse,Q4/2026,5.7476,2026-12-17T11:27:18Z,"Finnhub (ADR SAFRY → SAF.PA), sekundär"
+SHOP,2027-02-09,nach Börse,Q4/2026,0.6295,2026-12-17T19:42:26Z,Finnhub-Kalender (je Symbol)
+VRT,2027-02-09,nach Börse,Q4/2026,2.2987,2026-12-17T19:42:26Z,Finnhub-Kalender (je Symbol)
+ANET,2027-02-10,nach Börse,Q4/2026,1.3137,2026-12-17T19:42:26Z,Finnhub-Kalender (je Symbol)
 DB1.DE,2027-02-10,nach Börse,Q4/2026,3.3941,2026-12-17T11:27:18Z,"Finnhub (ADR DBOEY → DB1.DE), sekundär"
 DGE.L,2027-02-10,unbekannt,Q2/2027,1.0122,2026-12-17T11:27:18Z,"Finnhub (ADR DEO → DGE.L), sekundär"
 MOWI.OL,2027-02-10,vor Börse,Q4/2026,0.3723,2026-12-17T11:27:18Z,"Finnhub (ADR MHGVY → MOWI.OL), sekundär"
@@ -102,6 +117,7 @@ VWS.CO,2027-02-11,nach Börse,Q4/2026,0.5236,2026-12-17T11:27:18Z,"Finnhub (ADR 
 NWG.L,2027-02-12,nach Börse,Q4/2026,0.1773,2026-12-17T11:27:18Z,"Finnhub (ADR NWG → NWG.L), sekundär"
 RMS.PA,2027-02-12,nach Börse,Q4/2026,22.6907,2026-12-17T11:27:18Z,"Finnhub (ADR HESAY → RMS.PA), sekundär"
 YAR.OL,2027-02-12,nach Börse,Q4/2026,0.7903,2026-12-17T11:27:18Z,"Finnhub (ADR YARIY → YAR.OL), sekundär"
+CDNS,2027-02-16,nach Börse,Q4/2026,2.2767,2026-12-17T19:42:26Z,Finnhub-Kalender (je Symbol)
 GLEN.L,2027-02-16,nach Börse,Q4/2026,0.3182,2026-12-17T11:27:18Z,"Finnhub (ADR GLNCY → GLEN.L), sekundär"
 NHY.OL,2027-02-16,vor Börse,Q4/2026,1.7361,2026-12-17T11:27:18Z,"Finnhub (ADR NHYDY → NHY.OL), sekundär"
 HOT.DE,2027-02-17,unbekannt,Q4/2026,,2026-12-17T19:06:59Z,"Finnhub (ADR HOCFF → HOT.DE), sekundär"
@@ -117,10 +133,12 @@ ZURN.SW,2027-02-18,nach Börse,Q4/2026,24.4263,2026-12-17T11:27:18Z,"Finnhub (AD
 AI.PA,2027-02-19,nach Börse,Q4/2026,3.5466,2026-12-17T11:27:18Z,"Finnhub (ADR AIQUY → AI.PA), sekundär"
 SIKA.SW,2027-02-19,nach Börse,Q4/2026,4.0106,2026-12-17T11:27:18Z,"Finnhub (ADR SXYAY → SIKA.SW), sekundär"
 ALC.SW,2027-02-22,nach Börse,Q4/2026,0.9156,2026-12-17T11:27:18Z,"Finnhub (ADR ALC → ALC.SW), sekundär"
+WDAY,2027-02-22,nach Börse,Q4/2027,2.996,2026-12-17T19:42:26Z,Finnhub-Kalender (je Symbol)
 FME.DE,2027-02-23,nach Börse,Q4/2026,0.9815,2026-12-17T11:27:18Z,"Finnhub (ADR FMS → FME.DE), sekundär"
 HLN.L,2027-02-23,nach Börse,Q4/2026,,2026-12-17T11:27:18Z,"Finnhub (ADR HLN → HLN.L), sekundär"
 HSBA.L,2027-02-23,nach Börse,Q4/2026,0.3266,2026-12-17T11:27:18Z,"Finnhub (ADR HSBC → HSBA.L), sekundär"
 IBE.MC,2027-02-23,nach Börse,Q4/2026,0.2121,2026-12-17T11:27:18Z,"Finnhub (ADR IBDRY → IBE.MC), sekundär"
+SNPS,2027-02-23,unbekannt,Q1/2027,5.3673,2026-12-17T19:42:26Z,Finnhub-Kalender (je Symbol)
 BAYN.DE,2027-02-24,nach Börse,Q4/2026,0.6691,2026-12-17T11:27:18Z,"Finnhub (ADR BAYRY → BAYN.DE), sekundär"
 EOAN.DE,2027-02-24,nach Börse,Q4/2026,0.2448,2026-12-17T11:27:18Z,"Finnhub (ADR EONGY → EOAN.DE), sekundär"
 FRE.DE,2027-02-24,nach Börse,Q4/2026,0.9396,2026-12-17T11:27:18Z,"Finnhub (ADR FSNUY → FRE.DE), sekundär"
@@ -135,8 +153,10 @@ MUV2.DE,2027-02-25,nach Börse,Q4/2026,8.2642,2026-12-17T11:27:18Z,"Finnhub (ADR
 RKT.L,2027-02-25,nach Börse,Q4/2026,1.9955,2026-12-17T11:27:18Z,"Finnhub (ADR RBGLY → RKT.L), sekundär"
 RR.L,2027-02-25,nach Börse,Q4/2026,0.2259,2026-12-17T11:27:18Z,"Finnhub (ADR RYCEY → RR.L), sekundär"
 BAS.DE,2027-02-26,nach Börse,Q4/2026,0.0735,2026-12-17T11:27:18Z,"Finnhub (ADR BASFY → BAS.DE), sekundär"
+DELL,2027-02-26,nach Börse,Q4/2027,8.6747,2026-12-17T19:42:26Z,Finnhub-Kalender (je Symbol)
 SREN.SW,2027-02-26,nach Börse,Q4/2026,2.5479,2026-12-17T11:27:18Z,"Finnhub (ADR SSREY → SREN.SW), sekundär"
 BEI.DE,2027-03-01,nach Börse,Q4/2026,10.8373,2026-12-17T11:27:18Z,"Finnhub (ADR BDRFY → BEI.DE), sekundär"
+MDB,2027-03-01,nach Börse,Q4/2027,1.797,2026-12-17T19:42:26Z,Finnhub-Kalender (je Symbol)
 CON.DE,2027-03-02,nach Börse,Q4/2026,1.7791,2026-12-17T11:27:18Z,"Finnhub (ADR CTTAY → CON.DE), sekundär"
 KNIN.SW,2027-03-02,nach Börse,Q4/2026,2.7413,2026-12-17T11:27:18Z,"Finnhub (ADR KHNGY → KNIN.SW), sekundär"
 SY1.DE,2027-03-02,nach Börse,Q4/2026,1.6766,2026-12-17T11:27:18Z,"Finnhub (ADR SYIEY → SY1.DE), sekundär"
@@ -166,12 +186,16 @@ MC.PA,2027-04-12,unbekannt,Q1/2027,,2026-12-17T11:27:18Z,"Finnhub (ADR LVMUY →
 SIKA.SW,2027-04-13,unbekannt,Q1/2027,,2026-12-17T11:27:18Z,"Finnhub (ADR SXYAY → SIKA.SW), sekundär"
 BP.L,2027-04-14,unbekannt,Q1/2027,0.2715,2026-12-17T11:27:18Z,"Finnhub (ADR BP → BP.L), sekundär"
 TSCO.L,2027-04-14,nach Börse,Q4/2027,0.1511,2026-12-17T11:27:18Z,"Finnhub (ADR TSCDY → TSCO.L), sekundär"
+TSM,2027-04-14,unbekannt,Q1/2027,33.9401,2026-12-17T19:42:26Z,Finnhub-Kalender (je Symbol)
 ERIC-B.ST,2027-04-15,unbekannt,Q1/2027,1.273,2026-12-17T11:27:18Z,"Finnhub (ADR ERIC → ERIC B.ST), sekundär"
 BEI.DE,2027-04-19,unbekannt,Q1/2027,,2026-12-17T11:27:18Z,"Finnhub (ADR BDRFY → BEI.DE), sekundär"
 ABBN.SW,2027-04-20,unbekannt,Q1/2027,0.8798,2026-12-17T11:27:18Z,"Finnhub (ADR ABBNY → ABBN.SW), sekundär"
 EL.PA,2027-04-20,unbekannt,Q1/2027,,2026-12-17T11:27:18Z,"Finnhub (ADR ESLOY → EL.PA), sekundär"
 EVO.ST,2027-04-20,unbekannt,Q1/2027,1.4595,2026-12-17T11:27:18Z,"Finnhub (ADR EVVTY → EVO.ST), sekundär"
+IBM,2027-04-20,unbekannt,Q1/2027,2.1652,2026-12-17T19:42:26Z,Finnhub-Kalender (je Symbol)
 OR.PA,2027-04-20,unbekannt,Q1/2027,,2026-12-17T11:27:18Z,"Finnhub (ADR LRLCY → OR.PA), sekundär"
+TXN,2027-04-20,unbekannt,Q1/2027,2.6338,2026-12-17T19:42:26Z,Finnhub-Kalender (je Symbol)
+VRT,2027-04-20,unbekannt,Q1/2027,1.8541,2026-12-17T19:42:26Z,Finnhub-Kalender (je Symbol)
 DSV.CO,2027-04-21,unbekannt,Q1/2027,14.544,2026-12-17T11:27:18Z,"Finnhub (ADR DSDVY → DSV.CO), sekundär"
 SAND.ST,2027-04-21,unbekannt,Q1/2027,4.658,2026-12-17T11:27:18Z,"Finnhub (ADR SDVKY → SAND.ST), sekundär"
 ATCO-A.ST,2027-04-22,unbekannt,Q1/2027,1.8301,2026-12-17T11:27:18Z,"Finnhub (ADR ATLKY → ATCO A.ST), sekundär"
@@ -193,6 +217,7 @@ VOLV-B.ST,2027-04-23,unbekannt,Q1/2027,5.8302,2026-12-17T11:27:18Z,"Finnhub (ADR
 YAR.OL,2027-04-23,unbekannt,Q1/2027,1.315,2026-12-17T11:27:18Z,"Finnhub (ADR YARIY → YAR.OL), sekundär"
 AI.PA,2027-04-26,unbekannt,Q1/2027,,2026-12-17T11:27:18Z,"Finnhub (ADR AIQUY → AI.PA), sekundär"
 AIR.DE,2027-04-26,unbekannt,Q1/2027,1.4241,2026-12-17T11:27:18Z,"Finnhub (ADR EADSY → AIR.PA), sekundär"
+CDNS,2027-04-26,unbekannt,Q1/2027,2.3035,2026-12-17T19:42:26Z,Finnhub-Kalender (je Symbol)
 DBK.DE,2027-04-26,unbekannt,Q1/2027,1.1969,2026-12-17T11:27:18Z,"Finnhub (ADR DB → DBK.DE), sekundär"
 NOVN.SW,2027-04-26,unbekannt,Q1/2027,2.3188,2026-12-17T11:27:18Z,"Finnhub (ADR NVS → NOVN.SW), sekundär"
 ADS.DE,2027-04-27,unbekannt,Q1/2027,3.3599,2026-12-17T11:27:18Z,"Finnhub (ADR ADDYY → ADS.DE), sekundär"
@@ -203,6 +228,7 @@ G24.DE,2027-04-27,unbekannt,Q1/2027,,2026-12-17T19:06:59Z,"Finnhub (ADR SCOTF �
 GSK.L,2027-04-27,unbekannt,Q1/2027,0.5232,2026-12-17T11:27:18Z,"Finnhub (ADR GSK → GSK.L), sekundär"
 HLN.L,2027-04-27,unbekannt,Q1/2027,,2026-12-17T11:27:18Z,"Finnhub (ADR HLN → HLN.L), sekundär"
 IBE.MC,2027-04-27,unbekannt,Q1/2027,,2026-12-17T11:27:18Z,"Finnhub (ADR IBDRY → IBE.MC), sekundär"
+KLAC,2027-04-27,unbekannt,Q3/2027,1.5499,2026-12-17T19:42:26Z,Finnhub-Kalender (je Symbol)
 RKT.L,2027-04-27,unbekannt,Q1/2027,,2026-12-17T11:27:18Z,"Finnhub (ADR RBGLY → RKT.L), sekundär"
 SEB-A.ST,2027-04-27,unbekannt,Q1/2027,4.7629,2026-12-17T19:06:59Z,"Finnhub (ADR SVKEF → SEB A.ST), sekundär"
 STMN.SW,2027-04-27,unbekannt,Q1/2027,,2026-12-17T11:27:18Z,"Finnhub (ADR SAUHY → STMN.SW), sekundär"
@@ -229,21 +255,30 @@ NWG.L,2027-04-29,unbekannt,Q1/2027,0.1884,2026-12-17T11:27:18Z,"Finnhub (ADR NWG
 SHEL.L,2027-04-29,unbekannt,Q1/2027,1.5473,2026-12-17T11:27:18Z,"Finnhub (ADR SHEL → SHEL.L), sekundär"
 VOW3.DE,2027-04-29,unbekannt,Q1/2027,2.4745,2026-12-17T11:27:18Z,"Finnhub (ADR VWAGY → VOW.DE), sekundär"
 VNA.DE,2027-04-30,unbekannt,Q1/2027,0.4343,2026-12-17T11:27:18Z,"Finnhub (ADR VONOY → VNA.DE), sekundär"
+ANET,2027-05-03,unbekannt,Q1/2027,1.3644,2026-12-17T19:42:26Z,Finnhub-Kalender (je Symbol)
+PLTR,2027-05-03,unbekannt,Q1/2027,0.5296,2026-12-17T19:42:26Z,Finnhub-Kalender (je Symbol)
 RACE.MI,2027-05-03,unbekannt,Q1/2027,2.5602,2026-12-17T11:27:18Z,"Finnhub (ADR RACE → RACE.MI), sekundär"
+SHOP,2027-05-03,unbekannt,Q1/2027,0.4618,2026-12-17T19:42:26Z,Finnhub-Kalender (je Symbol)
+SMCI,2027-05-03,unbekannt,Q3/2027,1.4756,2026-12-17T19:42:26Z,Finnhub-Kalender (je Symbol)
 UCG.MI,2027-05-03,unbekannt,Q1/2027,3.5249,2026-12-17T11:27:18Z,"Finnhub (ADR UNCRY → UCG.MI), sekundär"
+APP,2027-05-04,unbekannt,Q1/2027,4.7958,2026-12-17T19:42:26Z,Finnhub-Kalender (je Symbol)
+ARM,2027-05-04,nach Börse,Q4/2027,0.7375,2026-12-17T19:42:26Z,Finnhub-Kalender (je Symbol)
 DTG.DE,2027-05-04,unbekannt,Q1/2027,1.1918,2026-12-17T11:27:18Z,"Finnhub (ADR DTRUY → DTG.DE), sekundär"
 FME.DE,2027-05-04,unbekannt,Q1/2027,0.8201,2026-12-17T11:27:18Z,"Finnhub (ADR FMS → FME.DE), sekundär"
+FTNT,2027-05-04,unbekannt,Q1/2027,0.874,2026-12-17T19:42:26Z,Finnhub-Kalender (je Symbol)
 HEI.DE,2027-05-04,unbekannt,Q1/2027,1.6261,2026-12-17T11:27:18Z,"Finnhub (ADR HDELY → HEI.DE), sekundär"
 IFX.DE,2027-05-04,unbekannt,Q2/2027,0.6878,2026-12-17T11:27:18Z,"Finnhub (ADR IFNNY → IFX.DE), sekundär"
 QIA.DE,2027-05-04,unbekannt,Q1/2027,0.5692,2026-12-17T11:24:13Z,"Finnhub (ADR QGEN), sekundär"
 TEL.OL,2027-05-04,unbekannt,Q1/2027,2.1765,2026-12-17T11:27:18Z,"Finnhub (ADR TELNY → TEL.OL), sekundär"
 ZAL.DE,2027-05-04,unbekannt,Q1/2027,,2026-12-17T11:27:18Z,"Finnhub (ADR ZLNDY → ZAL.DE), sekundär"
 CBK.DE,2027-05-05,unbekannt,Q1/2027,0.9494,2026-12-17T11:27:18Z,"Finnhub (ADR CRZBY → CBK.DE), sekundär"
+COIN,2027-05-05,unbekannt,Q1/2027,0.2477,2026-12-17T19:42:26Z,Finnhub-Kalender (je Symbol)
 COLO-B.CO,2027-05-05,unbekannt,Q2/2027,5.862,2026-12-17T11:27:18Z,"Finnhub (ADR CLPBY → COLO B.CO), sekundär"
 ENEL.MI,2027-05-05,unbekannt,Q1/2027,,2026-12-17T11:27:18Z,"Finnhub (ADR ENLAY → ENEL.MI), sekundär"
 FRE.DE,2027-05-05,unbekannt,Q1/2027,0.9514,2026-12-17T11:27:18Z,"Finnhub (ADR FSNUY → FRE.DE), sekundär"
 HEN3.DE,2027-05-05,unbekannt,Q1/2027,,2026-12-17T11:27:18Z,"Finnhub (ADR HENKY → HEN3.DE), sekundär"
 MAERSK-B.CO,2027-05-05,unbekannt,Q1/2027,84.4995,2026-12-17T11:27:18Z,"Finnhub (ADR AMKBY → MAERSK B.CO), sekundär"
+NET,2027-05-05,unbekannt,Q1/2027,0.3934,2026-12-17T19:42:26Z,Finnhub-Kalender (je Symbol)
 RHM.DE,2027-05-05,unbekannt,Q1/2027,,2026-12-17T11:27:18Z,"Finnhub (ADR RNMBY → RHM.DE), sekundär"
 SAMPO.HE,2027-05-05,unbekannt,Q1/2027,0.1202,2026-12-17T11:27:18Z,"Finnhub (ADR SAXPY → SAMPO.HE), sekundär"
 SHL.DE,2027-05-05,unbekannt,Q2/2027,0.5619,2026-12-17T11:27:18Z,"Finnhub (ADR SMMNY → SHL.DE), sekundär"
@@ -255,6 +290,7 @@ IMB.L,2027-05-10,unbekannt,Q2/2027,1.3472,2026-12-17T11:27:18Z,"Finnhub (ADR IMB
 BAYN.DE,2027-05-11,unbekannt,Q1/2027,2.7846,2026-12-17T11:27:18Z,"Finnhub (ADR BAYRY → BAYN.DE), sekundär"
 BNR.DE,2027-05-11,unbekannt,Q1/2027,1.0403,2026-12-17T11:27:18Z,"Finnhub (ADR BNTGY → BNR.DE), sekundär"
 CON.DE,2027-05-11,unbekannt,Q1/2027,,2026-12-17T11:27:18Z,"Finnhub (ADR CTTAY → CON.DE), sekundär"
+CSCO,2027-05-11,unbekannt,Q3/2027,1.3681,2026-12-17T19:42:26Z,Finnhub-Kalender (je Symbol)
 GEBN.SW,2027-05-11,unbekannt,Q1/2027,0.0,2026-12-17T11:27:18Z,"Finnhub (ADR GBERY → GEBN.SW), sekundär"
 HNR1.DE,2027-05-11,unbekannt,Q1/2027,6.0656,2026-12-17T11:27:18Z,"Finnhub (ADR HVRRY → HNR1.DE), sekundär"
 DTE.DE,2027-05-12,unbekannt,Q1/2027,0.6565,2026-12-17T11:27:18Z,"Finnhub (ADR DTEGY → DTE.DE), sekundär"
@@ -271,5 +307,9 @@ MRK.DE,2027-05-13,unbekannt,Q1/2027,1.9594,2026-12-17T11:27:18Z,"Finnhub (ADR MK
 RWE.DE,2027-05-13,unbekannt,Q1/2027,,2026-12-17T11:27:18Z,"Finnhub (ADR RWEOY → RWE.DE), sekundär"
 SIE.DE,2027-05-13,unbekannt,Q2/2027,2.7472,2026-12-17T11:27:18Z,"Finnhub (ADR SIEGY → SIE.DE), sekundär"
 SOON.SW,2027-05-17,nach Börse,Q4/2027,6.6188,2026-12-17T19:07:17Z,"Finnhub (ADR SONVY → SOON.SW), sekundär"
+WDAY,2027-05-19,unbekannt,Q1/2028,3.1135,2026-12-17T19:42:26Z,Finnhub-Kalender (je Symbol)
+SNPS,2027-05-25,unbekannt,Q2/2027,4.3499,2026-12-17T19:42:26Z,Finnhub-Kalender (je Symbol)
+MDB,2027-05-26,unbekannt,Q1/2028,1.6981,2026-12-17T19:42:26Z,Finnhub-Kalender (je Symbol)
 SSE.L,2027-05-26,nach Börse,Q4/2027,0.8112,2026-12-17T19:07:17Z,"Finnhub (ADR SSEZY → SSE.L), sekundär"
+DELL,2027-05-28,unbekannt,Q1/2028,7.9403,2026-12-17T19:42:26Z,Finnhub-Kalender (je Symbol)
 PRX.AS,2027-06-24,unbekannt,Q4/2027,1.9897,2026-12-17T19:07:17Z,"Finnhub (ADR PROSY → PRX.AS), sekundär"

@@ -188,7 +188,7 @@ a.tk{text-decoration:none;border-bottom:1px dotted var(--mut)}
 a.tk:hover{border-bottom-color:var(--ink)}
 </style>
 <header class="top"><div class="wrap">
-  <div class="bar"><a class="brand" href="#heute" style="text-decoration:none"><i id="dot"></i>Analyst-Desk</a><span class="ver" title="Version der App-Oberfläche">App 13.12. d</span><button type="button" class="thm" id="thm" title="Hell/Dunkel umschalten (Taste T)">◐ Dunkel</button>
+  <div class="bar"><a class="brand" href="#heute" style="text-decoration:none"><i id="dot"></i>Analyst-Desk</a><span class="ver" title="Version der App-Oberfläche">App 17.12. a</span><button type="button" class="thm" id="thm" title="Hell/Dunkel umschalten (Taste T)">◐ Dunkel</button>
     <div class="srch"><input id="q" type="search" placeholder="Wert oder Befehl … ( / , ? = Hilfe)" aria-label="Wertpapier suchen (Ticker oder Name)" autocomplete="off"><div id="qres" class="qres pan" role="listbox" hidden></div></div>
     <a class="stand" id="stand" href="#daten" title="Datenstand je Quelle – Details unter Daten">Lade Daten …</a><button class="btn ghost" id="inst" hidden>Als App installieren</button></div>
 </div><div class="tape" id="tape" aria-label="Marktzeile"></div><div class="tape nleiste" id="nleiste" aria-label="Nachrichten-Leiste"></div></header>
@@ -288,7 +288,7 @@ html[data-dense] .why{font-size:14px}
 @media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div class="shell"><aside class="side" aria-label="Bereiche"><nav id="nav">
-  <div class="grp"><h4>Für dich</h4><a href="#signale"><kbd>SIG</kbd>Signale</a><a href="#heute"><kbd>HOME</kbd>Start</a><a href="#morgen"><kbd>MORGEN</kbd>Nächster Börsentag</a><a href="#news"><kbd>NEWS</kbd>News &amp; Auswirkung</a><a href="#ideen"><kbd>IDEE</kbd>Desk-Ideen</a><a href="#depot"><kbd>DEPOT</kbd>Mein Depot</a></div>
+  <div class="grp"><h4>Für dich</h4><a href="#signale"><kbd>SIG</kbd>Signale</a><a href="#tech"><kbd>TECH</kbd>US-Tech</a><a href="#heute"><kbd>HOME</kbd>Start</a><a href="#morgen"><kbd>MORGEN</kbd>Nächster Börsentag</a><a href="#news"><kbd>NEWS</kbd>News &amp; Auswirkung</a><a href="#ideen"><kbd>IDEE</kbd>Desk-Ideen</a><a href="#depot"><kbd>DEPOT</kbd>Mein Depot</a></div>
   <div class="grp"><h4>Markt</h4><a href="#kurse"><kbd>KM</kbd>Kursmonitor</a><a href="#makro"><kbd>WEI</kbd>Markt &amp; Makro</a><a href="#welt"><kbd>WM</kbd>Weltmärkte</a><a href="#meldungen"><kbd>TOP</kbd>Meldungen</a><a href="#kalender"><kbd>ECO</kbd>Termine</a></div>
   <details class="more" id="nav-mehr"><summary>Mehr</summary><div class="grp"><h4>Ideen &amp; Prüfung</h4><a href="#papier"><kbd>PORT</kbd>Papierdepot</a><a href="#empfehlungen"><kbd>EMP</kbd>Radar</a><a href="#watchlist"><kbd>WL</kbd>Watchlist</a><a href="#modelle"><kbd>MOD</kbd>Modelle</a><a href="#scout"><kbd>SCOUT</kbd>Scout (ganzer US-Markt)</a><a href="#filter"><kbd>FILTER</kbd>Screener</a><a href="#instrumente"><kbd>INST</kbd>Instrumente</a></div>
   <div class="grp"><h4>Recherche</h4><a href="#analysen"><kbd>ANA</kbd>Analysen</a><a href="#akten"><kbd>AKT</kbd>Akten</a><a href="#research"><kbd>RES</kbd>Research</a></div>
@@ -296,6 +296,10 @@ html[data-dense] .why{font-size:14px}
 <div class="keys"><b>Tasten</b><br><kbd>/</kbd> Befehl · <kbd>?</kbd> Hilfe<br><kbd>1</kbd>–<kbd>9</kbd> Bereiche oben<br><kbd>T</kbd> Hell/Dunkel/Terminal · <kbd>K</kbd> Kompakt</div><button type="button" class="thm" id="dense" style="margin:10px 10px 0">▤ Kompakt</button></nav></aside>
 <main class="wrap">
 
+<section class="view" id="v-tech">
+  <div class="sech pghead"><h2>US-Tech</h2><span class="mut" style="font-size:13px">KI, Chips, Software, Cloud, Cybersecurity, Plattformen · Einschätzung, Kurs, Analysten, Bewertung, Zahlen, News je Aktie · Vorwärtstest, keine Anlageberatung</span></div>
+  <div id="tc"></div>
+</section>
 <section class="view" id="v-signale">
   <div class="sech pghead"><h2>Signale</h2><span class="mut" style="font-size:13px">klare Einschätzung je Aktie: Long, Short oder Neutral · feste Regel · Vorwärtstest, keine Anlageberatung</span></div>
   <div id="sg"></div>
@@ -913,7 +917,7 @@ function team(){
   $('#team').innerHTML=md('# Das Team hinter dem Desk\n\n'+part(f,'## 1.','## 3.')+'\n'+part(k,'## Annahme-Regel','## Datenquellen')+'\n'+part(k,'## Nachtrag 05.12.2026 10:40')+'\n\n'+part(f,'## 5.'));
 }
 
-const views=['signale','news','morgen','heute','kurse','welt','modelle','scout','filter','empfehlungen','ideen','papier','depot','watchlist','instrumente','meldungen','tests','analysen','akten','research','makro','kalender','daten','team'];
+const views=['signale','tech','news','morgen','heute','kurse','welt','modelle','scout','filter','empfehlungen','ideen','papier','depot','watchlist','instrumente','meldungen','tests','analysen','akten','research','makro','kalender','daten','team'];
 /* 17.12.2026: teure Seiten erst beim ersten Öffnen bauen (Start war 38.500 DOM-Elemente, 541 ms bei 4× gedrosselter CPU) */
 const LAZY={filter:()=>filterv(),empfehlungen:()=>recs(),makro:()=>makro(),instrumente:()=>instr(),scout:()=>scoutv(),daten:()=>daten(),meldungen:()=>meld()},LAZY_DONE=new Set();
 function lazyView(v){if(!LAZY[v]||LAZY_DONE.has(v)||!window.D)return;LAZY_DONE.add(v);try{LAZY[v]()}catch(e){console.error('lazy '+v,e)}try{linkify($('#v-'+v))}catch(e){}}
@@ -2700,6 +2704,11 @@ const b=document.querySelector('.brand');if(b&&!b.querySelector('.lg'))b.insertA
 .sg-k{display:block;padding:12px 14px;text-decoration:none;color:inherit;min-width:0;overflow-wrap:anywhere}.sg-k:hover{outline:2px solid var(--line)}
 .sg-k .num{white-space:normal}.sg-kh{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:17px}
 @media(max-width:600px){.sg-top{grid-template-columns:1fr 1fr}.sg-top b{font-size:22px}.sg-top .pan{padding:10px 12px}}
+.tc-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 12px}.tc-top .pan{padding:10px 12px}.tc-top b{font-size:22px;display:block}
+.tc-top span{font-size:13px;color:var(--mut,#667)}.tc-an{display:flex;height:8px;border-radius:4px;overflow:hidden;width:110px;background:var(--line);margin:3px 0}
+.tc-an i{display:block;height:100%}.tc-z{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.tc-z a{font-size:13px;padding:3px 8px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:inherit}
+.tc-z a.bald{border-color:var(--ochre)}.tc-t td{vertical-align:top}.tc-t .num{white-space:normal}.tc-t .num>span{white-space:nowrap}.tc-an{max-width:100%}@media(min-width:900px){.tc-t{table-layout:fixed;width:100%}.tc-t th:nth-child(1){width:14%}.tc-t th:nth-child(2){width:19%}.tc-t th:nth-child(3){width:19%}.tc-t th:nth-child(4){width:17%}.tc-t th:nth-child(5){width:11%}.tc-t th:nth-child(6){width:20%}.tc-t td{overflow-wrap:anywhere}.tc-t .nw{font-size:13px}}.tc-t .k{font-size:13px;line-height:1.45}
+@media(max-width:600px){.top{position:static;backdrop-filter:none}.side{top:0!important;max-height:none;z-index:6;background:var(--bg,#f4f5f8)}}
 </style>
 <script>
 {
@@ -2797,6 +2806,60 @@ window.sgBox=function(t){const x=(Q().signale||[]).find(y=>y.ticker===t);if(!x)r
   return '<div class="pan sg-box"><span class="l">Einschätzung</span>'+badge(x)+stz(x)+'<span class="num">'+lv(x)+'</span>'+(x.richtung!=='NEUTRAL'?'<span class="l">Trefferquote '+stat(x)+'</span>':'')+
     (x.sperren&&x.sperren.length?'<span style="color:var(--ochre);font-size:13px">Sperre: '+E(x.sperren.join(' · '))+'</span>':'')+'<a class="l" href="#signale">alle Signale →</a>'+
     '<div style="flex-basis:100%;font-size:14px"><span class="l">Neueste News</span><br>'+nwCell(x,false)+'</div></div>'};
+/* US-Tech (17.12.2026, Nutzer: „Hauptaugenmerk Analyse in der App, viel US-Tech wie Palantir“) */
+const TCX={internet:['GOOGL','META','AMZN','NFLX','SPOT','UBER','TSLA'],fin:['COIN','HOOD'],infra:['SMCI','DELL','VRT','ANET','CSCO','AAPL','IBM']};
+const TCG={alle:'Alle',chips:'KI & Chips',infra:'KI-Infrastruktur & Hardware',soft:'Software & Cloud',cyber:'Cybersecurity',internet:'Plattformen & Internet',fin:'Fintech & Krypto'};
+const TC={g:'alle',o:'e'};
+function tcGruppe(u){const t=u.ticker;if(TCX.internet.includes(t))return 'internet';if(TCX.fin.includes(t))return 'fin';if(TCX.infra.includes(t))return 'infra';
+  if(u.sector==='Halbleiter')return 'chips';if(/Cyber/.test(u.industry||'')||t==='NET')return 'cyber';return 'soft'}
+function tcWerte(){const U=(window.D||{}).universe||[];const ex=[].concat(TCX.internet,TCX.fin,TCX.infra);
+  return U.filter(u=>u.markt==='US'&&u.status!=='inaktiv'&&(u.sector==='Technologie'||u.sector==='Halbleiter'||ex.includes(u.ticker)))}
+const tcTage=d=>{if(!d)return null;return Math.round((new Date(d+'T12:00:00')-new Date())/864e5)};
+const dd=d=>d?String(d).slice(8,10)+'.'+String(d).slice(5,7)+'.':'–';
+function tcView(){const el=document.getElementById('tc');if(!el||!window.D)return;const q=Q();
+  const SGm=Object.fromEntries((q.signale||[]).map(x=>[x.ticker,x])),RA=Object.fromEntries((q.radar||[]).map(x=>[x.ticker,x])),FH=q.finnhub||{},TM=q.termine||{};
+  const W=tcWerte().map(u=>({u,g:tcGruppe(u),x:SGm[u.ticker],r:RA[u.ticker]||{},f:FH[u.ticker]||{},tm:TM[u.ticker]})).filter(o=>o.x);
+  if(!W.length){el.innerHTML='<p class="mut">Noch keine Daten – sie entstehen mit dem nächsten Datenlauf.</p>';return}
+  const m1=W.map(o=>o.r.r_1m).filter(v=>v!=null).sort((a,b)=>a-b),med=m1.length?m1[Math.floor(m1.length/2)]:null;
+  const best=W.filter(o=>o.r.r_1m!=null).sort((a,b)=>b.r.r_1m-a.r.r_1m);
+  const lu=W.filter(o=>o.x.richtung==='LONG'&&['stark','mittel','Desk-Idee'].includes(o.x.staerke)).length,su=W.filter(o=>o.x.richtung==='SHORT'&&['stark','mittel','Desk-Idee'].includes(o.x.staerke)).length;
+  const bald=W.filter(o=>o.tm&&tcTage(o.tm.datum)!=null&&tcTage(o.tm.datum)>=0&&tcTage(o.tm.datum)<=45).sort((a,b)=>String(a.tm.datum).localeCompare(String(b.tm.datum)));
+  const rk={'Desk-Idee':0,stark:1,mittel:2,gesperrt:3,'—':4};
+  let L=W.filter(o=>TC.g==='alle'||o.g===TC.g);
+  L.sort(TC.o==='m'?(a,b)=>(b.r.r_1m??-9)-(a.r.r_1m??-9):TC.o==='rs'?(a,b)=>(b.r.rs_3m??-9)-(a.r.rs_3m??-9):TC.o==='z'?(a,b)=>String((a.tm||{}).datum||'9').localeCompare(String((b.tm||{}).datum||'9')):
+    TC.o==='a'?(a,b)=>((b.f.empfehlung||{}).kaufen/((b.f.empfehlung||{}).n||1)||0)-((a.f.empfehlung||{}).kaufen/((a.f.empfehlung||{}).n||1)||0):
+    (a,b)=>(rk[a.x.staerke]??5)-(rk[b.x.staerke]??5)||(a.x.richtung==='NEUTRAL')-(b.x.richtung==='NEUTRAL')||(Math.max(b.x.punkte_long||0,b.x.punkte_short||0))-(Math.max(a.x.punkte_long||0,a.x.punkte_short||0)));
+  const ch=(k,v,l)=>'<button type="button" class="'+(TC[k]===v?'on':'')+'" data-k="'+k+'" data-v="'+v+'">'+l+'</button>';
+  const sp=v=>v==null?'–':'<span class="'+(v>=0?'up':'dn')+'">'+(v>=0?'+':'')+pc(v,1)+'</span>';
+  const an=e=>{if(!e||!e.n)return '<span class="mut">keine Analystendaten</span>';const k=e.kaufen/e.n,h=e.halten/e.n,v=e.verkaufen/e.n;
+    return '<span title="Finnhub Empfehlungs-Trend '+E(e.monat||'')+'">Analysten: <b>'+Math.round(k*100)+' %</b> kaufen · '+e.n+'</span><div class="tc-an"><i style="width:'+k*100+'%;background:var(--moss)"></i><i style="width:'+h*100+'%;background:var(--line2,#bbb)"></i><i style="width:'+v*100+'%;background:var(--brick)"></i></div>'};
+  const bw=f=>{const b=f.bewertung||{},o=[];if(b.kgv_erwartet!=null)o.push('KGV erw. '+String(Math.round(b.kgv_erwartet)));if(b.op_marge_pct!=null)o.push('op. Marge '+String(Math.round(b.op_marge_pct))+' %');
+    if(b.eps_wachstum_pct!=null)o.push('EPS-Wachstum '+(b.eps_wachstum_pct>=0?'+':'')+String(Math.round(b.eps_wachstum_pct))+' %');
+    const Qa=(f.quartale||[]).slice(-4);if(Qa.length)o.push('Zahlen vs. Erwartung: '+Qa.map(z=>z.surprisePercent==null?'·':z.surprisePercent>=0?'<span class="up">▲</span>':'<span class="dn">▼</span>').join(''));return o.join('<br>')};
+  el.innerHTML='<div class="tc-top">'+
+    '<div class="pan"><b>'+W.length+'</b><span>US-Tech-Werte im Blick</span></div>'+
+    '<div class="pan"><b style="color:var(--moss)">▲ '+lu+'</b><span>Long umsetzbar</span></div>'+
+    '<div class="pan"><b style="color:var(--brick)">▼ '+su+'</b><span>Short umsetzbar</span></div>'+
+    '<div class="pan"><b>'+sp(med)+'</b><span>Median 1 Monat</span></div>'+
+    (best.length?'<a class="pan" href="#wert/'+encodeURIComponent(best[0].u.ticker)+'"><b>'+E(best[0].u.ticker)+' '+sp(best[0].r.r_1m)+'</b><span>stärkster Monat</span></a><a class="pan" href="#wert/'+encodeURIComponent(best[best.length-1].u.ticker)+'"><b>'+E(best[best.length-1].u.ticker)+' '+sp(best[best.length-1].r.r_1m)+'</b><span>schwächster Monat</span></a>':'')+'</div>'+
+    (bald.length?'<div class="mut" style="font-size:13px;margin:0 0 4px">Zahlen in den nächsten 45 Tagen (gesperrt bis danach, wenn ≤ 20 Handelstage):</div><div class="tc-z">'+bald.map(o=>'<a class="'+(tcTage(o.tm.datum)<=28?'bald':'')+'" href="#wert/'+encodeURIComponent(o.u.ticker)+'"><b>'+E(o.u.ticker)+'</b> '+dd(o.tm.datum)+'</a>').join('')+'</div>':'')+
+    '<div class="sg-f">'+Object.keys(TCG).map(k=>ch('g',k,TCG[k]+(k==='alle'?'':' ('+W.filter(o=>o.g===k).length+')'))).join('')+'</div>'+
+    '<div class="sg-f"><span class="mut" style="font-size:13px;margin-right:4px">Sortieren:</span>'+ch('o','e','Einschätzung')+ch('o','m','1 Monat')+ch('o','rs','relative Stärke')+ch('o','a','Analysten')+ch('o','z','nächste Zahlen')+'</div>'+
+    '<div class="scroll"><table class="t stack tc-t"><thead><tr><th>Aktie</th><th>Einschätzung</th><th>Kurs &amp; Trend</th><th>Analysten &amp; Bewertung</th><th>Nächste Zahlen</th><th>Neueste News</th></tr></thead><tbody>'+
+    L.map(o=>{const x=o.x,r=o.r,tg=o.tm?tcTage(o.tm.datum):null;return '<tr><td data-l="Aktie"><a href="#wert/'+encodeURIComponent(o.u.ticker)+'"><b>'+E(o.u.ticker)+'</b></a><br><span class="mut" style="font-size:13px">'+E(o.u.name)+'<br>'+E(o.u.industry||'')+'</span></td>'+
+      '<td data-l="Einschätzung">'+badge(x)+'<br>'+stz(x)+'<div class="k num" style="margin-top:4px">'+lv(x)+'</div>'+(x.richtung!=='NEUTRAL'?'<div class="k">Treffer '+stat(x)+'</div>':'')+(x.sperren&&x.sperren.length?'<div class="k" style="color:var(--ochre)">'+E(x.sperren.join(' · '))+'</div>':'')+'</td>'+
+      '<td data-l="Kurs" class="k num">'+(r.schluss!=null?'<b>'+String(r.schluss.toFixed(2)).replace('.',',')+' $</b> <span class="mut">'+dd(r.datum)+'</span><br>':'')+'1 W '+sp(r.r_1w)+' · 1 M '+sp(r.r_1m)+'<br>3 M '+sp(r.r_3m)+' · 12 M '+sp(r.r_12m)+'<br>vom Hoch '+sp(r.abst_hoch)+'<br>'+
+        (r.ueber_sma50==null?'':'Trend '+(r.ueber_sma50?'über':'unter')+' 50T / '+(r.ueber_sma200?'über':'unter')+' 200T<br>')+'RS 3M '+sp(r.rs_3m)+(r.rsi14!=null?' · RSI '+Math.round(r.rsi14):'')+'</td>'+
+      '<td data-l="Analysten" class="k">'+an(o.f.empfehlung)+bw(o.f)+'</td>'+
+      '<td data-l="Zahlen" class="k">'+(o.tm?'<b>'+dd(o.tm.datum)+String(o.tm.datum).slice(0,4)+'</b>'+(o.tm.zeit?'<br>'+E(o.tm.zeit):'')+(tg!=null?'<br><span class="'+(tg<=28?'dn':'mut')+'">in '+tg+' Tagen</span>':'')+(o.tm.eps_konsens!=null?'<br>EPS-Konsens '+String(o.tm.eps_konsens).replace('.',','):'')+'<br><span class="mut">'+E(o.tm.quelle||'')+'</span>':'<span class="mut">kein Termin</span>')+'</td>'+
+      '<td data-l="News" class="g nw">'+nwCell(x,true)+'</td></tr>'}).join('')+'</tbody></table></div>'+
+    '<p class="mut" style="font-size:13px">Quellen: Kurse Yahoo (Tagesschluss), Analysten/Bewertung/Zahlen-Historie/Termine Finnhub, News Finnhub. Einschätzung nach fester Desk-Regel wie auf „Signale“ – keine Desk-Idee, keine Anlageberatung. Die App löst keine Order aus.</p>';
+  el.querySelectorAll('button[data-k]').forEach(b=>b.onclick=()=>{TC[b.dataset.k]=b.dataset.v;tcView()});
+}
+window.tcView=tcView;
+window.addEventListener('desk-data',()=>{if(location.hash==='#tech')try{tcView()}catch(e){console.error('tcView',e)}});
+window.addEventListener('hashchange',()=>{if(location.hash==='#tech')try{tcView()}catch(e){console.error('tcView',e)}});
+if(window.D&&location.hash==='#tech')try{tcView()}catch(e){}
 const run=()=>{try{sgView()}catch(e){console.error('sgView',e)}try{sgTeaser()}catch(e){console.error('sgTeaser',e)}};
 window.addEventListener('desk-data',run);window.addEventListener('hashchange',()=>{if(['#signale','#heute',''].includes(location.hash))run()});
 if(window.D)run();

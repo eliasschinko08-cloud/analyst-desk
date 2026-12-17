@@ -1,5 +1,5 @@
 {
- "erstellt": "17.12.2026 11:02",
+ "erstellt": "17.12.2026 23:06",
  "steckbriefe": [
   {
    "ticker": "RELY",
@@ -418,6 +418,18 @@
    "meldungen": [
     {
      "form": "8-K",
+     "datum": "2026-12-17",
+     "items": "7.01,8.01,9.01",
+     "url": "https://www.sec.gov/Archives/edgar/data/1791942/000179194226000017/jbsay-20261217.htm"
+    },
+    {
+     "form": "8-K",
+     "datum": "2026-12-17",
+     "items": "7.01,8.01,9.01",
+     "url": "https://www.sec.gov/Archives/edgar/data/1791942/000179194226000014/jbsay-20261214.htm"
+    },
+    {
+     "form": "8-K",
      "datum": "2026-12-16",
      "items": "5.03,5.07,9.01",
      "url": "https://www.sec.gov/Archives/edgar/data/1791942/000121390026129904/ea0315636-8k_jbsnv.htm"
@@ -451,18 +463,6 @@
      "datum": "2026-11-09",
      "items": "3.02,7.01,8.01,9.01",
      "url": "https://www.sec.gov/Archives/edgar/data/1791942/000121390026117580/ea0311486-8k_jbs.htm"
-    },
-    {
-     "form": "10-Q",
-     "datum": "2026-11-09",
-     "items": "",
-     "url": "https://www.sec.gov/Archives/edgar/data/1791942/000179194226000011/jbsay-20260930.htm"
-    },
-    {
-     "form": "8-K",
-     "datum": "2026-11-09",
-     "items": "2.02,9.01",
-     "url": "https://www.sec.gov/Archives/edgar/data/1791942/000179194226000009/jbsay-20261109.htm"
     }
    ]
   }

@@ -1,6 +1,6 @@
 # Vertiefte Auswertung (Verlauf, Zerlegung, statistische Sicherheit, Marktlage)
 
-Stand: 17.12.2026 13:54 · Ergänzt `docs/desk/auswertung.md`; die Annahme-Regel bleibt allein maßgeblich.
+Stand: 17.12.2026 23:11 · Ergänzt `docs/desk/auswertung.md`; die Annahme-Regel bleibt allein maßgeblich.
 
 ## Desk-Ideen
 
@@ -32,9 +32,9 @@ Nach Quant-Ampel am Einstiegstag:
 
 ## Schattenbuch
 
-- Einträge 9, abgeschlossen 6
-- Ø Überrendite -0.83%, 90-%-Bandbreite -3.33% … +2.80%, P(Ø > 0) 27%
-- Für den Nachweis von +0,5 % Ø-Überrendite (95 % Sicherheit, 80 % Trennschärfe) nötig: **≈ 613 Ideen** (Streuung 5.0%).
+- Einträge 15, abgeschlossen 7
+- Ø Überrendite +2.07%, 90-%-Bandbreite -2.78% … +7.27%, P(Ø > 0) 74%
+- Für den Nachweis von +0,5 % Ø-Überrendite (95 % Sicherheit, 80 % Trennschärfe) nötig: **≈ 1962 Ideen** (Streuung 8.9%).
 
 Verlauf (MAE/MFE):
 
@@ -42,12 +42,13 @@ Verlauf (MAE/MFE):
 |:-------------|:---------|:---------|-------:|-------:|------:|------------------:|-----------------------:|-------:|
 | X-20261207-1 | LLY      | stop     | -0.060 | -0.062 | 0.015 |             1.105 |                  0.159 |      6 |
 | X-20261208-1 | TGT      | stop_gap | -0.072 | -0.076 | 0.002 |             1.186 |                  0.020 |      3 |
+| X-20261209-1 | AVGO     | ziel     |  0.196 | -0.006 | 0.203 |             0.048 |                  1.015 |      6 |
 | X-20261210-1 | DIS      | stop     | -0.046 | -0.065 | 0.017 |             1.542 |                  0.242 |      5 |
 | X-20261210-2 | COST     | stop     | -0.038 | -0.036 | 0.003 |             1.057 |                  0.058 |      2 |
 | X-20261214-1 | BAYN.DE  | ziel     |  0.088 | -0.006 | 0.097 |             0.116 |                  1.054 |      1 |
 | X-20261214-2 | SPOT     | stop     | -0.063 | -0.066 | 0.001 |             1.126 |                  0.013 |      2 |
 
-Ø verbrauchter Stop-Abstand 102%; Ø erreichter Ziel-Anteil 26%.
+Ø verbrauchter Stop-Abstand 88%; Ø erreichter Ziel-Anteil 37%.
 
 Zerlegung Markt/Alpha:
 
@@ -55,23 +56,24 @@ Zerlegung Markt/Alpha:
 |:-------------|:---------|-------:|-------:|---------------:|-------:|--------:|
 | X-20261207-1 | LLY      |  0.069 | -0.047 |         -0.003 | -0.060 |  -0.057 |
 | X-20261208-1 | TGT      |  0.258 | -0.027 |         -0.007 | -0.072 |  -0.065 |
+| X-20261209-1 | AVGO     |  2.097 |  0.002 |          0.003 |  0.196 |   0.193 |
 | X-20261210-1 | DIS      |  0.285 | -0.030 |         -0.009 | -0.046 |  -0.037 |
 | X-20261210-2 | COST     | -0.160 | -0.008 |          0.001 | -0.038 |  -0.039 |
 | X-20261214-2 | SPOT     | -0.005 | -0.027 |          0.000 | -0.063 |  -0.063 |
 
-Ø Alpha -5.23% · Ø Marktanteil -0.35%
+Ø Alpha -1.15% · Ø Marktanteil -0.23%
 
 Nach Quant-Ampel am Einstiegstag:
 
-| ampel   |   count |    mean |
-|:--------|--------:|--------:|
-| gelb    |       6 | -0.0318 |
+| ampel   |   count |   mean |
+|:--------|--------:|-------:|
+| gelb    |       7 | 0.0007 |
 
 ## Radar-Protokoll
 
-- Einträge 27, abgeschlossen 12
-- Ø Überrendite -2.60%, 90-%-Bandbreite -3.14% … -2.07%, P(Ø > 0) 0%
-- Für den Nachweis von +0,5 % Ø-Überrendite (95 % Sicherheit, 80 % Trennschärfe) nötig: **≈ 34 Ideen** (Streuung 1.2%).
+- Einträge 27, abgeschlossen 13
+- Ø Überrendite -2.87%, 90-%-Bandbreite -3.54% … -2.25%, P(Ø > 0) 0%
+- Für den Nachweis von +0,5 % Ø-Überrendite (95 % Sicherheit, 80 % Trennschärfe) nötig: **≈ 55 Ideen** (Streuung 1.5%).
 
 Verlauf (MAE/MFE):
 
@@ -88,6 +90,7 @@ Verlauf (MAE/MFE):
 | R-20261210-5 | HD       | stop     | -0.051 | -0.055 | 0.006 |             1.170 |                  0.082 |      4 |
 | R-20261211-3 | COST     | stop     | -0.040 | -0.054 | 0.003 |             1.501 |                  0.055 |      3 |
 | R-20261211-5 | MA       | stop     | -0.043 | -0.042 | 0.013 |             1.069 |                  0.197 |      4 |
+| R-20261214-3 | MCD      | stop_gap | -0.045 | -0.042 | 0.007 |             1.165 |                  0.119 |      4 |
 | R-20261214-4 | GE       | stop     | -0.060 | -0.059 | 0.019 |             1.046 |                  0.198 |      3 |
 
 Ø verbrauchter Stop-Abstand 120%; Ø erreichter Ziel-Anteil 14%.
@@ -107,15 +110,16 @@ Zerlegung Markt/Alpha:
 | R-20261210-5 | HD       |  0.392 | -0.041 |         -0.016 | -0.051 |  -0.035 |
 | R-20261211-3 | COST     | -0.160 | -0.020 |          0.003 | -0.040 |  -0.043 |
 | R-20261211-5 | MA       |  0.291 | -0.010 |         -0.003 | -0.043 |  -0.040 |
+| R-20261214-3 | MCD      |  0.005 |  0.016 |          0.000 | -0.045 |  -0.045 |
 | R-20261214-4 | GE       |  0.979 | -0.016 |         -0.016 | -0.060 |  -0.044 |
 
-Ø Alpha -4.97% · Ø Marktanteil -0.67%
+Ø Alpha -4.93% · Ø Marktanteil -0.62%
 
 Nach Quant-Ampel am Einstiegstag:
 
 | ampel   |   count |    mean |
 |:--------|--------:|--------:|
-| gelb    |      12 | -0.0563 |
+| gelb    |      13 | -0.0555 |
 
 ## Merkmals-Labor (Schnappschüsse → Überrendite 20 Handelstage)
 

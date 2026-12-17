@@ -1,141 +1,145 @@
 {
-"abruf_utc": "2026-12-14 06:37",
+"abruf_utc": "2026-12-17 04:47",
 "rows": [
 {
 "gruppe": "US-Terminkontrakte",
 "symbol": "ES=F",
 "name": "S&P-500-Future",
-"preis": 7108.25,
-"vortag": 7068.75,
+"preis": 7072.5,
+"vortag": 7032.75,
 "einheit": "",
-"veraend": 0.00558797524314758,
-"zeit_utc": "2026-12-14 06:27"
+"veraend": 0.005652127546123431,
+"zeit_utc": "2026-12-17 04:37"
 },
 {
 "gruppe": "US-Terminkontrakte",
 "symbol": "NQ=F",
 "name": "Nasdaq-100-Future",
-"preis": 26419.5,
-"vortag": 26322.5,
+"preis": 26784.75,
+"vortag": 26520.25,
 "einheit": "",
-"veraend": 0.0036850603096210133,
-"zeit_utc": "2026-12-14 06:27"
+"veraend": 0.009973510807778974,
+"zeit_utc": "2026-12-17 04:37"
 },
 {
 "gruppe": "US-Terminkontrakte",
 "symbol": "YM=F",
 "name": "Dow-Future",
-"preis": 49295.0,
-"vortag": 49032.0,
+"preis": 48421.0,
+"vortag": 48319.0,
 "einheit": "",
-"veraend": 0.005363844020231712,
-"zeit_utc": "2026-12-14 06:27"
+"veraend": 0.002110970839628301,
+"zeit_utc": "2026-12-17 04:37"
 },
 {
 "gruppe": "US-Terminkontrakte",
 "symbol": "RTY=F",
 "name": "Russell-2000-Future",
-"preis": 2658.3,
-"vortag": 2646.4,
+"preis": 2631.1,
+"vortag": 2625.4,
 "einheit": "",
-"veraend": 0.004496674727932248,
-"zeit_utc": "2026-12-14 06:27"
+"veraend": 0.0021710977374875817,
+"zeit_utc": "2026-12-17 04:37"
 },
 {
 "gruppe": "Asien & Europa",
 "symbol": "^N225",
 "name": "Nikkei 225",
-"preis": 58664.36,
-"vortag": 57564.61,
+"preis": 59596.39,
+"vortag": 58033.11,
 "einheit": "",
-"veraend": 0.019104620008717266,
-"zeit_utc": "2026-12-14 06:22"
+"veraend": 0.0269377257224368,
+"zeit_utc": "2026-12-17 04:32"
 },
 {
 "gruppe": "Asien & Europa",
 "symbol": "^HSI",
 "name": "Hang Seng",
-"preis": 22328.95,
-"vortag": 22227.41,
+"preis": 21916.82,
+"vortag": 22332.4,
 "einheit": "",
-"veraend": 0.004568233545878764,
-"zeit_utc": "2026-12-14 06:22"
+"veraend": -0.01860883738424901,
+"zeit_utc": "2026-12-17 04:05"
 },
 {
 "gruppe": "Asien & Europa",
 "symbol": "000001.SS",
 "name": "Shanghai",
-"preis": 3637.406,
-"vortag": 3629.098,
+"preis": 3617.751,
+"vortag": 3632.58,
 "einheit": "",
-"veraend": 0.0022892740840836368,
-"zeit_utc": "2026-12-14 06:22"
+"veraend": -0.004082222552565851,
+"zeit_utc": "2026-12-17 03:30"
 },
 {
 "gruppe": "Asien & Europa",
 "symbol": "^KS11",
 "name": "KOSPI",
-"preis": 5136.88,
-"vortag": 5064.32,
+"preis": 5127.33,
+"vortag": 5039.69,
 "einheit": "",
-"veraend": 0.014327688613673839,
-"zeit_utc": "2026-12-14 06:17"
+"veraend": 0.017389958509352876,
+"zeit_utc": "2026-12-17 04:27"
 },
 {
 "gruppe": "Asien & Europa",
 "symbol": "^GDAXI",
 "name": "DAX (letzter Schluss)",
-"preis": 25315.6,
-"vortag": 25605.1,
+"preis": 24823.37,
+"vortag": 25358.3,
 "einheit": "",
-"veraend": -0.011306341314816226,
-"zeit_utc": "2026-12-11 17:00"
+"veraend": -0.021094868346852924,
+"zeit_utc": "2026-12-16 17:00"
 },
 {
 "gruppe": "Devisen, Rohstoffe, Krypto",
 "symbol": "EURUSD=X",
 "name": "EUR/USD",
-"fehlt": "HTTP 429"
+"preis": 1.0683,
+"vortag": 1.0675,
+"einheit": "",
+"veraend": 0.0007494145199065105,
+"zeit_utc": "2026-12-17 04:47"
 },
 {
 "gruppe": "Devisen, Rohstoffe, Krypto",
 "symbol": "CL=F",
 "name": "Öl WTI",
-"preis": 77.99,
-"vortag": 77.2,
+"preis": 79.94,
+"vortag": 78.34,
 "einheit": "",
-"veraend": 0.010233160621761606,
-"zeit_utc": "2026-12-14 06:27"
+"veraend": 0.020423793719683392,
+"zeit_utc": "2026-12-17 04:37"
 },
 {
 "gruppe": "Devisen, Rohstoffe, Krypto",
 "symbol": "GC=F",
 "name": "Gold",
-"preis": 3729.2,
-"vortag": 3743.7,
+"preis": 3698.8,
+"vortag": 3638.8,
 "einheit": "",
-"veraend": -0.003873173598311852,
-"zeit_utc": "2026-12-14 06:27"
+"veraend": 0.016488952401890744,
+"zeit_utc": "2026-12-17 04:37"
 },
 {
 "gruppe": "Devisen, Rohstoffe, Krypto",
 "symbol": "^TNX",
 "name": "US-Rendite 10 J (%)",
-"preis": 4.883,
-"vortag": 4.929,
+"preis": 4.895,
+"vortag": 4.8389997,
 "einheit": "%",
-"veraend": -0.04600000000000026,
-"zeit_utc": "2026-12-11 19:59"
+"veraend": 0.0560003,
+"zeit_utc": "2026-12-16 19:59"
 },
 {
 "gruppe": "Devisen, Rohstoffe, Krypto",
 "symbol": "BTC-USD",
 "name": "Bitcoin",
-"preis": 47506.53,
-"vortag": 47582.46,
+"preis": 44978.55,
+"vortag": 43981.74,
 "einheit": "",
-"veraend": -0.0015957560832290385,
-"zeit_utc": "2026-12-14 06:37"
+"veraend": 0.022664178361292864,
+"zeit_utc": "2026-12-17 04:47"
 }
 ]
 }

@@ -1,8 +1,8 @@
 # Datenqualität
 
-Stand: 14.12.2026 13:57 · Prüfregeln: `tools/desk_dq.py`
+Stand: 17.12.2026 05:51 · Prüfregeln: `tools/desk_dq.py`
 
-**4 Fehler · 2 Warnungen · 45 Hinweise**
+**4 Fehler · 6 Warnungen · 45 Hinweise**
 
 | stufe   | bereich        | datei                              | text                                                                                                                     |
 |:--------|:---------------|:-----------------------------------|:-------------------------------------------------------------------------------------------------------------------------|
@@ -12,7 +12,11 @@ Stand: 14.12.2026 13:57 · Prüfregeln: `tools/desk_dq.py`
 | Fehler  | Kurse          | data/desk/prices/TSCO.L.csv        | 1 Kerzen mit OHLC-Widerspruch, z. B. 2026-03-02                                                                          |
 | Warnung | Kurse          | data/desk/prices/A3GMKD.csv        | 12 Handelstage der Börse fehlen, z. B. 2024-12-24                                                                        |
 | Warnung | Kurse          | data/desk/prices/A3GSS0.csv        | 12 Handelstage der Börse fehlen, z. B. 2024-12-24                                                                        |
-| Hinweis | Insider        | data/desk/insider/form4.csv        | 209 gleichlautende Zeilen (oft echte Mehrfach-Teilgeschäfte, prüfen)                                                     |
+| Warnung | Makro          | data/desk/macro/UMCSENT.csv        | letzter Wert 2026-10-01 (77 Tage, Grenze 75)                                                                             |
+| Warnung | Scout          | data/desk/scout/insider_kaeufe.csv | älter als 4 Tage (5 T)                                                                                                   |
+| Warnung | Scout          | data/desk/scout/aktivisten.csv     | älter als 4 Tage (5 T)                                                                                                   |
+| Warnung | Scout          | data/desk/scout/wachstum.csv       | älter als 4 Tage (5 T)                                                                                                   |
+| Hinweis | Insider        | data/desk/insider/form4.csv        | 258 gleichlautende Zeilen (oft echte Mehrfach-Teilgeschäfte, prüfen)                                                     |
 | Hinweis | Kurse          | data/desk/prices/A3GPMN.csv        | 3 Handelstage der Börse fehlen, z. B. 2026-03-06 (andere Börse/Feiertag möglich)                                         |
 | Hinweis | Kurse          | data/desk/prices/BARC.L.csv        | 1 Handelstage der Börse fehlen, z. B. 2025-10-27 (andere Börse/Feiertag möglich)                                         |
 | Hinweis | Kurse          | data/desk/prices/BP.L.csv          | 1 Handelstage der Börse fehlen, z. B. 2025-02-27 (andere Börse/Feiertag möglich)                                         |

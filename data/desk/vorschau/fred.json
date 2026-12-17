@@ -1,420 +1,6 @@
 {
-"abruf_utc": "2026-12-14 06:37",
+"abruf_utc": "2026-12-17 04:47",
 "rows": [
-{
-"datum": "2026-12-13",
-"zeit_ct": "7:00 pm",
-"release": "Coinbase Cryptocurrencies",
-"rid": 441
-},
-{
-"datum": "2026-12-13",
-"zeit_ct": "N/A",
-"release": "FOMC Press Release",
-"rid": 101
-},
-{
-"datum": "2026-12-14",
-"zeit_ct": "1:00 am",
-"release": "Euro Short Term Rate",
-"rid": 502
-},
-{
-"datum": "2026-12-14",
-"zeit_ct": "7:00 am",
-"release": "SOFR Averages and Index Data",
-"rid": 483
-},
-{
-"datum": "2026-12-14",
-"zeit_ct": "7:00 am",
-"release": "Secured Overnight Financing Rate Data",
-"rid": 445
-},
-{
-"datum": "2026-12-14",
-"zeit_ct": "8:00 am",
-"release": "Overnight Bank Funding Rate Data",
-"rid": 375
-},
-{
-"datum": "2026-12-14",
-"zeit_ct": "8:00 am",
-"release": "Federal Funds Data",
-"rid": 378
-},
-{
-"datum": "2026-12-14",
-"zeit_ct": "9:00 am",
-"release": "Risk-On Risk-Off Index",
-"rid": 2
-},
-{
-"datum": "2026-12-14",
-"zeit_ct": "10:15 am",
-"release": "Moody's Daily Corporate Bond Yield Averages",
-"rid": 427
-},
-{
-"datum": "2026-12-14",
-"zeit_ct": "12:00 pm",
-"release": "Commercial Paper",
-"rid": 86
-},
-{
-"datum": "2026-12-14",
-"zeit_ct": "12:00 pm",
-"release": "Kansas City Fed Policy Rate Skew",
-"rid": 4
-},
-{
-"datum": "2026-12-14",
-"zeit_ct": "3:15 pm",
-"release": "H.15 Selected Interest Rates",
-"rid": 18
-},
-{
-"datum": "2026-12-14",
-"zeit_ct": "3:15 pm",
-"release": "H.10 Foreign Exchange Rates",
-"rid": 17
-},
-{
-"datum": "2026-12-14",
-"zeit_ct": "3:30 pm",
-"release": "Interest Rate on Reserve Balances",
-"rid": 185
-},
-{
-"datum": "2026-12-14",
-"zeit_ct": "7:00 pm",
-"release": "Coinbase Cryptocurrencies",
-"rid": 441
-},
-{
-"datum": "2026-12-14",
-"zeit_ct": "N/A",
-"release": "International Financial Statistics",
-"rid": 239
-},
-{
-"datum": "2026-12-14",
-"zeit_ct": "N/A",
-"release": "Nasdaq Daily Index Data",
-"rid": 328
-},
-{
-"datum": "2026-12-14",
-"zeit_ct": "N/A",
-"release": "ICE BofA Indices",
-"rid": 209
-},
-{
-"datum": "2026-12-14",
-"zeit_ct": "N/A",
-"release": "Interest Rate Spreads",
-"rid": 304
-},
-{
-"datum": "2026-12-14",
-"zeit_ct": "N/A",
-"release": "Economic Policy Uncertainty",
-"rid": 279
-},
-{
-"datum": "2026-12-14",
-"zeit_ct": "N/A",
-"release": "Temporary Open Market Operations",
-"rid": 379
-},
-{
-"datum": "2026-12-14",
-"zeit_ct": "N/A",
-"release": "CBOE Market Statistics",
-"rid": 200
-},
-{
-"datum": "2026-12-14",
-"zeit_ct": "N/A",
-"release": "Recession Indicators Series",
-"rid": 242
-},
-{
-"datum": "2026-12-14",
-"zeit_ct": "N/A",
-"release": "Optimal Blue Mortgage Market Indices",
-"rid": 473
-},
-{
-"datum": "2026-12-14",
-"zeit_ct": "N/A",
-"release": "Daily Treasury Inflation-Indexed Securities",
-"rid": 72
-},
-{
-"datum": "2026-12-14",
-"zeit_ct": "N/A",
-"release": "FOMC Press Release",
-"rid": 101
-},
-{
-"datum": "2026-12-14",
-"zeit_ct": "N/A",
-"release": "Historical Overnight AMERIBOR Unsecured Interest Rate",
-"rid": 504
-},
-{
-"datum": "2026-12-14",
-"zeit_ct": "N/A",
-"release": "Dow Jones Averages",
-"rid": 197
-},
-{
-"datum": "2026-12-14",
-"zeit_ct": "N/A",
-"release": "SONIA Interest Rate Benchmark",
-"rid": 492
-},
-{
-"datum": "2026-12-14",
-"zeit_ct": "N/A",
-"release": "Key ECB Interest Rates",
-"rid": 484
-},
-{
-"datum": "2026-12-14",
-"zeit_ct": "N/A",
-"release": "Standard & Poors",
-"rid": 189
-},
-{
-"datum": "2026-12-14",
-"zeit_ct": "N/A",
-"release": "Tri-Party General Collateral Rate Data",
-"rid": 1105
-},
-{
-"datum": "2026-12-14",
-"zeit_ct": "N/A",
-"release": "Nikkei Indexes",
-"rid": 287
-},
-{
-"datum": "2026-12-14",
-"zeit_ct": "N/A",
-"release": "Kansas City Fed Policy Rate Uncertainty",
-"rid": 739
-},
-{
-"datum": "2026-12-15",
-"zeit_ct": "1:00 am",
-"release": "Euro Short Term Rate",
-"rid": 502
-},
-{
-"datum": "2026-12-15",
-"zeit_ct": "7:00 am",
-"release": "SOFR Averages and Index Data",
-"rid": 483
-},
-{
-"datum": "2026-12-15",
-"zeit_ct": "7:00 am",
-"release": "Secured Overnight Financing Rate Data",
-"rid": 445
-},
-{
-"datum": "2026-12-15",
-"zeit_ct": "7:30 am",
-"release": "Producer Price Index",
-"rid": 46
-},
-{
-"datum": "2026-12-15",
-"zeit_ct": "7:30 am",
-"release": "Empire State Manufacturing Survey",
-"rid": 321
-},
-{
-"datum": "2026-12-15",
-"zeit_ct": "8:00 am",
-"release": "Overnight Bank Funding Rate Data",
-"rid": 375
-},
-{
-"datum": "2026-12-15",
-"zeit_ct": "8:00 am",
-"release": "Federal Funds Data",
-"rid": 378
-},
-{
-"datum": "2026-12-15",
-"zeit_ct": "9:00 am",
-"release": "Gasoline and Diesel Fuel Update",
-"rid": 183
-},
-{
-"datum": "2026-12-15",
-"zeit_ct": "9:00 am",
-"release": "Risk-On Risk-Off Index",
-"rid": 2
-},
-{
-"datum": "2026-12-15",
-"zeit_ct": "10:15 am",
-"release": "Moody's Daily Corporate Bond Yield Averages",
-"rid": 427
-},
-{
-"datum": "2026-12-15",
-"zeit_ct": "12:00 pm",
-"release": "Commercial Paper",
-"rid": 86
-},
-{
-"datum": "2026-12-15",
-"zeit_ct": "12:00 pm",
-"release": "Kansas City Fed Policy Rate Skew",
-"rid": 4
-},
-{
-"datum": "2026-12-15",
-"zeit_ct": "3:00 pm",
-"release": "Treasury International Capital: Continuous Securities Long Term (CSLT)",
-"rid": 3
-},
-{
-"datum": "2026-12-15",
-"zeit_ct": "3:15 pm",
-"release": "H.15 Selected Interest Rates",
-"rid": 18
-},
-{
-"datum": "2026-12-15",
-"zeit_ct": "3:30 pm",
-"release": "Interest Rate on Reserve Balances",
-"rid": 185
-},
-{
-"datum": "2026-12-15",
-"zeit_ct": "7:00 pm",
-"release": "Coinbase Cryptocurrencies",
-"rid": 441
-},
-{
-"datum": "2026-12-15",
-"zeit_ct": "N/A",
-"release": "Nasdaq Daily Index Data",
-"rid": 328
-},
-{
-"datum": "2026-12-15",
-"zeit_ct": "N/A",
-"release": "ICE BofA Indices",
-"rid": 209
-},
-{
-"datum": "2026-12-15",
-"zeit_ct": "N/A",
-"release": "Interest Rate Spreads",
-"rid": 304
-},
-{
-"datum": "2026-12-15",
-"zeit_ct": "N/A",
-"release": "Economic Policy Uncertainty",
-"rid": 279
-},
-{
-"datum": "2026-12-15",
-"zeit_ct": "N/A",
-"release": "Temporary Open Market Operations",
-"rid": 379
-},
-{
-"datum": "2026-12-15",
-"zeit_ct": "N/A",
-"release": "CBOE Market Statistics",
-"rid": 200
-},
-{
-"datum": "2026-12-15",
-"zeit_ct": "N/A",
-"release": "Recession Indicators Series",
-"rid": 242
-},
-{
-"datum": "2026-12-15",
-"zeit_ct": "N/A",
-"release": "Optimal Blue Mortgage Market Indices",
-"rid": 473
-},
-{
-"datum": "2026-12-15",
-"zeit_ct": "N/A",
-"release": "Daily Treasury Inflation-Indexed Securities",
-"rid": 72
-},
-{
-"datum": "2026-12-15",
-"zeit_ct": "N/A",
-"release": "FOMC Press Release",
-"rid": 101
-},
-{
-"datum": "2026-12-15",
-"zeit_ct": "N/A",
-"release": "Historical Overnight AMERIBOR Unsecured Interest Rate",
-"rid": 504
-},
-{
-"datum": "2026-12-15",
-"zeit_ct": "N/A",
-"release": "Dow Jones Averages",
-"rid": 197
-},
-{
-"datum": "2026-12-15",
-"zeit_ct": "N/A",
-"release": "SONIA Interest Rate Benchmark",
-"rid": 492
-},
-{
-"datum": "2026-12-15",
-"zeit_ct": "N/A",
-"release": "Key ECB Interest Rates",
-"rid": 484
-},
-{
-"datum": "2026-12-15",
-"zeit_ct": "N/A",
-"release": "Standard & Poors",
-"rid": 189
-},
-{
-"datum": "2026-12-15",
-"zeit_ct": "N/A",
-"release": "Tri-Party General Collateral Rate Data",
-"rid": 1105
-},
-{
-"datum": "2026-12-15",
-"zeit_ct": "N/A",
-"release": "Weekly Financial Statements of the Eurosystem",
-"rid": 271
-},
-{
-"datum": "2026-12-15",
-"zeit_ct": "N/A",
-"release": "Nikkei Indexes",
-"rid": 287
-},
-{
-"datum": "2026-12-15",
-"zeit_ct": "N/A",
-"release": "Kansas City Fed Policy Rate Uncertainty",
-"rid": 739
-},
 {
 "datum": "2026-12-16",
 "zeit_ct": "1:00 am",
@@ -562,8 +148,8 @@
 {
 "datum": "2026-12-16",
 "zeit_ct": "N/A",
-"release": "ICE BofA Indices",
-"rid": 209
+"release": "Job Postings on Indeed",
+"rid": 476
 },
 {
 "datum": "2026-12-16",
@@ -586,24 +172,6 @@
 {
 "datum": "2026-12-16",
 "zeit_ct": "N/A",
-"release": "CBOE Market Statistics",
-"rid": 200
-},
-{
-"datum": "2026-12-16",
-"zeit_ct": "N/A",
-"release": "Recession Indicators Series",
-"rid": 242
-},
-{
-"datum": "2026-12-16",
-"zeit_ct": "N/A",
-"release": "Optimal Blue Mortgage Market Indices",
-"rid": 473
-},
-{
-"datum": "2026-12-16",
-"zeit_ct": "N/A",
 "release": "Daily Treasury Inflation-Indexed Securities",
 "rid": 72
 },
@@ -618,6 +186,12 @@
 "zeit_ct": "N/A",
 "release": "Natural Gas Spot and Futures Prices (NYMEX)",
 "rid": 342
+},
+{
+"datum": "2026-12-16",
+"zeit_ct": "N/A",
+"release": "Household Debt Service Ratios",
+"rid": 89
 },
 {
 "datum": "2026-12-16",
@@ -672,6 +246,48 @@
 "zeit_ct": "N/A",
 "release": "Kansas City Fed Policy Rate Uncertainty",
 "rid": 739
+},
+{
+"datum": "2026-12-16",
+"zeit_ct": "N/A",
+"release": "Truflation: Real-time Inflation Indexes",
+"rid": 34
+},
+{
+"datum": "2026-12-16",
+"zeit_ct": "N/A",
+"release": "World Development Indicators",
+"rid": 234
+},
+{
+"datum": "2026-12-16",
+"zeit_ct": "N/A",
+"release": "ICE BofA Indices",
+"rid": 209
+},
+{
+"datum": "2026-12-16",
+"zeit_ct": "N/A",
+"release": "CBOE Market Statistics",
+"rid": 200
+},
+{
+"datum": "2026-12-16",
+"zeit_ct": "N/A",
+"release": "Recession Indicators Series",
+"rid": 242
+},
+{
+"datum": "2026-12-16",
+"zeit_ct": "N/A",
+"release": "Optimal Blue Mortgage Market Indices",
+"rid": 473
+},
+{
+"datum": "2026-12-16",
+"zeit_ct": "N/A",
+"release": "SOI Tax Stats - Historical Data Tables",
+"rid": 401
 },
 {
 "datum": "2026-12-17",
@@ -926,6 +542,12 @@
 "rid": 739
 },
 {
+"datum": "2026-12-17",
+"zeit_ct": "N/A",
+"release": "Truflation: Real-time Inflation Indexes",
+"rid": 34
+},
+{
 "datum": "2026-12-18",
 "zeit_ct": "1:00 am",
 "release": "Euro Short Term Rate",
@@ -1166,6 +788,12 @@
 "rid": 739
 },
 {
+"datum": "2026-12-18",
+"zeit_ct": "N/A",
+"release": "Truflation: Real-time Inflation Indexes",
+"rid": 34
+},
+{
 "datum": "2026-12-19",
 "zeit_ct": "7:00 pm",
 "release": "Coinbase Cryptocurrencies",
@@ -1178,6 +806,12 @@
 "rid": 101
 },
 {
+"datum": "2026-12-19",
+"zeit_ct": "N/A",
+"release": "Truflation: Real-time Inflation Indexes",
+"rid": 34
+},
+{
 "datum": "2026-12-20",
 "zeit_ct": "7:00 pm",
 "release": "Coinbase Cryptocurrencies",
@@ -1188,6 +822,810 @@
 "zeit_ct": "N/A",
 "release": "FOMC Press Release",
 "rid": 101
+},
+{
+"datum": "2026-12-20",
+"zeit_ct": "N/A",
+"release": "Truflation: Real-time Inflation Indexes",
+"rid": 34
+},
+{
+"datum": "2026-12-21",
+"zeit_ct": "1:00 am",
+"release": "Euro Short Term Rate",
+"rid": 502
+},
+{
+"datum": "2026-12-21",
+"zeit_ct": "2:00 am",
+"release": "Swiss National Bank Monthly Statistical Bulletin",
+"rid": 305
+},
+{
+"datum": "2026-12-21",
+"zeit_ct": "7:00 am",
+"release": "SOFR Averages and Index Data",
+"rid": 483
+},
+{
+"datum": "2026-12-21",
+"zeit_ct": "7:00 am",
+"release": "Secured Overnight Financing Rate Data",
+"rid": 445
+},
+{
+"datum": "2026-12-21",
+"zeit_ct": "7:30 am",
+"release": "Chicago Fed National Activity Index",
+"rid": 219
+},
+{
+"datum": "2026-12-21",
+"zeit_ct": "8:00 am",
+"release": "Overnight Bank Funding Rate Data",
+"rid": 375
+},
+{
+"datum": "2026-12-21",
+"zeit_ct": "8:00 am",
+"release": "Federal Funds Data",
+"rid": 378
+},
+{
+"datum": "2026-12-21",
+"zeit_ct": "9:00 am",
+"release": "Risk-On Risk-Off Index",
+"rid": 2
+},
+{
+"datum": "2026-12-21",
+"zeit_ct": "10:15 am",
+"release": "Moody's Daily Corporate Bond Yield Averages",
+"rid": 427
+},
+{
+"datum": "2026-12-21",
+"zeit_ct": "12:00 pm",
+"release": "Commercial Paper",
+"rid": 86
+},
+{
+"datum": "2026-12-21",
+"zeit_ct": "12:00 pm",
+"release": "Kansas City Fed Policy Rate Skew",
+"rid": 4
+},
+{
+"datum": "2026-12-21",
+"zeit_ct": "3:15 pm",
+"release": "H.15 Selected Interest Rates",
+"rid": 18
+},
+{
+"datum": "2026-12-21",
+"zeit_ct": "3:15 pm",
+"release": "H.10 Foreign Exchange Rates",
+"rid": 17
+},
+{
+"datum": "2026-12-21",
+"zeit_ct": "3:30 pm",
+"release": "Interest Rate on Reserve Balances",
+"rid": 185
+},
+{
+"datum": "2026-12-21",
+"zeit_ct": "7:00 pm",
+"release": "Coinbase Cryptocurrencies",
+"rid": 441
+},
+{
+"datum": "2026-12-21",
+"zeit_ct": "N/A",
+"release": "International Financial Statistics",
+"rid": 239
+},
+{
+"datum": "2026-12-21",
+"zeit_ct": "N/A",
+"release": "Nasdaq Daily Index Data",
+"rid": 328
+},
+{
+"datum": "2026-12-21",
+"zeit_ct": "N/A",
+"release": "ICE BofA Indices",
+"rid": 209
+},
+{
+"datum": "2026-12-21",
+"zeit_ct": "N/A",
+"release": "Interest Rate Spreads",
+"rid": 304
+},
+{
+"datum": "2026-12-21",
+"zeit_ct": "N/A",
+"release": "Economic Policy Uncertainty",
+"rid": 279
+},
+{
+"datum": "2026-12-21",
+"zeit_ct": "N/A",
+"release": "Temporary Open Market Operations",
+"rid": 379
+},
+{
+"datum": "2026-12-21",
+"zeit_ct": "N/A",
+"release": "CBOE Market Statistics",
+"rid": 200
+},
+{
+"datum": "2026-12-21",
+"zeit_ct": "N/A",
+"release": "Recession Indicators Series",
+"rid": 242
+},
+{
+"datum": "2026-12-21",
+"zeit_ct": "N/A",
+"release": "National Rates and Rate Caps - Monthly Update",
+"rid": 317
+},
+{
+"datum": "2026-12-21",
+"zeit_ct": "N/A",
+"release": "Optimal Blue Mortgage Market Indices",
+"rid": 473
+},
+{
+"datum": "2026-12-21",
+"zeit_ct": "N/A",
+"release": "Daily Treasury Inflation-Indexed Securities",
+"rid": 72
+},
+{
+"datum": "2026-12-21",
+"zeit_ct": "N/A",
+"release": "FOMC Press Release",
+"rid": 101
+},
+{
+"datum": "2026-12-21",
+"zeit_ct": "N/A",
+"release": "Historical Overnight AMERIBOR Unsecured Interest Rate",
+"rid": 504
+},
+{
+"datum": "2026-12-21",
+"zeit_ct": "N/A",
+"release": "Dow Jones Averages",
+"rid": 197
+},
+{
+"datum": "2026-12-21",
+"zeit_ct": "N/A",
+"release": "SONIA Interest Rate Benchmark",
+"rid": 492
+},
+{
+"datum": "2026-12-21",
+"zeit_ct": "N/A",
+"release": "Key ECB Interest Rates",
+"rid": 484
+},
+{
+"datum": "2026-12-21",
+"zeit_ct": "N/A",
+"release": "Standard & Poors",
+"rid": 189
+},
+{
+"datum": "2026-12-21",
+"zeit_ct": "N/A",
+"release": "Tri-Party General Collateral Rate Data",
+"rid": 1105
+},
+{
+"datum": "2026-12-21",
+"zeit_ct": "N/A",
+"release": "Nikkei Indexes",
+"rid": 287
+},
+{
+"datum": "2026-12-21",
+"zeit_ct": "N/A",
+"release": "Kansas City Fed Policy Rate Uncertainty",
+"rid": 739
+},
+{
+"datum": "2026-12-21",
+"zeit_ct": "N/A",
+"release": "Truflation: Real-time Inflation Indexes",
+"rid": 34
+},
+{
+"datum": "2026-12-22",
+"zeit_ct": "1:00 am",
+"release": "Euro Short Term Rate",
+"rid": 502
+},
+{
+"datum": "2026-12-22",
+"zeit_ct": "1:00 am",
+"release": "United Kingdom Main Aggregates of National Accounts",
+"rid": 268
+},
+{
+"datum": "2026-12-22",
+"zeit_ct": "7:00 am",
+"release": "SOFR Averages and Index Data",
+"rid": 483
+},
+{
+"datum": "2026-12-22",
+"zeit_ct": "7:00 am",
+"release": "Secured Overnight Financing Rate Data",
+"rid": 445
+},
+{
+"datum": "2026-12-22",
+"zeit_ct": "7:30 am",
+"release": "Nonmanufacturing Business Outlook Survey",
+"rid": 352
+},
+{
+"datum": "2026-12-22",
+"zeit_ct": "8:00 am",
+"release": "Overnight Bank Funding Rate Data",
+"rid": 375
+},
+{
+"datum": "2026-12-22",
+"zeit_ct": "8:00 am",
+"release": "Federal Funds Data",
+"rid": 378
+},
+{
+"datum": "2026-12-22",
+"zeit_ct": "9:00 am",
+"release": "Gasoline and Diesel Fuel Update",
+"rid": 183
+},
+{
+"datum": "2026-12-22",
+"zeit_ct": "9:00 am",
+"release": "Risk-On Risk-Off Index",
+"rid": 2
+},
+{
+"datum": "2026-12-22",
+"zeit_ct": "9:00 am",
+"release": "Chicago Fed Survey of Economic Conditions",
+"rid": 372
+},
+{
+"datum": "2026-12-22",
+"zeit_ct": "10:15 am",
+"release": "Moody's Daily Corporate Bond Yield Averages",
+"rid": 427
+},
+{
+"datum": "2026-12-22",
+"zeit_ct": "11:00 am",
+"release": "Monthly State Retail Sales",
+"rid": 477
+},
+{
+"datum": "2026-12-22",
+"zeit_ct": "12:00 pm",
+"release": "H.6 Money Stock Measures",
+"rid": 21
+},
+{
+"datum": "2026-12-22",
+"zeit_ct": "12:00 pm",
+"release": "Commercial Paper",
+"rid": 86
+},
+{
+"datum": "2026-12-22",
+"zeit_ct": "12:00 pm",
+"release": "Kansas City Fed Policy Rate Skew",
+"rid": 4
+},
+{
+"datum": "2026-12-22",
+"zeit_ct": "3:15 pm",
+"release": "H.15 Selected Interest Rates",
+"rid": 18
+},
+{
+"datum": "2026-12-22",
+"zeit_ct": "3:30 pm",
+"release": "Interest Rate on Reserve Balances",
+"rid": 185
+},
+{
+"datum": "2026-12-22",
+"zeit_ct": "7:00 pm",
+"release": "Coinbase Cryptocurrencies",
+"rid": 441
+},
+{
+"datum": "2026-12-22",
+"zeit_ct": "N/A",
+"release": "Nasdaq Daily Index Data",
+"rid": 328
+},
+{
+"datum": "2026-12-22",
+"zeit_ct": "N/A",
+"release": "ICE BofA Indices",
+"rid": 209
+},
+{
+"datum": "2026-12-22",
+"zeit_ct": "N/A",
+"release": "Interest Rate Spreads",
+"rid": 304
+},
+{
+"datum": "2026-12-22",
+"zeit_ct": "N/A",
+"release": "Economic Policy Uncertainty",
+"rid": 279
+},
+{
+"datum": "2026-12-22",
+"zeit_ct": "N/A",
+"release": "Temporary Open Market Operations",
+"rid": 379
+},
+{
+"datum": "2026-12-22",
+"zeit_ct": "N/A",
+"release": "CBOE Market Statistics",
+"rid": 200
+},
+{
+"datum": "2026-12-22",
+"zeit_ct": "N/A",
+"release": "Recession Indicators Series",
+"rid": 242
+},
+{
+"datum": "2026-12-22",
+"zeit_ct": "N/A",
+"release": "Optimal Blue Mortgage Market Indices",
+"rid": 473
+},
+{
+"datum": "2026-12-22",
+"zeit_ct": "N/A",
+"release": "Daily Treasury Inflation-Indexed Securities",
+"rid": 72
+},
+{
+"datum": "2026-12-22",
+"zeit_ct": "N/A",
+"release": "FOMC Press Release",
+"rid": 101
+},
+{
+"datum": "2026-12-22",
+"zeit_ct": "N/A",
+"release": "Historical Overnight AMERIBOR Unsecured Interest Rate",
+"rid": 504
+},
+{
+"datum": "2026-12-22",
+"zeit_ct": "N/A",
+"release": "Dow Jones Averages",
+"rid": 197
+},
+{
+"datum": "2026-12-22",
+"zeit_ct": "N/A",
+"release": "SONIA Interest Rate Benchmark",
+"rid": 492
+},
+{
+"datum": "2026-12-22",
+"zeit_ct": "N/A",
+"release": "Key ECB Interest Rates",
+"rid": 484
+},
+{
+"datum": "2026-12-22",
+"zeit_ct": "N/A",
+"release": "Real Money Stock Measures",
+"rid": 301
+},
+{
+"datum": "2026-12-22",
+"zeit_ct": "N/A",
+"release": "Standard & Poors",
+"rid": 189
+},
+{
+"datum": "2026-12-22",
+"zeit_ct": "N/A",
+"release": "Tri-Party General Collateral Rate Data",
+"rid": 1105
+},
+{
+"datum": "2026-12-22",
+"zeit_ct": "N/A",
+"release": "Weekly Financial Statements of the Eurosystem",
+"rid": 271
+},
+{
+"datum": "2026-12-22",
+"zeit_ct": "N/A",
+"release": "Nikkei Indexes",
+"rid": 287
+},
+{
+"datum": "2026-12-22",
+"zeit_ct": "N/A",
+"release": "M2 Related Series",
+"rid": 63
+},
+{
+"datum": "2026-12-22",
+"zeit_ct": "N/A",
+"release": "Kansas City Fed Policy Rate Uncertainty",
+"rid": 739
+},
+{
+"datum": "2026-12-22",
+"zeit_ct": "N/A",
+"release": "Truflation: Real-time Inflation Indexes",
+"rid": 34
+},
+{
+"datum": "2026-12-23",
+"zeit_ct": "1:00 am",
+"release": "Euro Short Term Rate",
+"rid": 502
+},
+{
+"datum": "2026-12-23",
+"zeit_ct": "7:00 am",
+"release": "Housing Units Authorized By Building Permits",
+"rid": 148
+},
+{
+"datum": "2026-12-23",
+"zeit_ct": "7:00 am",
+"release": "SOFR Averages and Index Data",
+"rid": 483
+},
+{
+"datum": "2026-12-23",
+"zeit_ct": "7:00 am",
+"release": "Secured Overnight Financing Rate Data",
+"rid": 445
+},
+{
+"datum": "2026-12-23",
+"zeit_ct": "7:30 am",
+"release": "Gross Domestic Product",
+"rid": 53
+},
+{
+"datum": "2026-12-23",
+"zeit_ct": "7:30 am",
+"release": "Personal Income and Outlays",
+"rid": 54
+},
+{
+"datum": "2026-12-23",
+"zeit_ct": "7:30 am",
+"release": "Manufacturer's Shipments, Inventories, and Orders (M3) Survey",
+"rid": 95
+},
+{
+"datum": "2026-12-23",
+"zeit_ct": "7:30 am",
+"release": "Gross Domestic Product by Industry",
+"rid": 331
+},
+{
+"datum": "2026-12-23",
+"zeit_ct": "7:30 am",
+"release": "Supplemental Estimates, Motor Vehicles",
+"rid": 93
+},
+{
+"datum": "2026-12-23",
+"zeit_ct": "7:30 am",
+"release": "Chicago Fed National Financial Conditions Index",
+"rid": 221
+},
+{
+"datum": "2026-12-23",
+"zeit_ct": "7:30 am",
+"release": "Supplemental Estimates, Underlying Detail Tables",
+"rid": 281
+},
+{
+"datum": "2026-12-23",
+"zeit_ct": "7:30 am",
+"release": "Personal Consumption Expenditures Excluding Energy Goods",
+"rid": 29
+},
+{
+"datum": "2026-12-23",
+"zeit_ct": "8:00 am",
+"release": "Overnight Bank Funding Rate Data",
+"rid": 375
+},
+{
+"datum": "2026-12-23",
+"zeit_ct": "8:00 am",
+"release": "Federal Funds Data",
+"rid": 378
+},
+{
+"datum": "2026-12-23",
+"zeit_ct": "9:00 am",
+"release": "Gross Domestic Product by State",
+"rid": 140
+},
+{
+"datum": "2026-12-23",
+"zeit_ct": "9:00 am",
+"release": "Personal Income by State",
+"rid": 110
+},
+{
+"datum": "2026-12-23",
+"zeit_ct": "9:00 am",
+"release": "New Residential Sales",
+"rid": 97
+},
+{
+"datum": "2026-12-23",
+"zeit_ct": "9:00 am",
+"release": "New Residential Construction",
+"rid": 27
+},
+{
+"datum": "2026-12-23",
+"zeit_ct": "9:00 am",
+"release": "St. Louis Fed Financial Stress Index",
+"rid": 187
+},
+{
+"datum": "2026-12-23",
+"zeit_ct": "9:00 am",
+"release": "State Coincident Indexes",
+"rid": 109
+},
+{
+"datum": "2026-12-23",
+"zeit_ct": "9:00 am",
+"release": "Risk-On Risk-Off Index",
+"rid": 2
+},
+{
+"datum": "2026-12-23",
+"zeit_ct": "10:15 am",
+"release": "Moody's Daily Corporate Bond Yield Averages",
+"rid": 427
+},
+{
+"datum": "2026-12-23",
+"zeit_ct": "11:00 am",
+"release": "GDPNow",
+"rid": 386
+},
+{
+"datum": "2026-12-23",
+"zeit_ct": "11:00 am",
+"release": "Trimmed Mean PCE Inflation Rate",
+"rid": 323
+},
+{
+"datum": "2026-12-23",
+"zeit_ct": "12:00 pm",
+"release": "Spot Prices",
+"rid": 212
+},
+{
+"datum": "2026-12-23",
+"zeit_ct": "12:00 pm",
+"release": "Commercial Paper",
+"rid": 86
+},
+{
+"datum": "2026-12-23",
+"zeit_ct": "12:00 pm",
+"release": "Kansas City Fed Policy Rate Skew",
+"rid": 4
+},
+{
+"datum": "2026-12-23",
+"zeit_ct": "3:15 pm",
+"release": "H.15 Selected Interest Rates",
+"rid": 18
+},
+{
+"datum": "2026-12-23",
+"zeit_ct": "3:30 pm",
+"release": "Interest Rate on Reserve Balances",
+"rid": 185
+},
+{
+"datum": "2026-12-23",
+"zeit_ct": "7:00 pm",
+"release": "Coinbase Cryptocurrencies",
+"rid": 441
+},
+{
+"datum": "2026-12-23",
+"zeit_ct": "N/A",
+"release": "Nasdaq Daily Index Data",
+"rid": 328
+},
+{
+"datum": "2026-12-23",
+"zeit_ct": "N/A",
+"release": "ICE BofA Indices",
+"rid": 209
+},
+{
+"datum": "2026-12-23",
+"zeit_ct": "N/A",
+"release": "Selected Property Price Series",
+"rid": 336
+},
+{
+"datum": "2026-12-23",
+"zeit_ct": "N/A",
+"release": "Interest Rate Spreads",
+"rid": 304
+},
+{
+"datum": "2026-12-23",
+"zeit_ct": "N/A",
+"release": "Economic Policy Uncertainty",
+"rid": 279
+},
+{
+"datum": "2026-12-23",
+"zeit_ct": "N/A",
+"release": "Temporary Open Market Operations",
+"rid": 379
+},
+{
+"datum": "2026-12-23",
+"zeit_ct": "CBOE Market Statistics",
+"release": "CBOE Market Statistics",
+"rid": 200
+},
+{
+"datum": "2026-12-23",
+"zeit_ct": "Recession Indicators Series",
+"release": "Recession Indicators Series",
+"rid": 242
+},
+{
+"datum": "2026-12-23",
+"zeit_ct": "Debt to Gross Domestic Product Ratios",
+"release": "Debt to Gross Domestic Product Ratios",
+"rid": 263
+},
+{
+"datum": "2026-12-23",
+"zeit_ct": "Optimal Blue Mortgage Market Indices",
+"release": "Optimal Blue Mortgage Market Indices",
+"rid": 473
+},
+{
+"datum": "2026-12-23",
+"zeit_ct": "Daily Treasury Inflation-Indexed Securities",
+"release": "Daily Treasury Inflation-Indexed Securities",
+"rid": 72
+},
+{
+"datum": "2026-12-23",
+"zeit_ct": "FOMC Press Release",
+"release": "FOMC Press Release",
+"rid": 101
+},
+{
+"datum": "2026-12-23",
+"zeit_ct": "Natural Gas Spot and Futures Prices (NYMEX)",
+"release": "Natural Gas Spot and Futures Prices (NYMEX)",
+"rid": 342
+},
+{
+"datum": "2026-12-23",
+"zeit_ct": "Money Velocity",
+"release": "Money Velocity",
+"rid": 193
+},
+{
+"datum": "2026-12-23",
+"zeit_ct": "Historical Overnight AMERIBOR Unsecured Interest Rate",
+"release": "Historical Overnight AMERIBOR Unsecured Interest Rate",
+"rid": 504
+},
+{
+"datum": "2026-12-23",
+"zeit_ct": "Dow Jones Averages",
+"release": "Dow Jones Averages",
+"rid": 197
+},
+{
+"datum": "2026-12-23",
+"zeit_ct": "SONIA Interest Rate Benchmark",
+"release": "SONIA Interest Rate Benchmark",
+"rid": 492
+},
+{
+"datum": "2026-12-23",
+"zeit_ct": "Key ECB Interest Rates",
+"release": "Key ECB Interest Rates",
+"rid": 484
+},
+{
+"datum": "2026-12-23",
+"zeit_ct": "Standard &amp; Poors",
+"release": "Standard & Poors",
+"rid": 189
+},
+{
+"datum": "2026-12-23",
+"zeit_ct": "Tri-Party General Collateral Rate Data",
+"release": "Tri-Party General Collateral Rate Data",
+"rid": 1105
+},
+{
+"datum": "2026-12-23",
+"zeit_ct": "St. Louis Fed Price Pressures Measures",
+"release": "St. Louis Fed Price Pressures Measures",
+"rid": 364
+},
+{
+"datum": "2026-12-23",
+"zeit_ct": "Nikkei Indexes",
+"release": "Nikkei Indexes",
+"rid": 287
+},
+{
+"datum": "2026-12-23",
+"zeit_ct": "Survey of Regional Conditions and Expectations (SORCE)",
+"release": "Survey of Regional Conditions and Expectations (SORCE)",
+"rid": 740
+},
+{
+"datum": "2026-12-23",
+"zeit_ct": "Supplemental Estimates, Underlying Detail Tables, Spliced Series",
+"release": "Supplemental Estimates, Underlying Detail Tables, Spliced Series",
+"rid": 282
+},
+{
+"datum": "2026-12-23",
+"zeit_ct": "Kansas City Fed Policy Rate Uncertainty",
+"release": "Kansas City Fed Policy Rate Uncertainty",
+"rid": 739
+},
+{
+"datum": "2026-12-23",
+"zeit_ct": "Median PCE Inflation",
+"release": "Median PCE Inflation",
+"rid": 26
+},
+{
+"datum": "2026-12-23",
+"zeit_ct": "Truflation: Real-time Inflation Indexes",
+"release": "Truflation: Real-time Inflation Indexes",
+"rid": 34
 }
 ]
 }

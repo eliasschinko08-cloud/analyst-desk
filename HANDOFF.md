@@ -3,6 +3,10 @@
 > 17.12. (1)): `desk/adr_map.csv` (134 geprüfte Paare), `desk_termine.fetch_finnhub_adr` im Tageslauf. 129 EU-Werte haben jetzt Termine
 > (sekundär). Radar-Sperre „Zahlentermin unbekannt“ 129 → 12; Signale gesperrt 109 → 65, „mittel“ 55 → 99. Größter Rest: **Scalable nicht
 > bestätigt (72, UK/CH/Nordics)** – braucht den Nutzer. Sperr-Text nennt jetzt die echte Kalenderquelle statt fest „Alpha Vantage“.
+> **17.12.2026 ≈ 12:40 Berlin – Aufbau:** Akten DB1.DE, VNA.DE, BEI.DE, HNR1.DE (EU 29/155; keine 2027-Termine gefunden → gesperrt). Tageslauf (Kurse bis
+> 16.12.), DQ 4 Fehler (London-Kerzen 02.03., bekannt) / 3 Warnungen (Krypto-Kalender, UMCSENT 77 Tage – FRED-Verzug). App **Version 63** (data.json + 164 Kursdateien).
+> Hinweis Veröffentlichung: Hat eine andere Sitzung Kursdateien ersetzt, lehnt das Artifact-Werkzeug ab → `action list scope files` einmal aufrufen (und prüfen,
+> dass die Live-Hashes dem Start-Commit entsprechen), dann erneut veröffentlichen. **Nächster Schritt:** Tagesanalyse 13:39 (Shorts erlaubt).
 > **17.12.2026 ≈ 05:55 Berlin – Haupt-Sitzung:** Die Läufer-Sitzung hatte das **wöchentliche Nutzungslimit** erreicht (Status „weekly limit,
 > resets 23:00 UTC“) → Tages-/Abendanalyse 15./16.12., News-Pulse und Aufbau 16.12. sind ausgefallen (keine Ideen, keine Journale).
 > Nachgeholt: `desk_daily --no-radar --ohne-scout --art nachholen` (Kurse bis 16.12.; ✗ nur arXiv-Zeitüberschreitung), Commit 7f6c786,

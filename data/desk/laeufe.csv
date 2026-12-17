@@ -37,3 +37,6 @@ start_utc,ende_utc,art,modus,schritte_ok,schritte_fehler,fehler
 2026-12-14T12:57:06Z,2026-12-14T12:57:27Z,Tagesanalyse,offline,8,0,
 2026-12-17T04:42:41Z,,nachholen,online-start,,,
 2026-12-17T04:42:41Z,2026-12-17T04:51:52Z,nachholen,online,34,1,"arXiv-Neuerscheinungen (q-fin): HTTPSConnectionPool(host='export.arxiv.org', port=443): Read timed out. (read timeout=60)"
+2026-12-17T09:51:27Z,,Aufbau,online-start,,,
+2026-12-17T09:51:27Z,2026-12-17T10:04:30Z,Aufbau,online,43,0,
+2026-12-17T10:05:22Z,2026-12-17T10:05:43Z,Aufbau,offline,8,0,

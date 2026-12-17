@@ -1,6 +1,6 @@
 # Analyst-Desk – Auswertung
 
-Stand: 17.12.2026 11:05
+Stand: 17.12.2026 13:53
 
 - ideen: 2
 - abgeschlossen: 1
@@ -93,9 +93,9 @@ Ideen minus Schatten (Ø netto): -0.0322
 
 ## Radar-Protokoll (Quant-Vorauswahl ohne Analysten – zählt nicht für die Annahme-Regel)
 
-- ideen: 22
+- ideen: 27
 - abgeschlossen: 12
-- offen: 10
+- offen: 15
 - ohne_kurse: 0
 - treffer: 0.0000
 - pf: 0.0000
@@ -108,30 +108,35 @@ Ideen minus Schatten (Ø netto): -0.0322
 - long_avg_excess: -0.0260
 - long_treffer: 0.0000
 
-| id           | ticker   | markt   | category   | direction   |   conviction | status   | entry      | exit       | reason   |         net |          spy |      excess |   cost |
-|:-------------|:---------|:--------|:-----------|:------------|-------------:|:---------|:-----------|:-----------|:---------|------------:|-------------:|------------:|-------:|
-| R-20261206-1 | S        | US      | other      | long        |            1 | open     | 2026-12-07 |            |          | nan         | nan          | nan         |  0.004 |
-| R-20261206-2 | ULTA     | US      | other      | long        |            1 | closed   | 2026-12-07 | 2026-12-10 | stop     |  -0.065     |  -0.0294678  |  -0.0355322 |  0.004 |
-| R-20261208-1 | LLY      | US      | other      | long        |            1 | closed   | 2026-12-08 | 2026-12-15 | stop     |  -0.06      |  -0.0473443  |  -0.0126557 |  0.004 |
-| R-20261208-2 | ABBV     | US      | other      | long        |            1 | open     | 2026-12-08 |            |          | nan         | nan          | nan         |  0.004 |
-| R-20261208-3 | TGT      | US      | other      | long        |            1 | closed   | 2026-12-08 | 2026-12-10 | stop_gap |  -0.0717823 |  -0.0266882  |  -0.0450941 |  0.004 |
-| R-20261208-4 | DIS      | US      | other      | long        |            1 | closed   | 2026-12-08 | 2026-12-16 | stop     |  -0.057     |  -0.0368572  |  -0.0201428 |  0.004 |
-| R-20261208-5 | SPOT     | US      | other      | long        |            1 | closed   | 2026-12-08 | 2026-12-15 | stop     |  -0.065     |  -0.0473443  |  -0.0176557 |  0.004 |
-| R-20261210-1 | CMG      | US      | other      | long        |            1 | closed   | 2026-12-10 | 2026-12-14 | stop     |  -0.06      |  -0.0285949  |  -0.0314051 |  0.004 |
-| R-20261210-2 | WMT      | US      | other      | long        |            1 | closed   | 2026-12-10 | 2026-12-16 | stop_gap |  -0.0502229 |  -0.0303777  |  -0.0198451 |  0.004 |
-| R-20261210-3 | SBUX     | US      | other      | long        |            1 | closed   | 2026-12-10 | 2026-12-16 | stop     |  -0.053     |  -0.0303777  |  -0.0226223 |  0.004 |
-| R-20261210-4 | VRTX     | US      | other      | long        |            1 | open     | 2026-12-10 |            |          | nan         | nan          | nan         |  0.004 |
-| R-20261210-5 | HD       | US      | other      | long        |            1 | closed   | 2026-12-10 | 2026-12-15 | stop     |  -0.051     |  -0.0409354  |  -0.0100646 |  0.004 |
-| R-20261211-1 | OR.PA    | EU      | other      | long        |            1 | open     | 2026-12-14 |            |          | nan         | nan          | nan         |  0.004 |
-| R-20261211-2 | SAN.PA   | EU      | other      | long        |            1 | open     | 2026-12-14 |            |          | nan         | nan          | nan         |  0.004 |
-| R-20261211-3 | COST     | US      | other      | long        |            1 | closed   | 2026-12-11 | 2026-12-15 | stop     |  -0.04      |  -0.0203033  |  -0.0196967 |  0.004 |
-| R-20261211-4 | V        | US      | other      | long        |            1 | open     | 2026-12-11 |            |          | nan         | nan          | nan         |  0.004 |
-| R-20261211-5 | MA       | US      | other      | long        |            1 | closed   | 2026-12-11 | 2026-12-16 | stop     |  -0.043     |  -0.00951852 |  -0.0334815 |  0.004 |
-| R-20261214-1 | CON.DE   | XETRA   | other      | long        |            1 | open     | 2026-12-15 |            |          | nan         | nan          | nan         |  0.004 |
-| R-20261214-2 | BAYN.DE  | XETRA   | other      | long        |            1 | open     | 2026-12-15 |            |          | nan         | nan          | nan         |  0.004 |
-| R-20261214-3 | MCD      | US      | other      | long        |            1 | open     | 2026-12-14 |            |          | nan         | nan          | nan         |  0.004 |
-| R-20261214-4 | GE       | US      | other      | long        |            1 | closed   | 2026-12-14 | 2026-12-16 | stop     |  -0.06      |  -0.0161119  |  -0.0438881 |  0.004 |
-| R-20261214-5 | PANW     | US      | other      | long        |            1 | open     | 2026-12-14 |            |          | nan         | nan          | nan         |  0.004 |
+| id           | ticker    | markt   | category   | direction   |   conviction | status   | entry      | exit       | reason   |         net |          spy |      excess |   cost |
+|:-------------|:----------|:--------|:-----------|:------------|-------------:|:---------|:-----------|:-----------|:---------|------------:|-------------:|------------:|-------:|
+| R-20261206-1 | S         | US      | other      | long        |            1 | open     | 2026-12-07 |            |          | nan         | nan          | nan         |  0.004 |
+| R-20261206-2 | ULTA      | US      | other      | long        |            1 | closed   | 2026-12-07 | 2026-12-10 | stop     |  -0.065     |  -0.0294678  |  -0.0355322 |  0.004 |
+| R-20261208-1 | LLY       | US      | other      | long        |            1 | closed   | 2026-12-08 | 2026-12-15 | stop     |  -0.06      |  -0.0473443  |  -0.0126557 |  0.004 |
+| R-20261208-2 | ABBV      | US      | other      | long        |            1 | open     | 2026-12-08 |            |          | nan         | nan          | nan         |  0.004 |
+| R-20261208-3 | TGT       | US      | other      | long        |            1 | closed   | 2026-12-08 | 2026-12-10 | stop_gap |  -0.0717823 |  -0.0266882  |  -0.0450941 |  0.004 |
+| R-20261208-4 | DIS       | US      | other      | long        |            1 | closed   | 2026-12-08 | 2026-12-16 | stop     |  -0.057     |  -0.0368572  |  -0.0201428 |  0.004 |
+| R-20261208-5 | SPOT      | US      | other      | long        |            1 | closed   | 2026-12-08 | 2026-12-15 | stop     |  -0.065     |  -0.0473443  |  -0.0176557 |  0.004 |
+| R-20261210-1 | CMG       | US      | other      | long        |            1 | closed   | 2026-12-10 | 2026-12-14 | stop     |  -0.06      |  -0.0285949  |  -0.0314051 |  0.004 |
+| R-20261210-2 | WMT       | US      | other      | long        |            1 | closed   | 2026-12-10 | 2026-12-16 | stop_gap |  -0.0502229 |  -0.0303777  |  -0.0198451 |  0.004 |
+| R-20261210-3 | SBUX      | US      | other      | long        |            1 | closed   | 2026-12-10 | 2026-12-16 | stop     |  -0.053     |  -0.0303777  |  -0.0226223 |  0.004 |
+| R-20261210-4 | VRTX      | US      | other      | long        |            1 | open     | 2026-12-10 |            |          | nan         | nan          | nan         |  0.004 |
+| R-20261210-5 | HD        | US      | other      | long        |            1 | closed   | 2026-12-10 | 2026-12-15 | stop     |  -0.051     |  -0.0409354  |  -0.0100646 |  0.004 |
+| R-20261211-1 | OR.PA     | EU      | other      | long        |            1 | open     | 2026-12-14 |            |          | nan         | nan          | nan         |  0.004 |
+| R-20261211-2 | SAN.PA    | EU      | other      | long        |            1 | open     | 2026-12-14 |            |          | nan         | nan          | nan         |  0.004 |
+| R-20261211-3 | COST      | US      | other      | long        |            1 | closed   | 2026-12-11 | 2026-12-15 | stop     |  -0.04      |  -0.0203033  |  -0.0196967 |  0.004 |
+| R-20261211-4 | V         | US      | other      | long        |            1 | open     | 2026-12-11 |            |          | nan         | nan          | nan         |  0.004 |
+| R-20261211-5 | MA        | US      | other      | long        |            1 | closed   | 2026-12-11 | 2026-12-16 | stop     |  -0.043     |  -0.00951852 |  -0.0334815 |  0.004 |
+| R-20261214-1 | CON.DE    | XETRA   | other      | long        |            1 | open     | 2026-12-15 |            |          | nan         | nan          | nan         |  0.004 |
+| R-20261214-2 | BAYN.DE   | XETRA   | other      | long        |            1 | open     | 2026-12-15 |            |          | nan         | nan          | nan         |  0.004 |
+| R-20261214-3 | MCD       | US      | other      | long        |            1 | open     | 2026-12-14 |            |          | nan         | nan          | nan         |  0.004 |
+| R-20261214-4 | GE        | US      | other      | long        |            1 | closed   | 2026-12-14 | 2026-12-16 | stop     |  -0.06      |  -0.0161119  |  -0.0438881 |  0.004 |
+| R-20261214-5 | PANW      | US      | other      | long        |            1 | open     | 2026-12-14 |            |          | nan         | nan          | nan         |  0.004 |
+| R-20261217-1 | LONN.SW   | EUROPA  | other      | long        |            1 | open     |            |            |          | nan         | nan          | nan         |  0.004 |
+| R-20261217-2 | STMN.SW   | EUROPA  | other      | long        |            1 | open     |            |            |          | nan         | nan          | nan         |  0.004 |
+| R-20261217-3 | CARL-B.CO | EUROPA  | other      | long        |            1 | open     |            |            |          | nan         | nan          | nan         |  0.004 |
+| R-20261217-4 | ALC.SW    | EUROPA  | other      | long        |            1 | open     |            |            |          | nan         | nan          | nan         |  0.004 |
+| R-20261217-5 | MRK.DE    | XETRA   | other      | long        |            1 | open     |            |            |          | nan         | nan          | nan         |  0.004 |
 
 Ideen minus Radar (Ø netto): -0.0077
 

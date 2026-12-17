@@ -1,85 +1,85 @@
 {
-"abruf_utc": "2026-12-17 04:47",
+"abruf_utc": "2026-12-17 06:37",
 "rows": [
 {
 "gruppe": "US-Terminkontrakte",
 "symbol": "ES=F",
 "name": "S&P-500-Future",
-"preis": 7072.5,
+"preis": 7080.25,
 "vortag": 7032.75,
 "einheit": "",
-"veraend": 0.005652127546123431,
-"zeit_utc": "2026-12-17 04:37"
+"veraend": 0.006754114677757661,
+"zeit_utc": "2026-12-17 06:28"
 },
 {
 "gruppe": "US-Terminkontrakte",
 "symbol": "NQ=F",
 "name": "Nasdaq-100-Future",
-"preis": 26784.75,
+"preis": 26859.5,
 "vortag": 26520.25,
 "einheit": "",
-"veraend": 0.009973510807778974,
-"zeit_utc": "2026-12-17 04:37"
+"veraend": 0.012792111688238128,
+"zeit_utc": "2026-12-17 06:28"
 },
 {
 "gruppe": "US-Terminkontrakte",
 "symbol": "YM=F",
 "name": "Dow-Future",
-"preis": 48421.0,
+"preis": 48440.0,
 "vortag": 48319.0,
 "einheit": "",
-"veraend": 0.002110970839628301,
-"zeit_utc": "2026-12-17 04:37"
+"veraend": 0.002504190897990366,
+"zeit_utc": "2026-12-17 06:28"
 },
 {
 "gruppe": "US-Terminkontrakte",
 "symbol": "RTY=F",
 "name": "Russell-2000-Future",
-"preis": 2631.1,
+"preis": 2633.4,
 "vortag": 2625.4,
 "einheit": "",
-"veraend": 0.0021710977374875817,
-"zeit_utc": "2026-12-17 04:37"
+"veraend": 0.0030471547192809645,
+"zeit_utc": "2026-12-17 06:27"
 },
 {
 "gruppe": "Asien & Europa",
 "symbol": "^N225",
 "name": "Nikkei 225",
-"preis": 59596.39,
+"preis": 59672.25,
 "vortag": 58033.11,
 "einheit": "",
-"veraend": 0.0269377257224368,
-"zeit_utc": "2026-12-17 04:32"
+"veraend": 0.028244910534693135,
+"zeit_utc": "2026-12-17 06:23"
 },
 {
 "gruppe": "Asien & Europa",
 "symbol": "^HSI",
 "name": "Hang Seng",
-"preis": 21916.82,
+"preis": 21900.38,
 "vortag": 22332.4,
 "einheit": "",
-"veraend": -0.01860883738424901,
-"zeit_utc": "2026-12-17 04:05"
+"veraend": -0.01934498755171865,
+"zeit_utc": "2026-12-17 06:23"
 },
 {
 "gruppe": "Asien & Europa",
 "symbol": "000001.SS",
 "name": "Shanghai",
-"preis": 3617.751,
+"preis": 3616.596,
 "vortag": 3632.58,
 "einheit": "",
-"veraend": -0.004082222552565851,
-"zeit_utc": "2026-12-17 03:30"
+"veraend": -0.004400178385610243,
+"zeit_utc": "2026-12-17 06:23"
 },
 {
 "gruppe": "Asien & Europa",
 "symbol": "^KS11",
 "name": "KOSPI",
-"preis": 5127.33,
+"preis": 5153.24,
 "vortag": 5039.69,
 "einheit": "",
-"veraend": 0.017389958509352876,
-"zeit_utc": "2026-12-17 04:27"
+"veraend": 0.022531147749167202,
+"zeit_utc": "2026-12-17 06:18"
 },
 {
 "gruppe": "Asien & Europa",
@@ -95,31 +95,31 @@
 "gruppe": "Devisen, Rohstoffe, Krypto",
 "symbol": "EURUSD=X",
 "name": "EUR/USD",
-"preis": 1.0683,
+"preis": 1.0681,
 "vortag": 1.0675,
 "einheit": "",
-"veraend": 0.0007494145199065105,
-"zeit_utc": "2026-12-17 04:47"
+"veraend": 0.0005620608899299384,
+"zeit_utc": "2026-12-17 06:37"
 },
 {
 "gruppe": "Devisen, Rohstoffe, Krypto",
 "symbol": "CL=F",
 "name": "Öl WTI",
-"preis": 79.94,
+"preis": 79.95,
 "vortag": 78.34,
 "einheit": "",
-"veraend": 0.020423793719683392,
-"zeit_utc": "2026-12-17 04:37"
+"veraend": 0.020551442430431388,
+"zeit_utc": "2026-12-17 06:28"
 },
 {
 "gruppe": "Devisen, Rohstoffe, Krypto",
 "symbol": "GC=F",
 "name": "Gold",
-"preis": 3698.8,
+"preis": 3700.5,
 "vortag": 3638.8,
 "einheit": "",
-"veraend": 0.016488952401890744,
-"zeit_utc": "2026-12-17 04:37"
+"veraend": 0.01695613938661089,
+"zeit_utc": "2026-12-17 06:28"
 },
 {
 "gruppe": "Devisen, Rohstoffe, Krypto",
@@ -135,11 +135,11 @@
 "gruppe": "Devisen, Rohstoffe, Krypto",
 "symbol": "BTC-USD",
 "name": "Bitcoin",
-"preis": 44978.55,
+"preis": 45107.53,
 "vortag": 43981.74,
 "einheit": "",
-"veraend": 0.022664178361292864,
-"zeit_utc": "2026-12-17 04:47"
+"veraend": 0.02559675901862901,
+"zeit_utc": "2026-12-17 06:38"
 }
 ]
 }

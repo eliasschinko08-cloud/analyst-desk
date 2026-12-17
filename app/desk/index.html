@@ -914,11 +914,15 @@ function team(){
 }
 
 const views=['signale','news','morgen','heute','kurse','welt','modelle','scout','filter','empfehlungen','ideen','papier','depot','watchlist','instrumente','meldungen','tests','analysen','akten','research','makro','kalender','daten','team'];
+/* 17.12.2026: teure Seiten erst beim ersten Öffnen bauen (Start war 38.500 DOM-Elemente, 541 ms bei 4× gedrosselter CPU) */
+const LAZY={filter:()=>filterv(),empfehlungen:()=>recs(),makro:()=>makro(),instrumente:()=>instr(),scout:()=>scoutv(),daten:()=>daten(),meldungen:()=>meld()},LAZY_DONE=new Set();
+function lazyView(v){if(!LAZY[v]||LAZY_DONE.has(v)||!window.D)return;LAZY_DONE.add(v);try{LAZY[v]()}catch(e){console.error('lazy '+v,e)}try{linkify($('#v-'+v))}catch(e){}}
 function route(){
   const h=decodeURIComponent(location.hash.slice(1));
   const isW=h.startsWith('wert/')&&D;
   const v=isW?'wert':views.includes(h)?h:'heute';
   views.concat('wert').forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
+  lazyView(v);
   if(!isW)document.title='Analyst-Desk';
   if(v==='kurse'){try{kurseView()}catch(e){console.error('kurse',e)}}
   if(isW){try{const [wt,ws]=h.slice(5).toUpperCase().split('/');wert(wt,undefined,ws)}catch(e){$('#wert').innerHTML='<p class="mut">Ansicht nicht verfügbar: '+esc(e.message)+'</p>'}}
@@ -977,8 +981,8 @@ function render(){
   $('#wl').innerHTML=md(D.watchlist);$('#kal').innerHTML=md(D.kalender);
   reader('#jl','#jr',D.journals,'name',j=>j.name.replace('_',' · '));
   reader('#rl','#rr',D.research,'name',r=>r.name==='README'?'Überblick & Checkliste':r.name);
-  covers();team();ahist();sparks();perf();wcards();timeline();initDepot();recs();makro();daten();monat();
-  [scoutv,filterv,risikoPapier,tidee,papier,lage,idxv,instr,meld,testsv,geov,pmv,arxv,gesundv,neuv,scoutHome].forEach(f=>{try{f()}catch(e){console.error(f.name,e)}});
+  covers();team();ahist();sparks();perf();wcards();timeline();initDepot();monat();LAZY_DONE.clear();
+  [risikoPapier,tidee,papier,lage,idxv,testsv,geov,pmv,arxv,gesundv,neuv,scoutHome].forEach(f=>{try{f()}catch(e){console.error(f.name,e)}});
   standbar();linkify(document.querySelector('main'));search();route();
 }
 

@@ -2814,10 +2814,13 @@ function tcGruppe(u){const t=u.ticker;if(TCX.internet.includes(t))return 'intern
   if(u.sector==='Halbleiter')return 'chips';if(/Cyber/.test(u.industry||'')||t==='NET')return 'cyber';return 'soft'}
 function tcWerte(){const U=(window.D||{}).universe||[];const ex=[].concat(TCX.internet,TCX.fin,TCX.infra);
   return U.filter(u=>u.markt==='US'&&u.status!=='inaktiv'&&(u.sector==='Technologie'||u.sector==='Halbleiter'||ex.includes(u.ticker)))}
+const nw2=(l,v)=>'<span style="white-space:nowrap">'+l+' '+(v==null?'–':'<span class="'+(v>=0?'up':'dn')+'">'+(v>=0?'+':'')+(v*100).toFixed(1).replace('.',',')+' %</span>')+'</span>';
+const mio=v=>v>=1e9?(v/1e9).toFixed(1).replace('.',',')+' Mrd. $':(v/1e6).toFixed(v>=1e8?0:1).replace('.',',')+' Mio. $';
+const tcIns=i=>{if(!i||!(i.kaeufe||i.verkaeufe))return '';return '<br><span title="SEC Form 4, letzte 90 Tage">Insider 90 T: '+(i.kaeufe?'<b class="up">Käufe '+mio(i.kauf_usd||0)+'</b> ('+i.kaeufer+' Pers.'+(i.ceo_cfo_kauf?', CEO/CFO':'')+')':'keine Käufe')+(i.verkaeufe?' · Verk. '+mio(i.verkauf_usd||0):'')+'</span>'};
 const tcTage=d=>{if(!d)return null;return Math.round((new Date(d+'T12:00:00')-new Date())/864e5)};
 const dd=d=>d?String(d).slice(8,10)+'.'+String(d).slice(5,7)+'.':'–';
 function tcView(){const el=document.getElementById('tc');if(!el||!window.D)return;const q=Q();
-  const SGm=Object.fromEntries((q.signale||[]).map(x=>[x.ticker,x])),RA=Object.fromEntries((q.radar||[]).map(x=>[x.ticker,x])),FH=q.finnhub||{},TM=q.termine||{};
+  const INS=Object.fromEntries((q.insider||[]).map(x=>[x.ticker,x])),SGm=Object.fromEntries((q.signale||[]).map(x=>[x.ticker,x])),RA=Object.fromEntries((q.radar||[]).map(x=>[x.ticker,x])),FH=q.finnhub||{},TM=q.termine||{};
   const W=tcWerte().map(u=>({u,g:tcGruppe(u),x:SGm[u.ticker],r:RA[u.ticker]||{},f:FH[u.ticker]||{},tm:TM[u.ticker]})).filter(o=>o.x);
   if(!W.length){el.innerHTML='<p class="mut">Noch keine Daten – sie entstehen mit dem nächsten Datenlauf.</p>';return}
   const m1=W.map(o=>o.r.r_1m).filter(v=>v!=null).sort((a,b)=>a-b),med=m1.length?m1[Math.floor(m1.length/2)]:null;
@@ -2848,9 +2851,9 @@ function tcView(){const el=document.getElementById('tc');if(!el||!window.D)retur
     '<div class="scroll"><table class="t stack tc-t"><thead><tr><th>Aktie</th><th>Einschätzung</th><th>Kurs &amp; Trend</th><th>Analysten &amp; Bewertung</th><th>Nächste Zahlen</th><th>Neueste News</th></tr></thead><tbody>'+
     L.map(o=>{const x=o.x,r=o.r,tg=o.tm?tcTage(o.tm.datum):null;return '<tr><td data-l="Aktie"><a href="#wert/'+encodeURIComponent(o.u.ticker)+'"><b>'+E(o.u.ticker)+'</b></a><br><span class="mut" style="font-size:13px">'+E(o.u.name)+'<br>'+E(o.u.industry||'')+'</span></td>'+
       '<td data-l="Einschätzung">'+badge(x)+'<br>'+stz(x)+'<div class="k num" style="margin-top:4px">'+lv(x)+'</div>'+(x.richtung!=='NEUTRAL'?'<div class="k">Treffer '+stat(x)+'</div>':'')+(x.sperren&&x.sperren.length?'<div class="k" style="color:var(--ochre)">'+E(x.sperren.join(' · '))+'</div>':'')+'</td>'+
-      '<td data-l="Kurs" class="k num">'+(r.schluss!=null?'<b>'+String(r.schluss.toFixed(2)).replace('.',',')+' $</b> <span class="mut">'+dd(r.datum)+'</span><br>':'')+'1 W '+sp(r.r_1w)+' · 1 M '+sp(r.r_1m)+'<br>3 M '+sp(r.r_3m)+' · 12 M '+sp(r.r_12m)+'<br>vom Hoch '+sp(r.abst_hoch)+'<br>'+
-        (r.ueber_sma50==null?'':'Trend '+(r.ueber_sma50?'über':'unter')+' 50T / '+(r.ueber_sma200?'über':'unter')+' 200T<br>')+'RS 3M '+sp(r.rs_3m)+(r.rsi14!=null?' · RSI '+Math.round(r.rsi14):'')+'</td>'+
-      '<td data-l="Analysten" class="k">'+an(o.f.empfehlung)+bw(o.f)+'</td>'+
+      '<td data-l="Kurs" class="k num">'+(r.schluss!=null?'<b>'+String(r.schluss.toFixed(2)).replace('.',',')+' $</b> <span class="mut">'+dd(r.datum)+'</span><br>':'')+nw2('1 W',r.r_1w)+' · '+nw2('1 M',r.r_1m)+'<br>'+nw2('3 M',r.r_3m)+' · '+nw2('12 M',r.r_12m)+'<br>'+nw2('vom Hoch',r.abst_hoch)+'<br>'+
+        (r.ueber_sma50==null?'':'Trend '+(r.ueber_sma50?'über':'unter')+' 50T / '+(r.ueber_sma200?'über':'unter')+' 200T<br>')+nw2('RS 3M',r.rs_3m)+(r.rsi14!=null?' · <span style="white-space:nowrap">RSI '+Math.round(r.rsi14)+'</span>':'')+'</td>'+
+      '<td data-l="Analysten" class="k">'+an(o.f.empfehlung)+bw(o.f)+tcIns(INS[o.u.ticker])+'</td>'+
       '<td data-l="Zahlen" class="k">'+(o.tm?'<b>'+dd(o.tm.datum)+String(o.tm.datum).slice(0,4)+'</b>'+(o.tm.zeit?'<br>'+E(o.tm.zeit):'')+(tg!=null?'<br><span class="'+(tg<=28?'dn':'mut')+'">in '+tg+' Tagen</span>':'')+(o.tm.eps_konsens!=null?'<br>EPS-Konsens '+String(o.tm.eps_konsens).replace('.',','):'')+'<br><span class="mut">'+E(o.tm.quelle||'')+'</span>':'<span class="mut">kein Termin</span>')+'</td>'+
       '<td data-l="News" class="g nw">'+nwCell(x,true)+'</td></tr>'}).join('')+'</tbody></table></div>'+
     '<p class="mut" style="font-size:13px">Quellen: Kurse Yahoo (Tagesschluss), Analysten/Bewertung/Zahlen-Historie/Termine Finnhub, News Finnhub. Einschätzung nach fester Desk-Regel wie auf „Signale“ – keine Desk-Idee, keine Anlageberatung. Die App löst keine Order aus.</p>';

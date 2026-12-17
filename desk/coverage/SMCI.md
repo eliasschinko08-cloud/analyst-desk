@@ -1,0 +1,35 @@
+# SMCI – Super Micro Computer  (Technologie · Server/KI-Hardware) · zuletzt aktualisiert: 2026-12-17
+
+> **Entwurf (automatisch, `tools/desk_akte.py`)** – nur belegte Daten; These, Risiken und Bewertungsurteil schreibt ein Analyst.
+
+## These (2–4 Sätze, falsifizierbar)
+offen (Entwurf).
+
+## Kennzahlen (letztes Quartal, Quelle)
+| Umsatz | Wachstum J/J | Bruttomarge | op. Marge | EPS (bereinigt) | FCF | Nettoverschuldung |
+|---|---|---|---|---|---|---|
+| 19,95 Mrd. $ (2026-09-30) | +297,5 % | offen | 10,4 % | 1,81 $ (Finnhub-Ist); GAAP 1,75 $ | -0,48 Mrd. $ (op. CF − Capex, eigene Rechnung) | offen |
+Quellen: SEC XBRL companyfacts (Abruf 2026-12-17); [Pressemitteilung 2026-11-03](https://www.sec.gov/Archives/edgar/data/1375365/000137536526000026/exhibit991_20260930.htm); Finnhub.
+
+Kernsätze (Wortlaut, gekürzt): „First Quarter Fiscal Year 2027 Highlights • Net sales of $19.9 billion versus $11.1 billion in Q4'26 and $5.0 billion in Q1'26. | • Diluted net income per common share of $1.75 versus $1.62 in Q4'26 and $0.26 in Q1'26. | Business Outlook The Company expects net sales in the range of $19.5 billion and $21.5 billion for the second quarter of fiscal year 2027 ending December 31, 2026, GAAP net income per diluted share of $1.59 to $1.83 and non-GAAP net income per diluted share of $1.66 to $1.90. | “
+
+## Ausblick / Guidance (Quelle, Datum)
+Richtung laut Desk-Leser: keines. Wortlaut: „…f $19.5 billion and $21.5 billion for the second quarter of fiscal year 2027 ending December 31, 2026, GAAP net income per diluted share of $1.59 to $1.83 and non-GAAP net income per diluted share of $1.66 to $1.90. | For fiscal year 2027, the Company expects net sales in the range of $72.0 billion to $82.0 billion.“
+
+## Bewertung (KGV erw., EV/Umsatz, gegenüber Historie/Peers)
+Finnhub (2026-12-17): KGV 12 M 4,2, KGV erwartet 6,7, EV/EBITDA 3,6, EV/Umsatz 0,3, Börsenwert 15,2 Mrd. $, Beta 2,36. Vergleichswerte: SNDK HPE P NTAP HPQ GPGI INFQ DBD. Urteil: offen.
+
+## Katalysatoren & Termine (nächste Zahlen, Investorentag, Produkt, Regulierung)
+- Nächste Zahlen: 2027-02-01 (Finnhub-Kalender), EPS-Konsens 1,78 $
+
+## Flows (Insider, Kongress, Rückkauf, Leerverkaufsquote)
+Aktienzahl +10,4 % zum Vorjahr (XBRL). Analysten (Finnhub, 2026-12-01): 4 Kaufen / 14 Halten / 7 Verkaufen. Ist vs. Konsens: 38,7 % / 32,3 % / 74,1 % / 43,8 %.
+
+## Technik (Trend 50/200, relative Stärke, Schlüsselmarken)
+Radar: Score 0,14 – RS 3M -37% · -55% vom Hoch (252 T) · Trend unter 50T/unter 200T · Sektor RS +2%; Schluss 23,04 (2026-12-16), ATR 6,9 %.
+
+## Risiken / Invalidierung
+offen (Entwurf).
+
+## Desk-Historie (Ideen-IDs mit Ergebnis)
+Keine.

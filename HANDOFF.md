@@ -6,7 +6,9 @@
 > Termine/Analysten/Bewertung/Überraschungen/News (Finnhub). Noch **keine Akten** – Aufbau: Akten-Entwürfe (`desk_akte`) für diese 20, PLTR zuerst.
 > **Neue App-Seite „US-Tech“** (Menü „Für dich“): 50 US-Tech-Werte mit Einschätzung, Kurs/Trend/RS, Analysten-Anteil Kaufen, KGV erw., Marge, EPS-Überraschungen,
 > nächster Zahlentermin, neueste News; Gruppen (KI & Chips, Infrastruktur, Software, Cyber, Plattformen, Fintech), Sortierung. Nutzer-Wunsch: Analysen künftig
-> in der App, nicht im Chat.
+> in der App, nicht im Chat. **Nachtrag ≈ 22:30:** SEC-Daten (XBRL, 8-K, Form 4) für die 20 geholt, **20 Akten-Entwürfe** angelegt (118 Akten); **PLTR-Akte mit These,
+> Risiken, Urteil** (Wachstum +96 % J/J, Prognose angehoben, EV/Umsatz 60 = höchstes der US-Werte; **Thiel-Kauf 122 Mio. $ am 20.11.**, Form 4). US-Tech-Seite zeigt
+> Insider-Käufe/-Verkäufe 90 Tage je Wert. Offen für Aufbau: These/Risiken der übrigen 19 Tech-Akten.
 > **17.12.2026 ≈ 20:30 Berlin – Haupt-Sitzung:** BMW-Verdacht bestätigt (IR-Eventseite-Pfad `…/2027/3/11/bmw-group-bericht-2026`, Finnhub 07.01. falsch).
 > Neu `desk/termin_zweifel.csv` + Sperre „Zahlentermin zweifelhaft – erst bestätigen“ (BMW, ALV, DBK, IFX: Quellen widersprechen; entspricht der Aufbau-Notiz
 > 14.12. in kalender.md). Aufbau: Termin bestätigen → in kalender.md eintragen → Zeile aus termin_zweifel.csv löschen (Löschen ist hier erlaubt, keine Append-only-Datei).

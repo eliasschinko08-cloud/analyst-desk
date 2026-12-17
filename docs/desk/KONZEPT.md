@@ -271,3 +271,10 @@ Beantwortet die Frage aus dem Wochenbericht KW 50 (Vorschlag 2). Frühere Ideen 
 - Annahme-Regel, Säulen und Limits unverändert.
 - Ergänzung 17.12.2026 (abends): Widersprechen sich Terminquellen (ADR-Termin gegen IR-Hinweis, Prognose oder Vorjahr), steht der Wert in
   `desk/termin_zweifel.csv` und bleibt **gesperrt**, bis ein bestätigter Termin in `desk/kalender.md` steht (aktuell BMW, ALV, DBK, IFX).
+
+## Nachtrag 17.12.2026 (2) – Top-3-Anzeige und Red Team (gilt vorwärts)
+- Ein Wert, den das Red Team in den letzten 14 Kalendertagen mit „Einwand schwer“ abgelehnt hat (Eintrag in `desk/shadow.csv`), erscheint nicht
+  in den Top 3; das Urteil je Kandidat steht in `desk/top3_pruefung.csv` (nur anhängen) und auf der Karte.
+- Hat kein umsetzbarer Kandidat eine Basisrate ≥ Break-even, zeigt die App „Heute keine Position“ und die Top 3 nur als Beobachtung.
+- Firmen-Schlagzeilen (Finnhub-Feed) zählen für den News-Ausschluss nur, wenn sie den Wert nennen; SEC-/Insider-Meldungen immer.
+- Annahme-Regel, Säulen und Limits unverändert.

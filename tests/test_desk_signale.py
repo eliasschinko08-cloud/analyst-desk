@@ -40,3 +40,29 @@ def test_top3_regel():
     assert T["raus_news"][0]["ticker"] == "C"
     assert T["liste"][2]["stop_preis"] == 105.0 and T["liste"][2]["ziel_preis"] == 90.0   # Short: Stop über, Ziel unter dem Kurs
     assert T["liste"][0]["stop_preis"] == 95.0
+
+
+def test_top3_ohne_red_team_ablehnung(tmp_path):
+    from tools import desk_signale as S
+    sh = tmp_path / "shadow.csv"
+    sh.write_text("id,published_utc,ticker,name,direction,stop_pct,target_pct,max_days,conviction,category,thesis,sources\n"
+                  "X-1,2026-12-14T06:00:00Z,AAA,A,long,0.05,0.09,20,1,other,\"Verworfen: Red Team Einwand schwer\",x\n"
+                  "X-2,2026-11-01T06:00:00Z,BBB,B,long,0.05,0.09,20,1,other,\"Verworfen: Red Team Einwand schwer\",x\n")
+    ab = S.red_team_abgelehnt("2026-12-17", sh)
+    assert set(ab) == {"AAA"}            # BBB älter als 14 Tage
+    sig = [{"ticker": t, "richtung": "LONG", "staerke": "mittel", "basisrate": 0.4, "breakeven": 0.4, "punkte_long": 0.7,
+            "sektor": s, "stop_pct": 0.05, "ziel_pct": 0.09, "schluss": 10} for t, s in (("AAA", "X"), ("BBB", "Y"))]
+    r = S.top3(sig, [], "2026-12-17", abgelehnt=ab)
+    assert [x["ticker"] for x in r["liste"]] == ["BBB"]
+    assert any(x["ticker"] == "AAA" and "Red Team" in x["grund"] for x in r["raus_news"])
+
+
+def test_news_gegen_nur_eigene_schlagzeile():
+    from tools.desk_signale import _news_gegen
+    x = {"ticker": "CSCO", "name": "Cisco", "richtung": "LONG"}
+    fremd = [{"ticker": "CSCO", "art": "Schlagzeile", "richtung": "negativ", "zeit": "2026-12-17 13:47", "titel": "Ciena Falls 12.6% in 1 Week"}]
+    assert _news_gegen(x, fremd, "2026-12-17") is None
+    eigen = [{"ticker": "CSCO", "art": "Schlagzeile", "richtung": "negativ", "zeit": "2026-12-17 13:47", "titel": "Cisco plunges after guidance cut"}]
+    assert _news_gegen(x, eigen, "2026-12-17") is not None
+    sec = [{"ticker": "CSCO", "art": "Insider", "richtung": "negativ", "zeit": "2026-12-17 13:47", "titel": "Director 5 Mio $"}]
+    assert _news_gegen(x, sec, "2026-12-17") is not None

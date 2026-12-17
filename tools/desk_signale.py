@@ -113,6 +113,22 @@ def heute_berlin() -> str:
     return datetime.now(ZoneInfo("Europe/Berlin")).date().isoformat()
 
 
+_FIRMENWORT_RAUS = {"the", "inc", "inc.", "corp", "corp.", "group", "ag", "se", "plc", "sa", "nv", "co", "&", "holdings", "company"}
+
+
+def _betrifft(i: dict, x: dict) -> bool:
+    """17.12.2026: Schlagzeilen aus dem Finnhub-Firmenfeed nennen oft andere Firmen (z. B. Ciena unter CSCO).
+    Eine Schlagzeile zählt nur, wenn sie den Wert nennt (Kürzel oder erstes Namenswort); Primärquellen (SEC, Insider) zählen immer."""
+    if i.get("art") != "Schlagzeile":
+        return True
+    t = str(i.get("titel", "")).lower()
+    kz = str(x.get("ticker", "")).split(".")[0].lower()
+    worte = [w for w in str(x.get("name") or i.get("name") or "").lower().replace(",", " ").split() if w not in _FIRMENWORT_RAUS]
+    if kz and len(kz) >= 2 and f"({kz})" in t or (kz and len(kz) >= 3 and kz in t.replace("(", " ").replace(")", " ").split()):
+        return True
+    return bool(worte) and len(worte[0]) >= 3 and worte[0] in t
+
+
 def _news_gegen(x: dict, items: list[dict], heute: str) -> dict | None:
     from datetime import date, timedelta
     try:
@@ -120,7 +136,7 @@ def _news_gegen(x: dict, items: list[dict], heute: str) -> dict | None:
     except ValueError:
         grenze = ""
     L = sorted((i for i in items if i.get("ticker") == x["ticker"] and i.get("richtung") in ("positiv", "negativ")
-                and str(i.get("zeit", ""))[:10] >= grenze), key=lambda i: str(i.get("zeit", "")), reverse=True)
+                and str(i.get("zeit", ""))[:10] >= grenze and _betrifft(i, x)), key=lambda i: str(i.get("zeit", "")), reverse=True)
     if not L:
         return None
     r = L[0]["richtung"]
@@ -129,11 +145,46 @@ def _news_gegen(x: dict, items: list[dict], heute: str) -> dict | None:
     return None
 
 
-def top3(signale: list[dict], news_items: list[dict] | None = None, heute: str = "", n: int = 3) -> dict:
+RT_TAGE = 14   # 17.12.2026: vom Red Team abgelehnte Werte so viele Kalendertage nicht in den Top 3
+
+
+def red_team_abgelehnt(heute: str, shadow=None, tage: int = RT_TAGE) -> dict:
+    """{ticker: (id, datum)} aus desk/shadow.csv: Einträge „Red Team Einwand schwer“ der letzten `tage` Kalendertage."""
+    import pandas as pd
+    from pathlib import Path
+    p = shadow or Path(__file__).resolve().parents[1] / "desk" / "shadow.csv"
+    if not Path(p).exists() or not heute:
+        return {}
+    d = pd.read_csv(p)
+    d = d[d["thesis"].astype(str).str.contains("Red Team Einwand schwer", case=False)]
+    ab = (pd.Timestamp(heute) - pd.Timedelta(days=tage)).strftime("%Y-%m-%d")
+    d = d[d["published_utc"].astype(str).str[:10] >= ab]
+    return {t: (i, str(u)[:10]) for t, i, u in zip(d["ticker"], d["id"], d["published_utc"])}
+
+
+def pruefungen(heute: str, path=None) -> dict:
+    """desk/top3_pruefung.csv (17.12.2026): Red-Team-Urteile zu Top-3-Kandidaten; gilt für die letzten 3 Kalendertage."""
+    import pandas as pd
+    from pathlib import Path
+    p = path or Path(__file__).resolve().parents[1] / "desk" / "top3_pruefung.csv"
+    if not Path(p).exists() or not heute:
+        return {}
+    d = pd.read_csv(p)
+    ab = (pd.Timestamp(heute) - pd.Timedelta(days=3)).strftime("%Y-%m-%d")
+    d = d[d["datum"].astype(str) >= ab].sort_values("datum")
+    return {r["ticker"]: {k: r[k] for k in ("datum", "richtung", "urteil", "kurz", "quelle")} for r in d.to_dict("records")}
+
+
+def top3(signale: list[dict], news_items: list[dict] | None = None, heute: str = "", n: int = 3, abgelehnt: dict | None = None) -> dict:
     news_items = news_items or []
+    abgelehnt = red_team_abgelehnt(heute) if abgelehnt is None else abgelehnt
+    pr = pruefungen(heute)
     kand, raus = [], []
     for x in signale or []:
         if x["richtung"] == "NEUTRAL" or x["staerke"] not in ("stark", "mittel"):
+            continue
+        if x["ticker"] in abgelehnt:
+            raus.append({"ticker": x["ticker"], "grund": f"Red Team abgelehnt {abgelehnt[x['ticker']][1]} ({abgelehnt[x['ticker']][0]})"})
             continue
         g = _news_gegen(x, news_items, heute)
         if g:
@@ -150,12 +201,15 @@ def top3(signale: list[dict], news_items: list[dict] | None = None, heute: str =
         sektoren.add(sek)
         c, sh = x.get("schluss"), x["richtung"] == "SHORT"
         preis = (lambda p: round(c * (1 + p), 2) if c and p is not None else None)
-        wahl.append({**x, "quote": round(q, 3),
+        pz = pr.get(x["ticker"])
+        wahl.append({**x, "quote": round(q, 3), "pruefung": pz if pz and str(pz.get("richtung", "")).upper() == x["richtung"] else None,
                      "stop_preis": preis(x["stop_pct"] if sh else -x["stop_pct"]) if x.get("stop_pct") is not None else None,
                      "ziel_preis": preis(-x["ziel_pct"] if sh else x["ziel_pct"]) if x.get("ziel_pct") is not None else None})
         if len(wahl) == n:
             break
     bester_short = next(({"ticker": x["ticker"], "name": x.get("name"), "quote": round(q, 3)} for q, _, x in kand
                          if x["richtung"] == "SHORT"), None)
+    geprueft = [{"ticker": t, **v} for t, v in pr.items() if v.get("urteil") == "Einwand schwer"]
     return {"stand": heute, "liste": wahl, "bester_short": bester_short, "kandidaten": len(kand), "raus_news": raus[:10],
-            "regel": "umsetzbar · keine News gegen die Richtung (3 Tage) · Rang nach Trefferquote ÷ nötige Quote · max. 1 je Sektor"}
+            "mit_vorsprung": sum(1 for q, _, _ in kand if q >= 1.0), "abgelehnt_kurz": geprueft,
+            "regel": "umsetzbar · keine News gegen die Richtung (3 Tage) · Rang nach Trefferquote ÷ nötige Quote · max. 1 je Sektor · nicht vom Red Team abgelehnt (14 Tage)"}

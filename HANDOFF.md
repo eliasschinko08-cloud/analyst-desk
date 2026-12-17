@@ -1,4 +1,10 @@
 # HANDOFF
+> **17.12.2026 ≈ 23:30 Berlin – Haupt-Sitzung (Nutzer: „3 Positionen mit der App vorschlagen, nachts weiterarbeiten“):** Top 3 schließt jetzt
+> vom Red Team abgelehnte Werte 14 Tage aus (shadow.csv „Red Team Einwand schwer“); Urteile je Kandidat in `desk/top3_pruefung.csv`, sichtbar auf den Top-3-Karten.
+> **6 Kandidaten geprüft, alle „Einwand schwer“** (CHYM, G1A.DE, LLY, PLTR, ABI.BR, MRK.DE → X-20261217-1…6); gemeinsamer Grund: Basisrate < Break-even,
+> Ampel ROT, kein frischer Anlass. **0 von 89 umsetzbaren Kandidaten mit statistischem Vorsprung** → App zeigt „Heute keine Position · Top 3 zur Beobachtung“.
+> News-Filter-Fehler behoben: Finnhub-Schlagzeilen über fremde Firmen (Ciena unter CSCO) sperrten Kandidaten; jetzt zählt nur, was den Wert nennt (Primärquellen immer).
+> Für den Frühlauf 18.12.: nach frischen Kursen neue Top 3 prüfen; nur bei Basisrate ≥ Break-even Red Team + Risiko, sonst keine Idee.
 > **17.12.2026 ≈ 22:00 Berlin – Haupt-Sitzung (Nutzer: „App vorantreiben/optimieren“, dann „Hauptaugenmerk Analyse in der App, viel US-Tech wie Palantir“):**
 > **App schneller:** teure Seiten (Filter, Empfehlungen, Makro, Instrumente, Scout, Daten, Meldungen) werden erst beim ersten Öffnen gebaut → Start 38.500 → 17.000
 > DOM-Elemente, Texte aller 24 Seiten im Vorher/Nachher-Vergleich gleich. Handy: Kopfbereich scrollt mit (vorher dauerhaft ~30 % des Bildschirms).

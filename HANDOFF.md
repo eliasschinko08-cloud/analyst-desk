@@ -1,4 +1,10 @@
 # HANDOFF
+> **17.12.2026 ≈ 15:30 Berlin – Haupt-Sitzung, Liste 17.12. (Nutzer: „Liste erstellen und selbständig abarbeiten“):** (1) **Gegenprobe ADR-Termine:**
+> 10/10 bestätigte Termine aus `desk/kalender.md` stimmen exakt (SAN.PA, OR.PA, SIE, BAYN, DTE, MUV2, BAS, CON, ADS, DHL). **Verdächtig: BMW.DE**
+> (Finnhub 07.01. und 12.04.2027 – Jahreszahlen sonst März) → vor jeder BMW-Idee IR-Termin bestätigen. (2) +7 Zuordnungen (G24, PGHN, KOG, HOT,
+> SEB-A, G1A, INVE-B; 141 Paare), Horizont 150 → 200 Tage (SOON/PRX/SSE melden erst Mai/Juni). „Zahlentermin unbekannt“ nur noch **BA.L, BATS.L**;
+> Signale gesperrt 65 → 57. (3) Ideen-Dossier: offener Punkt „Zahlentermin nur aus Zweitquelle – auf IR-Seite bestätigen“. (4) London-Kerzen 02.03.:
+> **keine freie Zweitquelle** – Stooq verlangt eine JavaScript-Browserprüfung (nicht umgangen), Twelve Data: LSE nicht im kostenlosen Plan → bleibt offen.
 > **17.12.2026 ≈ 12:40 Berlin – Haupt-Sitzung (Nutzer: „selbständig weiterarbeiten“):** **Europa-Zahlentermine über US-Kürzel** (KONZEPT-Nachtrag
 > 17.12. (1)): `desk/adr_map.csv` (134 geprüfte Paare), `desk_termine.fetch_finnhub_adr` im Tageslauf. 129 EU-Werte haben jetzt Termine
 > (sekundär). Radar-Sperre „Zahlentermin unbekannt“ 129 → 12; Signale gesperrt 109 → 65, „mittel“ 55 → 99. Größter Rest: **Scalable nicht

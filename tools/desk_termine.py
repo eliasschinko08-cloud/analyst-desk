@@ -128,7 +128,7 @@ def fetch_finnhub(tage: int = 45, out: Path = OUT, get=None) -> dict:
 ADR_MAP = ROOT / "desk" / "adr_map.csv"
 
 
-def fetch_finnhub_adr(tage: int = 150, out: Path = OUT, get=None, max_werte: int = 40, alter_tage: int = 7,
+def fetch_finnhub_adr(tage: int = 200, out: Path = OUT, get=None, max_werte: int = 40, alter_tage: int = 7,
                       pause: float = 1.1, karte: Path = ADR_MAP) -> dict:
     """Zahlentermine europäischer Werte über ihr US-Kürzel (ADR/OTC), seit 17.12.2026. Finnhub kostenlos liefert den
     Kalender je Symbol nur für US-Kürzel (EU-Börsenkürzel → HTTP 403). Die Zuordnung in desk/adr_map.csv ist je Paar über

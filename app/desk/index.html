@@ -1592,7 +1592,7 @@ function ideaDetail(s){
   risks.push('Invalidierung und Gegenargumente laut Journal/Red Team: siehe Analysen');
   (O.offene_fragen||[]).forEach(x=>openq.push(x));
   DQ.forEach(x=>openq.push('Datenqualität '+x.stufe+': '+x.text));
-  if(!est&&!String(D.kalender||'').includes(s.ticker))openq.push('Kein Zahlentermin im Kalender');
+  if(!String(D.kalender||'').includes(s.ticker)){if(NT&&/sekundär/.test(NT.quelle||''))openq.push('Zahlentermin nur aus Zweitquelle ('+NT.quelle+') – vor einer Idee auf der IR-Seite bestätigen');else if(!est)openq.push('Kein Zahlentermin im Kalender');}
   const ul=a=>'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
   let ov='';
   if(O.stueck!=null){ov='<div class="ov"><b>Ordervorschau (Analyse, keine Ausführung)</b><table><tbody>'+[

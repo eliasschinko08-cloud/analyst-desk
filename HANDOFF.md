@@ -1,5 +1,5 @@
 # HANDOFF
-> **18.12.2026 ≈ 00:45 Berlin – Nachtschicht (Haupt-Sitzung):** These/Risiken/Urteil für die **19 übrigen US-Tech-Akten** ergänzt (Regel-Text aus belegten
+> **18.12.2026 ≈ 00:35 Berlin – Nachtschicht (Haupt-Sitzung):** These/Risiken/Urteil für die **19 übrigen US-Tech-Akten** ergänzt (Regel-Text aus belegten
 > Daten: SEC XBRL, Pressemitteilung, Finnhub, Form 4, Radar; qualitative Einordnung noch offen). Alle 19: **keine Desk-Idee** (Trefferquote < nötig).
 > TSMC ohne XBRL-Quartalswachstum (Form 6-K) – offen. **Radar-Fehler behoben:** TSMC-Mitarbeiter-Sammelkäufe zählten als Insider-Cluster
 > (98 Käufe); jetzt zählen ≥ 5 Käufer mit gleichem Tag/Preis nicht (KONZEPT-Nachtrag 18.12. (1)); bei TSM bleiben 5 echte Käufe (u. a. Direktoren Burns, Splinter).

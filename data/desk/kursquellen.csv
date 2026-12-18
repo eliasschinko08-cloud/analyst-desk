@@ -3,12 +3,12 @@ A3GMKD,Yahoo Finance,0.0,2026-12-18
 A3GPMN,Yahoo Finance,0.0,2026-12-18
 A3GSS0,Yahoo Finance,0.0,2026-12-18
 AAL.L,Yahoo Finance,0.0,2026-12-18
-AAPL,Yahoo Finance,0.0,2026-12-18
+AAPL,Yahoo + Tiingo (Ersatz),,2026-12-18
 ABBN.SW,Yahoo Finance,0.0,2026-12-18
-ABBV,Alpha Vantage + Yahoo Finance,0.0,2026-12-18
+ABBV,Yahoo + Tiingo (Ersatz),,2026-12-18
 ABI.BR,Yahoo Finance,0.0,2026-12-18
 ABNB,Yahoo Finance,,2026-12-18
-ADBE,Alpha Vantage + Yahoo Finance,0.0,2026-12-18
+ADBE,Yahoo + Tiingo (Ersatz),,2026-12-18
 ADS.DE,Yahoo Finance,0.0,2026-12-18
 ADYEN.AS,Yahoo Finance,0.0,2026-12-18
 AFRM,Yahoo Finance,,2026-12-18
@@ -19,7 +19,7 @@ ALC.SW,Yahoo Finance,0.0,2026-12-18
 ALV.DE,Yahoo Finance,0.0,2026-12-18
 AMAT,Alpha Vantage + Yahoo Finance,0.0,2026-12-18
 AMD,Yahoo Finance,0.0,2026-12-18
-AMZN,Alpha Vantage + Yahoo Finance,0.0,2026-12-18
+AMZN,Yahoo + Tiingo (Ersatz),,2026-12-18
 ANET,Yahoo Finance,0.0,2026-12-18
 ANT,Yahoo Finance,,2026-12-18
 APH,Yahoo Finance,,2026-12-18
@@ -28,51 +28,51 @@ ARM,Alpha Vantage + Yahoo Finance,0.0,2026-12-18
 ASML.AS,Yahoo Finance,0.0,2026-12-18
 ASSA-B.ST,Yahoo Finance,0.0,2026-12-18
 ATCO-A.ST,Yahoo Finance,0.0,2026-12-18
-AVGO,Yahoo Finance,0.0,2026-12-18
+AVGO,Yahoo + Tiingo (Ersatz),,2026-12-18
 AXON,Yahoo Finance,,2026-12-18
 AZN.L,Yahoo Finance,0.0,2026-12-18
-BA,Alpha Vantage + Yahoo Finance,0.0,2026-12-18
+BA,Yahoo + Tiingo (Ersatz),,2026-12-18
 BA.L,Yahoo Finance,0.0,2026-12-18
-BAC,Alpha Vantage + Yahoo Finance,0.0,2026-12-18
+BAC,Yahoo + Tiingo (Ersatz),,2026-12-18
 BARC.L,Yahoo Finance,0.0,2026-12-18
 BAS.DE,Yahoo Finance,0.0,2026-12-18
 BATS.L,Yahoo Finance,0.0,2026-12-18
 BAYN.DE,Yahoo Finance,0.0,2026-12-18
 BEI.DE,Yahoo Finance,0.0,2026-12-18
-BKNG,Alpha Vantage + Yahoo Finance,0.0,2026-12-18
+BKNG,Yahoo + Tiingo (Ersatz),,2026-12-18
 BMW.DE,Yahoo Finance,0.0,2026-12-18
 BNP.PA,Yahoo Finance,0.0,2026-12-18
 BNR.DE,Yahoo Finance,0.0,2026-12-18
 BP.L,Yahoo Finance,0.0,2026-12-18
 CARL-B.CO,Yahoo Finance,0.0,2026-12-18
-CAT,Alpha Vantage + Yahoo Finance,0.0,2026-12-18
+CAT,Yahoo + Tiingo (Ersatz),,2026-12-18
 CBK.DE,Yahoo Finance,0.0,2026-12-18
 CDNS,Yahoo Finance,0.0,2026-12-18
 CEG,Yahoo Finance,,2026-12-18
 CFR.SW,Yahoo Finance,0.0,2026-12-18
 CHYM,Alpha Vantage + Yahoo Finance,0.0,2026-12-18
 CIEN,Yahoo Finance,,2026-12-18
-CMG,Yahoo Finance,0.0,2026-12-18
+CMG,Yahoo + Tiingo (Ersatz),,2026-12-18
 COHR,Yahoo Finance,,2026-12-18
 COIN,Yahoo Finance,0.0,2026-12-18
 COLO-B.CO,Yahoo Finance,0.0,2026-12-18
 CON.DE,Yahoo Finance,0.0,2026-12-18
-COP,Alpha Vantage + Yahoo Finance,0.0,2026-12-18
-COST,Alpha Vantage + Yahoo Finance,0.0,2026-12-18
+COP,Yahoo + Tiingo (Ersatz),,2026-12-18
+COST,Yahoo + Tiingo (Ersatz),,2026-12-18
 CRCL,Yahoo Finance,,2026-12-18
 CRDO,Yahoo Finance,,2026-12-18
 CRM,Alpha Vantage + Yahoo Finance,0.0,2026-12-18
-CRWD,Alpha Vantage + Yahoo Finance,0.0,2026-12-18
+CRWD,Yahoo + Tiingo (Ersatz),,2026-12-18
 CRWV,Yahoo Finance,,2026-12-18
 CS.PA,Yahoo Finance,0.0,2026-12-18
 CSCO,Yahoo Finance,0.0,2026-12-18
-CVX,Alpha Vantage + Yahoo Finance,0.0,2026-12-18
+CVX,Yahoo + Tiingo (Ersatz),,2026-12-18
 DASH,Yahoo Finance,,2026-12-18
 DB1.DE,Yahoo Finance,0.0,2026-12-18
 DBK.DE,Yahoo Finance,0.0,2026-12-18
-DDOG,Yahoo Finance,0.0,2026-12-18
-DE,Alpha Vantage + Yahoo Finance,0.0,2026-12-18
-DECK,Yahoo Finance,0.0,2026-12-18
+DDOG,Yahoo + Tiingo (Ersatz),,2026-12-18
+DE,Yahoo + Tiingo (Ersatz),,2026-12-18
+DECK,Yahoo + Tiingo (Ersatz),,2026-12-18
 DELL,Yahoo Finance,0.0,2026-12-18
 DGE.L,Yahoo Finance,0.0,2026-12-18
 DHL.DE,Yahoo Finance,0.0,2026-12-18
@@ -100,15 +100,15 @@ FRE.DE,Yahoo Finance,0.0,2026-12-18
 FTNT,Yahoo Finance,0.0,2026-12-18
 G1A.DE,Yahoo Finance,0.0,2026-12-18
 G24.DE,Yahoo Finance,0.0,2026-12-18
-GE,Alpha Vantage + Yahoo Finance,0.0,2026-12-18
+GE,Yahoo + Tiingo (Ersatz),,2026-12-18
 GEBN.SW,Yahoo Finance,0.0,2026-12-18
-GEV,Alpha Vantage + Yahoo Finance,0.0,2026-12-18
+GEV,Yahoo + Tiingo (Ersatz),,2026-12-18
 GIVN.SW,Yahoo Finance,0.0,2026-12-18
 GLEN.L,Yahoo Finance,0.0,2026-12-18
 GOOGL,Alpha Vantage + Yahoo Finance,0.0,2026-12-18
-GS,Alpha Vantage + Yahoo Finance,0.0,2026-12-18
+GS,Yahoo + Tiingo (Ersatz),,2026-12-18
 GSK.L,Yahoo Finance,0.0,2026-12-18
-HD,Yahoo Finance,0.0,2026-12-18
+HD,Yahoo + Tiingo (Ersatz),,2026-12-18
 HEI.DE,Yahoo Finance,0.0,2026-12-18
 HEN3.DE,Yahoo Finance,0.0,2026-12-18
 HEXA-B.ST,Yahoo Finance,0.0,2026-12-18
@@ -126,43 +126,43 @@ IFX.DE,Yahoo Finance,0.0,2026-12-18
 III.L,Yahoo Finance,0.0,2026-12-18
 IMB.L,Yahoo Finance,0.0,2026-12-18
 INGA.AS,Yahoo Finance,0.0,2026-12-18
-INTC,Yahoo Finance,0.0,2026-12-18
+INTC,Yahoo + Tiingo (Ersatz),,2026-12-18
 INTU,Alpha Vantage + Yahoo Finance,0.0,2026-12-18
 INVE-B.ST,Yahoo Finance,0.0,2026-12-18
 IONQ,Yahoo Finance,,2026-12-18
 IQQH.DE,Yahoo Finance,0.0,2026-12-18
 ISP.MI,Yahoo Finance,0.0,2026-12-18
-ISRG,Alpha Vantage + Yahoo Finance,0.0,2026-12-18
+ISRG,Yahoo + Tiingo (Ersatz),,2026-12-18
 ITX.MC,Yahoo Finance,0.0,2026-12-18
 IWM,Alpha Vantage + Yahoo Finance,0.0,2026-12-18
-JNJ,Alpha Vantage + Yahoo Finance,0.0,2026-12-18
-JPM,Alpha Vantage + Yahoo Finance,0.0,2026-12-18
+JNJ,Yahoo + Tiingo (Ersatz),,2026-12-18
+JPM,Yahoo + Tiingo (Ersatz),,2026-12-18
 KLAC,Yahoo Finance,0.0,2026-12-18
 KNEBV.HE,Yahoo Finance,0.0,2026-12-18
 KNIN.SW,Yahoo Finance,0.0,2026-12-18
 KOG.OL,Yahoo Finance,0.0,2026-12-18
 LITE,Yahoo Finance,,2026-12-18
 LLOY.L,Yahoo Finance,0.0,2026-12-18
-LLY,Yahoo Finance,0.0,2026-12-18
+LLY,Yahoo + Tiingo (Ersatz),,2026-12-18
 LOGN.SW,Yahoo Finance,0.0,2026-12-18
 LONN.SW,Yahoo Finance,0.0,2026-12-18
-LOW,Alpha Vantage + Yahoo Finance,0.0,2026-12-18
-LRCX,Yahoo Finance,0.0,2026-12-18
+LOW,Yahoo + Tiingo (Ersatz),,2026-12-18
+LRCX,Yahoo + Tiingo (Ersatz),,2026-12-18
 LSEG.L,Yahoo Finance,0.0,2026-12-18
-LULU,Alpha Vantage + Yahoo Finance,0.0,2026-12-18
+LULU,Yahoo + Tiingo (Ersatz),,2026-12-18
 MA,Alpha Vantage + Yahoo Finance,0.0,2026-12-18
 MAERSK-B.CO,Yahoo Finance,0.0,2026-12-18
 MBG.DE,Yahoo Finance,0.0,2026-12-18
 MC.PA,Yahoo Finance,0.0,2026-12-18
-MCD,Yahoo Finance,0.0,2026-12-18
+MCD,Yahoo + Tiingo (Ersatz),,2026-12-18
 MDB,Yahoo Finance,0.0,2026-12-18
 MELI,Yahoo Finance,,2026-12-18
 META,Alpha Vantage + Yahoo Finance,0.0,2026-12-18
 MOWI.OL,Yahoo Finance,0.0,2026-12-18
 MRK.DE,Yahoo Finance,0.0,2026-12-18
-MRVL,Yahoo Finance,0.0,2026-12-18
-MS,Alpha Vantage + Yahoo Finance,0.0,2026-12-18
-MSFT,Alpha Vantage + Yahoo Finance,0.0,2026-12-18
+MRVL,Yahoo + Tiingo (Ersatz),,2026-12-18
+MS,Yahoo + Tiingo (Ersatz),,2026-12-18
+MSFT,Yahoo + Tiingo (Ersatz),,2026-12-18
 MSTR,Yahoo Finance,,2026-12-18
 MTX.DE,Yahoo Finance,0.0,2026-12-18
 MU,Yahoo Finance,0.0,2026-12-18
@@ -175,15 +175,15 @@ NET,Yahoo Finance,0.0,2026-12-18
 NFLX,Alpha Vantage + Yahoo Finance,0.0,2026-12-18
 NG.L,Yahoo Finance,0.0,2026-12-18
 NHY.OL,Yahoo Finance,0.0,2026-12-18
-NKE,Yahoo Finance,0.0,2026-12-18
+NKE,Yahoo + Tiingo (Ersatz),,2026-12-18
 NOKIA.HE,Yahoo Finance,0.0,2026-12-18
 NOVN.SW,Yahoo Finance,0.0,2026-12-18
-NOW,Alpha Vantage + Yahoo Finance,0.0,2026-12-18
-NVDA,Yahoo Finance,0.0,2026-12-18
-NVO,Yahoo Finance,0.0,2026-12-18
+NOW,Yahoo + Tiingo (Ersatz),,2026-12-18
+NVDA,Yahoo + Tiingo (Ersatz),,2026-12-18
+NVO,Yahoo + Tiingo (Ersatz),,2026-12-18
 NWG.L,Yahoo Finance,0.0,2026-12-18
 OR.PA,Yahoo Finance,0.0,2026-12-18
-ORCL,Alpha Vantage + Yahoo Finance,0.0,2026-12-18
+ORCL,Yahoo + Tiingo (Ersatz),,2026-12-18
 ORSTED.CO,Yahoo Finance,0.0,2026-12-18
 PANW,Yahoo Finance,0.0,2026-12-18
 PGHN.SW,Yahoo Finance,0.0,2026-12-18
@@ -191,7 +191,7 @@ PLTR,Alpha Vantage + Yahoo Finance,0.0,2026-12-18
 PRU.L,Yahoo Finance,0.0,2026-12-18
 PRX.AS,Yahoo Finance,0.0,2026-12-18
 PYPL,Alpha Vantage + Yahoo Finance,0.0,2026-12-18
-QCOM,Alpha Vantage + Yahoo Finance,0.0,2026-12-18
+QCOM,Yahoo + Tiingo (Ersatz),,2026-12-18
 QDVE.DE,Yahoo Finance,0.0,2026-12-18
 QDVF.DE,Yahoo Finance,0.0,2026-12-18
 QDVG.DE,Yahoo Finance,0.0,2026-12-18
@@ -209,7 +209,7 @@ RMS.PA,Yahoo Finance,0.0,2026-12-18
 ROP.SW,Yahoo Finance,0.0,2026-12-18
 RR.L,Yahoo Finance,0.0,2026-12-18
 RWE.DE,Yahoo Finance,0.0,2026-12-18
-S,Alpha Vantage + Yahoo Finance,0.0,2026-12-18
+S,Yahoo + Tiingo (Ersatz),,2026-12-18
 SAAB-B.ST,Yahoo Finance,0.0,2026-12-18
 SAF.PA,Yahoo Finance,0.0,2026-12-18
 SAMPO.HE,Yahoo Finance,0.0,2026-12-18
@@ -217,7 +217,7 @@ SAN.MC,Yahoo Finance,0.0,2026-12-18
 SAN.PA,Yahoo Finance,0.0,2026-12-18
 SAND.ST,Yahoo Finance,0.0,2026-12-18
 SAP.DE,Yahoo Finance,0.0,2026-12-18
-SBUX,Yahoo Finance,0.0,2026-12-18
+SBUX,Yahoo + Tiingo (Ersatz),,2026-12-18
 SCMN.SW,Yahoo Finance,0.0,2026-12-18
 SEB-A.ST,Yahoo Finance,0.0,2026-12-18
 SHEL.L,Yahoo Finance,0.0,2026-12-18
@@ -242,36 +242,36 @@ SXR8.DE,Yahoo Finance,0.0,2026-12-18
 SXRV.DE,Yahoo Finance,0.0,2026-12-18
 SY1.DE,Yahoo Finance,0.0,2026-12-18
 TEL.OL,Yahoo Finance,0.0,2026-12-18
-TGT,Yahoo Finance,0.0,2026-12-18
-TJX,Alpha Vantage + Yahoo Finance,0.0,2026-12-18
+TGT,Yahoo + Tiingo (Ersatz),,2026-12-18
+TJX,Yahoo + Tiingo (Ersatz),,2026-12-18
 TSCO.L,Yahoo Finance,0.0,2026-12-18
-TSLA,Alpha Vantage + Yahoo Finance,0.0,2026-12-18
+TSLA,Yahoo + Tiingo (Ersatz),,2026-12-18
 TSM,Yahoo Finance,0.0,2026-12-18
 TTD,Yahoo Finance,,2026-12-18
 TTE.PA,Yahoo Finance,0.0,2026-12-18
 TXN,Yahoo Finance,0.0,2026-12-18
-UBER,Alpha Vantage + Yahoo Finance,0.0,2026-12-18
+UBER,Yahoo + Tiingo (Ersatz),,2026-12-18
 UBSG.SW,Yahoo Finance,0.0,2026-12-18
 UCG.MI,Yahoo Finance,0.0,2026-12-18
-ULTA,Alpha Vantage + Yahoo Finance,0.0,2026-12-18
+ULTA,Yahoo + Tiingo (Ersatz),,2026-12-18
 ULVR.L,Yahoo Finance,0.0,2026-12-18
-UNH,Yahoo Finance,0.0,2026-12-18
+UNH,Yahoo + Tiingo (Ersatz),,2026-12-18
 V,Alpha Vantage + Yahoo Finance,0.0,2026-12-18
 VNA.DE,Yahoo Finance,0.0,2026-12-18
 VOD.L,Yahoo Finance,0.0,2026-12-18
 VOLV-B.ST,Yahoo Finance,0.0,2026-12-18
 VOW3.DE,Yahoo Finance,0.0,2026-12-18
 VRT,Yahoo Finance,0.0,2026-12-18
-VRTX,Alpha Vantage + Yahoo Finance,0.0,2026-12-18
+VRTX,Yahoo + Tiingo (Ersatz),,2026-12-18
 VST,Yahoo Finance,,2026-12-18
 VVSM.DE,Yahoo Finance,0.0,2026-12-18
 VWS.CO,Yahoo Finance,0.0,2026-12-18
 WDAY,Yahoo Finance,0.0,2026-12-18
 WDC,Yahoo Finance,,2026-12-18
-WMT,Yahoo Finance,0.0,2026-12-18
+WMT,Yahoo + Tiingo (Ersatz),,2026-12-18
 WRT1V.HE,Yahoo Finance,0.0,2026-12-18
 XDWT.DE,Yahoo Finance,0.0,2026-12-18
-XOM,Alpha Vantage + Yahoo Finance,0.0,2026-12-18
+XOM,Yahoo + Tiingo (Ersatz),,2026-12-18
 YAR.OL,Yahoo Finance,0.0,2026-12-18
 ZAL.DE,Yahoo Finance,0.0,2026-12-18
 ZS,Yahoo Finance,0.0,2026-12-18

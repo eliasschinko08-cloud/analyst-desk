@@ -1,99 +1,100 @@
 {
- "abruf": "2026-12-18 13:46",
+ "abruf": "2026-12-18 22:46",
  "cot_quelle": "CFTC Traders in Financial Futures (publicreporting.cftc.gov, gpe5-46if)",
  "cot": {
   "13874+": {
    "name": "S&P 500 (alle E-Mini-Größen)",
-   "stand": "2026-12-14",
-   "offenes_interesse": 2563693,
+   "stand": "2026-12-16",
+   "offenes_interesse": 2693103,
    "wochen": 156,
    "verwalter": {
-    "netto_anteil": 0.3519,
-    "veraenderung_1w": -0.0727,
-    "perzentil": 0.032
+    "netto_anteil": 0.3317,
+    "veraenderung_1w": -0.0202,
+    "perzentil": 0.013
    },
    "hebel": {
-    "netto_anteil": -0.0555,
-    "veraenderung_1w": 0.0414,
-    "perzentil": 1.0
+    "netto_anteil": -0.0585,
+    "veraenderung_1w": -0.003,
+    "perzentil": 0.994
    },
    "haendler": {
-    "netto_anteil": -0.3524,
-    "veraenderung_1w": 0.0325,
-    "perzentil": 0.404
+    "netto_anteil": -0.3349,
+    "veraenderung_1w": 0.0175,
+    "perzentil": 0.545
    },
    "extrem": [
-    "verwalter 3%",
-    "hebel 100%"
+    "verwalter 1%",
+    "hebel 99%"
    ]
   },
   "20974+": {
    "name": "Nasdaq-100 (alle Größen)",
-   "stand": "2026-12-14",
-   "offenes_interesse": 324233,
+   "stand": "2026-12-16",
+   "offenes_interesse": 347808,
    "wochen": 156,
    "verwalter": {
-    "netto_anteil": 0.248,
-    "veraenderung_1w": -0.0209,
-    "perzentil": 0.423
+    "netto_anteil": 0.211,
+    "veraenderung_1w": -0.0371,
+    "perzentil": 0.179
    },
    "hebel": {
-    "netto_anteil": -0.0092,
-    "veraenderung_1w": -0.0022,
-    "perzentil": 0.936
+    "netto_anteil": 0.023,
+    "veraenderung_1w": 0.0322,
+    "perzentil": 0.981
    },
    "haendler": {
-    "netto_anteil": -0.2601,
-    "veraenderung_1w": 0.0212,
-    "perzentil": 0.244
+    "netto_anteil": -0.2619,
+    "veraenderung_1w": -0.0018,
+    "perzentil": 0.231
    },
    "extrem": [
-    "hebel 94%"
+    "hebel 98%"
    ]
   },
   "239742": {
    "name": "Russell 2000 E-Mini",
-   "stand": "2026-12-14",
-   "offenes_interesse": 522304,
+   "stand": "2026-12-16",
+   "offenes_interesse": 546907,
    "wochen": 156,
    "verwalter": {
-    "netto_anteil": 0.0163,
-    "veraenderung_1w": -0.0163,
+    "netto_anteil": 0.0162,
+    "veraenderung_1w": -0.0001,
     "perzentil": 0.083
    },
    "hebel": {
-    "netto_anteil": -0.0509,
-    "veraenderung_1w": 0.0164,
-    "perzentil": 0.872
+    "netto_anteil": -0.0149,
+    "veraenderung_1w": 0.036,
+    "perzentil": 0.987
    },
    "haendler": {
-    "netto_anteil": 0.0123,
-    "veraenderung_1w": -0.0177,
-    "perzentil": 0.462
+    "netto_anteil": -0.0023,
+    "veraenderung_1w": -0.0146,
+    "perzentil": 0.449
    },
    "extrem": [
-    "verwalter 8%"
+    "verwalter 8%",
+    "hebel 99%"
    ]
   },
   "043602": {
    "name": "US-Staatsanleihe 10 J",
-   "stand": "2026-12-14",
-   "offenes_interesse": 6305549,
+   "stand": "2026-12-16",
+   "offenes_interesse": 6315217,
    "wochen": 156,
    "verwalter": {
-    "netto_anteil": 0.5052,
-    "veraenderung_1w": -0.0055,
-    "perzentil": 0.955
+    "netto_anteil": 0.5059,
+    "veraenderung_1w": 0.0007,
+    "perzentil": 0.962
    },
    "hebel": {
-    "netto_anteil": -0.4096,
-    "veraenderung_1w": 0.0049,
-    "perzentil": 0.231
+    "netto_anteil": -0.4021,
+    "veraenderung_1w": 0.0076,
+    "perzentil": 0.282
    },
    "haendler": {
-    "netto_anteil": -0.089,
-    "veraenderung_1w": 0.0078,
-    "perzentil": 0.186
+    "netto_anteil": -0.0888,
+    "veraenderung_1w": 0.0002,
+    "perzentil": 0.192
    },
    "extrem": [
     "verwalter 96%"
@@ -101,125 +102,118 @@
   },
   "042601": {
    "name": "US-Staatsanleihe 2 J",
-   "stand": "2026-12-14",
-   "offenes_interesse": 3995991,
+   "stand": "2026-12-16",
+   "offenes_interesse": 3991698,
    "wochen": 156,
    "verwalter": {
-    "netto_anteil": 0.4055,
-    "veraenderung_1w": 0.0132,
-    "perzentil": 0.244
+    "netto_anteil": 0.4237,
+    "veraenderung_1w": 0.0182,
+    "perzentil": 0.314
    },
    "hebel": {
-    "netto_anteil": -0.2941,
-    "veraenderung_1w": -0.0115,
-    "perzentil": 0.929
+    "netto_anteil": -0.3151,
+    "veraenderung_1w": -0.0211,
+    "perzentil": 0.885
    },
    "haendler": {
-    "netto_anteil": -0.1179,
-    "veraenderung_1w": -0.0133,
-    "perzentil": 0.019
+    "netto_anteil": -0.1122,
+    "veraenderung_1w": 0.0058,
+    "perzentil": 0.064
    },
    "extrem": [
-    "hebel 93%",
-    "haendler 2%"
+    "haendler 6%"
    ]
   },
   "099741": {
    "name": "Euro FX",
-   "stand": "2026-12-14",
-   "offenes_interesse": 1008995,
+   "stand": "2026-12-16",
+   "offenes_interesse": 846693,
    "wochen": 156,
    "verwalter": {
-    "netto_anteil": 0.2439,
-    "veraenderung_1w": -0.021,
-    "perzentil": 0.077
+    "netto_anteil": 0.2856,
+    "veraenderung_1w": 0.0418,
+    "perzentil": 0.212
    },
    "hebel": {
-    "netto_anteil": -0.0758,
-    "veraenderung_1w": 0.0137,
-    "perzentil": 0.064
+    "netto_anteil": -0.0936,
+    "veraenderung_1w": -0.0178,
+    "perzentil": 0.006
    },
    "haendler": {
-    "netto_anteil": -0.1945,
-    "veraenderung_1w": 0.0173,
-    "perzentil": 0.949
+    "netto_anteil": -0.2249,
+    "veraenderung_1w": -0.0305,
+    "perzentil": 0.885
    },
    "extrem": [
-    "verwalter 8%",
-    "hebel 6%",
-    "haendler 95%"
+    "hebel 1%"
    ]
   },
   "097741": {
    "name": "Japanischer Yen",
-   "stand": "2026-12-14",
-   "offenes_interesse": 471364,
+   "stand": "2026-12-16",
+   "offenes_interesse": 373225,
    "wochen": 156,
    "verwalter": {
-    "netto_anteil": -0.0777,
-    "veraenderung_1w": -0.0149,
+    "netto_anteil": -0.0881,
+    "veraenderung_1w": -0.0104,
     "perzentil": 0.308
    },
    "hebel": {
-    "netto_anteil": -0.0443,
-    "veraenderung_1w": -0.0429,
-    "perzentil": 0.75
+    "netto_anteil": -0.0743,
+    "veraenderung_1w": -0.03,
+    "perzentil": 0.679
    },
    "haendler": {
-    "netto_anteil": 0.0322,
-    "veraenderung_1w": 0.0727,
-    "perzentil": 0.577
+    "netto_anteil": 0.0544,
+    "veraenderung_1w": 0.0222,
+    "perzentil": 0.609
    },
    "extrem": []
   },
   "1170E1": {
    "name": "VIX-Futures",
-   "stand": "2026-12-14",
-   "offenes_interesse": 322858,
+   "stand": "2026-12-16",
+   "offenes_interesse": 322093,
    "wochen": 156,
    "verwalter": {
-    "netto_anteil": 0.0912,
-    "veraenderung_1w": -0.0263,
-    "perzentil": 0.974
+    "netto_anteil": 0.0539,
+    "veraenderung_1w": -0.0373,
+    "perzentil": 0.897
    },
    "hebel": {
-    "netto_anteil": -0.0548,
-    "veraenderung_1w": 0.0201,
-    "perzentil": 0.628
+    "netto_anteil": -0.0556,
+    "veraenderung_1w": -0.0008,
+    "perzentil": 0.615
    },
    "haendler": {
-    "netto_anteil": -0.0097,
-    "veraenderung_1w": 0.0121,
-    "perzentil": 0.064
+    "netto_anteil": 0.0245,
+    "veraenderung_1w": 0.0341,
+    "perzentil": 0.147
    },
-   "extrem": [
-    "verwalter 97%",
-    "haendler 6%"
-   ]
+   "extrem": []
   },
   "133741": {
    "name": "Bitcoin (CME)",
-   "stand": "2026-12-14",
-   "offenes_interesse": 18931,
+   "stand": "2026-12-16",
+   "offenes_interesse": 20669,
    "wochen": 156,
    "verwalter": {
-    "netto_anteil": 0.1175,
-    "veraenderung_1w": 0.0154,
-    "perzentil": 0.051
+    "netto_anteil": 0.1421,
+    "veraenderung_1w": 0.0246,
+    "perzentil": 0.128
    },
    "hebel": {
-    "netto_anteil": -0.142,
-    "veraenderung_1w": -0.0004,
-    "perzentil": 0.968
+    "netto_anteil": -0.1423,
+    "veraenderung_1w": -0.0003,
+    "perzentil": 0.962
    },
    "haendler": {
-    "netto_anteil": 0.1241,
-    "veraenderung_1w": -0.0096,
-    "perzentil": 0.333
+    "netto_anteil": 0.1197,
+    "veraenderung_1w": -0.0043,
+    "perzentil": 0.327
    },
    "extrem": [
-    "verwalter 5%",
-    "hebel 97%"
+    "hebel 96%"
    ]
   }
  },

@@ -1,5 +1,4 @@
 open_interest_all,asset_mgr_positions_long,asset_mgr_positions_short,lev_money_positions_long,lev_money_positions_short,dealer_positions_long_all,dealer_positions_short_all,datum
-23027,11448,0,4479,13303,676,6408,2023-11-28
 23035,11735,0,4390,12535,647,6439,2023-12-05
 21211,11469,0,3435,11606,734,6292,2023-12-12
 23239,11606,0,3187,12415,870,6399,2023-12-19
@@ -159,3 +158,4 @@ open_interest_all,asset_mgr_positions_long,asset_mgr_positions_short,lev_money_p
 16424,3745,2782,5211,6079,4762,3570,2026-12-01
 18973,3360,1423,5665,8353,4618,2082,2026-12-08
 18931,3943,1719,5583,8272,4438,2089,2026-12-14
+20669,4550,1613,6465,9407,4377,1902,2026-12-16

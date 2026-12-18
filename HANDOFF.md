@@ -1,8 +1,11 @@
 # HANDOFF
+> **18.12.2026 ≈ 06:45 Berlin – Haupt-Sitzung (Nutzer: „um 8 Ideen plus Begründung sehen“, „Fluere-Terminal“):** Top-3-Karten mit **Dafür/Dagegen** in Sätzen
+> (nur App-Daten), Hinweis „Kurse vom …“ wenn der letzte Schluss fehlt. US-Tech: Streudiagramm „Bewertung gegen Wachstum“ (Idee aus Koyfin/Fiscal.ai;
+> „Fluere“ im Web nicht gefunden, Nutzer um Link gebeten) – `docs/desk/recherche_terminals.md`.
 > **18.12.2026 ≈ 06:15 Berlin – Haupt-Sitzung (Nutzer: „alles vorbereiten, warum so viele Ablehnungen?“):** Top-3-Karten zeigen jetzt „davon Geschichte“
 > (Trefferquote nur aus der eigenen Kursgeschichte, `vorschlag_p_emp`), dazu ein Aufklapper „Warum werden so viele Kandidaten abgelehnt?“ (Rechnung 1 : 1,7,
 > Zufall ≈ 37 %, nötig 39–43 %). Befund: nur **7 von 173** Richtungs-Werten liegen schon mit der Geschichte allein über Break-even (BAYN.DE – Red Team abgelehnt –,
-> sonst alle gesperrt). **Yahoo antwortet seit der Nacht mit 429** → Schlusskurse 17.12. fehlen noch (Radar Stand 16.12.); Frühlauf 07:37/Check 08:05 versuchen erneut.
+> sonst alle gesperrt). Kurse: Korrektur ≈ 06:45 – Yahoo blockt nicht (429 nur bei Testaufruf ohne Desk-Kennnamen); Yahoo liefert den 17.12. aber für alle Europa-Werte und 20 US-Werte noch **ohne Schluss** (76 von 231 aktuell). Check 08:05 lädt Kurse nach (Prompt ergänzt).
 > **18.12.2026 ≈ 00:35 Berlin – Nachtschicht (Haupt-Sitzung):** These/Risiken/Urteil für die **19 übrigen US-Tech-Akten** ergänzt (Regel-Text aus belegten
 > Daten: SEC XBRL, Pressemitteilung, Finnhub, Form 4, Radar; qualitative Einordnung noch offen). Alle 19: **keine Desk-Idee** (Trefferquote < nötig).
 > TSMC ohne XBRL-Quartalswachstum (Form 6-K) – offen. **Radar-Fehler behoben:** TSMC-Mitarbeiter-Sammelkäufe zählten als Insider-Cluster

@@ -41,3 +41,26 @@ def test_eu_drosselung_bricht_ab(tmp_path, monkeypatch):
     assert r["werte"] == 0 and r.get("gedrosselt")
     import json
     assert json.loads((tmp_path / "s.json").read_text())["i"] == 0     # Stelle bleibt, nächster Lauf beginnt dort
+
+
+def test_eu_yahoo_nur_zugeordnete_meldungen(tmp_path, monkeypatch):
+    import time as _t
+    monkeypatch.setattr(F, "STAND_Y", tmp_path / "y.json")
+    monkeypatch.setattr(F, "NEWS", tmp_path / "n.csv")
+    jetzt = int(_t.time())
+    fake = lambda q: {"news": [
+        {"title": "Adidas appoints CIO", "providerPublishTime": jetzt - 3600, "publisher": "Retail Dive", "link": "https://a/1", "relatedTickers": ["ADS.DE"]},
+        {"title": "Switchgear market forecast", "providerPublishTime": jetzt - 3600, "publisher": "GNW", "link": "https://a/2", "relatedTickers": ["SU.PA"]},
+        {"title": "Adidas alt", "providerPublishTime": jetzt - 10 * 86400, "publisher": "X", "link": "https://a/3", "relatedTickers": ["ADS.DE"]}]}
+    r = F.eu_yahoo([("ADS.DE", "adidas AG"), ("SAP.DE", "SAP SE")], max_werte=1, get=fake)
+    assert r["werte"] == 1 and r["meldungen"] == 1          # fremde und alte Meldung fallen weg, nur 1 Wert je Lauf
+    import json, pandas as pd
+    assert json.loads((tmp_path / "y.json").read_text())["i"] == 1      # nächster Lauf beginnt beim zweiten Wert
+    assert pd.read_csv(tmp_path / "n.csv")["quelle"].iloc[0] == "Retail Dive via Yahoo"
+
+
+def test_eu_yahoo_stoppt_ohne_antwort(tmp_path, monkeypatch):
+    monkeypatch.setattr(F, "STAND_Y", tmp_path / "y.json")
+    monkeypatch.setattr(F, "NEWS", tmp_path / "n.csv")
+    r = F.eu_yahoo([("ADS.DE", "adidas AG")], get=lambda q: None)
+    assert r["werte"] == 0 and r.get("gestoppt")

@@ -4,6 +4,10 @@
   Umgebung, nie im Repo; freies Kontingent 60 Abrufe/Minute → Pause ≥ 1,05 s). Europäische Kürzel liefert Finnhub frei nicht (HTTP 403).
 * Europäische Werte (XETRA/EU im Universum + europäische Depotwerte): GDELT DOC-API, Suche nach dem Firmennamen
   (frei, höchstens eine Anfrage je 5 s → Pause 6 s). Reihum: jeder Lauf macht im Zeitbudget weiter, wo der letzte aufgehört hat.
+* Seit 18.12.2026 für Europa zuerst Yahoo-Finance-Suche (query1.finance.yahoo.com/v1/finance/search, gleiche inoffizielle
+  Schnittstelle wie die Kurse, Desk-Kennname als User-Agent): GDELT trennt aus der Cloud seit dem 18.12. früh jede Verbindung.
+  Nur Meldungen, die Yahoo dem Kürzel zuordnet (relatedTickers) oder deren Titel den Firmennamen nennt. Höchstens 30 Werte je Lauf
+  (reihum, Kontingent „yahoo“ Zweck news), Pause 1,5 s. GDELT bleibt Ersatz, falls Yahoo nichts liefert.
 * Depot des Nutzers: liegt privat im App-Speicher. Die geplanten Läufe der Entwickler-Sitzung lesen ihn (Nutzer 13.12.: News auch
   für das eigene Depot) und schreiben **nur die Kürzel und Namen offener Positionen** nach `desk/depot_ticker.txt` – nie Stückzahlen,
   Preise oder Daten.
@@ -174,9 +178,71 @@ def eu_laden(werte: list[tuple[str, str]], budget_s: float = 360, pause: float =
     return {"werte": n, "von": len(werte), "meldungen": _anhaengen(rows), **({"gedrosselt": True} if fehl >= 2 else {})}
 
 
+STAND_Y = ROOT / "data" / "desk" / "kontingent" / "eu_reihum_yahoo.json"
+YAHOO_SUCHE = "https://query1.finance.yahoo.com/v1/finance/search"
+
+
+def _yahoo_suche(q: str) -> dict | None:
+    import requests
+    from tools import desk_kontingent as K
+    from tools.desk_sources import UA
+    if not K.darf("yahoo", wofuer="news"):
+        return None
+    with K.zweck("news"):
+        K.buche("yahoo")
+    try:
+        r = requests.get(YAHOO_SUCHE, params={"q": q, "newsCount": 8, "quotesCount": 0}, headers=UA, timeout=30)
+        return r.json() if r.status_code == 200 else None
+    except Exception:
+        return None
+
+
+def _suchname(name: str) -> str:
+    return re.sub(r"\b(SE|AG|N\.V\.|NV|plc|S\.A\.|SA|Holding)\b", "", name).strip(" .,&")
+
+
+def eu_yahoo(werte: list[tuple[str, str]], max_werte: int = 30, tage: int = 3, pause: float = 1.5, get=None) -> dict:
+    """Reihum höchstens `max_werte` europäische Werte über die Yahoo-Suche; nur eindeutig zugeordnete Meldungen."""
+    if not werte:
+        return {"werte": 0}
+    holen = get or _yahoo_suche
+    st = json.loads(STAND_Y.read_text()) if STAND_Y.exists() else {"i": 0}
+    i = st.get("i", 0) % len(werte)
+    grenze = time.time() - tage * 86400
+    rows, n, fehl = [], 0, 0
+    while n < min(max_werte, len(werte)):
+        tk, name = werte[i]
+        nm = _suchname(name)
+        j = holen(nm)
+        if j is None:
+            fehl += 1
+            if fehl >= 2:
+                break
+            continue
+        fehl = 0
+        for x in j.get("news", []) or []:
+            ts = int(x.get("providerPublishTime") or 0)
+            titel = str(x.get("title") or "")
+            if ts < grenze or not (tk in (x.get("relatedTickers") or []) or nm.lower() in titel.lower()):
+                continue
+            rows.append({"ticker": tk, "zeit_utc": pd.Timestamp(ts, unit="s").strftime("%Y-%m-%d %H:%M"), "titel": titel,
+                         "quelle": f"{x.get('publisher', '')} via Yahoo", "url": x.get("link", ""),
+                         "id": int(hashlib.sha1(str(x.get("link") or x.get("uuid") or titel).encode()).hexdigest()[:12], 16)})
+        n += 1
+        i = (i + 1) % len(werte)
+        if get is None:
+            time.sleep(pause)
+    STAND_Y.parent.mkdir(parents=True, exist_ok=True)
+    STAND_Y.write_text(json.dumps({"i": i}))
+    return {"quelle": "Yahoo", "werte": n, "von": len(werte), "meldungen": _anhaengen(rows), **({"gestoppt": True} if fehl >= 2 else {})}
+
+
 def laden(us_budget: float = 240, eu_budget: float = 360) -> dict:
     us, eu = ziele()
-    return {"us": us_laden(us, budget_s=us_budget), "europa": eu_laden(eu, budget_s=eu_budget), "depot": len(depot_lesen())}
+    eu_r = eu_yahoo(eu)
+    if not eu_r.get("werte"):                        # Yahoo liefert nichts → GDELT als Ersatz
+        eu_r = {"yahoo": eu_r, "gdelt": eu_laden(eu, budget_s=eu_budget)}
+    return {"us": us_laden(us, budget_s=us_budget), "europa": eu_r, "depot": len(depot_lesen())}
 
 
 def main(argv=None) -> None:

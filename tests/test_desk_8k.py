@@ -61,3 +61,13 @@ def test_guidance_maintain_only_for_outlook():
     from tools import desk_8k as K
     assert K.guidance(["We expect revenue growth and are maintaining a disciplined approach to costs."])[0] != "bestätigt"
     assert K.guidance(["We are maintaining our full-year 2026 outlook."])[0] == "bestätigt"
+
+
+def test_guidance_gegeben_ohne_richtungswort():
+    from tools.desk_8k import guidance
+    sig, _ = guidance(["Outlook For the fourth quarter of 2026, we expect: • Revenue of $3.9 - $4.0 billion;"])
+    assert sig == "gegeben"
+    sig2, _ = guidance(["We are raising our full-year guidance to $10 billion."])
+    assert sig2 == "angehoben"
+    sig3, _ = guidance(["Our outlook remains uncertain."])
+    assert sig3 == "keines"

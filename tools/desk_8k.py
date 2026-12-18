@@ -4,7 +4,7 @@ Quelle: die 8-K-Meldungen mit Item 2.02 aus data/desk/earnings_8k.csv; je Meldun
 Pressemitteilung) aus dem SEC-Archiv geladen. Ausgelesen wird mit festen Textmustern (keine KI, nachprüfbar):
 - Umsatzveränderung zum Vorjahr in %, wenn die Mitteilung sie im Satz nennt („net sales increased 7.8%“),
 - verwässerter Gewinn je Aktie und Vorjahreswert („diluted EPS of $5.90 compared to $5.14“),
-- Prognose-Signal: angehoben / gesenkt / bestätigt / eingeführt / keines – aus Sätzen mit outlook/guidance/expects,
+- Prognose-Signal: angehoben / gesenkt / bestätigt / eingeführt / gegeben (Zahlen ohne Richtungswort, seit 18.12.2026) / keines – aus Sätzen mit outlook/guidance/expects,
 - bis zu 4 Kernsätze als Beleg.
 Grenze: Analysten-Konsens ist nicht frei verfügbar. Eine „Überraschung“ wird hier nur gegen das Vorjahr und die eigene
 Prognose des Unternehmens gemessen, nie gegen Erwartungen. Muster können Zahlen verfehlen → leer statt geraten.
@@ -145,6 +145,11 @@ def guidance(sents: list[str]) -> tuple[str, list[str]]:
             sig = "bestätigt"
         elif sig == "keines" and re.search(r"\b(initiat|introduc|provid|issu)\w*\b.*(outlook|guidance)", l):
             sig = "eingeführt"
+    # 18.12.2026: Zahlen-Prognose ohne Vergleichswort (NET/ANET/APP/KLAC: „For the fourth quarter … we expect: Revenue of $3.9 - $4.0 billion“)
+    # war bisher „keines“ – jetzt „gegeben“ (Prognose vorhanden, Richtung gegenüber der alten Prognose offen).
+    if sig == "keines" and any(re.search(r"(?i)\b(we expect|is expected to be|are expected to be|guidance summary|following details our guidance)\b", s)
+                               and re.search(r"\d", s) for s in hits):
+        sig = "gegeben"
     return sig, hits[:2]
 
 

@@ -1,6 +1,6 @@
 # CSCO – Cisco  (Technologie · Netzwerktechnik) · zuletzt aktualisiert: 2026-12-17
 
-> Entwurf aus belegten Daten (`tools/desk_akte.py`); These/Risiken/Urteil in der Nachtschicht 18.12.2026 aus denselben Daten ergänzt (Regel-Text, jede Zahl mit Quelle) – keine Desk-Idee. Qualitative Einordnung (Wettbewerb, Produkte) noch offen.
+> Entwurf aus belegten Daten (`tools/desk_akte.py`); These/Risiken/Urteil in der Nachtschicht 18.12.2026 aus denselben Daten ergänzt (Regel-Text, jede Zahl mit Quelle) – keine Desk-Idee. Ausblick und Einordnung aus der Pressemitteilung im Aufbau 18.12.2026 ergänzt.
 
 ## These (2–4 Sätze, falsifizierbar)
 Cisco wuchs im Quartal bis 2026-10-24 um 24,4 % J/J auf 18,52 Mrd. $ (SEC XBRL), op. Marge 30,2 % – Platz 13 von 18 unter den neuen US-Tech-Werten.
@@ -17,7 +17,9 @@ Quellen: SEC XBRL companyfacts (Abruf 2026-12-17); [Pressemitteilung 2026-11-12]
 Kernsätze (Wortlaut, gekürzt): „Non-GAAP: $1.40 ▪ GAAP EPS increased 58% year over year ▪ Non-GAAP EPS increased 40% year over year • Q2 FY 2027 Guidance: ◦ Revenue: $18.0 billion to $18.2 billion ◦ Earnings per Share: GAAP: $1.07 to $1.09; | Non-GAAP: $1.34 to $1.36 • FY 2027 Guidance: ◦ Revenue: $74.8 billion to $75.8 billion ◦ Earnings per Share: GAAP: $4.38 to $4.44;“
 
 ## Ausblick / Guidance (Quelle, Datum)
-Richtung laut Desk-Leser: angehoben. Wortlaut: „Non-GAAP: $1.40 ▪ GAAP EPS increased 58% year over year ▪ Non-GAAP EPS increased 40% year over year • Q2 FY 2027 Guidance: ◦ Revenue: $18.0 billion to $18.2 billion ◦ Earnings per Share: GAAP: $1.07 to $1.09; | Non-GAAP: $1.34 to $1.36 • FY 2027 Guidance: ◦ Revenue: $74.8 billion to $75.8 billion ◦ Earnings per Sha | …held security company. 3 Guidance Cisco expects to achieve the following results for the second quarter of fiscal 2027: Q2 FY 2027 Revenue $18.0 billion - $18.2 billion Non-GAAP gr“
+Q2 GJ27: Umsatz 18,0–18,2 Mrd. $ (−2,2 % bis −1,1 % zum Q1 mit 18,5 Mrd. $, eigene Rechnung), non-GAAP EPS 1,34–1,36 $. GJ27 **angehoben**: Umsatz 74,8–75,8 Mrd. $, non-GAAP EPS 5,47–5,53 $; KI-Infrastruktur-Umsatz mit Hyperscalern im GJ27 erwartet 9 Mrd. $ (mehr als doppelt so viel wie GJ26). Quelle: [Pressemitteilung 12.11.2026, 8-K Ex. 99.1](https://www.sec.gov/Archives/edgar/data/858877/000085887726000170/exhibit991pressrelease-q1f.htm).
+
+Einordnung (Aufbau 18.12., aus der Mitteilung): Q1-Umsatz +24 % J/J, non-GAAP EPS +40 % – laut CEO Robbins die stärksten Wachstumsraten seit über 15 Jahren, „sehr frühe Phase eines mehrjährigen Netzwerk-Superzyklus“; Wachstum zweistellig in allen Regionen. Gegenpunkt: Q2-Prognose liegt unter dem Q1-Umsatz.
 
 ## Bewertung (KGV erw., EV/Umsatz, gegenüber Historie/Peers)
 Finnhub (2026-12-17): KGV 12 M 31,7, KGV erwartet 20,0, EV/EBITDA 26,8, EV/Umsatz 7,4, Börsenwert 473,7 Mrd. $, Beta 0,79. Vergleichswerte: ANET MSI LITE CIEN UI VSAT VIAV EXTR. Urteil: offen.

@@ -1,6 +1,6 @@
 # IBM – IBM  (Technologie · IT-Dienste/Software) · zuletzt aktualisiert: 2026-12-17
 
-> Entwurf aus belegten Daten (`tools/desk_akte.py`); These/Risiken/Urteil in der Nachtschicht 18.12.2026 aus denselben Daten ergänzt (Regel-Text, jede Zahl mit Quelle) – keine Desk-Idee. Qualitative Einordnung (Wettbewerb, Produkte) noch offen.
+> Entwurf aus belegten Daten (`tools/desk_akte.py`); These/Risiken/Urteil in der Nachtschicht 18.12.2026 aus denselben Daten ergänzt (Regel-Text, jede Zahl mit Quelle) – keine Desk-Idee. Ausblick und Einordnung aus der Pressemitteilung im Aufbau 18.12.2026 ergänzt.
 
 ## These (2–4 Sätze, falsifizierbar)
 IBM wuchs im Quartal bis 2026-09-30 um 4,7 % J/J auf 17,10 Mrd. $ (SEC XBRL) – Platz 17 von 18 unter den neuen US-Tech-Werten.
@@ -17,7 +17,9 @@ Quellen: SEC XBRL companyfacts (Abruf 2026-12-17); [Pressemitteilung 2026-10-21]
 Kernsätze (Wortlaut, gekürzt): „IBM RELEASES THIRD-QUARTER RESULTS Exceeded expectations with accelerated revenue growth led by Software and Infrastructure; | IBM (NYSE: IBM) today announced third-quarter 2026 earnings results. “Disciplined execution throughout the quarter drove accelerated revenue growth and strong free cash flow. | Raises outlook for full-year free cash flow ARMONK, N.Y., October 21, 2026 . . . | Full-Year 2026 Expectations • Revenue: The company continues to expect full-year constant currency revenue growth“
 
 ## Ausblick / Guidance (Quelle, Datum)
-Richtung laut Desk-Leser: angehoben.
+GJ 2026: Umsatzwachstum währungsbereinigt 4–5 % (unverändert), freier Cashflow **angehoben** auf „mehr als 1 Mrd. $ über Vorjahr“ – die Anhebung betrifft den Cashflow, nicht den Umsatz. Quelle: [Pressemitteilung 21.10.2026, 8-K Ex. 99.1](https://www.sec.gov/Archives/edgar/data/51143/000005114326000093/ibm-20261021xex991.htm).
+
+Einordnung (Aufbau 18.12., aus der Mitteilung): Q3-Umsatz 17,1 Mrd. $ (+5 %, währungsbereinigt +6 %), Software +8 %, Beratung flach, Infrastruktur +4 %; Bruttomarge GAAP 56,8 % (−50 Bp.). Langsamer Wachser unter den US-Tech-Werten; der Kurs hängt eher an Software/KI-Erwartungen als am Umsatztempo.
 
 ## Bewertung (KGV erw., EV/Umsatz, gegenüber Historie/Peers)
 Finnhub (2026-12-17): KGV 12 M 22,6, KGV erwartet 19,6, EV/EBITDA 25,4, EV/Umsatz 4,4, Börsenwert 252,2 Mrd. $, Beta 0,69. Vergleichswerte: CTSH QNT IT EPAM KD DXC EFOR GDYN. Urteil: offen.

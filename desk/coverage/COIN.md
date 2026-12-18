@@ -1,10 +1,10 @@
 # COIN – Coinbase  (Finanzen · Krypto-Börse) · zuletzt aktualisiert: 2026-12-17
 
-> Entwurf aus belegten Daten (`tools/desk_akte.py`); These/Risiken/Urteil in der Nachtschicht 18.12.2026 aus denselben Daten ergänzt (Regel-Text, jede Zahl mit Quelle) – keine Desk-Idee. Qualitative Einordnung (Wettbewerb, Produkte) noch offen.
+> Entwurf aus belegten Daten (`tools/desk_akte.py`); These/Risiken/Urteil in der Nachtschicht 18.12.2026 aus denselben Daten ergänzt (Regel-Text, jede Zahl mit Quelle) – keine Desk-Idee. Ausblick und Einordnung aus der Pressemitteilung im Aufbau 18.12.2026 ergänzt.
 
 ## These (2–4 Sätze, falsifizierbar)
 Coinbase wuchs im Quartal bis 2026-09-30 um -35,0 % J/J auf 1,22 Mrd. $ (SEC XBRL), op. Marge 5,1 % – Platz 18 von 18 unter den neuen US-Tech-Werten.
-Ausblick laut Desk-Leser der letzten Pressemitteilung: gesenkt.
+Ausblick (Präsentation, Aufbau 18.12.): keine Umsatzprognose, nur Spannen für Abo-Erlöse und Kosten (Kosten höher).
 Bewertung: KGV erwartet 64,0, EV/Umsatz 3,7 (Finnhub, 17.12.).
 Der Kurs liegt 48 % unter dem 200-Tage-Schnitt (166,72, Radar 2026-12-16) – der Markt glaubt die Zahlen nicht. Eine Kauf-These gilt erst nach einem Schluss darüber; bestätigt wird die Skepsis, wenn bei den Zahlen am 2027-02-03 das Wachstum unter ≈ 0 % J/J fällt.
 
@@ -17,7 +17,9 @@ Quellen: SEC XBRL companyfacts (Abruf 2026-12-17); [Pressemitteilung 2026-10-29]
 Kernsätze (Wortlaut, gekürzt): „Our key metrics are Monthly Transacting Users, Assets on Platform, Net Revenue, Net Income (Loss) and Adjusted EBITDA. | Definitions, explanations, and reconciliations to the most comparable GAAP financial measures can be found in the appendix to this presentation (“Appendix”). 2 Slide 1 Our mission is to increase economic freedom in the world 2019 2020 2021 2022 2023 2024 2025 2026 2019 2020 2021 2022 2023 2024 2025  | Net income $719M Q3 Summary Financial Results Q3’26 EARNINGS Q3 Report Card “
 
 ## Ausblick / Guidance (Quelle, Datum)
-Richtung laut Desk-Leser: gesenkt. Wortlaut: „…s Metric Q3 Outlook (July 2026) Q3 Actuals Subscription & Services Revenue Transaction Expenses Adjusted Expenses1 Stock-based Compensation $500-$580 million Mid-teens as a % of net revenue ~$245 million $980-$1,080 million $570 million | …ivers Transaction Revenue S&S Revenue Transaction Expenses Adjusted Expenses1 Stock-based Compensation ~$165 million QTD Through October 25 $550-$630 million Mid-teens as a % of net revenue $1,007-$1,157 million ~$240 million Caution ext | We expect amortizat“
+Q4 2026 (Präsentation): Transaktionserlöse bis 25.10. ≈ 165 Mio. $ (nur Monatsanfang, Firma warnt vor Hochrechnung), Abo-/Service-Erlöse 550–630 Mio. $, bereinigte Kosten 1.007–1.157 Mio. $ – höher als die Q3-Spanne der Juli-Prognose (980–1.080 Mio. $) wegen USDC-Prämien und Marketing. Quelle: [Quartalspräsentation 29.10.2026, 8-K Ex. 99.1](https://www.sec.gov/Archives/edgar/data/1679788/000167978826000121/q326earningsdeck_vsec.htm).
+
+Einordnung (Aufbau 18.12., aus der Präsentation): Gesamtumsatz Q3 1,216 Mrd. $ – flach zum Vorquartal, weit unter den Spitzen (Q4 2024: 2,272 Mrd. $); Krypto-Handelsvolumen am Markt −10 % zum Vorquartal, Volatilität auf Mehrjahrestief. Der Umsatz hängt am Krypto-Zyklus (Bitcoin-Watchlist 0/4, Kurs −54 % seit Januar laut `desk/journal/2026-12-05_bitcoin.md`); Zinserträge aus USDC stützen, steigende Kosten drücken.
 
 ## Bewertung (KGV erw., EV/Umsatz, gegenüber Historie/Peers)
 Finnhub (2026-12-17): KGV 12 M –, KGV erwartet 64,0, EV/EBITDA 39,7, EV/Umsatz 3,7, Börsenwert 22,9 Mrd. $, Beta 3,42. Vergleichswerte: NDAQ MSCI CBOE TW COIN.TO FDS MORN MKTX. Urteil: offen.

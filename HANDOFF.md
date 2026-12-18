@@ -3,7 +3,7 @@
 > (+50,9 %), Bruttomarge 66,4 %, Q4-Prognose 52,3–54,3 Mrd. $; November-Umsatz +63,5 % J/J; neue 2-nm-Fab Texas ≈ 22,6 Mrd. $. **Watchlist neu: TSM** (Zahlen stark,
 > Kurs −32 % vom Hoch; Bedingung u. a. Dezember-Umsatz ≥ 546 Mrd. NT$ am ≈ 10.01.). **Datenfehler behoben:** Finnhub liefert für TSM/NVO Börsenwert, 52-W-Hoch und EPS
 > in Heimatwährung (NT$/DKK) – wurde als $ gezeigt; jetzt erkannt (`desk_finnhub.heimwaehrung`), in App und Akten gekennzeichnet bzw. ausgeblendet. **Ausblick + Einordnung
-> aus 8-K/6-K für 17 US-Tech-Akten** (NET, ANET, APP, SNPS, KLAC, SHOP, CDNS, FTNT, MDB, SMCI, TXN, VRT, DELL, COIN, CSCO, IBM, WDAY, SPOT) – Desk-Leser hatte bei vielen
+> aus 8-K/6-K für 18 US-Tech-Akten** (NET, ANET, APP, SNPS, KLAC, SHOP, CDNS, FTNT, MDB, SMCI, TXN, VRT, DELL, COIN, CSCO, IBM, WDAY, SPOT) – Desk-Leser hatte bei vielen
 > „keines“ erkannt; 8-K-Leser kennt jetzt „gegeben“ (Zahlen ohne Richtungswort) und findet Anlagen „…x991.htm“ (WDAY). Insider-Einstufung: Float-CIK-Fehler behoben.
 > Termine BMW/ALV/DBK/IFX erneut gesucht – weiter unbestätigt (bleiben gesperrt). DQ 4 Fehler (London-Kerzen, bekannt) / 3 Warnungen. App **Version 98** (data.json + 169 Kursdateien).
 > **Nächster Schritt:** Tagesanalyse 13:39 (MU-Reaktion 18.12. für die Watchlist prüfen).

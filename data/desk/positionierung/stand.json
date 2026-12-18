@@ -1,5 +1,5 @@
 {
- "abruf": "2026-12-18 11:00",
+ "abruf": "2026-12-18 13:46",
  "cot_quelle": "CFTC Traders in Financial Futures (publicreporting.cftc.gov, gpe5-46if)",
  "cot": {
   "13874+": {
@@ -224,12 +224,12 @@
   }
  },
  "ezb": {
-  "stand": "2026-12-16",
-  "rendite_2j": 2.867,
-  "rendite_10j": 3.152,
-  "steigung": 0.285,
-  "veraenderung_20t_10j_pp": -0.258,
-  "veraenderung_20t_2j_pp": -0.219,
+  "stand": "2026-12-17",
+  "rendite_2j": 2.969,
+  "rendite_10j": 3.214,
+  "steigung": 0.244,
+  "veraenderung_20t_10j_pp": -0.228,
+  "veraenderung_20t_2j_pp": -0.156,
   "quelle": "EZB Data Portal, Zinsstrukturkurve AAA-Staatsanleihen Euroraum (YC, Kassazins)"
  }
 }

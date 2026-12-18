@@ -1,6 +1,6 @@
 # Analyst-Desk – Auswertung
 
-Stand: 18.12.2026 12:11
+Stand: 18.12.2026 13:52
 
 - ideen: 2
 - abgeschlossen: 1
@@ -99,9 +99,9 @@ Ideen minus Schatten (Ø netto): -0.0647
 
 ## Radar-Protokoll (Quant-Vorauswahl ohne Analysten – zählt nicht für die Annahme-Regel)
 
-- ideen: 27
+- ideen: 32
 - abgeschlossen: 14
-- offen: 13
+- offen: 18
 - ohne_kurse: 0
 - treffer: 0.0000
 - pf: 0.0000
@@ -143,6 +143,11 @@ Ideen minus Schatten (Ø netto): -0.0647
 | R-20261217-3 | CARL-B.CO | EUROPA  | other      | long        |            1 | open     |            |            |          | nan         | nan          | nan         |  0.004 |
 | R-20261217-4 | ALC.SW    | EUROPA  | other      | long        |            1 | open     |            |            |          | nan         | nan          | nan         |  0.004 |
 | R-20261217-5 | MRK.DE    | XETRA   | other      | long        |            1 | open     |            |            |          | nan         | nan          | nan         |  0.004 |
+| R-20261218-1 | SOON.SW   | EUROPA  | other      | long        |            1 | open     |            |            |          | nan         | nan          | nan         |  0.004 |
+| R-20261218-2 | IMB.L     | EUROPA  | other      | long        |            1 | open     |            |            |          | nan         | nan          | nan         |  0.004 |
+| R-20261218-3 | SHL.DE    | XETRA   | other      | long        |            1 | open     |            |            |          | nan         | nan          | nan         |  0.004 |
+| R-20261218-4 | ITX.MC    | EU      | other      | long        |            1 | open     |            |            |          | nan         | nan          | nan         |  0.004 |
+| R-20261218-5 | HEN3.DE   | XETRA   | other      | long        |            1 | open     |            |            |          | nan         | nan          | nan         |  0.004 |
 
 Ideen minus Radar (Ø netto): -0.0101
 

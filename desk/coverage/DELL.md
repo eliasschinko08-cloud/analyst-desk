@@ -1,10 +1,10 @@
 # DELL – Dell Technologies  (Technologie · Hardware/Server) · zuletzt aktualisiert: 2026-12-17
 
-> Entwurf aus belegten Daten (`tools/desk_akte.py`); These/Risiken/Urteil in der Nachtschicht 18.12.2026 aus denselben Daten ergänzt (Regel-Text, jede Zahl mit Quelle) – keine Desk-Idee. Qualitative Einordnung (Wettbewerb, Produkte) noch offen.
+> Entwurf aus belegten Daten (`tools/desk_akte.py`); These/Risiken/Urteil in der Nachtschicht 18.12.2026 aus denselben Daten ergänzt (Regel-Text, jede Zahl mit Quelle) – keine Desk-Idee. Ausblick und Einordnung aus der Pressemitteilung im Aufbau 18.12.2026 ergänzt.
 
 ## These (2–4 Sätze, falsifizierbar)
 Dell Technologies wuchs im Quartal bis 2026-10-30 um 103,4 % J/J auf 54,94 Mrd. $ (SEC XBRL), op. Marge 13,5 % – Platz 2 von 18 unter den neuen US-Tech-Werten.
-Ausblick laut Desk-Leser der letzten Pressemitteilung: eingeführt.
+Ausblick (Pressemitteilung, Aufbau 18.12.): GJ27 angehoben auf 202,0 Mrd. $ Umsatz.
 Bewertung: KGV erwartet 14,6, EV/Umsatz 1,3 (Finnhub, 17.12.).
 Der Kurs liegt 12 % unter dem 200-Tage-Schnitt (365,53, Radar 2026-12-16) – der Markt glaubt die Zahlen nicht. Eine Kauf-These gilt erst nach einem Schluss darüber; bestätigt wird die Skepsis, wenn bei den Zahlen am 2027-02-26 das Wachstum unter ≈ 72 % J/J fällt.
 
@@ -17,7 +17,9 @@ Quellen: SEC XBRL companyfacts (Abruf 2026-12-17); [Pressemitteilung 2026-11-24]
 Kernsätze (Wortlaut, gekürzt): „Third-Quarter Summary • Record revenue of $54.9 billion, up 103% year over year • Record diluted earnings per share (EPS) of $8.82, up 287% year over year, and record non-GAAP diluted EPS of $9.45, up 265% • Record third-quarter cash flow from operations of $4.5 billion • Full-year FY27 revenue guid | Customers turn that backlog into revenue sooner because we test the complete rack before it ships and stand it up within six hours of delivery, which shortens time-to-first-token. | EX-99.1 2 exhib“
 
 ## Ausblick / Guidance (Quelle, Datum)
-Richtung laut Desk-Leser: eingeführt.
+Q4 GJ27: Umsatz 56,3 Mrd. $ (+69 % J/J), non-GAAP EPS 8,40 $. GJ27 **angehoben** (Desk-Leser hatte „eingeführt“ erkannt): Umsatz 192,0 → 202,0 Mrd. $ (+78 %), KI-Server 74,0 → 78,0 Mrd. $, non-GAAP EPS 25,50 → 29,68 $. Quelle: [Pressemitteilung 24.11.2026, 8-K Ex. 99.1](https://www.sec.gov/Archives/edgar/data/1571996/000157199626000050/exhibit991earnings8kq3fy27.htm).
+
+Einordnung (Aufbau 18.12., aus der Mitteilung): Q3-Umsatz 54,9 Mrd. $ (+103 %), KI-Auftragsbestand Rekord 132,3 Mrd. $ nach 60,2 Mrd. $ neuen Aufträgen; laut COO Clarke „ein anderes Unternehmen“ – das Server-Geschäft (ISG) trägt den Großteil von Gewinn und Wachstum. Risiko: Kundenkonzentration bei KI-Großprojekten und Finanzierung der Kunden (Firma prüft laut Mitteilung „Kapital, Land und Strom“ der Kunden).
 
 ## Bewertung (KGV erw., EV/Umsatz, gegenüber Historie/Peers)
 Finnhub (2026-12-17): KGV 12 M 12,9, KGV erwartet 14,6, EV/EBITDA 10,3, EV/Umsatz 1,3, Börsenwert 200,0 Mrd. $, Beta 1,59. Vergleichswerte: AAPL WDC SNDK HPE P NTAP HPQ SMCI. Urteil: offen.

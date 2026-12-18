@@ -1,10 +1,10 @@
 # SMCI – Super Micro Computer  (Technologie · Server/KI-Hardware) · zuletzt aktualisiert: 2026-12-17
 
-> Entwurf aus belegten Daten (`tools/desk_akte.py`); These/Risiken/Urteil in der Nachtschicht 18.12.2026 aus denselben Daten ergänzt (Regel-Text, jede Zahl mit Quelle) – keine Desk-Idee. Qualitative Einordnung (Wettbewerb, Produkte) noch offen.
+> Entwurf aus belegten Daten (`tools/desk_akte.py`); These/Risiken/Urteil in der Nachtschicht 18.12.2026 aus denselben Daten ergänzt (Regel-Text, jede Zahl mit Quelle) – keine Desk-Idee. Ausblick und Einordnung aus der Pressemitteilung im Aufbau 18.12.2026 ergänzt.
 
 ## These (2–4 Sätze, falsifizierbar)
 Super Micro Computer wuchs im Quartal bis 2026-09-30 um 297,5 % J/J auf 19,95 Mrd. $ (SEC XBRL), op. Marge 10,4 % – Platz 1 von 18 unter den neuen US-Tech-Werten.
-Ausblick laut Desk-Leser der letzten Pressemitteilung: keines.
+Ausblick (Pressemitteilung, Aufbau 18.12.): Zahlen-Prognose gegeben, siehe Abschnitt Ausblick.
 Bewertung: KGV erwartet 6,7, EV/Umsatz 0,3 (Finnhub, 17.12.).
 Der Kurs liegt 27 % unter dem 200-Tage-Schnitt (31,66, Radar 2026-12-16) – der Markt glaubt die Zahlen nicht. Eine Kauf-These gilt erst nach einem Schluss darüber; bestätigt wird die Skepsis, wenn bei den Zahlen am 2027-02-01 das Wachstum unter ≈ 208 % J/J fällt.
 
@@ -17,7 +17,9 @@ Quellen: SEC XBRL companyfacts (Abruf 2026-12-17); [Pressemitteilung 2026-11-03]
 Kernsätze (Wortlaut, gekürzt): „First Quarter Fiscal Year 2027 Highlights • Net sales of $19.9 billion versus $11.1 billion in Q4'26 and $5.0 billion in Q1'26. | • Diluted net income per common share of $1.75 versus $1.62 in Q4'26 and $0.26 in Q1'26. | Business Outlook The Company expects net sales in the range of $19.5 billion and $21.5 billion for the second quarter of fiscal year 2027 ending December 31, 2026, GAAP net income per diluted share of $1.59 to $1.83 and non-GAAP net income per diluted share of $1.66 to $1.90. | “
 
 ## Ausblick / Guidance (Quelle, Datum)
-Richtung laut Desk-Leser: keines. Wortlaut: „…f $19.5 billion and $21.5 billion for the second quarter of fiscal year 2027 ending December 31, 2026, GAAP net income per diluted share of $1.59 to $1.83 and non-GAAP net income per diluted share of $1.66 to $1.90. | For fiscal year 2027, the Company expects net sales in the range of $72.0 billion to $82.0 billion.“
+Q2 GJ27 (bis Dez.): Umsatz 19,5–21,5 Mrd. $ (−2,0 % bis +8,0 % zum Q1 mit 19,9 Mrd. $, eigene Rechnung), non-GAAP EPS 1,66–1,90 $; GJ27: Umsatz 72,0–82,0 Mrd. $ (sehr breite Spanne). Quelle: [Pressemitteilung 03.11.2026, 8-K Ex. 99.1](https://www.sec.gov/Archives/edgar/data/1375365/000137536526000026/exhibit991_20260930.htm).
+
+Einordnung (Aufbau 18.12., aus der Mitteilung): Umsatz Q1 19,9 Mrd. $ nach 5,0 Mrd. $ im Vorjahresquartal (KI-Server-Racks), Nettogewinn 1,594 Mrd. $. **Gegenpunkte:** Bruttomarge 12,7 % nach 17,5 % im Vorquartal; operativer Cashflow **negativ** (−434 Mio. $) – Wachstum bindet Kapital (Vorräte/Forderungen).
 
 ## Bewertung (KGV erw., EV/Umsatz, gegenüber Historie/Peers)
 Finnhub (2026-12-17): KGV 12 M 4,2, KGV erwartet 6,7, EV/EBITDA 3,6, EV/Umsatz 0,3, Börsenwert 15,2 Mrd. $, Beta 2,36. Vergleichswerte: SNDK HPE P NTAP HPQ GPGI INFQ DBD. Urteil: offen.

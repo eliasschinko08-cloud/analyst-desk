@@ -1,4 +1,7 @@
 # HANDOFF
+> **18.12.2026 ≈ 07:25 Berlin – Haupt-Sitzung:** Wert-Seite: **Kursvergleich 6 Monate** (Start = 100) mit Vergleichswerten (Finnhub-Peers im Universum,
+> sonst größte Werte der Branche) und Maßstab (SPY/EXS1/EXW1), Hinweis bei gemischten Währungen. Yahoo-Nachladen 07:20 für 30 Werte: weiterhin kein Schluss
+> 17.12. (Europa); Alpha Vantage bewusst nicht genutzt (Radar braucht einheitlichen Stand). Check 08:05 lädt erneut.
 > **18.12.2026 ≈ 06:45 Berlin – Haupt-Sitzung (Nutzer: „um 8 Ideen plus Begründung sehen“, „Fluere-Terminal“):** Top-3-Karten mit **Dafür/Dagegen** in Sätzen
 > (nur App-Daten), Hinweis „Kurse vom …“ wenn der letzte Schluss fehlt. US-Tech: Streudiagramm „Bewertung gegen Wachstum“ (Idee aus Koyfin/Fiscal.ai;
 > „Fluere“ im Web nicht gefunden, Nutzer um Link gebeten) – `docs/desk/recherche_terminals.md`.

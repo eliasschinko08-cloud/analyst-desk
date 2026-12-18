@@ -1,10 +1,10 @@
 # ANET – Arista Networks  (Technologie · Netzwerktechnik) · zuletzt aktualisiert: 2026-12-17
 
-> Entwurf aus belegten Daten (`tools/desk_akte.py`); These/Risiken/Urteil in der Nachtschicht 18.12.2026 aus denselben Daten ergänzt (Regel-Text, jede Zahl mit Quelle) – keine Desk-Idee. Qualitative Einordnung (Wettbewerb, Produkte) noch offen.
+> Entwurf aus belegten Daten (`tools/desk_akte.py`); These/Risiken/Urteil in der Nachtschicht 18.12.2026 aus denselben Daten ergänzt (Regel-Text, jede Zahl mit Quelle) – keine Desk-Idee. Ausblick und Einordnung aus der Pressemitteilung im Aufbau 18.12.2026 ergänzt (Desk-Leser hatte „keines“ erkannt).
 
 ## These (2–4 Sätze, falsifizierbar)
 Arista Networks wuchs im Quartal bis 2026-09-30 um 58,5 % J/J auf 3,66 Mrd. $ (SEC XBRL), op. Marge 44,9 % – Platz 4 von 18 unter den neuen US-Tech-Werten.
-Ausblick laut Desk-Leser der letzten Pressemitteilung: keines.
+Ausblick (Pressemitteilung, Aufbau 18.12.): Q4 2026: Umsatz 3,9–4,0 Mrd. $.
 Bewertung: KGV erwartet 46,7, EV/Umsatz 20,0 (Finnhub, 17.12.).
 Falsch, wenn das Wachstum bei den Zahlen am 2027-02-10 (Finnhub-Kalender) unter ≈ 41 % J/J fällt oder der Kurs unter den 200-Tage-Schnitt (173,09 am 2026-12-16) schließt.
 
@@ -17,7 +17,9 @@ Quellen: SEC XBRL companyfacts (Abruf 2026-12-17); [Pressemitteilung 2026-11-03]
 Kernsätze (Wortlaut, gekürzt): „Reports Third Quarter 2026 Financial Results • Delivered total revenues in Q3 2026 of approximately $3.66 billion, exceeding guidance of $3.3 billion while growing 58.5%, the highest year-over-year revenue growth since our IPO. | • GAAP and non-GAAP diluted earnings per share of $1.22 and $1.20, respectively, compared to GAAP and non-GAAP diluted earnings per share of $0.67 and $0.77 in the third quarter of 2025. | Financial Outlook For the fourth quarter of 2026, we expect: • Revenue of $3.9 - “
 
 ## Ausblick / Guidance (Quelle, Datum)
-Richtung laut Desk-Leser: keines. Wortlaut: „Financial Outlook For the fourth quarter of 2026, we expect: • Revenue of $3.9 - $4.0 billion;“
+Q4 2026: Umsatz 3,9–4,0 Mrd. $ (+6,6 % bis +9,3 % zum Q3 mit 3,66 Mrd. $, eigene Rechnung), non-GAAP op. Marge 48–49 % (Q3: 49,1 %), non-GAAP EPS 1,26–1,30 $. Q3 lag mit 3,66 Mrd. $ deutlich über der eigenen Prognose von 3,3 Mrd. $. Quelle: [Pressemitteilung 03.11.2026, 8-K Ex. 99.1](https://www.sec.gov/Archives/edgar/data/1596532/000159653226000252/ex991q326-earningsrelease.htm).
+
+Einordnung (Aufbau 18.12., aus der Mitteilung): +58,5 % J/J = höchstes Wachstum seit dem Börsengang; offene Rack-Architekturen für KI-Netze mit AMD, Arm, Broadcom, d-Matrix, Meta, Microsoft, Qualcomm; seit September 2026 im S&P 100. Abhängigkeit von wenigen KI-Großkunden ist das Kernrisiko (qualitativ).
 
 ## Bewertung (KGV erw., EV/Umsatz, gegenüber Historie/Peers)
 Finnhub (2026-12-17): KGV 12 M 50,6, KGV erwartet 46,7, EV/EBITDA 44,9, EV/Umsatz 20,0, Börsenwert 240,7 Mrd. $, Beta 1,48. Vergleichswerte: CSCO MSI LITE CIEN UI VSAT VIAV EXTR. Urteil: offen.

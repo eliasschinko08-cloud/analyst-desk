@@ -1,10 +1,10 @@
 # SHOP – Shopify  (Technologie · Software/E-Commerce) · zuletzt aktualisiert: 2026-12-17
 
-> Entwurf aus belegten Daten (`tools/desk_akte.py`); These/Risiken/Urteil in der Nachtschicht 18.12.2026 aus denselben Daten ergänzt (Regel-Text, jede Zahl mit Quelle) – keine Desk-Idee. Qualitative Einordnung (Wettbewerb, Produkte) noch offen.
+> Entwurf aus belegten Daten (`tools/desk_akte.py`); These/Risiken/Urteil in der Nachtschicht 18.12.2026 aus denselben Daten ergänzt (Regel-Text, jede Zahl mit Quelle) – keine Desk-Idee. Ausblick und Einordnung aus der Pressemitteilung im Aufbau 18.12.2026 ergänzt (Desk-Leser hatte „keines“ erkannt).
 
 ## These (2–4 Sätze, falsifizierbar)
 Shopify wuchs im Quartal bis 2026-09-30 um 31,6 % J/J auf 3,74 Mrd. $ (SEC XBRL), op. Marge 15,2 % – Platz 8 von 18 unter den neuen US-Tech-Werten.
-Ausblick laut Desk-Leser der letzten Pressemitteilung: keines.
+Ausblick (Pressemitteilung, Aufbau 18.12.): Q4 2026: Umsatzwachstum „niedriger 30-%-Bereich“ J/J, Rohertrag „hoher 20-%-Bereich“, Betriebskosten 29–30 % vom Umsatz, freie-Cashflow-Marge wie im Q4 2025. Nur Spannen in Worten, keine Dollarbeträge..
 Bewertung: KGV erwartet 66,9, EV/Umsatz 14,9 (Finnhub, 17.12.).
 Falsch, wenn das Wachstum bei den Zahlen am 2027-02-09 (Finnhub-Kalender) unter ≈ 22 % J/J fällt oder der Kurs unter den 200-Tage-Schnitt (132,95 am 2026-12-16) schließt.
 
@@ -17,7 +17,9 @@ Quellen: SEC XBRL companyfacts (Abruf 2026-12-17); [Pressemitteilung 2026-11-03]
 Kernsätze (Wortlaut, gekürzt): „Shopify Sustains Rapid Growth with Revenue Up 32% and Free Cash Flow Margin of 22% November 3, 2026 - Shopify announced today financial results for the quarter ended September 30, 2026. | Shopify achieved 32% revenue growth (32% in constant currency) and a 22% free cash flow margin. “Shopify is uncommonly good at operating in two realities at the same time: the world our merchants exist in today, and the one they are moving towards. | For the fourth quarter of 2026, we expect: • Revenue to grow “
 
 ## Ausblick / Guidance (Quelle, Datum)
-Richtung laut Desk-Leser: keines.
+Q4 2026: Umsatzwachstum „niedriger 30-%-Bereich“ J/J, Rohertrag „hoher 20-%-Bereich“, Betriebskosten 29–30 % vom Umsatz, freie-Cashflow-Marge wie im Q4 2025. Nur Spannen in Worten, keine Dollarbeträge. Quelle: [Pressemitteilung 03.11.2026, 8-K Ex. 99.1](https://www.sec.gov/Archives/edgar/data/1594805/000159480526000067/exhibit991pressreleaseq320.htm).
+
+Einordnung (Aufbau 18.12., aus der Mitteilung): Handelsvolumen (GMV) 119,1 Mrd. $ (+29,5 % zu 92,0 Mrd. $, eigene Rechnung), Umsatz +32 %, freie-Cashflow-Marge 22 % (Vorjahr 18 %), Abo-Erlöse MRR 230 Mio. $ (Vorjahr 193). Wachstum stabil bei 32 % – keine Beschleunigung.
 
 ## Bewertung (KGV erw., EV/Umsatz, gegenüber Historie/Peers)
 Finnhub (2026-12-17): KGV 12 M 100,3, KGV erwartet 66,9, EV/EBITDA 102,1, EV/Umsatz 14,9, Börsenwert 213,3 Mrd. $, Beta 2,45. Vergleichswerte: TCX URL.CN ECOM.V SIX.CN MTLO.V QNTA.V CSTR.V OVT.V. Urteil: offen.

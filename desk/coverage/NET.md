@@ -1,10 +1,10 @@
 # NET – Cloudflare  (Technologie · Cloud/Sicherheit) · zuletzt aktualisiert: 2026-12-17
 
-> Entwurf aus belegten Daten (`tools/desk_akte.py`); These/Risiken/Urteil in der Nachtschicht 18.12.2026 aus denselben Daten ergänzt (Regel-Text, jede Zahl mit Quelle) – keine Desk-Idee. Qualitative Einordnung (Wettbewerb, Produkte) noch offen.
+> Entwurf aus belegten Daten (`tools/desk_akte.py`); These/Risiken/Urteil in der Nachtschicht 18.12.2026 aus denselben Daten ergänzt (Regel-Text, jede Zahl mit Quelle) – keine Desk-Idee. Ausblick und Einordnung aus der Pressemitteilung im Aufbau 18.12.2026 ergänzt (Desk-Leser hatte „keines“ erkannt).
 
 ## These (2–4 Sätze, falsifizierbar)
 Cloudflare wuchs im Quartal bis 2026-09-30 um 39,2 % J/J auf 0,78 Mrd. $ (SEC XBRL), op. Marge -8,7 % – Platz 7 von 18 unter den neuen US-Tech-Werten.
-Ausblick laut Desk-Leser der letzten Pressemitteilung: keines.
+Ausblick (Pressemitteilung, Aufbau 18.12.): Q4 2026: Umsatz 845,0–846,0 Mio. $.
 Bewertung: KGV erwartet 246,7, EV/Umsatz 46,0 (Finnhub, 17.12.).
 Falsch, wenn das Wachstum bei den Zahlen am 2027-02-08 (Finnhub-Kalender) unter ≈ 27 % J/J fällt oder der Kurs unter den 200-Tage-Schnitt (269,20 am 2026-12-16) schließt.
 
@@ -17,7 +17,9 @@ Quellen: SEC XBRL companyfacts (Abruf 2026-12-17); [Pressemitteilung 2026-11-05]
 Kernsätze (Wortlaut, gekürzt): „We crossed $3 billion in annualized revenue with revenue of $782 million, up 39% year over year. | We accelerated growth, delivering our fastest revenue growth in nearly four years, while expanding profitability," said Matthew Prince, co-founder & CEO of Cloudflare. "We have built the development platform for the AI-powered Internet—and as digital threats escalate, organizations of every size con | Our engine is firing on all cylinders, and we've found an even higher gear for this next phase of “
 
 ## Ausblick / Guidance (Quelle, Datum)
-Richtung laut Desk-Leser: keines.
+Q4 2026: Umsatz 845,0–846,0 Mio. $ (+8,0 % zum Q3 mit 782,5 Mio. $, eigene Rechnung), non-GAAP-Betriebsergebnis 156–157 Mio. $, non-GAAP EPS 0,43 $; Gesamtjahr 2026: 2.963–2.964 Mio. $, EPS 1,35 $. Quelle: [Pressemitteilung 05.11.2026, 8-K Ex. 99.1](https://www.sec.gov/Archives/edgar/data/1477333/000147733326000060/q326exhibit991.htm).
+
+Einordnung (Aufbau 18.12., aus der Mitteilung): laut CEO Prince „bestes Quartal“ und schnellstes Wachstum seit fast vier Jahren; Jahresumsatz-Rate über 3 Mrd. $; Auftragsbestand cRPO +37 % J/J. Gegenpunkt: GAAP-Bruttomarge 71,2 % nach 74,0 % im Vorjahresquartal, GAAP-Betriebsverlust 67,9 Mio. $ – das Wachstum kostet Marge.
 
 ## Bewertung (KGV erw., EV/Umsatz, gegenüber Historie/Peers)
 Finnhub (2026-12-17): KGV 12 M –, KGV erwartet 246,7, EV/EBITDA –, EV/Umsatz 46,0, Börsenwert 123,4 Mrd. $, Beta 1,26. Vergleichswerte: SNOW OKTA CRWV TWLO VRSN MDB AKAM GDDY. Urteil: offen.

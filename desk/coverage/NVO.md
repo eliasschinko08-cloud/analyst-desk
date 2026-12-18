@@ -8,14 +8,14 @@ offen (Entwurf).
 ## Kennzahlen (letztes Quartal, Quelle)
 | Umsatz | Wachstum J/J | Bruttomarge | op. Marge | EPS (bereinigt) | FCF | Nettoverschuldung |
 |---|---|---|---|---|---|---|
-| – (keine SEC-XBRL-Daten) | – | offen | – | 3,79 $ (Finnhub-Ist); GAAP – | – | offen |
+| – (keine SEC-XBRL-Daten) | – | offen | – | 3,79 (Finnhub-Ist, Heimatwährung DKK je Aktie – nicht $; Korrektur Aufbau 18.12.); GAAP – | – | offen |
 Quellen: SEC XBRL companyfacts (Abruf 2026-12-06); Finnhub.
 
 ## Ausblick / Guidance (Quelle, Datum)
 Richtung laut Desk-Leser: –.
 
 ## Bewertung (KGV erw., EV/Umsatz, gegenüber Historie/Peers)
-Finnhub (2026-12-12): KGV 12 M 11,2, KGV erwartet 11,5, EV/EBITDA 7,8, EV/Umsatz 4,1, Börsenwert 1.268,7 Mrd. $, Beta 1,80. Vergleichswerte: NOVO B.CO HLUN A.CO ALK B.CO PEG.CO STENO.CO. Urteil: offen.
+Finnhub (2026-12-12): KGV 12 M 11,2, KGV erwartet 11,5, EV/EBITDA 7,8, EV/Umsatz 4,1, Börsenwert – (Finnhub-Wert 1.268,7 Mrd. steht in DKK der Heimatnotiz, Korrektur 18.12.), Beta 1,80. Vergleichswerte: NOVO B.CO HLUN A.CO ALK B.CO PEG.CO STENO.CO. Urteil: offen.
 
 ## Katalysatoren & Termine (nächste Zahlen, Investorentag, Produkt, Regulierung)
 - offen

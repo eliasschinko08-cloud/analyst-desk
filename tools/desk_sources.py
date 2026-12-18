@@ -345,6 +345,7 @@ def classify_insiders(path: Path = DATA / "insider" / "form4.csv", out: Path = D
             continue
         issuer = cmap.get(tk.upper())   # Ticker → CIK (umgekehrt wäre mehrdeutig: eine CIK kann mehrere Ticker haben)
         try:
+            oc = str(oc).split(".")[0]   # 18.12.2026: nachgetragene CIKs kamen teils als „2136731.0“ (Float) an
             rec = _get(f"https://data.sec.gov/submissions/CIK{int(oc):010d}.json").json()["filings"]["recent"]
             irec = _get(f"https://data.sec.gov/submissions/CIK{int(issuer):010d}.json").json()["filings"]["recent"]
         except Exception as e:

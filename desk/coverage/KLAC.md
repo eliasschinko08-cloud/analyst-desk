@@ -1,10 +1,10 @@
 # KLAC – KLA  (Halbleiter · Ausrüstung) · zuletzt aktualisiert: 2026-12-17
 
-> Entwurf aus belegten Daten (`tools/desk_akte.py`); These/Risiken/Urteil in der Nachtschicht 18.12.2026 aus denselben Daten ergänzt (Regel-Text, jede Zahl mit Quelle) – keine Desk-Idee. Qualitative Einordnung (Wettbewerb, Produkte) noch offen.
+> Entwurf aus belegten Daten (`tools/desk_akte.py`); These/Risiken/Urteil in der Nachtschicht 18.12.2026 aus denselben Daten ergänzt (Regel-Text, jede Zahl mit Quelle) – keine Desk-Idee. Ausblick und Einordnung aus der Pressemitteilung im Aufbau 18.12.2026 ergänzt (Desk-Leser hatte „keines“ erkannt).
 
 ## These (2–4 Sätze, falsifizierbar)
 KLA wuchs im Quartal bis 2026-09-30 um 28,9 % J/J auf 4,14 Mrd. $ (SEC XBRL) – Platz 9 von 18 unter den neuen US-Tech-Werten.
-Ausblick laut Desk-Leser der letzten Pressemitteilung: keines.
+Ausblick (Pressemitteilung, Aufbau 18.12.): Q2 GJ27.
 Bewertung: KGV erwartet 25,6, EV/Umsatz 12,9 (Finnhub, 17.12.).
 Der Kurs liegt 22 % unter dem 200-Tage-Schnitt (181,32, Radar 2026-12-16) – der Markt glaubt die Zahlen nicht. Eine Kauf-These gilt erst nach einem Schluss darüber; bestätigt wird die Skepsis, wenn bei den Zahlen am 2027-01-27 das Wachstum unter ≈ 20 % J/J fällt.
 
@@ -17,7 +17,9 @@ Quellen: SEC XBRL companyfacts (Abruf 2026-12-17); [Pressemitteilung 2026-10-28]
 Kernsätze (Wortlaut, gekürzt): „FOR IMMEDIATE RELEASE Investor Relations: Media Relations: Kevin Kessel, CFA Mike Dulin Vice President, Investor Relations Corporate Communications ir@kla.com media@kla.com KLA Corporation Reports Fiscal 2027 First Quarter Results • Total revenues were $4.14 billion, above the midpoint of the guidan | • GAAP diluted EPS was $1.18 and non-GAAP diluted EPS was $1.22, both above the midpoints of the respective guidance ranges; | EX-99.1 2 exhibit991earningsrelease0.htm EX-99.1 Document Exhibit 99.1“
 
 ## Ausblick / Guidance (Quelle, Datum)
-Richtung laut Desk-Leser: keines. Wortlaut: „…KLA Corporation Reports Fiscal 2027 First Quarter Results • Total revenues were $4.14 billion, above the midpoint of the guidance range of $4.0 billion +/- $200 million;“
+Q2 GJ27 (bis Dezember): Umsatz 4,7 Mrd. $ ± 0,2 (+13,5 % zum Q1 mit 4,14 Mrd. $ in der Mitte, eigene Rechnung), non-GAAP-Bruttomarge 62,5 % ± 1,0, non-GAAP EPS 1,44 $ ± 0,11. Quelle: [Pressemitteilung 28.10.2026, 8-K Ex. 99.1](https://www.sec.gov/Archives/edgar/data/319201/000031920126000032/exhibit991earningsrelease0.htm).
+
+Einordnung (Aufbau 18.12., aus der Mitteilung): Q1 über der Prognose-Mitte bei allen Kennzahlen; laut CEO Wallace ist Prozesskontrolle „kritisch für den KI-Ausbau“ (Spitzenfertigung, Speicher, Advanced Packaging). Freier Cashflow 12 M 4,04 Mrd. $, Ausschüttungen 12 M 3,79 Mrd. $. Zyklisch: hängt an den Investitionsbudgets von TSMC, Samsung, Speicherherstellern.
 
 ## Bewertung (KGV erw., EV/Umsatz, gegenüber Historie/Peers)
 Finnhub (2026-12-17): KGV 12 M 34,9, KGV erwartet 25,6, EV/EBITDA 28,5, EV/Umsatz 12,9, Börsenwert 183,3 Mrd. $, Beta 1,50. Vergleichswerte: AMAT LRCX TER ENTG Q MKSI ONTO AMKR. Urteil: offen.

@@ -1,6 +1,6 @@
 # FTNT – Fortinet  (Technologie · Cybersecurity) · zuletzt aktualisiert: 2026-12-17
 
-> Entwurf aus belegten Daten (`tools/desk_akte.py`); These/Risiken/Urteil in der Nachtschicht 18.12.2026 aus denselben Daten ergänzt (Regel-Text, jede Zahl mit Quelle) – keine Desk-Idee. Qualitative Einordnung (Wettbewerb, Produkte) noch offen.
+> Entwurf aus belegten Daten (`tools/desk_akte.py`); These/Risiken/Urteil in der Nachtschicht 18.12.2026 aus denselben Daten ergänzt (Regel-Text, jede Zahl mit Quelle) – keine Desk-Idee. Ausblick und Einordnung aus der Pressemitteilung im Aufbau 18.12.2026 ergänzt.
 
 ## These (2–4 Sätze, falsifizierbar)
 Fortinet wuchs im Quartal bis 2026-09-30 um 20,5 % J/J auf 2,08 Mrd. $ (SEC XBRL), op. Marge 33,9 % – Platz 15 von 18 unter den neuen US-Tech-Werten.
@@ -17,7 +17,9 @@ Quellen: SEC XBRL companyfacts (Abruf 2026-12-17); [Pressemitteilung 2026-10-28]
 Kernsätze (Wortlaut, gekürzt): „Guidance For the fourth quarter of 2026, Fortinet currently expects: • Revenue in the range of $2.155 billion to $2.245 billion • Billings in the range of $2.775 billion to $2.925 billion • Non-GAAP gross margin in the range of 78.0% to 80.0% • Non-GAAP operating margin in the range of 35.5% to 37.5 | This assumes a diluted share count of 741 million to 745 million. | - October 28, 2026 - Fortinet® (Nasdaq: FTNT), a global cybersecurity leader driving the convergence of networking and security, “
 
 ## Ausblick / Guidance (Quelle, Datum)
-Richtung laut Desk-Leser: angehoben. Wortlaut: „Guidance For the fourth quarter of 2026, Fortinet currently expects: • Revenue in the range of $2.155 billion to $2.245 billion • Billings in the range of $2.775 billion to $2.925 billion • Non-GAAP gross ma | For the fiscal year 2026, Fortinet currently expects: • Revenue in the range of $8.125 billion to $8.215 billion • Service revenue in the range of $5.150 billion to $5.170 billion • Billings i“
+Q4 2026: Umsatz 2,155–2,245 Mrd. $ (+3,6 % bis +7,9 % zum Q3 mit 2,08 Mrd. $, eigene Rechnung), Billings 2,775–2,925 Mrd. $, non-GAAP EPS 0,93–0,95 $. GJ 2026 **angehoben**: Umsatz 8,125–8,215 Mrd. $ (≈ +20 %), Billings 9,568–9,718 Mrd. $ – laut CEO dritte Billings-Anhebung im Jahr. Quelle: [Pressemitteilung 28.10.2026, 8-K Ex. 99.1](https://www.sec.gov/Archives/edgar/data/1262039/000126203926000024/ftntq3-2026ex991.htm).
+
+Einordnung (Aufbau 18.12., aus der Mitteilung): Produktumsatz +37 % J/J (Firewall-Erneuerungszyklus), Billings +29 %, freier Cashflow 865 Mio. $ im Quartal; Rückkaufrahmen +1,2 Mrd. $ (Rest 2 Mrd. $). Eigene Chips (FortiASIC) und ein Betriebssystem als Plattform-Argument.
 
 ## Bewertung (KGV erw., EV/Umsatz, gegenüber Historie/Peers)
 Finnhub (2026-12-17): KGV 12 M 55,9, KGV erwartet 35,6, EV/EBITDA 45,1, EV/Umsatz 15,8, Börsenwert 127,6 Mrd. $, Beta 0,81. Vergleichswerte: MSFT ANT PANW ORCL CRWD NOW ZS FFIV. Urteil: offen.

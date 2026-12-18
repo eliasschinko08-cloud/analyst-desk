@@ -1,6 +1,6 @@
 # Vertiefte Auswertung (Verlauf, Zerlegung, statistische Sicherheit, Marktlage)
 
-Stand: 18.12.2026 11:09 · Ergänzt `docs/desk/auswertung.md`; die Annahme-Regel bleibt allein maßgeblich.
+Stand: 18.12.2026 12:11 · Ergänzt `docs/desk/auswertung.md`; die Annahme-Regel bleibt allein maßgeblich.
 
 ## Desk-Ideen
 

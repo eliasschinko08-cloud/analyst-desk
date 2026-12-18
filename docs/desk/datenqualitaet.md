@@ -1,20 +1,15 @@
 # Datenqualität
 
-Stand: 18.12.2026 11:09 · Prüfregeln: `tools/desk_dq.py`
+Stand: 18.12.2026 12:11 · Prüfregeln: `tools/desk_dq.py`
 
-**4 Fehler · 3 Warnungen · 56 Hinweise**
+**0 Fehler · 0 Warnungen · 58 Hinweise**
 
 | stufe   | bereich        | datei                              | text                                                                                                                     |
 |:--------|:---------------|:-----------------------------------|:-------------------------------------------------------------------------------------------------------------------------|
-| Fehler  | Kurse          | data/desk/prices/GLEN.L.csv        | 1 Kerzen mit OHLC-Widerspruch, z. B. 2026-03-02                                                                          |
-| Fehler  | Kurse          | data/desk/prices/RKT.L.csv         | 1 Kerzen mit OHLC-Widerspruch, z. B. 2026-03-02                                                                          |
-| Fehler  | Kurse          | data/desk/prices/SSE.L.csv         | 1 Kerzen mit OHLC-Widerspruch, z. B. 2026-03-02                                                                          |
-| Fehler  | Kurse          | data/desk/prices/TSCO.L.csv        | 1 Kerzen mit OHLC-Widerspruch, z. B. 2026-03-02                                                                          |
-| Warnung | Kurse          | data/desk/prices/A3GMKD.csv        | 12 Handelstage der Börse fehlen, z. B. 2024-12-24                                                                        |
-| Warnung | Kurse          | data/desk/prices/A3GSS0.csv        | 12 Handelstage der Börse fehlen, z. B. 2024-12-24                                                                        |
-| Warnung | Makro          | data/desk/macro/UMCSENT.csv        | letzter Wert 2026-10-01 (78 Tage, Grenze 75)                                                                             |
 | Hinweis | Insider        | data/desk/insider/form4.csv        | 330 gleichlautende Zeilen (oft echte Mehrfach-Teilgeschäfte, prüfen)                                                     |
-| Hinweis | Kurse          | data/desk/prices/A3GPMN.csv        | 3 Handelstage der Börse fehlen, z. B. 2026-03-06 (andere Börse/Feiertag möglich)                                         |
+| Hinweis | Kurse          | data/desk/prices/A3GMKD.csv        | 2 Handelstage der Börse fehlen, z. B. 2025-10-24 (andere Börse/Feiertag möglich)                                         |
+| Hinweis | Kurse          | data/desk/prices/A3GPMN.csv        | 1 Handelstage der Börse fehlen, z. B. 2026-03-06 (andere Börse/Feiertag möglich)                                         |
+| Hinweis | Kurse          | data/desk/prices/A3GSS0.csv        | 2 Handelstage der Börse fehlen, z. B. 2025-10-24 (andere Börse/Feiertag möglich)                                         |
 | Hinweis | Kurse          | data/desk/prices/APP.csv           | Tagesbewegung 31% am 2026-11-05 (Zahlentag/Split? prüfen)                                                                |
 | Hinweis | Kurse          | data/desk/prices/BARC.L.csv        | 1 Handelstage der Börse fehlen, z. B. 2025-10-27 (andere Börse/Feiertag möglich)                                         |
 | Hinweis | Kurse          | data/desk/prices/BP.L.csv          | 1 Handelstage der Börse fehlen, z. B. 2025-02-27 (andere Börse/Feiertag möglich)                                         |

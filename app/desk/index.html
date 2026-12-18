@@ -208,7 +208,7 @@ a.tk{text-decoration:none;border-bottom:1px dotted var(--mut)}
 a.tk:hover{border-bottom-color:var(--ink)}
 </style>
 <header class="top"><div class="wrap">
-  <div class="bar"><a class="brand" href="#heute" style="text-decoration:none"><i id="dot"></i>Analyst-Desk</a><span class="ver" title="Version der App-Oberfläche">App 18.12. b</span><button type="button" class="thm" id="thm" title="Hell/Dunkel umschalten (Taste T)"><svg class="ic i1" aria-hidden="true"><use href="#i-moon"/></svg>Dunkel</button>
+  <div class="bar"><a class="brand" href="#heute" style="text-decoration:none"><i id="dot"></i>Analyst-Desk</a><span class="ver" title="Version der App-Oberfläche">App 18.12. c</span><button type="button" class="thm" id="thm" title="Hell/Dunkel umschalten (Taste T)"><svg class="ic i1" aria-hidden="true"><use href="#i-moon"/></svg>Dunkel</button>
     <div class="srch"><input id="q" type="search" placeholder="Wert oder Befehl … ( / , ? = Hilfe)" aria-label="Wertpapier suchen (Ticker oder Name)" autocomplete="off"><div id="qres" class="qres pan" role="listbox" hidden></div></div>
     <a class="stand" id="stand" href="#daten" title="Datenstand je Quelle – Details unter Daten">Lade Daten …</a><button class="btn ghost" id="inst" hidden>Als App installieren</button></div>
 </div><div class="tape" id="tape" aria-label="Marktzeile"></div><div class="tape nleiste" id="nleiste" aria-label="Nachrichten-Leiste"></div></header>
@@ -1301,7 +1301,7 @@ function wert(t,K0,sub){
   const tags=[open.length?['Desk-Idee offen','g']:null,sig.length&&!open.length?[sig.length+' Idee(n) abgeschlossen','']:null,wl?['Watchlist','y']:null,R?['Radar '+Math.round(R.score*100)+' Punkte',R.sperre?'r':'']:null,
     R&&R.sperre?['gesperrt: '+R.sperre,'r']:null,u.scout?['Scout '+fmt(SK.punkte_gesamt,1)+' Punkte: '+String(SK.signale||'').split(' · ').slice(0,2).join(' · '),'y']:null,ins.cluster?['Insider-Cluster','g']:null,ins.ceo_cfo_kauf?['CEO/CFO-Kauf','g']:null,cov?['Akte vorhanden','']:null].filter(Boolean);
   const IN=(q.instrumente||[]).find(x=>x.ticker===t);if(IN)tags.push([IN.klasse+' · '+IN.region,''],['Liquidität '+IN.liquiditaet,IN.liquiditaet==='niedrig'?'y':''],['Scalable '+IN.scalable,IN.scalable==='bestätigt'?'g':'y']);
-  let h='<div class="whead"><h2>'+esc(t)+'</h2><span style="font-size:20px">'+esc(u.name)+'</span><span class="mut">'+esc(u.sector)+' · '+esc(u.industry||'')+' · '+esc(u.markt)+'</span><a class="mut" href="javascript:history.back()" style="margin-inline-start:auto">← zurück</a></div>'+
+  let h='<div class="whead"><h2>'+esc(t)+'</h2><span style="font-size:20px">'+esc(u.name)+'</span><span class="mut">'+esc([u.sector,u.industry,u.markt].filter((v,i,a)=>v&&a.indexOf(v)===i).join(' · '))+'</span><a class="mut" href="javascript:history.back()" style="margin-inline-start:auto">← zurück</a></div>'+
     '<div class="tags" style="margin-bottom:12px">'+tags.map(([x,c])=>'<span class="tag '+c+'">'+esc(x)+'</span>').join('')+'</div>'+(()=>{/* Urteil auf einen Blick (18.12.2026, Nutzer: „fundierte Analyse, Infos nur auf Wunsch“) */
       const x=((q.signale||[]).find(y=>y.ticker===t));let ur='';
       if(cov&&cov.text){const m=String(cov.text).match(/##\s*Urteil[^\n]*\n+([\s\S]*?)(\n##|$)/);if(m)ur=m[1].trim().split(/\n\s*\n/)[0]}
@@ -2982,7 +2982,7 @@ function sgView(){
 }
 /* 18.12.2026: Begründung in ganzen Sätzen je Top-3-Karte (Nutzer: „um 8 Ideen plus Begründung sehen“) – nur aus App-Daten */
 function t3Fak(x){const q=Q(),r=(q.radar||[]).find(y=>y.ticker===x.ticker)||{},sh=x.richtung==='SHORT',pr=[],ct=[];
-  const p=v=>(v>=0?'+':'−')+String(Math.abs(Math.round(v*100)))+' %',MZ={US:'S&P 500',XETRA:'DAX',EU:'Euro Stoxx 50',EUROPA:'Stoxx 600'}[x.markt]||'Markt';
+  const p=v=>{const a=Math.abs(v*100);return (v>=0?'+':'−')+(a<9.95?a.toFixed(1).replace('.',','):String(Math.round(a)))+' %'},MZ={US:'S&P 500',XETRA:'DAX',EU:'Euro Stoxx 50',EUROPA:'Stoxx 600'}[x.markt]||'Markt';
   const In=(q.insider||[]).find(y=>y.ticker===x.ticker),F=(q.fundamentals||[]).find(y=>y.ticker===x.ticker),T=(q.termine||{})[x.ticker],B=(((q.finnhub||{})[x.ticker]||{}).bewertung)||{};
   if(r.rs_3m!=null)(r.rs_3m>0!==sh?pr:ct).push((r.rs_3m>0?'Stärker':'Schwächer')+' als der '+MZ+': '+p(r.rs_3m)+' in 3 Monaten.');
   if(r.ueber_sma50!=null){const auf=r.ueber_sma50&&r.ueber_sma200,ab=!r.ueber_sma50&&!r.ueber_sma200;

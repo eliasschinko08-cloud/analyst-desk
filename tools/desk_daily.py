@@ -62,8 +62,8 @@ def parallel(gruppen) -> None:
 
 def lauf_art(now_berlin) -> str:
     """Welcher geplante Lauf das vermutlich ist (nach Uhrzeit Berlin); nur zur Anzeige."""
-    h = now_berlin.hour
-    return "Aufbau" if h < 12 else "Tagesanalyse" if h < 18 else "Abendanalyse"
+    from tools.desk_health import art_von   # 18.12.2026: gleiche Zuordnung wie die Gesundheitsprüfung (So 15–21 Uhr = Wochenbericht)
+    return art_von(now_berlin)
 
 
 def log_start(start_utc: str, art: str | None = None, path: Path = LAEUFE) -> dict:

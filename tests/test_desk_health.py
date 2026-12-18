@@ -55,3 +55,17 @@ def test_abgebrochener_lauf():
     # Startzeile jünger als 1 h → läuft noch, kein Abbruch
     s = H.status(log.iloc[:4], _now("2026-12-11 23:15"), start_ab="2026-12-11 00:00")
     assert {r["lauf"]: r["zustand"] for r in s["laeufe"]}["Abendanalyse"] != "abgebrochen"
+
+
+def test_falsche_art_am_sonntag_zaehlt_als_wochenbericht():
+    # 13.12.2026 (Sonntag) 17:35 Berlin, von der alten Uhrzeit-Zuordnung als „Tagesanalyse“ protokolliert
+    log = pd.DataFrame([{"start_utc": "2026-12-13T16:35:01Z", "art": "Tagesanalyse", "modus": "online", "schritte_fehler": 0}])
+    s = H.status(log, _now("2026-12-13 22:00"), start_ab="2026-12-13 00:00")
+    z = {r["lauf"]: r["zustand"] for r in s["laeufe"]}
+    assert z["Wochenbericht"] == "ok"
+
+
+def test_lauf_art_sonntag_abend():
+    from tools.desk_daily import lauf_art
+    assert lauf_art(_now("2026-12-13 17:35")) == "Wochenbericht"
+    assert lauf_art(_now("2026-12-14 13:40")) == "Tagesanalyse"

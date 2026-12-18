@@ -31,6 +31,20 @@ VERZOEGERUNG = {
 }
 
 
+
+# 18.12.2026: 8-K-Items lesbar statt „Items 2.02,9.01“ (Bezeichnungen nach SEC Form 8-K, General Instructions B)
+ITEMS = {"1.01": "Wesentlicher Vertrag", "1.02": "Vertrag beendet", "2.01": "Kauf/Verkauf von Vermögen",
+         "2.02": "Quartalszahlen", "2.03": "Neue Finanzierungspflicht", "2.05": "Restrukturierungskosten",
+         "2.06": "Wertminderung", "3.01": "Börsennotiz-Hinweis", "3.02": "Aktienausgabe ohne Registrierung",
+         "5.02": "Wechsel in Vorstand/Aufsichtsrat", "5.03": "Satzungsänderung", "5.07": "Hauptversammlung: Abstimmung",
+         "7.01": "Mitteilung (Reg FD)", "8.01": "Sonstige Mitteilung"}
+
+
+def items_text(items) -> str:
+    codes = [c.strip() for c in str(items).split(",") if c.strip() and c.strip() != "9.01"]   # 9.01 = nur Anlagen
+    namen = [ITEMS.get(c, f"Item {c}") for c in codes]
+    return " · ".join(namen) if namen else "Anlagen (Item 9.01)"
+
 def _min(ts) -> str | None:
     """Erster Abruf laut eigenem Protokoll der Quelle (z. B. notenbank_gesehen.csv) im Feed-Format JJJJ-MM-TTTHH:MMZ."""
     t = pd.to_datetime(ts, utc=True, errors="coerce")
@@ -59,7 +73,7 @@ def _items(days: int = 30, today: pd.Timestamp | None = None) -> list[dict]:
             out.append({"key": f"8K|{r['url']}", "art": "Ergebnismeldung (6-K)" if six else "Ergebnismeldung (8-K 2.02)",
                         "ticker": r["ticker"], "veroeffentlicht": r["accepted_utc"], "quelle": "SEC 6-K" if six else "SEC 8-K",
                         "url": q.get("ex99_url") if isinstance(q.get("ex99_url"), str) else r["url"],
-                        "text": " · ".join(extra) or f"Items {r['items']}"})
+                        "text": " · ".join(extra) or items_text(r["items"])})
     p = DATA / "insider" / "form4.csv"
     if p.exists():
         x = pd.read_csv(p)

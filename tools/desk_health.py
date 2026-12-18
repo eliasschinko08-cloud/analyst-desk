@@ -61,7 +61,11 @@ def status(laeufe: pd.DataFrame | None = None, now: pd.Timestamp | None = None, 
     auto = d["t"].map(art_von)
     if "art" in d:
         expl = d["art"].astype(str).str.extract(r"^(Aufbau|Tagesanalyse|Abendanalyse|Wochenbericht)")[0]
-        d["plan"] = expl.where(expl.notna(), auto)
+        # 18.12.2026: Eine angegebene Art an einem Tag, an dem sie nicht geplant ist (z. B. „Tagesanalyse“ am Sonntag aus der
+        # alten Uhrzeit-Zuordnung von desk_daily), zählt nach der Uhrzeit – sonst fehlt der Wochenbericht fälschlich.
+        tage = {n: set(t) for n, t, _ in PLAN}
+        passt = pd.Series([pd.isna(e) or d["t"].iloc[i].weekday() in tage.get(e, set()) for i, e in enumerate(expl)], index=d.index)
+        d["plan"] = expl.where(expl.notna() & passt, auto)
     else:
         d["plan"] = auto
     beginn = pd.to_datetime(start_ab).tz_localize(TZ) if start_ab else (d["t"].min() if len(d) else now)

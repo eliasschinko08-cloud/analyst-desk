@@ -372,6 +372,14 @@
 > **Nächster Schritt (genau einer):** Aufbau-Sitzung: Coverage-Akten der nächsten Welle (JNJ, MS, BA, UNH, V, META, MSFT, …; Termine
 > beim Unternehmen bestätigen und in `desk/kalender.md` übernehmen) – Unter-Agenten ohne Alpha Vantage.
 
+## 18.12.2026 ≈12:30 – Fehlerbehebung (Nutzer: „bug fixing und fehlerbehebung“)
+- **Datenqualität 4 Fehler → 0:** London-Kerzen 02.03.2026 (GLEN.L, RKT.L, SSE.L, TSCO.L) mit Eröffnung > Hoch (Yahoo) – Hoch auf Eröffnung gesetzt über `desk_data.correct_day`, protokolliert in `data/desk/kurs_korrekturen.csv` (Regel wie DDOG 12.12.).
+- **Warnungen 3 → 0:** UMCSENT erscheint bei FRED einen Monat verzögert → Grenze 100 statt 75 Tage (`desk_dq.LAG1M`). Krypto-ETPs unter WKN (A3GMKD …) laufen jetzt im Xetra-Kalender statt im US-Kalender.
+- **„Läufe: Lauf fehlt“ war Fehlalarm:** Der Wochenbericht 13.12. wurde von `desk_daily.lauf_art` als „Tagesanalyse“ protokolliert. `lauf_art` nutzt jetzt `desk_health.art_von` (So 15–21 Uhr = Wochenbericht); `desk_health` wertet eine Art an einem ungeplanten Wochentag nach der Uhrzeit. Status jetzt grün.
+- **Nachrichtenleiste:** 8-K-Items lesbar („Quartalszahlen“ statt „Items 2.02,9.01“, `desk_feed.items_text`).
+- **App:** doppelte Sektor/Branche im Kopf der Wert-Seite entfernt; kleine Bewegungen mit einer Nachkommastelle („+0,4 %“ statt „+0 %“).
+- Prüfung: Konsolen-/Textprüfung (undefined/NaN) über alle Seiten und Unterseiten bei 1920/1100/390 px: 0 Fehler; Tests grün; desk_check ok.
+
 ## 18.12.2026 ≈12:00 – PC-Optimierung + Pro/Contra-Analyse (Nutzer: „interface und datenanalyse optimieren … auf pc nutzung optimiert“)
 - **Breite Bildschirme:** Inhalt bis 1640 px (ab 1500 px), 1780 px (ab 1900 px); Top-3-Karten füllen die Zeile.
 - **Signale und US-Tech ab 1400 px als Liste + feste Detailspalte rechts:** 6-Monats-Chart aus `kurse/<T>.json` mit 50/200-Tage-Linie, Stop und Ziel als Linien; Pro/Contra, Dafür/Dagegen, neueste Firmennews, „Analyse öffnen“. Tastatur: ↑ ↓ wechselt die Aktie, Enter öffnet die Analyse. Unter 1400 px bleibt das Aufklappen in der Zeile.

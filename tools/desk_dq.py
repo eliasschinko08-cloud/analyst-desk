@@ -7,7 +7,7 @@ Stufen: **Fehler** (Zahl ist so nicht verwendbar), **Warnung** (veraltet/auffäl
 Geprüft werden:
 - Kurse `data/desk/prices/*.csv`: doppelte Tage, OHLC-Widersprüche (Tief über Schluss usw.), Werte ≤ 0, Lücken gegenüber dem
   Handelskalender der eigenen Börse, Tagesbewegungen > 25 %, Stand (älter als 5 Handelstage gegenüber SPY).
-- Makro `data/desk/macro/*.csv`: Stand je nach Takt (täglich > 7, wöchentlich > 14, monatlich > 75 Kalendertage).
+- Makro `data/desk/macro/*.csv`: Stand je nach Takt (täglich > 7, wöchentlich > 14, monatlich > 75 Kalendertage; UMCSENT > 100, weil FRED sie einen Monat verzögert zeigt).
 - Quartalszahlen `data/desk/fundamentals.csv`: Quartal älter als 150 Tage, unplausible Margen, Aktienzahl ± 15 %/Jahr.
 - Insider `data/desk/insider/form4.csv`: doppelte Zeilen, Käufe ohne Preis, Handelstag nach Meldetag oder in der Zukunft.
 Jede Feststellung nennt Datei und Zeile/Datum, damit sie nachgeprüft werden kann.
@@ -15,6 +15,7 @@ Jede Feststellung nennt Datei und Zeile/Datum, damit sie nachgeprüft werden kan
 from __future__ import annotations
 
 import argparse
+import re
 from pathlib import Path
 
 import numpy as np
@@ -23,6 +24,8 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "desk"
 MONTHLY = {"UNRATE", "CPIAUCSL", "UMCSENT", "PAYEMS", "CPILFESL"}   # PAYEMS/CPILFESL seit 12.12.2026
+# 18.12.2026: UMCSENT erscheint bei FRED auf Wunsch der Uni Michigan einen Monat verzögert → Grenze 100 Tage statt 75
+LAG1M = {"UMCSENT"}
 WEEKLY = {"ICSA", "NFCI", "DEXUSEU", "DTWEXBGS"}   # Fed H.10 (Wechselkurse) erscheint wöchentlich
 
 
@@ -35,7 +38,8 @@ def check_prices(base: Path = DATA / "prices") -> list[dict]:
     # Handelskalender je Börse (Endung .DE, .PA … bzw. US): Tage, an denen mindestens die Hälfte der Werte dieser Börse
     # eine Kerze hat. So fallen nationale Feiertage nicht als Lücke auf (06.12.2026 spät, mit den Yahoo-Kursen).
     files = sorted(base.glob("*.csv"))
-    grp = lambda stem: stem.rsplit(".", 1)[1] if "." in stem else "US"
+    # 18.12.2026: Krypto-ETPs stehen unter ihrer WKN (z. B. A3GMKD) und handeln auf Xetra → Kalender DE, nicht US
+    grp = lambda stem: stem.rsplit(".", 1)[1] if "." in stem else ("DE" if re.fullmatch(r"(?=.*\d)[A-Z0-9]{6}", stem) else "US")
     cals = {}
     for g in {grp(f.stem) for f in files}:
         ds = [pd.read_csv(f, usecols=["date"])["date"].astype(str) for f in files if grp(f.stem) == g]
@@ -88,7 +92,7 @@ def check_macro(base: Path = DATA / "macro", today: pd.Timestamp | None = None) 
         if not len(dates):
             out.append(_f("Fehler", "Makro", f"data/desk/macro/{p.name}", "keine Werte"))
             continue
-        lim = 75 if p.stem in MONTHLY else 14 if (p.stem in WEEKLY or p.stem.startswith("DEX")) else 7   # alle DEX* = Fed H.10, wöchentlich (14.12.2026)
+        lim = 100 if p.stem in LAG1M else 75 if p.stem in MONTHLY else 14 if (p.stem in WEEKLY or p.stem.startswith("DEX")) else 7   # alle DEX* = Fed H.10, wöchentlich (14.12.2026)
         age = (today - dates.max()).days
         if age > lim:
             out.append(_f("Warnung", "Makro", f"data/desk/macro/{p.name}", f"letzter Wert {dates.max().date()} ({age} Tage, Grenze {lim})"))

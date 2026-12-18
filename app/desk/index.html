@@ -1300,7 +1300,16 @@ function wert(t,K0,sub){
     R&&R.sperre?['gesperrt: '+R.sperre,'r']:null,u.scout?['Scout '+fmt(SK.punkte_gesamt,1)+' Punkte: '+String(SK.signale||'').split(' · ').slice(0,2).join(' · '),'y']:null,ins.cluster?['Insider-Cluster','g']:null,ins.ceo_cfo_kauf?['CEO/CFO-Kauf','g']:null,cov?['Akte vorhanden','']:null].filter(Boolean);
   const IN=(q.instrumente||[]).find(x=>x.ticker===t);if(IN)tags.push([IN.klasse+' · '+IN.region,''],['Liquidität '+IN.liquiditaet,IN.liquiditaet==='niedrig'?'y':''],['Scalable '+IN.scalable,IN.scalable==='bestätigt'?'g':'y']);
   let h='<div class="whead"><h2>'+esc(t)+'</h2><span style="font-size:20px">'+esc(u.name)+'</span><span class="mut">'+esc(u.sector)+' · '+esc(u.industry||'')+' · '+esc(u.markt)+'</span><a class="mut" href="javascript:history.back()" style="margin-inline-start:auto">← zurück</a></div>'+
-    '<div class="tags" style="margin-bottom:12px">'+tags.map(([x,c])=>'<span class="tag '+c+'">'+esc(x)+'</span>').join('')+'</div>'+(window.sgBox?sgBox(t):'')+
+    '<div class="tags" style="margin-bottom:12px">'+tags.map(([x,c])=>'<span class="tag '+c+'">'+esc(x)+'</span>').join('')+'</div>'+(()=>{/* Urteil auf einen Blick (18.12.2026, Nutzer: „fundierte Analyse, Infos nur auf Wunsch“) */
+      const x=((q.signale||[]).find(y=>y.ticker===t));let ur='';
+      if(cov&&cov.text){const m=String(cov.text).match(/##\s*Urteil[^\n]*\n+([\s\S]*?)(\n##|$)/);if(m)ur=m[1].trim().split(/\n\s*\n/)[0]}
+      if(!x&&!ur)return '';
+      const R2=x?({LONG:['up','trending-up','Long'],SHORT:['dn','trending-down','Short'],NEUTRAL:['','minus','Neutral']}[x.richtung]||['','minus',x.richtung]):null;
+      const st=x?({stark:'stark – Statistik dafür',mittel:'umsetzbar, Statistik dagegen',gesperrt:'gesperrt','Desk-Idee':'offene Desk-Idee'}[x.staerke]||''):'';
+      return '<div class="pan ub"><div class="ub-h"><span class="ub-l">Urteil</span>'+(x?'<b class="ub-r '+R2[0]+'">'+ICI(R2[1])+R2[2]+'</b><span class="mut">'+esc(st)+'</span>':'')+(x&&x.stop_pct!=null&&x.richtung!=='NEUTRAL'?'<span class="ub-sz mut">Stop '+(x.richtung==='SHORT'?'+':'−')+pct(x.stop_pct)+' · Ziel '+(x.richtung==='SHORT'?'−':'+')+pct(x.ziel_pct)+(x.tage?' · '+esc(x.tage)+' Tage':'')+'</span>':'')+'</div>'+
+        (x&&window.qbar?qbar(x):'')+(x&&x.richtung!=='NEUTRAL'&&window.t3Begr?'<div class="ub-b">'+t3Begr(x)+'</div>':'')+
+        (ur?'<div class="ub-a"><span class="ub-l">Akte</span><div>'+mdi(ur.length>420?ur.slice(0,ur.lastIndexOf(' ',400))+' …':ur)+'</div></div>':'')+'</div>'})()+
+    (window.sgBox?'<details class="info ub-more"><summary>Einschätzung &amp; News im Detail</summary>'+sgBox(t)+'</details>':'')+
     (()=>{/* Firmenkopf (12.12.2026): das Wichtigste auf einen Blick, nur vorhandene Daten */const tg=W.tag||{},FB=((q.finnhub||{})[t]||{}),Bw=FB.bewertung||{},Em=FB.empfehlung,Tm=(q.termine||{})[t],Ml=(W.meldungen||[])[0],
       I=(q.instrumente||[]).find(x=>x.ticker===t)||{},cc=I.waehrung==='EUR'?' €':I.waehrung==='USD'?' $':'',d1=tg.schluss&&tg.vortag?tg.schluss/tg.vortag-1:null,it=[];
       if(tg.schluss!=null)it.push(['Letzter Kurs',fmt(tg.schluss)+cc,'<span class="'+(d1>=0?'up':'dn')+'">'+sgn(d1)+'</span> · Schluss '+dmy(tg.datum)]);
@@ -1384,7 +1393,7 @@ function wert(t,K0,sub){
   h+='<!--S:akte-->';
   const dq=(q.dq||[]).filter(x=>new RegExp('(^|[^A-Z])'+t+'([^A-Z]|$)').test(x.text+' '+x.datei));
   if(dq.length)h+='<div class="pan" style="padding:12px 16px;margin-bottom:18px"><b>Datenqualität:</b> '+dq.map(x=>esc(x.stufe+': '+x.text)).join(' · ')+'</div>';
-  if(cov)h+='<div class="pan reader md" style="padding:16px 20px">'+md(cov.text)+'</div>';
+  if(cov)h+='<details class="pan reader md akte-d"><summary>'+ICI('folder-open')+'Analysten-Akte lesen <span class="mut">These, Kennzahlen, Katalysatoren, Risiken, Urteil</span></summary><div style="padding:4px 0 0">'+md(cov.text)+'</div></details>';
   h+='<p class="mut" style="font-size:14px;margin-top:18px">Alle Zahlen aus den genannten Quellen; Vorwärtstest, kein Handelsrat.</p>';
   if(sub!=='DES'){const parts=h.split(/<!--S:(\w+)-->/),keep=WSEC[sub]||[];let o=parts[0];
     for(let i=1;i<parts.length;i+=2){const n=parts[i],body=parts[i+1]||'';if(n==='kopf')o+=body;else if(n==='chart'&&sub==='GP')o+=gpView(t,u,K);else if(keep.includes(n))o+=body}
@@ -2820,8 +2829,13 @@ html[data-info=voll] .infob{display:none}
 .kz-n{display:none}.kz-n.zeig,html[data-info=voll] .kz-n{display:block}
 .dnb .ic{width:14px!important;height:14px!important;flex:none}.dnb{display:inline-flex;align-items:center;gap:2px;border:0;background:none;color:var(--mut);font:inherit;font-size:12.5px;cursor:pointer;padding:6px 0;margin-top:4px}.dnb:hover,.dnb.on{color:var(--acc)}html[data-info=voll] .dnb{display:none}
 .sech{flex-wrap:wrap}.sech>.infob,.pghead>.infob{margin-right:auto;align-self:center}
-.sech>.klb{margin-right:0!important}.sech>.klb:last-child,.sech>.klb:has(+ :not(.infob)){margin-right:auto!important}.klb{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);background:var(--pan);color:var(--mut);border-radius:999px;font:inherit;font-size:12.5px;padding:2px 9px;cursor:pointer;align-self:center;margin-right:auto}.klb:hover{color:var(--acc);border-color:var(--acc)}.klb .ic.i1{margin:0}
-.sec.zu>:not(.sech),.sec.zu>.sech>:not(h2):not(.klb){display:none!important}.sec.zu{margin-top:0!important;margin-bottom:6px!important}.sec.zu+.sec.zu{margin-top:0!important}.sec.zu>.sech{margin-bottom:0;opacity:.85}.sec.zu{padding-bottom:6px}
+.klb{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);background:var(--pan);color:var(--mut);border-radius:999px;font:inherit;font-size:12.5px;padding:2px 9px;cursor:pointer;align-self:center;margin-right:auto}.klb:hover{color:var(--acc);border-color:var(--acc)}.klb .ic.i1{margin:0}.klp.zu>.sech{padding-bottom:10px}
+.klp.zu>:not(.sech),.klp.zu>.sech>:not(h2){display:none!important}.sec.klp.zu{margin-top:0!important;margin-bottom:6px!important}.klp.zu{align-self:start}h2>.klb{margin-left:10px;vertical-align:middle;font-family:inherit;letter-spacing:0}.sec.zu>.sech{margin-bottom:0;opacity:.85}.sec.zu{padding-bottom:6px}
+.ub{padding:14px 18px;margin:0 0 12px;display:grid;gap:10px;border-left:4px solid var(--acc)}.ub-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.ub-l{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}.ub-r{font-size:20px;display:inline-flex;align-items:center}.ub-r .ic.i1{width:20px;height:20px}.ub-sz{margin-left:auto;font-size:13px;font-variant-numeric:tabular-nums}
+.ub-b{font-size:14px}.ub-b ul{margin:4px 0 8px;padding-left:20px}.ub-a{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:baseline;font-size:14px;border-top:1px solid var(--line);padding-top:10px}
+.ub-more{margin:0 0 14px}.ub-more[open]{margin-bottom:6px}
+details.akte-d{padding:12px 18px}details.akte-d>summary{cursor:pointer;font-weight:600;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;list-style:none}details.akte-d>summary::-webkit-details-marker{display:none}details.akte-d>summary .mut{font-weight:400;font-size:13px}
 .t3st{padding:4px 16px;margin:0 0 14px;border-left:4px solid var(--ochre)}.t3st-s{border-left-color:var(--brick)}
 .t3st-r{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;padding:10px 0;font-size:14px}.t3st-r+.t3st-r{border-top:1px solid var(--line)}
 .t3st-i{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:color-mix(in srgb,var(--c) 13%,transparent);color:var(--c)}.t3st-r.t3st-s{--c:var(--brick)}.t3st-r.t3st-w{--c:var(--ochre)}
@@ -2916,7 +2930,7 @@ function t3Begr(x){const q=Q(),r=(q.radar||[]).find(y=>y.ticker===x.ticker)||{},
   if(r.ueber_sma50!=null){const auf=r.ueber_sma50&&r.ueber_sma200,ab=!r.ueber_sma50&&!r.ueber_sma200;
     if(auf)(sh?ct:pr).push('Trend intakt: Kurs über der 50- und 200-Tage-Linie.');else if(ab)(sh?pr:ct).push('Abwärtstrend: Kurs unter der 50- und 200-Tage-Linie.');
     else ct.push('Trend uneinheitlich: '+(r.ueber_sma50?'über':'unter')+' der 50-Tage-Linie ('+String((r.sma50||0).toFixed(2)).replace('.',',')+'), '+(r.ueber_sma200?'über':'unter')+' der 200-Tage-Linie.')}
-  if(r.abst_hoch!=null&&!sh)(r.abst_hoch>-0.15?pr:ct).push(p(r.abst_hoch)+' vom 52-Wochen-Hoch'+(r.abst_hoch>-0.15?' – nah an der Stärke.':' – weit vom Hoch.'));
+  if(r.abst_hoch!=null&&!sh)(r.abst_hoch>-0.15?pr:ct).push((r.abst_hoch>-0.005?'Am 52-Wochen-Hoch':p(r.abst_hoch)+' vom 52-Wochen-Hoch')+(r.abst_hoch>-0.15?' – nah an der Stärke.':' – weit vom Hoch.'));
   if(r.r_1w!=null)(r.r_1w>0!==sh?pr:ct).push('Letzte Woche '+p(r.r_1w)+(r.r_1w>0!==sh?' – Schwung in Richtung der Idee.':' – kurzfristig gegen die Idee.'));
   if(F&&F.umsatz_yoy!=null)(F.umsatz_yoy>0.1!==sh?pr:ct).push('Umsatz '+p(F.umsatz_yoy)+' zum Vorjahresquartal (SEC, bis '+dd(F.quartal_ende)+').');
   if(In&&In.kaeufe)pr.push('Insider kauften am Markt ('+In.kaeufer+' Pers., '+mio(In.kauf_usd||0)+', 90 Tage).');
@@ -2963,7 +2977,7 @@ function t3Html(){const T=Q().top3;if(!T||!T.liste)return '';const amp=String(((
    (T.bester_short&&!L.some(x=>x.richtung==='SHORT')?'<p class="mut" style="font-size:13px;margin:8px 0 0">Bester Short-Kandidat: <a href="#wert/'+encodeURIComponent(T.bester_short.ticker)+'"><b>'+E(T.bester_short.ticker)+'</b></a> '+E(T.bester_short.name||'')+' (Trefferquote '+pc(T.bester_short.quote*1,0).replace(' %','')+' % der nötigen)</p>':'')+
 
    '<p class="mut" style="font-size:12px;margin:6px 0 0">Vorwärtstest, keine Anlageberatung. Die App löst keine Order aus – du prüfst und bestätigst jede Order selbst bei Scalable.</p></div>'}
-window.t3Html=t3Html;
+window.t3Html=t3Html;window.t3Begr=t3Begr;window.qbar=qbar;
 function sgTeaser(){const el=document.getElementById('sg-teaser');if(!el)return;const A=Q().signale||[];if(!A.length){el.innerHTML='';return}
   const P=(Q().news||{}).positionen||{};const mein=new Set([].concat(P.depot||[],P.idee||[],P.papier||[]));
   const rang=x=>(x.staerke==='Desk-Idee'?0:mein.has(x.ticker)?1:x.staerke==='stark'?2:(x.staerke==='mittel'&&nwOf(x.ticker))?3:x.staerke==='mittel'?4:9);
@@ -3093,15 +3107,15 @@ if(window.D)run();
   new MutationObserver(()=>{clearTimeout(lauf.t);lauf.t=setTimeout(lauf,150)}).observe(document.body,{childList:true,subtree:true});go()})();
 </script>
 <script>/* Startseite: Abschnitte auf-/zuklappbar (18.12.2026, Nutzer: „cleaner und übersichtlicher“). Standard zu: lange Markt-Übersichten. Wahl bleibt im Browser. */
-(function(){const ZU0=['Marktbreite & Bewegungen','Markt-Heatmap','Sektor-Rotation','Scout: stärkste Kandidaten','Neu seit gestern'];
+(function(){const ZU0=['Insider','Insider-Käufe','Nachrichten','Zahlen','Marktbreite & Bewegungen','Markt-Heatmap','Sektor-Rotation','Scout: stärkste Kandidaten','Neu seit gestern'];
   let st={};try{st=JSON.parse(localStorage.getItem('desk-zu')||'{}')}catch(e){}
   const ic=n=>'<svg class="ic i1" aria-hidden="true"><use href="#i-'+n+'"/></svg>';
-  const lauf=()=>document.querySelectorAll('#v-heute .sec>.sech>h2').forEach(h=>{const sec=h.parentNode.parentNode;if(sec.dataset.kl)return;sec.dataset.kl='1';
-    const name=h.textContent.trim();const zu=name in st?st[name]:ZU0.includes(name);
+  const lauf=()=>document.querySelectorAll('#v-heute .sec>.sech>h2,#v-wert .pan>.sech>h2').forEach(h=>{const sec=h.parentNode.parentNode;if(sec.dataset.kl)return;sec.dataset.kl='1';
+    const name=h.textContent.trim();const zu=name in st?st[name]:ZU0.includes(name);if(sec.closest('#v-wert')&&!ZU0.includes(name)&&!(name in st))return;sec.classList.add('klp');
     const b=document.createElement('button');b.type='button';b.className='klb';b.setAttribute('aria-label',name+' auf- oder zuklappen');
     const set=z=>{sec.classList.toggle('zu',z);b.setAttribute('aria-expanded',!z);b.innerHTML=ic(z?'chevron-down':'chevron-up')+(z?'zeigen':'')};set(zu);
     b.onclick=()=>{const z=!sec.classList.contains('zu');set(z);st[name]=z;try{localStorage.setItem('desk-zu',JSON.stringify(st))}catch(e){}if(!z){window.dispatchEvent(new Event('resize'));window.dispatchEvent(new Event('desk-data'))}};
-    h.style.cursor='pointer';h.onclick=()=>b.click();h.after(b)});
+    h.style.cursor='pointer';h.onclick=e=>{if(!e.target.closest('.klb'))b.click()};h.appendChild(b)});
   new MutationObserver(()=>{clearTimeout(lauf.t);lauf.t=setTimeout(lauf,150)}).observe(document.body,{childList:true,subtree:true});lauf()})();
 </script>
 </body>

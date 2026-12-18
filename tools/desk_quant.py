@@ -174,6 +174,7 @@ def suggest_levels(px: pd.DataFrame, atr_mult: float = 2.0, rr: float = 1.67, ma
     bes = (stop + E.COST * E.SHORT_KOSTEN_FAKTOR) / (tgt + stop)
     return {"stop_pct": stop, "target_pct": tgt, "max_days": max_days, "p_basis": br["p_basis"],
             "methode": br["methode"], "breakeven_p": float(be),
+            "p_emp": br["p_emp"], "p_sim": br["p_sim"], "short_p_emp": bs["p_emp"],   # 18.12.2026: Teile der Basisrate für die App
             "short_p_basis": bs["p_basis"], "short_methode": bs["methode"], "short_breakeven_p": float(bes)}
 
 

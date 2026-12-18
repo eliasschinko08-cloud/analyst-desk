@@ -53,6 +53,7 @@ def einschaetzen(radar: list[dict], offene_ideen: dict | None = None, scalable: 
         else:
             p, be = _f(r.get("vorschlag_p_basis")), _f(r.get("vorschlag_breakeven_p"))
             grund = r.get("begruendung") or ""
+        p_emp = _f(r.get("vorschlag_short_p_emp" if richtung == "SHORT" else "vorschlag_p_emp"))
         sperren = []
         if r.get("sperre"):
             sperren.append(str(r["sperre"]))
@@ -76,7 +77,7 @@ def einschaetzen(radar: list[dict], offene_ideen: dict | None = None, scalable: 
                     "richtung": richtung, "staerke": staerke, "quelle": quelle,
                     "punkte_long": sl, "punkte_short": ss, "stop_pct": stop, "ziel_pct": ziel, "tage": tage,
                     "basisrate": p, "breakeven": be, "statistik_ok": stat_ok, "grund": grund, "sperren": sperren,
-                    "schluss": _f(r.get("schluss")), "datum": r.get("datum"), "r_1m": _f(r.get("r_1m"))})
+                    "p_emp": p_emp, "schluss": _f(r.get("schluss")), "datum": r.get("datum"), "r_1m": _f(r.get("r_1m"))})
     rang = {"Desk-Idee": 0, "stark": 1, "mittel": 2, "gesperrt": 3, "—": 4}
     out.sort(key=lambda x: (rang[x["staerke"]], -max(x["punkte_long"] or 0, x["punkte_short"] or 0)))
     return out

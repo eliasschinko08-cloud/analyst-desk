@@ -1,4 +1,8 @@
 # HANDOFF
+> **18.12.2026 ≈ 06:15 Berlin – Haupt-Sitzung (Nutzer: „alles vorbereiten, warum so viele Ablehnungen?“):** Top-3-Karten zeigen jetzt „davon Geschichte“
+> (Trefferquote nur aus der eigenen Kursgeschichte, `vorschlag_p_emp`), dazu ein Aufklapper „Warum werden so viele Kandidaten abgelehnt?“ (Rechnung 1 : 1,7,
+> Zufall ≈ 37 %, nötig 39–43 %). Befund: nur **7 von 173** Richtungs-Werten liegen schon mit der Geschichte allein über Break-even (BAYN.DE – Red Team abgelehnt –,
+> sonst alle gesperrt). **Yahoo antwortet seit der Nacht mit 429** → Schlusskurse 17.12. fehlen noch (Radar Stand 16.12.); Frühlauf 07:37/Check 08:05 versuchen erneut.
 > **18.12.2026 ≈ 00:35 Berlin – Nachtschicht (Haupt-Sitzung):** These/Risiken/Urteil für die **19 übrigen US-Tech-Akten** ergänzt (Regel-Text aus belegten
 > Daten: SEC XBRL, Pressemitteilung, Finnhub, Form 4, Radar; qualitative Einordnung noch offen). Alle 19: **keine Desk-Idee** (Trefferquote < nötig).
 > TSMC ohne XBRL-Quartalswachstum (Form 6-K) – offen. **Radar-Fehler behoben:** TSMC-Mitarbeiter-Sammelkäufe zählten als Insider-Cluster

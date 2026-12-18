@@ -1,4 +1,12 @@
 # HANDOFF
+> **18.12.2026 ≈ 11:35 Berlin – Aufbau (Schwerpunkt US-Tech, Nutzer 17.12.):** **TSMC-Akte aus SEC 6-K** (Primärquelle): Q3 2026 Umsatz 1.494 Mrd. NT$
+> (+50,9 %), Bruttomarge 66,4 %, Q4-Prognose 52,3–54,3 Mrd. $; November-Umsatz +63,5 % J/J; neue 2-nm-Fab Texas ≈ 22,6 Mrd. $. **Watchlist neu: TSM** (Zahlen stark,
+> Kurs −32 % vom Hoch; Bedingung u. a. Dezember-Umsatz ≥ 546 Mrd. NT$ am ≈ 10.01.). **Datenfehler behoben:** Finnhub liefert für TSM/NVO Börsenwert, 52-W-Hoch und EPS
+> in Heimatwährung (NT$/DKK) – wurde als $ gezeigt; jetzt erkannt (`desk_finnhub.heimwaehrung`), in App und Akten gekennzeichnet bzw. ausgeblendet. **Ausblick + Einordnung
+> aus 8-K/6-K für 17 US-Tech-Akten** (NET, ANET, APP, SNPS, KLAC, SHOP, CDNS, FTNT, MDB, SMCI, TXN, VRT, DELL, COIN, CSCO, IBM, WDAY, SPOT) – Desk-Leser hatte bei vielen
+> „keines“ erkannt; 8-K-Leser kennt jetzt „gegeben“ (Zahlen ohne Richtungswort) und findet Anlagen „…x991.htm“ (WDAY). Insider-Einstufung: Float-CIK-Fehler behoben.
+> Termine BMW/ALV/DBK/IFX erneut gesucht – weiter unbestätigt (bleiben gesperrt). DQ 4 Fehler (London-Kerzen, bekannt) / 3 Warnungen. App **Version 98** (data.json + 169 Kursdateien).
+> **Nächster Schritt:** Tagesanalyse 13:39 (MU-Reaktion 18.12. für die Watchlist prüfen).
 > **18.12.2026 ≈ 07:25 Berlin – Haupt-Sitzung:** Wert-Seite: **Kursvergleich 6 Monate** (Start = 100) mit Vergleichswerten (Finnhub-Peers im Universum,
 > sonst größte Werte der Branche) und Maßstab (SPY/EXS1/EXW1), Hinweis bei gemischten Währungen. Yahoo-Nachladen 07:20 für 30 Werte: weiterhin kein Schluss
 > 17.12. (Europa); Alpha Vantage bewusst nicht genutzt (Radar braucht einheitlichen Stand). Check 08:05 lädt erneut.

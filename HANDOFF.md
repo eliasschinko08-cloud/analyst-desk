@@ -372,6 +372,15 @@
 > **Nächster Schritt (genau einer):** Aufbau-Sitzung: Coverage-Akten der nächsten Welle (JNJ, MS, BA, UNH, V, META, MSFT, …; Termine
 > beim Unternehmen bestätigen und in `desk/kalender.md` übernehmen) – Unter-Agenten ohne Alpha Vantage.
 
+## 18.12.2026 ≈13:15 – Oberfläche & Qualität (Nutzer: „weiter selbständig an interface und qualität“)
+- **Währung korrigiert (Quelle):** `desk_instruments` führte UK/CH/Nordics als „USA/USD“ → jetzt Währung aus `universe.csv` (GBp, CHF, SEK, NOK, DKK), Regionen Großbritannien/Schweiz/Schweden/Norwegen/Dänemark/Finnland; Liquiditätsstufe für Fremdwährungen über den letzten FRED-Kurs in EUR (`umsatz_vergleichbar`, ohne Kurs „unbekannt“). Vorher z. B. Glencore-Umsatz in Pence als Dollar gezählt.
+- **App-Währung zentral:** `CURW`/`CURT` (Universum → Instrumente) statt elf verstreuter $/€-Regeln: Kursmonitor, Wert-Seite, Top-3-Karten, Kennzahl-Raster, Papierdepot. Straumann zeigt „114,00 CHF“ statt „$“, Glencore „461,00 p“.
+- **Kursmonitor:** Filterknopf zeigte rohen SVG-Code („<svg class=…>Short-Kandidaten“) – behoben. Prüfskript sucht jetzt auch nach sichtbarem HTML.
+- **Ersatz-Chart:** Lädt die Chart-Bibliothek (cdn.jsdelivr.net) nicht, zeigen Kursmonitor und Wert-Seite einen SVG-Chart (Schluss, 50/200 T) statt „nicht erreichbar“.
+- **US-Tech PC:** ↑ ↓ auf eine ausgeblendete Zeile klappt die Tabelle auf. Gesperrte Werte nennen den Sperrgrund unter „Dagegen“.
+- **Einheitlich:** alle Kennzahl-Kacheln im Stil der KPI-Leiste (ohne Mono); ISO-Datum in Tabellen deutsch (17.12.2026), Sortierung bleibt über `data-v`.
+- Messung lokal: Signale sichtbar nach 0,76 s, Seitenwechsel < 0,12 s. Tests 228 grün, desk_check ok.
+
 ## 18.12.2026 ≈12:30 – Fehlerbehebung (Nutzer: „bug fixing und fehlerbehebung“)
 - **Datenqualität 4 Fehler → 0:** London-Kerzen 02.03.2026 (GLEN.L, RKT.L, SSE.L, TSCO.L) mit Eröffnung > Hoch (Yahoo) – Hoch auf Eröffnung gesetzt über `desk_data.correct_day`, protokolliert in `data/desk/kurs_korrekturen.csv` (Regel wie DDOG 12.12.).
 - **Warnungen 3 → 0:** UMCSENT erscheint bei FRED einen Monat verzögert → Grenze 100 statt 75 Tage (`desk_dq.LAG1M`). Krypto-ETPs unter WKN (A3GMKD …) laufen jetzt im Xetra-Kalender statt im US-Kalender.

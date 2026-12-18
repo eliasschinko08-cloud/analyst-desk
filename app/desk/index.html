@@ -208,7 +208,7 @@ a.tk{text-decoration:none;border-bottom:1px dotted var(--mut)}
 a.tk:hover{border-bottom-color:var(--ink)}
 </style>
 <header class="top"><div class="wrap">
-  <div class="bar"><a class="brand" href="#heute" style="text-decoration:none"><i id="dot"></i>Analyst-Desk</a><span class="ver" title="Version der App-Oberfläche">App 18.12. c</span><button type="button" class="thm" id="thm" title="Hell/Dunkel umschalten (Taste T)"><svg class="ic i1" aria-hidden="true"><use href="#i-moon"/></svg>Dunkel</button>
+  <div class="bar"><a class="brand" href="#heute" style="text-decoration:none"><i id="dot"></i>Analyst-Desk</a><span class="ver" title="Version der App-Oberfläche">App 18.12. d</span><button type="button" class="thm" id="thm" title="Hell/Dunkel umschalten (Taste T)"><svg class="ic i1" aria-hidden="true"><use href="#i-moon"/></svg>Dunkel</button>
     <div class="srch"><input id="q" type="search" placeholder="Wert oder Befehl … ( / , ? = Hilfe)" aria-label="Wertpapier suchen (Ticker oder Name)" autocomplete="off"><div id="qres" class="qres pan" role="listbox" hidden></div></div>
     <a class="stand" id="stand" href="#daten" title="Datenstand je Quelle – Details unter Daten">Lade Daten …</a><button class="btn ghost" id="inst" hidden>Als App installieren</button></div>
 </div><div class="tape" id="tape" aria-label="Marktzeile"></div><div class="tape nleiste" id="nleiste" aria-label="Nachrichten-Leiste"></div></header>
@@ -721,6 +721,8 @@ details.why ul{margin:0;padding-inline-start:18px;font-size:14px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/4.3.0/marked.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.6/purify.min.js"></script>
 <script>
+window.CURW=w=>({USD:' $',EUR:' €',GBp:' p',GBP:' £',CHF:' CHF',SEK:' SEK',NOK:' NOK',DKK:' DKK'}[w]||(w?' '+w:''));
+window.CURT=t=>{const D0=window.D||{},u=(D0.universe||[]).find(x=>x.ticker===t);if(u&&u.waehrung)return CURW(u.waehrung);const I=((D0.quant||{}).instrumente||[]).find(x=>x.ticker===t);return I?CURW(I.waehrung):''};
 window.ICI=n=>'<svg class="ic i1" aria-hidden="true"><use href="#i-'+n+'"/></svg>';
 {
 const $=s=>document.querySelector(s);
@@ -802,7 +804,7 @@ function figs(el,full){
 /* Startseite: Kennzahlen-Raster je Idee (alle Werte aus data.json, Quelle je Feld im Titel) */
 function kzGrid(t,o){
   const q=Q(),R=(q.radar||[]).find(x=>x.ticker===t)||{},F=(q.fundamentals||[]).find(x=>x.ticker===t),In=(q.insider||[]).find(x=>x.ticker===t),T=(q.termine||{})[t],I=(q.instrumente||[]).find(x=>x.ticker===t)||{};
-  const c=I.waehrung==='EUR'?' €':I.waehrung==='USD'?' $':(I.waehrung?' '+I.waehrung:''),px=v=>v==null||isNaN(v)?'–':fmt(+v)+c;
+  const c=CURT(t),px=v=>v==null||isNaN(v)?'–':fmt(+v)+c;
   const cell=(l,v,cls,ti)=>'<div'+(ti?' title="'+esc(ti)+'"':'')+'><span>'+esc(l)+'</span><b'+(cls?' class="'+cls+'"':'')+'>'+v+'</b></div>';
   const out=[];
   if(o.letzter!=null)out.push(cell('Letzter Kurs'+(o.ldat?' '+dmy(o.ldat):''),px(o.letzter),'','Tagesschluss'));
@@ -834,7 +836,7 @@ function miniTrack(st,tg,r){const span=st+tg,e=st/span*100,n=r==null?null:Math.m
 function heroStat(l,v,cls,sub){return '<div class="hs"><span>'+esc(l)+'</span><b class="num'+(cls?' '+cls:'')+'">'+v+'</b>'+(sub?'<em>'+sub+'</em>':'')+'</div>'}
 function ladders(){
   const q=Q(),open=D.signals.filter(x=>(x.eval||{}).status!=='closed');
-  const ccy=t=>{const I=(q.instrumente||[]).find(x=>x.ticker===t)||{};return I.waehrung==='EUR'?' €':I.waehrung==='USD'?' $':''};
+  const ccy=t=>CURT(t);
   const cards=open.map(s=>{
     const st=+s.stop_pct,tg=+s.target_pct,m=s.mtm||{},ev=s.eval||{},L=(q.lab||[]).find(x=>x.id===s.id)||{},c=ccy(s.ticker);
     const SHO=String(s.direction).toLowerCase()==='short',r=m.status==='offen'&&m.entry_px?m.last_close/m.entry_px-1:null,pr=r==null?null:(SHO?-r:r),last=m.last_close??(s.last||{}).close;
@@ -1110,7 +1112,7 @@ function renderDepot(){
   const sum=dep=>{let inv=0,val=0,real=0,miss=0;P.filter(p=>p.depot===dep).forEach(p=>{inv+=p.cost;real+=p.real;const k=KURSE[p.ticker];if(p.qty>1e-9){if(k)val+=p.qty*k;else{val+=p.cost;miss++}}});return{inv,val,real,miss,cash:BUDGET[dep]-inv+real}};
   const a=sum('trading'),b=sum('etf');
   const f=[[fmt(a.val+a.cash,0)+' €','Trading-Depot gesamt (Start 10.000 €)'],[(a.val-a.inv+a.real>=0?'+':'')+fmt(a.val-a.inv+a.real,0)+' €','Trading Gewinn/Verlust'],[fmt(b.val+b.cash,0)+' €','ETF-Fundament gesamt (Start 7.000 €)'],[TR.length,'Trades im Journal']];
-  $('#dfigs').innerHTML=f.map(([n,l])=>'<div class="pan fig1"><div class="n num">'+esc(n)+'</div><div class="l">'+esc(l)+'</div></div>').join('');
+  $('#dfigs').className='sg-kpi';$('#dfigs').innerHTML=f.map(([n,l])=>'<span><b class="num">'+esc(n)+'</b>'+esc(l)+'</span>').join('');
   const open=P.filter(p=>p.qty>1e-9);
   $('#dpos').innerHTML='<thead><tr><th>Wert</th><th class="r">Stück</th><th class="r">Einstand</th><th class="r">Kurs €</th><th class="r">Wert</th><th class="r">+/−</th></tr></thead><tbody>'+
     (open.length?open.map(p=>{const k=KURSE[p.ticker],v=k?p.qty*k:null,pl=v==null?null:v-p.cost;return '<tr><td><b>'+esc(p.ticker)+'</b> <span class="mut">'+esc(p.name)+'</span><div class="mut" style="font-size:12px">'+(p.depot==='etf'?'ETF-Fundament':'Trading')+'</div></td><td class="r num">'+fmt(p.qty,p.qty%1?3:0)+'</td><td class="r num">'+fmt(p.cost/p.qty)+'</td><td class="r"><input class="kin" type="number" step="any" min="0" data-k="'+esc(p.ticker)+'" value="'+(k||'')+'" aria-label="aktueller Kurs '+esc(p.ticker)+'"></td><td class="r num">'+(v==null?'–':fmt(v,0)+' €')+'</td><td class="r num '+(pl==null?'':pl>=0?'pos':'neg')+'">'+(pl==null?'–':(pl>=0?'+':'')+fmt(pl,0)+' €')+'</td></tr>'}).join(''):'<tr><td class="mut" colspan="6">Noch keine offene Position.</td></tr>')+'</tbody>';
@@ -1313,7 +1315,7 @@ function wert(t,K0,sub){
         (ur?'<div class="ub-a"><span class="ub-l">Akte</span><div>'+mdi(ur.length>420?ur.slice(0,ur.lastIndexOf(' ',400))+' …':ur)+'</div></div>':'')+'</div>'})()+
     (window.sgBox?'<details class="info ub-more"><summary>Einschätzung &amp; News im Detail</summary>'+sgBox(t)+'</details>':'')+
     (()=>{/* Firmenkopf (12.12.2026): das Wichtigste auf einen Blick, nur vorhandene Daten */const tg=W.tag||{},FB=((q.finnhub||{})[t]||{}),Bw=FB.bewertung||{},Em=FB.empfehlung,Tm=(q.termine||{})[t],Ml=(W.meldungen||[])[0],
-      I=(q.instrumente||[]).find(x=>x.ticker===t)||{},cc=I.waehrung==='EUR'?' €':I.waehrung==='USD'?' $':'',d1=tg.schluss&&tg.vortag?tg.schluss/tg.vortag-1:null,it=[];
+      I=(q.instrumente||[]).find(x=>x.ticker===t)||{},cc=CURT(t),d1=tg.schluss&&tg.vortag?tg.schluss/tg.vortag-1:null,it=[];
       if(tg.schluss!=null)it.push(['Letzter Kurs',fmt(tg.schluss)+cc,'<span class="'+(d1>=0?'up':'dn')+'">'+sgn(d1)+'</span> · Schluss '+dmy(tg.datum)]);
       if(Bw.boersenwert_mio)it.push(['Börsenwert',fmt(Bw.boersenwert_mio/1000,1)+' Mrd.','Finnhub']);
       if(Bw.kgv_erwartet)it.push(['KGV erwartet',fmt(+Bw.kgv_erwartet,1),Bw.kgv_ttm?'12 M: '+fmt(+Bw.kgv_ttm,1):'Finnhub']);
@@ -1328,7 +1330,7 @@ function wert(t,K0,sub){
     const last=K[K.length-1],lv=[];const m=(open[0]||{}).mtm||{};
     if(m.entry_px){lv.push({y:m.entry_px,c:'var(--mut)'},{y:m.entry_px*(1-open[0].stop_pct),c:'var(--brick)'},{y:m.entry_px*(1+(+open[0].target_pct)),c:'var(--moss)'})}
     const ch=(a,b)=>b?sgn(a/b-1):'–',at=n=>K.length>n?K[K.length-1-n][1]:null;
-    h+='<div class="pan" style="padding:16px 18px;margin-bottom:18px"><div class="sech"><h2 class="num">'+fmt(last[1])+(u.markt==='US'||u.markt==='US-ETF'?' $':' €')+'</h2><span class="mut" style="font-variant-numeric:tabular-nums">Schluss '+esc(last[0])+' · 1 M '+ch(last[1],at(21))+' · 3 M '+ch(last[1],at(63))+(K.length>250?' · 12 M '+ch(last[1],at(250)):'')+'</span></div>'+
+    h+='<div class="pan" style="padding:16px 18px;margin-bottom:18px"><div class="sech"><h2 class="num">'+fmt(last[1])+CURT(t)+'</h2><span class="mut" style="font-variant-numeric:tabular-nums">Schluss '+esc(last[0])+' · 1 M '+ch(last[1],at(21))+' · 3 M '+ch(last[1],at(63))+(K.length>250?' · 12 M '+ch(last[1],at(250)):'')+'</span></div>'+
       chart(K,lv)+'<div class="leg"><span><i style="border-color:var(--ink)"></i>Schluss</span><span><i style="border-color:var(--moss)"></i>50 Tage</span>'+(K.some(k=>k[3]!=null)?'<span><i style="border-color:var(--ochre)"></i>200 Tage</span>':'<span>200-Tage-Linie ab 200 Handelstagen</span>')+(lv.length?'<span><i style="border-color:var(--brick);border-top-style:dashed"></i>Stop / Ziel der offenen Idee</span>':'')+'<span>Quelle: '+esc(((q.kursquellen||[]).find(x=>x.ticker===t)||{}).quelle||(u.scout?'Yahoo Finance (Scout-Abruf)':'Alpha Vantage'))+', '+K.length+' Handelstage</span></div>'+
       (R?'<div class="figs">'+[[R.rsi14!=null?fmt(R.rsi14,0):'–','RSI 14'],[sgn(R.abst_hoch),'Abstand zum Hoch'],[pct(R.atr_pct),'ATR (Tagesschwankung)'],[sgn(R.rs_3m),'3 M gegen '+({US:'S&P 500',XETRA:'DAX (EXS1)',EU:'Euro Stoxx 50 (EXW1)'}[u.markt]||'Maßstab')],[R.vorschlag_p_basis!=null?pct(R.vorschlag_p_basis):'–','Basisrate (BE '+pct(R.vorschlag_breakeven_p)+')']].map(([n,l])=>'<div class="pan fig1"><div class="n num" style="font-size:24px">'+n+'</div><div class="l">'+esc(l)+'</div></div>').join('')+'</div>':'')+'</div>';
   } else h+='<div class="pan" style="padding:16px 18px;margin-bottom:18px"><p class="mut" style="margin:0">Für '+esc(t)+' gibt es keine Tageskurse (bei Yahoo nicht verfügbar, z. B. Krypto-ETPs ohne Börsenkürzel).</p></div>';
@@ -1406,7 +1408,7 @@ function wert(t,K0,sub){
   // Hover-Anzeige
   const svg=$('#wert svg:not(.cmp)');if(sub==='DES'&&svg&&K.length>1){const xh=svg.querySelector('#xh'),hov=$('#hov');
     svg.onmousemove=e=>{const b=svg.getBoundingClientRect(),i=Math.max(0,Math.min(K.length-1,Math.round((e.clientX-b.left)/b.width*(K.length-1)))),k=K[i],x=6+i*988/(K.length-1);
-      xh.setAttribute('x1',x);xh.setAttribute('x2',x);xh.setAttribute('visibility','visible');hov.textContent=k[0]+' · '+fmt(k[1])+(u.markt==='US'?' $':' €')+(k[2]?' · 50T '+fmt(k[2]):'')+(k[3]?' · 200T '+fmt(k[3]):'')};
+      xh.setAttribute('x1',x);xh.setAttribute('x2',x);xh.setAttribute('visibility','visible');hov.textContent=k[0]+' · '+fmt(k[1])+CURT(t)+(k[2]?' · 50T '+fmt(k[2]):'')+(k[3]?' · 200T '+fmt(k[3]):'')};
     svg.onmouseleave=()=>{xh.setAttribute('visibility','hidden');hov.textContent=''}}
   window.scrollTo(0,0);
 }
@@ -1429,7 +1431,7 @@ function lwcMount(t,A){
       c.createPriceLine({price:x.mtm.ziel_px,color:v('--moss')||'green',lineWidth:1,lineStyle:2,axisLabelVisible:true,title:'Ziel '+x.id});
       if(x.mtm.entry_px)c.createPriceLine({price:x.mtm.entry_px,color:v('--ink')||'#333',lineWidth:1,lineStyle:1,axisLabelVisible:true,title:'Einstieg'})});
     ch.timeScale().fitContent();
-  }).catch(()=>{el.innerHTML='<p class="mut">Chart-Bibliothek nicht erreichbar (cdn.jsdelivr.net) – Vergleichschart unten bleibt verfügbar.</p>'});
+  }).catch(()=>{el.innerHTML=svgKurs(A,250,320)});
 }
 function gpView(t,u,K){
   const n={'1M':21,'3M':63,'6M':126,'1J':260}[GPR]||260,S=KC.SPY||[];
@@ -1737,7 +1739,7 @@ function filterv(){
     const c=(x,f)=>x==null?'<td class="mut">–</td>':'<td class="num '+(x>=0?'up':'dn')+'">'+f(x)+'</td>';
     $('#fl-tab').innerHTML='<thead><tr>'+cols.map(([k,l])=>'<th data-k="'+k+'"'+(sort.k===k?' aria-sort="'+(sort.dir<0?'descending':'ascending')+'"':'')+'>'+l+'</th>').join('')+'</tr></thead><tbody>'+
       R.map(r=>'<tr><td><a href="#wert/'+esc(r.t)+'"><b>'+esc(r.t)+'</b></a> <span class="mut">'+esc(String(r.n).slice(0,22))+'</span>'+(r.sperre?' <span class="tag" title="'+esc(r.sperre)+'">Sperre</span>':'')+'</td><td>'+esc(r.sek)+'</td>'+
-        '<td class="num">'+fmt(r.kurs)+(r.w==='USD'?' $':r.w==='EUR'?' €':'')+'</td>'+c(r.m1,sgn)+c(r.m3,sgn)+c(r.m12,sgn)+c(r.rs,sgn)+
+        '<td class="num">'+fmt(r.kurs)+CURW(r.w)+'</td>'+c(r.m1,sgn)+c(r.m3,sgn)+c(r.m12,sgn)+c(r.rs,sgn)+
         '<td class="num">'+(r.rsi==null?'–':fmt(r.rsi,0))+'</td>'+c(r.hoch,x=>sgn(x).replace('+',''))+'<td>'+(r.t200==null?'–':r.t200?'<span class="up">über</span>':'<span class="dn">unter</span>')+'</td>'+
         '<td class="num">'+(r.score==null?'–':Math.round(r.score*100))+'</td>'+c(r.ums,sgn)+'<td class="num">'+(r.marge==null?'–':pct(r.marge))+'</td>'+
         '<td class="num">'+(r.ik==null?'–':r.ik+' / '+r.iv)+'</td><td class="num">'+(r.ter?dmy(r.ter)+r.ter.slice(2,4):'–')+'</td></tr>').join('')+'</tbody>';
@@ -1756,7 +1758,7 @@ function tidee(){
   if(!L){$('#tidee').innerHTML='<div class="sech"><h2>Idee des Tages</h2></div><p class="mut">Noch keine Tagesidee. Die erste Sitzung jedes Handelstags legt eine an (python -m tools.desk_paper propose).</p>';return}
   const d=String(L.published_utc).slice(0,10),O=(Q().orders||{})[L.id]||{};
   const steps=['vorgeschlagen','simuliert gekauft','geschlossen'],cur=L.status==='geschlossen'?2:L.status==='offen'?1:0;
-  const res=L.status==='geschlossen'?'Ergebnis '+sgn(L.netto)+' ('+fmt(L.pnl_eur)+' €, '+esc(L.grund)+')':L.status==='offen'?'gekauft '+esc(L.entry_date)+': '+L.stueck+' Stück zu '+fmt(L.entry_px)+(L.waehrung==='USD'?' $':' €')+' · jetzt '+sgn(L.unreal)+' ('+fmt(L.unreal_eur)+' €)':esc(L.status)+(String(L.status).startsWith('wartet')?' – Kauf zur nächsten Eröffnung der Heimatbörse':'');
+  const res=L.status==='geschlossen'?'Ergebnis '+sgn(L.netto)+' ('+fmt(L.pnl_eur)+' €, '+esc(L.grund)+')':L.status==='offen'?'gekauft '+esc(L.entry_date)+': '+L.stueck+' Stück zu '+fmt(L.entry_px)+CURW(L.waehrung||'EUR')+' · jetzt '+sgn(L.unreal)+' ('+fmt(L.unreal_eur)+' €)':esc(L.status)+(String(L.status).startsWith('wartet')?' – Kauf zur nächsten Eröffnung der Heimatbörse':'');
   $('#tidee').innerHTML='<div class="sech"><h2>Idee des Tages</h2><a href="#papier" class="mut">Papierdepot</a></div><div class="tid"><div>'+
     '<div class="big"><b>'+esc(L.ticker)+'</b> <span class="mut" style="font-size:20px;font-weight:500">'+esc(L.name)+'</span></div>'+
     '<div class="mut" style="font-size:13px">'+esc(L.id)+' · '+esc(L.quelle)+' · vorgeschlagen '+esc(String(L.published_utc).replace('T',' ').replace('Z',' UTC'))+'</div>'+
@@ -1803,13 +1805,13 @@ function tmenu(t,x,y){let m=document.getElementById('tmenu');if(!m){m=document.c
   const u=encodeURIComponent(t);m.innerHTML='<div class="tm-h">'+esc(t)+'</div>'+Object.entries(WSUB).map(([k,l])=>'<a role="menuitem" href="#wert/'+u+(k==='DES'?'':'/'+k)+'"><b class="num">'+k+'</b>'+esc(l.split(' (')[0])+'</a>').join('')+'<button type="button" role="menuitem" data-c="1"><b class="num">KM</b>Chart hier im Kursmonitor</button>';
   m.hidden=false;const w=m.offsetWidth,h=m.offsetHeight;m.style.left=Math.max(8,Math.min(x,innerWidth-w-8))+'px';m.style.top=Math.max(8,Math.min(y,innerHeight-h-8))+'px';
   m.querySelectorAll('a').forEach(a=>a.onclick=()=>{m.hidden=true});m.querySelector('[data-c]').onclick=()=>{m.hidden=true;const tr=document.querySelector('#km-t tr[data-t="'+CSS.escape(t)+'"]');if(tr)tr.click()};m.querySelector('a').focus()}
-function kmCcy(t){const I=(Q().instrumente||[]).find(x=>x.ticker===t)||{};return I.waehrung==='EUR'?' €':I.waehrung==='USD'?' $':''}
+function kmCcy(t){return CURT(t)}
 function kurseView(){
   const el=$('#km-t');if(!el||!D)return;const q=Q(),all=kmRows();
   const desk=new Set(D.signals.filter(x=>(x.eval||{}).status!=='closed').map(x=>x.ticker).concat(((q.papier||{}).positionen||[]).filter(x=>x.status!=='geschlossen').map(x=>x.ticker)));
   const sek={};all.forEach(r=>sek[r.sektor||'Sonstige']=(sek[r.sektor||'Sonstige']||0)+1);
   const gr=[['alle','Alle '+all.length],['short',''+ICI('trending-down')+'Short-Kandidaten'],['desk','Ideen & Depot '+desk.size]].concat(Object.entries(sek).sort((a,b)=>b[1]-a[1]).map(([k,n])=>[k,k+' '+n]));
-  $('#km-g').innerHTML=gr.map(([k,l])=>'<button type="button" class="'+(k===KMG?'on':'')+'" data-g="'+esc(k)+'">'+esc(l)+'</button>').join('');
+  $('#km-g').innerHTML=gr.map(([k,l])=>'<button type="button" class="'+(k===KMG?'on':'')+'" data-g="'+esc(k)+'">'+(k==='short'?l:esc(l))+'</button>').join('');
   $('#km-g').querySelectorAll('button').forEach(b=>b.onclick=()=>{const was=KMG;KMG=b.dataset.g;if(KMG==='short')KMS={k:'score_short',d:-1};else if(was==='short')KMS={k:'score',d:-1};kurseView()});
   const SHK=KMG==='short';
   const qs=($('#km-q').value||'').trim().toUpperCase();
@@ -1850,8 +1852,14 @@ function kmDetail(){
       s.setData(ok?A.filter(k=>k[4]!=null).map(k=>({time:k[0],open:k[4],high:k[5],low:k[6],close:k[1]})):A.map(k=>({time:k[0],value:k[1]})));
       [[2,'--ochre','50 T'],[3,'--mut','200 T']].forEach(([i,col,ti])=>{const ln=ch.addSeries(L.LineSeries,{color:v(col),lineWidth:1,priceLineVisible:false,lastValueVisible:false,title:ti});ln.setData(A.filter(k=>k[i]!=null).map(k=>({time:k[0],value:k[i]})))});
       D.signals.filter(x=>x.ticker===t&&(x.eval||{}).status!=='closed'&&x.mtm&&x.mtm.stop_px).forEach(x=>{s.createPriceLine({price:x.mtm.stop_px,color:v('--brick'),lineWidth:1,lineStyle:2,title:'Stop'});s.createPriceLine({price:x.mtm.ziel_px,color:v('--moss'),lineWidth:1,lineStyle:2,title:'Ziel'})});
-      KMC=ch;KMC._n=A.length;kmRange()}).catch(()=>{el.innerHTML='<p class="mut">Chart-Bibliothek nicht erreichbar.</p>'})})}
-function kmRange(){if(!KMC)return;const n=KMC._n;KMC.timeScale().setVisibleLogicalRange({from:Math.max(0,n-KMR),to:n+2})}
+      KMC=ch;KMC._n=A.length;kmRange()}).catch(()=>{el.innerHTML=svgKurs(A,KMR,300)})})}
+/* 18.12.2026: Ersatz-Chart (SVG), wenn die Chart-Bibliothek nicht lädt – Schluss, 50/200-Tage-Linie */
+function svgKurs(A,n,H){const k=A.slice(-(n||126)).filter(r=>r[1]!=null);if(k.length<2)return '<p class="mut">Zu wenige Kurse.</p>';H=H||300;const W=1000,ys=[];
+  k.forEach(r=>[r[1],r[2],r[3]].forEach(v=>{if(v!=null)ys.push(v)}));const lo=Math.min(...ys),hi=Math.max(...ys),Y=v=>(6+(hi-v)/(hi-lo||1)*(H-12)).toFixed(1),X=i=>(i*W/(k.length-1)).toFixed(1);
+  const ln=(j,c,w,d)=>{const p=k.map((r,i)=>r[j]==null?null:X(i)+','+Y(r[j])).filter(Boolean);return p.length>1?'<polyline fill="none" stroke="'+c+'" stroke-width="'+w+'"'+(d?' stroke-dasharray="'+d+'"':'')+' vector-effect="non-scaling-stroke" points="'+p.join(' ')+'"/>':''};
+  return '<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" style="width:100%;height:'+H+'px;display:block" role="img" aria-label="Kursverlauf">'+ln(3,'var(--mut)',1,'3 3')+ln(2,'var(--ochre)',1.2)+ln(1,'var(--ink)',1.8)+'</svg>'+
+    '<p class="mut" style="font-size:12px;margin:4px 0 0">'+esc(k[0][0])+' bis '+esc(k[k.length-1][0])+' · Schluss, 50 T (ocker), 200 T (gestrichelt) · einfache Ansicht, weil die Chart-Bibliothek (cdn.jsdelivr.net) nicht lädt.</p>'}
+function kmRange(){if(!KMC){const el=$('#km-c'),t=KMT;if(el&&el.querySelector('svg')&&typeof kurseLaden==='function')kurseLaden(t).then(A=>{if(A&&t===KMT)el.innerHTML=svgKurs(A,KMR,300)});return}const n=KMC._n;KMC.timeScale().setVisibleLogicalRange({from:Math.max(0,n-KMR),to:n+2})}
 function betaAus(a,b,n=120){const m={};b.forEach(r=>m[r[0]]=r[1]);const xs=[],ys=[];let pa=null,pb=null;
   a.slice(-(n+1)).forEach(r=>{const cb=m[r[0]];if(cb==null)return;if(pa!=null){ys.push(r[1]/pa-1);xs.push(cb/pb-1)}pa=r[1];pb=cb});
   if(xs.length<40)return null;const mx=xs.reduce((s,x)=>s+x,0)/xs.length,my=ys.reduce((s,y)=>s+y,0)/ys.length;let c=0,v=0;xs.forEach((x,i)=>{c+=(x-mx)*(ys[i]-my);v+=(x-mx)**2});return v?{b:c/v,n:xs.length}:null}
@@ -1892,7 +1900,7 @@ function papier(){
   else{const W=1000,H=240,all=V.flatMap(v=>[v.depot,v.spy]),lo=Math.min(...all),hi=Math.max(...all),X=i=>8+i*(W-16)/(V.length-1),Y=v=>8+(hi-v)/(hi-lo||1)*(H-16);
     const pl=(k,c,w)=>'<polyline fill="none" stroke="'+c+'" stroke-width="'+w+'" vector-effect="non-scaling-stroke" points="'+V.map((v,i)=>X(i).toFixed(1)+','+Y(v[k]).toFixed(1)).join(' ')+'"/>';
     box.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="Depotwert gegen SPY"><line x1="0" x2="'+W+'" y1="'+Y(P.start)+'" y2="'+Y(P.start)+'" stroke="var(--line)" vector-effect="non-scaling-stroke"/>'+pl('spy','var(--mut)',1.5)+pl('depot','var(--ink)',2.5)+'</svg><div class="leg"><span><i style="border-color:var(--ink)"></i>Papierdepot '+eur(V[V.length-1].depot)+'</span><span><i style="border-color:var(--mut)"></i>SPY '+eur(V[V.length-1].spy)+'</span><span>'+esc(V[0].datum)+' bis '+esc(V[V.length-1].datum)+'</span></div>'}
-  const cur=p=>p.waehrung==='USD'?' $':' €';
+  const cur=p=>CURW(p.waehrung||'EUR');
   const op=A.filter(p=>p.status!=='geschlossen').slice().reverse();
   $('#pp-open').innerHTML='<thead><tr><th>Idee</th><th>Status</th><th class="r">Stück</th><th class="r">Kauf</th><th class="r">Stop / Ziel</th><th class="r">Jetzt</th><th>Warum / Risiken</th></tr></thead><tbody>'+(op.map(p=>'<tr><td><b>'+esc(p.ticker)+'</b> <span class="mut">'+esc(p.name)+'</span><div class="mut" style="font-size:12px">'+esc(p.id)+' · '+esc(p.quelle)+'</div></td><td data-l="Status"><span class="tag '+(p.status==='offen'?'g':String(p.status).startsWith('abgelehnt')?'r':'y')+'">'+esc(PST(p))+'</span></td><td class="r num" data-l="Stück">'+(p.stueck??'–')+'</td><td class="r num" data-l="Kauf">'+(p.entry_px?fmt(p.entry_px)+cur(p)+'<div class="mut" style="font-size:12px">'+esc(p.entry_date)+'</div>':'–')+'</td><td class="r num" data-l="Stop / Ziel">−'+pct(+p.stop_pct)+' / +'+pct(+p.target_pct)+'</td><td class="r num" data-l="Jetzt">'+(p.unreal!=null?sgn(p.unreal)+'<div class="mut" style="font-size:12px">'+fmt(p.unreal_eur)+' € · Tag '+p.tage+'/'+p.max_days+'</div>':'–')+'</td><td data-l="Warum" style="font-size:13px;max-width:44ch">'+esc(p.begruendung)+'<div class="mut">'+esc(p.risiken)+'</div></td></tr>').join('')||'<tr><td class="mut" colspan="7">Nichts offen.</td></tr>')+'</tbody>';
   const cl=A.filter(p=>p.status==='geschlossen').slice().reverse();
@@ -2859,6 +2867,12 @@ details.md-ak>summary::before{content:'';width:8px;height:8px;border-right:2px s
 @media(min-width:1000px){.t3g{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}}.t3.sec:first-child{margin-top:6px}
 @media(min-width:1900px){.shell main.wrap{max-width:1780px}}
 @media(min-width:1400px){.ub .t3b,.sg-x .t3b{display:grid;grid-template-columns:1fr 1fr;gap:24px}.ub .t3b>div>b,.sg-x .t3b>div>b{margin-top:0!important;display:block}.ub .qb{max-width:560px}}
+/* 18.12.2026: alle Kennzahl-Kacheln im Stil der KPI-Leiste (ohne Mono, eine Leiste statt Einzelkarten) */
+html:not([data-skin=term]) .figs{display:flex!important;flex-wrap:wrap;gap:0!important;border:1px solid var(--line);border-radius:10px;background:var(--pan);overflow:hidden;box-shadow:none}
+html:not([data-skin=term]) .figs>.fig1{flex:1 1 140px;border:0;border-right:1px solid var(--line);border-radius:0;box-shadow:none;padding:9px 14px;background:transparent}
+html:not([data-skin=term]) .figs>.fig1:last-child{border-right:0}
+html:not([data-skin=term]) .figs>.fig1 .n{font-size:20px!important;font-weight:600;line-height:1.2;font-family:inherit!important;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+html:not([data-skin=term]) .figs>.fig1 .l{font-size:12.5px}
 .t3st{padding:4px 16px;margin:0 0 14px;border-left:4px solid var(--ochre)}.t3st-s{border-left-color:var(--brick)}
 .t3st-r{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;padding:10px 0;font-size:14px}.t3st-r+.t3st-r{border-top:1px solid var(--line)}
 .t3st-i{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:color-mix(in srgb,var(--c) 13%,transparent);color:var(--c)}.t3st-r.t3st-s{--c:var(--brick)}.t3st-r.t3st-w{--c:var(--ochre)}
@@ -2995,6 +3009,7 @@ function t3Fak(x){const q=Q(),r=(q.radar||[]).find(y=>y.ticker===x.ticker)||{},s
   if(B.kgv_erwartet!=null&&B.kgv_erwartet>40&&!sh)ct.push('Hoch bewertet: KGV erwartet '+Math.round(B.kgv_erwartet)+'.');
   if(T&&T.datum){const tg=tcTage(T.datum);if(tg!=null&&tg>=0)(tg<=30?ct:pr).push('Nächste Zahlen am '+dd(T.datum)+String(T.datum).slice(0,4)+(tg<=30?' – in der Haltedauer, erhöhtes Risiko.':' – nach der Haltedauer.'))}
   if(x.basisrate!=null&&x.breakeven)(x.basisrate>=x.breakeven?pr:ct).push('Trefferquote ähnlicher Setups '+pc(x.basisrate)+' – nötig sind '+pc(x.breakeven)+(x.basisrate>=x.breakeven?'.':' (kein statistischer Vorteil).'));
+  if(x.sperren&&x.sperren.length)ct.push('Gesperrt: '+x.sperren.join(' · ')+'.');
   const amp=String(((window.D||{}).ampel)||'').toUpperCase();if(amp.startsWith('ROT'))ct.push('Markt-Ampel ROT: Gesamtmarkt angeschlagen, Rückschläge treffen fast alle Aktien.');
   return {pr,ct}}
 function t3Begr(x){const {pr,ct}=t3Fak(x);
@@ -3005,7 +3020,7 @@ function qbar(x){if(x.basisrate==null)return '';const ok=x.basisrate>=x.breakeve
   return '<div class="qb" title="Trefferquote: Anteil historisch gleicher Setups, die das Ziel vor dem Stop erreichten. Strich = nötige Quote nach Kosten."><div class="qb-l"><span>Trefferquote</span><b class="'+(ok?'up':'')+'">'+pc(x.basisrate)+'</b><span class="mut">nötig '+pc(x.breakeven)+'</span></div><div class="qb-b"><i class="'+(ok?'ok':'')+'" style="width:'+w(x.basisrate)+'%"></i><u style="left:'+w(x.breakeven)+'%"></u></div></div>'}
 function t3Html(){const T=Q().top3;if(!T||!T.liste)return '';const amp=String(((window.D||{}).ampel)||'').toUpperCase();
   const OPEN={US:'15:30 Uhr (New York)',XETRA:'09:00 Uhr (Xetra)',EU:'09:00 Uhr',EUROPA:'09:00–09:30 Uhr',['KRYPTO-ETP']:'09:00 Uhr'};
-  const CUR={US:' $',XETRA:' €',EU:' €'};const f=(v,m)=>v==null?'–':Number(v).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+(CUR[m]||'');
+  const f=(v,t)=>v==null?'–':Number(v).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+CURT(t);
   const L=T.liste;
   return '<div class="sec t3"><div class="sech"><h2>'+(T.mit_vorsprung===0?'Top 3 zur Beobachtung':'Top 3 für heute')+'</h2><span class="mut" style="font-size:13px">feste Regel: '+E(T.regel)+' · '+T.kandidaten+' Kandidaten</span></div>'+
    (()=>{const it=[];const d0=(L[0]||{}).datum;
@@ -3025,7 +3040,7 @@ function t3Html(){const T=Q().top3;if(!T||!T.liste)return '';const amp=String(((
      '<div class="sg-kh"><a class="t3a" href="#wert/'+encodeURIComponent(x.ticker)+'"><span class="t3n">'+(i+1)+'</span> <b>'+E(x.ticker)+'</b>'+ICI('chevron-right')+'</a>'+badge(x)+'</div>'+
      '<div class="mut t3nm">'+E(x.name||'')+' · '+E(x.sektor||'')+'</div>'+
      qbar(x)+
-     '<div class="t3sz"><span><i>Stop</i><b class="dn">'+f(x.stop_preis,x.markt)+'</b><em>'+(sh?'+':'−')+pc(x.stop_pct,1)+'</em></span><span><i>Schluss '+E(String(x.datum||'').slice(8,10)+'.'+String(x.datum||'').slice(5,7)+'.')+'</i><b>'+f(x.schluss,x.markt)+'</b><em>'+E(x.tage||'–')+' Tage</em></span><span><i>Ziel</i><b class="up">'+f(x.ziel_preis,x.markt)+'</b><em>'+(sh?'−':'+')+pc(x.ziel_pct,1)+'</em></span></div>'+
+     '<div class="t3sz"><span><i>Stop</i><b class="dn">'+f(x.stop_preis,x.ticker)+'</b><em>'+(sh?'+':'−')+pc(x.stop_pct,1)+'</em></span><span><i>Schluss '+E(String(x.datum||'').slice(8,10)+'.'+String(x.datum||'').slice(5,7)+'.')+'</i><b>'+f(x.schluss,x.ticker)+'</b><em>'+E(x.tage||'–')+' Tage</em></span><span><i>Ziel</i><b class="up">'+f(x.ziel_preis,x.ticker)+'</b><em>'+(sh?'−':'+')+pc(x.ziel_pct,1)+'</em></span></div>'+
      '<div class="t3tags">'+(x.richtung!=='NEUTRAL'?'<span class="tg" title="Faktoren für bzw. gegen die Richtung – Details unter „Begründung“">'+pcon(t3Fak(x))+'</span>':'')+(x.pruefung?'<span class="tg tg-'+ur+'">'+ICI(ur==='ok'?'shield-check':'shield-alert')+'Red Team: '+E(x.pruefung.urteil)+'</span>':'<span class="tg">'+ICI('shield')+'Red Team offen</span>')+
        (o?'<span class="tg tg-'+(o.i.richtung==='positiv'?'ok':o.i.richtung==='negativ'?'s':'')+'">'+ICI('newspaper')+o.n+' News</span>':'')+'</div>'+
      '<details class="t3d"><summary>Begründung &amp; Details</summary>'+t3Begr(x)+
@@ -3091,7 +3106,7 @@ function tcScatter(W){const FU=Object.fromEntries((Q().fundamentals||[]).map(f=>
 function tcSide(t){const o=(window._tcL||[]).find(z=>z.u.ticker===t);if(!o)return '<p class="mut">Keine Aktie gewählt.</p>';const x=o.x,fk=x.richtung==='NEUTRAL'?null:t3Fak(x);
   return '<div class="sg-kh"><a class="t3a" href="#wert/'+encodeURIComponent(t)+'"><b>'+E(t)+'</b>'+ICI('chevron-right')+'</a>'+badge(x)+'</div><div class="mut t3nm">'+E(o.u.name||'')+'</div>'+
     (fk?'<div class="sg-sz"><span><i>Pro / Contra</i>'+pcon(fk)+'</span></div>':'')+'<div id="sg-ch" data-t="'+E(t)+'">'+sgChart(t,x)+'</div><div class="sg-x tc-x tc-xs">'+window._tcDet(o)+'</div>'}
-function tcPick(t,focus){TC.auf=t;document.querySelectorAll('#tc tr.sg-r, .tc-c tr.sg-r').forEach(r=>{const on=r.dataset.t===t;r.classList.toggle('on',on);if(on&&focus){r.focus({preventScroll:true});r.scrollIntoView({block:'nearest'})}});const sd=document.getElementById('tc-side');if(sd)sd.innerHTML=tcSide(t)}
+function tcPick(t,focus){TC.auf=t;{const r=document.querySelector('.tc-c tr.sg-r[data-t="'+CSS.escape(t)+'"]'),tb=r&&r.closest('table');if(tb&&tb.classList.contains('tz')&&!tb.classList.contains('tz-auf')&&r.offsetParent===null){const bx=tb.closest('.scroll')||tb,b=bx.nextElementSibling;if(b&&b.classList.contains('tz-b'))b.click();else tb.classList.add('tz-auf')}}document.querySelectorAll('#tc tr.sg-r, .tc-c tr.sg-r').forEach(r=>{const on=r.dataset.t===t;r.classList.toggle('on',on);if(on&&focus){r.focus({preventScroll:true});r.scrollIntoView({block:'nearest'})}});const sd=document.getElementById('tc-side');if(sd)sd.innerHTML=tcSide(t)}
 document.addEventListener('keydown',e=>{if(!TC.W||location.hash!=='#tech')return;const a=document.activeElement;if(a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;
   const L=TC._L||[];if(!L.length||!document.getElementById('tc-side'))return;const i=L.indexOf(TC.auf);
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();tcPick(L[Math.max(0,Math.min(L.length-1,i+(e.key==='ArrowDown'?1:-1)))],true)}
@@ -3221,5 +3236,10 @@ if(window.D)run();
 (function(){function f(){['#ideas','#shadow'].forEach(id=>{const t=document.querySelector(id);if(!t)return;t.querySelectorAll('td').forEach(td=>{if(td.querySelector('.why')||td.children.length>2)return;const x=td.textContent.trim();if(x.length<120)return;const sp=document.createElement('div');sp.className='why';sp.title='Klicken zum Aufklappen';while(td.firstChild)sp.appendChild(td.firstChild);td.appendChild(sp)})})}
 document.addEventListener('click',e=>{const w=e.target.closest&&e.target.closest('#ideas .why,#shadow .why');if(w&&!e.target.closest('a'))w.classList.toggle('auf')});
 addEventListener('desk-data',()=>setTimeout(f,0));addEventListener('hashchange',()=>setTimeout(f,50));setTimeout(f,400);})();</script>
+<script>/* 18.12.2026: ISO-Datum in Tabellenzellen deutsch anzeigen (2026-12-17 → 17.12.2026); Sortierung über data-v */
+(function(){const RX=/\b(20\d\d)-(\d\d)-(\d\d)\b/g;const run=()=>{document.querySelectorAll('section.view.on table.t td').forEach(td=>{if(td.dataset.dz)return;td.dataset.dz='1';
+  const w=document.createTreeWalker(td,NodeFilter.SHOW_TEXT);let n,hit=false;const L=[];while(n=w.nextNode())L.push(n);
+  L.forEach(t=>{if(t.parentElement.closest('a[href^="http"] code,script,style'))return;const v=t.nodeValue;if(!RX.test(v))return;RX.lastIndex=0;if(!hit&&td.dataset.v==null)td.dataset.v=td.textContent.trim();hit=true;t.nodeValue=v.replace(RX,'$3.$2.$1')})})};
+  const go=()=>{clearTimeout(go.t);go.t=setTimeout(run,150)};new MutationObserver(go).observe(document.body,{childList:true,subtree:true});addEventListener('hashchange',go);go()})();</script>
 </body>
 </html>

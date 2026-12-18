@@ -37,8 +37,32 @@ INDIZES = [
 ]
 
 SUFFIX_REGION = {".DE": "Deutschland", ".PA": "Frankreich", ".AS": "Niederlande", ".MI": "Italien", ".MC": "Spanien",
-                 ".BR": "Belgien"}
-SUFFIX_CCY = {".DE": "EUR", ".PA": "EUR", ".AS": "EUR", ".MI": "EUR", ".MC": "EUR", ".BR": "EUR"}
+                 ".BR": "Belgien", ".HE": "Finnland",
+                 # 18.12.2026: Europa ohne Euro stand fälschlich als „USA“
+                 ".L": "Großbritannien", ".SW": "Schweiz", ".ST": "Schweden", ".OL": "Norwegen", ".CO": "Dänemark"}
+SUFFIX_CCY = {".DE": "EUR", ".PA": "EUR", ".AS": "EUR", ".MI": "EUR", ".MC": "EUR", ".BR": "EUR", ".HE": "EUR",
+              ".L": "GBp", ".SW": "CHF", ".ST": "SEK", ".OL": "NOK", ".CO": "DKK"}
+
+
+def waehrung(ticker: str, markt: str, uni_w: str = "") -> str:
+    """Handelswährung: Spalte `waehrung` im Universum geht vor, sonst Endung (18.12.2026: vorher alles außer Euro = USD)."""
+    if uni_w:
+        return uni_w
+    if "." in ticker:
+        return SUFFIX_CCY.get("." + ticker.split(".")[-1], "USD")
+    return "EUR" if markt == "KRYPTO-ETP" else "USD"
+
+
+def umsatz_vergleichbar(to: float | None, w: str, fx=None) -> float | None:
+    """Umsatz für die Liquiditätsstufe: USD/EUR wie bisher, andere Währungen (Pence, CHF, Kronen) in EUR nach dem letzten
+    FRED-Kurs (desk_order.fx_je_eur). Ohne Kurs → None (Stufe „unbekannt“ statt falscher Stufe)."""
+    if to is None or w in ("USD", "EUR"):
+        return to
+    try:
+        s = (fx or __import__("tools.desk_order", fromlist=["fx_je_eur"]).fx_je_eur)(w)
+        return to / float(s.iloc[-1]) if len(s) else None
+    except Exception:
+        return None
 
 
 def region(ticker: str, markt: str) -> str:
@@ -87,13 +111,14 @@ def build(uni_path: Path = UNI, prices: Path = PRICES, handel: Path = HANDEL) ->
             if "volume" in px and len(px):
                 to = float((px["close"] * px["volume"]).tail(60).median())
         ac = asset_class(r["sector"], r["markt"])
-        liq = liquidity(to)
+        w = waehrung(t, r["markt"], r.get("waehrung", ""))
+        liq = liquidity(umsatz_vergleichbar(to, w))
         hr = h.loc[t] if len(h) and t in h.index else None
         isin = (hr["isin"] if hr is not None and hr["isin"] else r.get("isin", ""))
         rows.append({
             "ticker": t, "name": r["name"], "klasse": ac, "region": region(t, r["markt"]), "markt": r["markt"],
             "branche": r["sector"], "industrie": r["industry"],
-            "waehrung": SUFFIX_CCY.get("." + t.split(".")[-1], "USD") if "." in t else ("EUR" if r["markt"] == "KRYPTO-ETP" else "USD"),
+            "waehrung": w,
             "isin": isin, "umsatz60": None if to is None else round(to), "liquiditaet": liq,
             "horizont": horizon(liq, ac), "kurstage": days, "letzter_kurs": last,
             "scalable": (hr["status"] if hr is not None and hr["status"] else "unbestätigt"),

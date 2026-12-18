@@ -1,6 +1,13 @@
 {
-"abruf_utc": "2026-12-17 06:37",
+"abruf_utc": "2026-12-18 06:37",
 "rows": [
+{
+"ticker": "AFB",
+"datum": "2026-12-24",
+"zeit": "",
+"eps_schaetzung": null,
+"umsatz_schaetzung": null
+},
 {
 "ticker": "MLEC",
 "datum": "2026-12-23",
@@ -266,174 +273,6 @@
 "zeit": "bmo",
 "eps_schaetzung": 0.3373,
 "umsatz_schaetzung": 651886532
-},
-{
-"ticker": "ACN",
-"datum": "2026-12-17",
-"zeit": "bmo",
-"eps_schaetzung": 3.9838,
-"umsatz_schaetzung": 19552155336
-},
-{
-"ticker": "AVO",
-"datum": "2026-12-17",
-"zeit": "amc",
-"eps_schaetzung": 0.3257,
-"umsatz_schaetzung": 438971250
-},
-{
-"ticker": "BDL",
-"datum": "2026-12-17",
-"zeit": "",
-"eps_schaetzung": null,
-"umsatz_schaetzung": null
-},
-{
-"ticker": "BRN",
-"datum": "2026-12-17",
-"zeit": "",
-"eps_schaetzung": null,
-"umsatz_schaetzung": null
-},
-{
-"ticker": "BYSI",
-"datum": "2026-12-17",
-"zeit": "",
-"eps_schaetzung": null,
-"umsatz_schaetzung": null
-},
-{
-"ticker": "CAG",
-"datum": "2026-12-17",
-"zeit": "",
-"eps_schaetzung": 0.3477,
-"umsatz_schaetzung": 2953240868
-},
-{
-"ticker": "CTAS",
-"datum": "2026-12-17",
-"zeit": "bmo",
-"eps_schaetzung": 1.3942,
-"umsatz_schaetzung": 3088940460
-},
-{
-"ticker": "CTOR",
-"datum": "2026-12-17",
-"zeit": "",
-"eps_schaetzung": -0.0714,
-"umsatz_schaetzung": 3351720
-},
-{
-"ticker": "DFPH",
-"datum": "2026-12-17",
-"zeit": "",
-"eps_schaetzung": null,
-"umsatz_schaetzung": null
-},
-{
-"ticker": "DTCKF",
-"datum": "2026-12-17",
-"zeit": "",
-"eps_schaetzung": null,
-"umsatz_schaetzung": null
-},
-{
-"ticker": "EMCG",
-"datum": "2026-12-17",
-"zeit": "",
-"eps_schaetzung": null,
-"umsatz_schaetzung": null
-},
-{
-"ticker": "FDS",
-"datum": "2026-12-17",
-"zeit": "bmo",
-"eps_schaetzung": 5.0447,
-"umsatz_schaetzung": 649545604
-},
-{
-"ticker": "IA",
-"datum": "2026-12-17",
-"zeit": "bmo",
-"eps_schaetzung": 0.2747,
-"umsatz_schaetzung": 29603230
-},
-{
-"ticker": "JL",
-"datum": "2026-12-17",
-"zeit": "",
-"eps_schaetzung": null,
-"umsatz_schaetzung": null
-},
-{
-"ticker": "KMX",
-"datum": "2026-12-17",
-"zeit": "bmo",
-"eps_schaetzung": 0.4592,
-"umsatz_schaetzung": 6701101105
-},
-{
-"ticker": "LMNR",
-"datum": "2026-12-17",
-"zeit": "",
-"eps_schaetzung": 0.0689,
-"umsatz_schaetzung": 35484525
-},
-{
-"ticker": "MB",
-"datum": "2026-12-17",
-"zeit": "",
-"eps_schaetzung": null,
-"umsatz_schaetzung": null
-},
-{
-"ticker": "MSBB",
-"datum": "2026-12-17",
-"zeit": "",
-"eps_schaetzung": null,
-"umsatz_schaetzung": null
-},
-{
-"ticker": "MU",
-"datum": "2026-12-17",
-"zeit": "amc",
-"eps_schaetzung": 39.3884,
-"umsatz_schaetzung": 63849053984
-},
-{
-"ticker": "OTLK",
-"datum": "2026-12-17",
-"zeit": "amc",
-"eps_schaetzung": -0.0578,
-"umsatz_schaetzung": 3312623
-},
-{
-"ticker": "PAYX",
-"datum": "2026-12-17",
-"zeit": "",
-"eps_schaetzung": 1.2992,
-"umsatz_schaetzung": 1659208204
-},
-{
-"ticker": "RYSMF",
-"datum": "2026-12-17",
-"zeit": "",
-"eps_schaetzung": null,
-"umsatz_schaetzung": null
-},
-{
-"ticker": "SCHL",
-"datum": "2026-12-17",
-"zeit": "amc",
-"eps_schaetzung": 3.5904,
-"umsatz_schaetzung": 571212750
-},
-{
-"ticker": "SODI",
-"datum": "2026-12-17",
-"zeit": "",
-"eps_schaetzung": null,
-"umsatz_schaetzung": null
 }
 ]
 }

@@ -372,6 +372,13 @@
 > **Nächster Schritt (genau einer):** Aufbau-Sitzung: Coverage-Akten der nächsten Welle (JNJ, MS, BA, UNH, V, META, MSFT, …; Termine
 > beim Unternehmen bestätigen und in `desk/kalender.md` übernehmen) – Unter-Agenten ohne Alpha Vantage.
 
+## 18.12.2026 ≈14:00 – Weiter selbständig (Nutzer: „Weiter selbständig arbeiten“)
+- **Startseite straffer:** Watchlist zeigt je Wert nur den letzten Stand-Eintrag (≤ 110 Zeichen, voller Text als Tooltip); ist „Neu seit gestern“ eingeklappt, nimmt die Watchlist die ganze Breite; eingeklappte Abschnitte schlanker.
+- **Signal-Tabelle am PC kompakter** (Zeilenhöhe), mehr Werte ohne Scrollen.
+- **Neuer App-Test** `tests/test_app_ui.py`: alle Script-Blöcke parsen, keine alten $/€-Regeln, keine Broker-/Order-Aufrufe in der App.
+- **BA.L / BATS.L Zahlentermine:** Finanzkalender bei baesystems.com und bat.com sind im Netz der Sitzung nicht freigegeben – kein Termin eingetragen (nichts erfunden); beide bleiben wegen „Zahlentermin unbekannt“ gesperrt. Freigabe der Hosts wäre Nutzer-Entscheidung.
+- Prüfung: Konsolen-/Textprüfung 1920/1100/390 px 0 Fehler, 27 Seiten PC/Handy 0 Fehler, 233 Tests grün, desk_check ok.
+
 ## 18.12.2026 ≈13:15 – Oberfläche & Qualität (Nutzer: „weiter selbständig an interface und qualität“)
 - **Währung korrigiert (Quelle):** `desk_instruments` führte UK/CH/Nordics als „USA/USD“ → jetzt Währung aus `universe.csv` (GBp, CHF, SEK, NOK, DKK), Regionen Großbritannien/Schweiz/Schweden/Norwegen/Dänemark/Finnland; Liquiditätsstufe für Fremdwährungen über den letzten FRED-Kurs in EUR (`umsatz_vergleichbar`, ohne Kurs „unbekannt“). Vorher z. B. Glencore-Umsatz in Pence als Dollar gezählt.
 - **App-Währung zentral:** `CURW`/`CURT` (Universum → Instrumente) statt elf verstreuter $/€-Regeln: Kursmonitor, Wert-Seite, Top-3-Karten, Kennzahl-Raster, Papierdepot. Straumann zeigt „114,00 CHF“ statt „$“, Glencore „461,00 p“.

@@ -899,7 +899,7 @@ function wlRows(){
 function wlShort(){
   const rows=wlRows();
   $('#wl-short').innerHTML=rows.length?'<table class="t"><thead><tr><th>Wert</th><th>Bedingung / Stand</th></tr></thead><tbody>'+rows.slice(0,6).map(r=>r.map(c=>c.replace(/\*\*/g,''))).map(r=>
-    '<tr><td>'+mdi(r[0])+'<div class="mut" style="font-size:12px">'+esc((r[1]||'').slice(0,10))+'</div></td><td style="font-size:14px">'+mdi((r[4]||r[3]||'').slice(0,140))+((r[4]||r[3]||'').length>140?' …':'')+'</td></tr>').join('')+'</tbody></table>':'<p class="mut">Leer.</p>';
+    '<tr><td>'+mdi(r[0])+'<div class="mut" style="font-size:12px">'+esc((r[1]||'').slice(0,10))+'</div></td><td style="font-size:14px" title="'+esc(r[4]||r[3]||'')+'">'+(()=>{const st=String(r[4]||r[3]||''),pt=st.split(/\s(?=\d\d\.\d\d\.(?:\s*\([^)]*\))?:)/),z=pt[pt.length-1].trim();return mdi(z.length>110?z.slice(0,108)+' …':z)})()+'</td></tr>').join('')+'</tbody></table>':'<p class="mut">Leer.</p>';
 }
 
 function ideas(){
@@ -2873,6 +2873,9 @@ html:not([data-skin=term]) .figs>.fig1{flex:1 1 140px;border:0;border-right:1px 
 html:not([data-skin=term]) .figs>.fig1:last-child{border-right:0}
 html:not([data-skin=term]) .figs>.fig1 .n{font-size:20px!important;font-weight:600;line-height:1.2;font-family:inherit!important;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 html:not([data-skin=term]) .figs>.fig1 .l{font-size:12.5px}
+.grid2:has(>#neu.klp.zu){grid-template-columns:minmax(0,1fr)!important}
+.pan.klp.zu>.sech{margin-bottom:0!important;padding-bottom:6px}.pan.klp.zu{padding-bottom:4px!important}
+.sg-split .sg-c td{padding-top:7px!important;padding-bottom:7px!important}
 .t3st{padding:4px 16px;margin:0 0 14px;border-left:4px solid var(--ochre)}.t3st-s{border-left-color:var(--brick)}
 .t3st-r{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;padding:10px 0;font-size:14px}.t3st-r+.t3st-r{border-top:1px solid var(--line)}
 .t3st-i{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:color-mix(in srgb,var(--c) 13%,transparent);color:var(--c)}.t3st-r.t3st-s{--c:var(--brick)}.t3st-r.t3st-w{--c:var(--ochre)}

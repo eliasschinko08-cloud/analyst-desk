@@ -370,6 +370,7 @@
 - **Überall**: lange Untertitel hinter Info-Symbol (ⓘ), Quellen-/Methoden-Absätze (`.dnote`) hinter „Quellen & Methode“; Schalter „Erklärungen an/aus“ in der Seitenleiste (localStorage `desk-info`).
 - **Startseite**: Abschnitte auf-/zuklappbar, standardmäßig zu: Marktbreite, Heatmap, Sektor-Rotation, Scout (localStorage `desk-zu`).
 - **Wert-Seite**: oben Kasten „Urteil“ (Richtung, Status, Stop/Ziel, Trefferquote-Balken, Dafür/Dagegen aus `t3Begr`, Urteil-Absatz der Akte); Einschätzung/News-Detail im Aufklapper; Akte als „Analysten-Akte lesen“ eingeklappt; Insider, Nachrichten, Zahlen standardmäßig zu.
+- **News-Seite**: eine Zeile je Meldung (Richtung, Kürzel, Schlagzeile); „Mögliche Auswirkung“ + Quelle + Team fragen erst nach Antippen; 40 Meldungen + „weitere zeigen“; Filterleisten am Handy seitlich wischbar; Quellenhinweis Europa = Yahoo-Suche.
 
 ## 18.12.2026 ≈08:10 – Interface-Überarbeitung (Nutzer: „einheitlich, professionelle Icons, Weltkarte, interaktiv, easy to use“)
 - **Weltkarte neu** (`weltKarte()` in app/desk/index.html): Regionen-Zoom (Welt/Europa/Amerika/Asien & Pazifik) mit Animation, Zoom-Knöpfe, Doppelklick-Zoom, Ziehen zum Verschieben, Werte direkt auf der Karte (Beschriftung am größten Landesteil), Rangfolge daneben mit Balken und Hover-Kopplung zur Karte, Klick auf Land/Rangzeile wählt und zoomt, Esc hebt Auswahl auf, durchgehende Verlaufs-Legende mit Werten. Alte Rangliste #wm-rk entfernt (doppelt).

@@ -364,6 +364,16 @@
 > **Nächster Schritt (genau einer):** Aufbau-Sitzung: Coverage-Akten der nächsten Welle (JNJ, MS, BA, UNH, V, META, MSFT, …; Termine
 > beim Unternehmen bestätigen und in `desk/kalender.md` übernehmen) – Unter-Agenten ohne Alpha Vantage.
 
+## 18.12.2026 ≈11:00 – Alle Seiten im ruhigen Stil (Nutzer: „Alles umbauen und optimieren“)
+- **Klappen auf allen Seiten** (außer Signale, News, Welt): ab 4 Abschnitten sind die hinteren zu; Zustand in localStorage `desk-zu`.
+- **Ordnung:** Tabellen > 15 Zeilen zeigen 12 + „Alle N Zeilen zeigen“; Absätze ≥ 300 Zeichen auf 3 Zeilen + „mehr“.
+- **Markdown-Akkordeon** für lange Berichte (Team, Research): je h2 ein Aufklapper, erster offen.
+- **US-Tech:** KPI-Leiste, kompakte Zeilen mit Aufklappen (Einschätzung, Kurs & Trend, Analysten, Zahlen & News), Streudiagramm zugeklappt.
+- **Watchlist-Karten:** Fortschritt + Bedingungen sichtbar, Rest unter „Hintergrund & Verlauf“.
+- **Kalender:** vergangene Termine ausgeblendet (Knopf), nur die nächsten 10 sichtbar + „Alle kommenden“.
+- **Ideen:** Kennzahlen als KPI-Leiste; lange Zellen in Ideen/Schattenbuch auf 2 Zeilen (Klick klappt auf).
+- Prüfung: alle 27 Ansichten PC+Handy fehlerfrei, 219 Tests, desk_check ok. Seitenhöhen z. B. Empfehlungen 36 439 → 1 716 px, Meldungen 32 363 → 2 850 px.
+
 ## 18.12.2026 ≈10:00 – Ruhige Ansicht + Europa-News über Yahoo (Nutzer: „zu viel Text … Infos nur auf Wunsch“, „cleaner und übersichtlicher“)
 - **Europa-Firmennews**: GDELT trennt aus der Cloud jede Verbindung (Verbindungsabbruch, nicht nur 429). `desk_firmennews.eu_yahoo()` nutzt jetzt zuerst die Yahoo-Finanzsuche (gleiche inoffizielle Schnittstelle wie die Kurse, Desk-Kennname): nur Meldungen, die Yahoo dem Kürzel zuordnet oder deren Titel den Namen nennt, max. 30 Werte je Lauf reihum, Kontingent „yahoo/news“. GDELT nur noch Ersatz. Erster Lauf: 30 Werte, 63 Meldungen. 2 neue Tests (219 passed).
 - **Signale-Seite**: Top-3-Karten kompakt (Trefferquote als Balken mit Strich = nötig, Stop/Schluss/Ziel in einer Zeile, Red-Team- und News-Abzeichen; Begründung, Red-Team-Text und Tabelle im Aufklapper). Statusbox mit Kurzsätzen, Rechnung „Warum so wenige Ideen?“ im Aufklapper. Kennzahlen als schmale Leiste (Desk-Ampel statt Quant-Regime – vorher widersprüchlich GELB/ROT). Tabelle: eine Zeile je Aktie (Richtung, Status, Trefferquote/nötig, News-Symbol), Zeile antippen = Details (Stop/Ziel, Warum, News, Analyse öffnen), 30 Zeilen + „weitere zeigen“, Filter als Auswahllisten. Seitenhöhe ≈ 25.700 → deutlich kürzer.

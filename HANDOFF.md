@@ -372,6 +372,13 @@
 > **Nächster Schritt (genau einer):** Aufbau-Sitzung: Coverage-Akten der nächsten Welle (JNJ, MS, BA, UNH, V, META, MSFT, …; Termine
 > beim Unternehmen bestätigen und in `desk/kalender.md` übernehmen) – Unter-Agenten ohne Alpha Vantage.
 
+## 18.12.2026 ≈15:30 – Mehr Werte + Termine (Nutzer: „mehr Aktien und Werte in der App … Anthropic fehlt“; „Ja“ zur Host-Freigabe)
+- **Universum +27 US-Werte (250 → 277), US-Tech-Seite 50 → 76:** ANT (Anthropic, Nasdaq seit 19.11.2026, SEC 424B4), CRWV, NBIS, ALAB, CRDO, SNDK, COHR, LITE, CIEN, HPE, WDC, STX, APH, VST, CEG, IONQ, TTD, AXON, RDDT, RBLX, DASH, ABNB, MELI, SOFI, AFRM, CRCL, MSTR – alle Ticker/Namen gegen SEC `company_tickers_exchange.json` geprüft. Kurse 2 J. (Yahoo; ANT 20 Tage, Abgleich mit Watchlist ok), Finnhub (Überraschungen, Empfehlungen, Kennzahlen, News), SEC (XBRL, Form 4, 8-K), 27 Akten-Entwürfe. US-Tech-Gruppen in der App ergänzt (`TCX`).
+- **ANT:** nicht im Radar bis 30 Handelstage (≈ Anfang Jan.); erster Quartalstermin unbestätigt → `desk/termin_zweifel.csv` (gesperrt). Akte mit IPO-Fakten. Watchlist-Bedingung 1 (≥ 20 Handelstage) ist seit 17.12. erfüllt – prüft die nächste Analyse.
+- **DQ jetzt 0 Fehler / 9 Warnungen** (alle neue Werte): ANT/NBIS ohne XBRL-Umsatzreihe (ANT: noch kein 10-Q; NBIS: 20-F/6-K-Emittent), CEG letztes Quartal 06/2026, unplausible Margen aus XBRL bei CRCL, IONQ, MSTR (Bitcoin-Bewertungsgewinne) – vor Verwendung an der Quelle prüfen.
+- **Termine:** baesystems.com, investors.baesystems.com, www.bat.com freigegeben (Nutzer) – beide liefern Bot-Abwehr (Imperva 403), nicht umgangen. **BATS.L bestätigt: Preliminary Statement 2026 am 11.02.2027** (Finanzkalender im BAT-Halbjahresbericht, SEC 6-K 30.07.2026) → Sperre aufgehoben. BA.L bleibt gesperrt (keine Firmenbestätigung erreichbar).
+- Prüfung: Konsolen-/Textprüfung inkl. #wert/ANT, CRWV, MSTR, CRCL bei 1920/1100/390 px 0 Fehler; 27 Seiten PC/Handy 0; 233 Tests; desk_check ok.
+
 ## 18.12.2026 ≈14:00 – Weiter selbständig (Nutzer: „Weiter selbständig arbeiten“)
 - **Startseite straffer:** Watchlist zeigt je Wert nur den letzten Stand-Eintrag (≤ 110 Zeichen, voller Text als Tooltip); ist „Neu seit gestern“ eingeklappt, nimmt die Watchlist die ganze Breite; eingeklappte Abschnitte schlanker.
 - **Signal-Tabelle am PC kompakter** (Zeilenhöhe), mehr Werte ohne Scrollen.

@@ -208,7 +208,7 @@ a.tk{text-decoration:none;border-bottom:1px dotted var(--mut)}
 a.tk:hover{border-bottom-color:var(--ink)}
 </style>
 <header class="top"><div class="wrap">
-  <div class="bar"><a class="brand" href="#heute" style="text-decoration:none"><i id="dot"></i>Analyst-Desk</a><span class="ver" title="Version der App-Oberfläche">App 18.12. d</span><button type="button" class="thm" id="thm" title="Hell/Dunkel umschalten (Taste T)"><svg class="ic i1" aria-hidden="true"><use href="#i-moon"/></svg>Dunkel</button>
+  <div class="bar"><a class="brand" href="#heute" style="text-decoration:none"><i id="dot"></i>Analyst-Desk</a><span class="ver" title="Version der App-Oberfläche">App 18.12. e</span><button type="button" class="thm" id="thm" title="Hell/Dunkel umschalten (Taste T)"><svg class="ic i1" aria-hidden="true"><use href="#i-moon"/></svg>Dunkel</button>
     <div class="srch"><input id="q" type="search" placeholder="Wert oder Befehl … ( / , ? = Hilfe)" aria-label="Wertpapier suchen (Ticker oder Name)" autocomplete="off"><div id="qres" class="qres pan" role="listbox" hidden></div></div>
     <a class="stand" id="stand" href="#daten" title="Datenstand je Quelle – Details unter Daten">Lade Daten …</a><button class="btn ghost" id="inst" hidden>Als App installieren</button></div>
 </div><div class="tape" id="tape" aria-label="Marktzeile"></div><div class="tape nleiste" id="nleiste" aria-label="Nachrichten-Leiste"></div></header>
@@ -3072,12 +3072,12 @@ window.sgBox=function(t){const x=(Q().signale||[]).find(y=>y.ticker===t);if(!x)r
     (x.sperren&&x.sperren.length?'<span style="color:var(--ochre);font-size:13px">Sperre: '+E(x.sperren.join(' · '))+'</span>':'')+'<a class="l" href="#signale">alle Signale →</a>'+
     '<div style="flex-basis:100%;font-size:14px"><span class="l">Neueste News</span><br>'+nwCell(x,false)+'</div></div>'};
 /* US-Tech (17.12.2026, Nutzer: „Hauptaugenmerk Analyse in der App, viel US-Tech wie Palantir“) */
-const TCX={internet:['GOOGL','META','AMZN','NFLX','SPOT','UBER','TSLA'],fin:['COIN','HOOD'],infra:['SMCI','DELL','VRT','ANET','CSCO','AAPL','IBM']};
+const TCX={internet:['GOOGL','META','AMZN','NFLX','SPOT','UBER','TSLA','RDDT','RBLX','DASH','ABNB','MELI'],fin:['COIN','HOOD','SOFI','AFRM','CRCL','MSTR'],infra:['SMCI','DELL','VRT','ANET','CSCO','AAPL','IBM','CRWV','NBIS','COHR','LITE','CIEN','HPE','WDC','STX','APH','VST','CEG'],soft:['AXON']};   /* +27 Werte 18.12.2026 */
 const TCG={alle:'Alle',chips:'KI & Chips',infra:'KI-Infrastruktur & Hardware',soft:'Software & Cloud',cyber:'Cybersecurity',internet:'Plattformen & Internet',fin:'Fintech & Krypto'};
 const TC={g:'alle',o:'e'};
 function tcGruppe(u){const t=u.ticker;if(TCX.internet.includes(t))return 'internet';if(TCX.fin.includes(t))return 'fin';if(TCX.infra.includes(t))return 'infra';
   if(u.sector==='Halbleiter')return 'chips';if(/Cyber/.test(u.industry||'')||t==='NET')return 'cyber';return 'soft'}
-function tcWerte(){const U=(window.D||{}).universe||[];const ex=[].concat(TCX.internet,TCX.fin,TCX.infra);
+function tcWerte(){const U=(window.D||{}).universe||[];const ex=[].concat(TCX.internet,TCX.fin,TCX.infra,TCX.soft);
   return U.filter(u=>u.markt==='US'&&u.status!=='inaktiv'&&(u.sector==='Technologie'||u.sector==='Halbleiter'||ex.includes(u.ticker)))}
 const nw2=(l,v)=>'<span style="white-space:nowrap">'+l+' '+(v==null?'–':'<span class="'+(v>=0?'up':'dn')+'">'+(v>=0?'+':'')+(v*100).toFixed(1).replace('.',',')+' %</span>')+'</span>';
 const mio=v=>v>=1e9?(v/1e9).toFixed(1).replace('.',',')+' Mrd. $':(v/1e6).toFixed(v>=1e8?0:1).replace('.',',')+' Mio. $';

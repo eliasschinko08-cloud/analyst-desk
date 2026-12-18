@@ -364,6 +364,13 @@
 > **Nächster Schritt (genau einer):** Aufbau-Sitzung: Coverage-Akten der nächsten Welle (JNJ, MS, BA, UNH, V, META, MSFT, …; Termine
 > beim Unternehmen bestätigen und in `desk/kalender.md` übernehmen) – Unter-Agenten ohne Alpha Vantage.
 
+## 18.12.2026 ≈12:00 – PC-Optimierung + Pro/Contra-Analyse (Nutzer: „interface und datenanalyse optimieren … auf pc nutzung optimiert“)
+- **Breite Bildschirme:** Inhalt bis 1640 px (ab 1500 px), 1780 px (ab 1900 px); Top-3-Karten füllen die Zeile.
+- **Signale und US-Tech ab 1400 px als Liste + feste Detailspalte rechts:** 6-Monats-Chart aus `kurse/<T>.json` mit 50/200-Tage-Linie, Stop und Ziel als Linien; Pro/Contra, Dafür/Dagegen, neueste Firmennews, „Analyse öffnen“. Tastatur: ↑ ↓ wechselt die Aktie, Enter öffnet die Analyse. Unter 1400 px bleibt das Aufklappen in der Zeile.
+- **Neue Analyse „Pro / Contra“:** `t3Fak(x)` zählt die unabhängigen Faktoren für/gegen die Richtung (relative Stärke, Trend 50/200, 52-Wochen-Hoch, Wochenschwung, Umsatz SEC, Insider, KGV, Zahlentermin, Trefferquote, Ampel). Spalte in der Signal-Tabelle, Zeichen auf den Top-3-Karten, neue Reihenfolge „Pro − Contra“ und „Trefferquote“. Nur Darstellung – die Annahme-Regel (Trefferquote ≥ Break-even) bleibt allein maßgeblich.
+- **Wert-Seite:** Dafür/Dagegen ab 1400 px nebeneinander, Trefferquote-Balken begrenzt.
+- Prüfung: 27 Ansichten bei 1360/1440/1920 px und Handy fehlerfrei; 219 Tests; desk_check ok.
+
 ## 18.12.2026 ≈11:00 – Alle Seiten im ruhigen Stil (Nutzer: „Alles umbauen und optimieren“)
 - **Klappen auf allen Seiten** (außer Signale, News, Welt): ab 4 Abschnitten sind die hinteren zu; Zustand in localStorage `desk-zu`.
 - **Ordnung:** Tabellen > 15 Zeilen zeigen 12 + „Alle N Zeilen zeigen“; Absätze ≥ 300 Zeichen auf 3 Zeilen + „mehr“.

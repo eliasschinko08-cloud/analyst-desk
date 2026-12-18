@@ -208,7 +208,7 @@ a.tk{text-decoration:none;border-bottom:1px dotted var(--mut)}
 a.tk:hover{border-bottom-color:var(--ink)}
 </style>
 <header class="top"><div class="wrap">
-  <div class="bar"><a class="brand" href="#heute" style="text-decoration:none"><i id="dot"></i>Analyst-Desk</a><span class="ver" title="Version der App-Oberfläche">App 18.12. a</span><button type="button" class="thm" id="thm" title="Hell/Dunkel umschalten (Taste T)"><svg class="ic i1" aria-hidden="true"><use href="#i-moon"/></svg>Dunkel</button>
+  <div class="bar"><a class="brand" href="#heute" style="text-decoration:none"><i id="dot"></i>Analyst-Desk</a><span class="ver" title="Version der App-Oberfläche">App 18.12. b</span><button type="button" class="thm" id="thm" title="Hell/Dunkel umschalten (Taste T)"><svg class="ic i1" aria-hidden="true"><use href="#i-moon"/></svg>Dunkel</button>
     <div class="srch"><input id="q" type="search" placeholder="Wert oder Befehl … ( / , ? = Hilfe)" aria-label="Wertpapier suchen (Ticker oder Name)" autocomplete="off"><div id="qres" class="qres pan" role="listbox" hidden></div></div>
     <a class="stand" id="stand" href="#daten" title="Datenstand je Quelle – Details unter Daten">Lade Daten …</a><button class="btn ghost" id="inst" hidden>Als App installieren</button></div>
 </div><div class="tape" id="tape" aria-label="Marktzeile"></div><div class="tape nleiste" id="nleiste" aria-label="Nachrichten-Leiste"></div></header>
@@ -2849,6 +2849,16 @@ details.md-ak>summary::before{content:'';width:8px;height:8px;border-right:2px s
 .wc-d{margin-top:8px}.wc-d[open]{font-size:14px}
 #tl .tl-alt{display:none}#tl.tl-alt-auf .tl-alt{display:grid;opacity:.6}#tl .tl-spaet{display:none}#tl.tl-spaet-auf .tl-spaet{display:grid}#tl .tl-b{display:inline-flex;margin:0 0 8px;padding:5px 12px;font-size:13px}
 #ideas td,#shadow td{vertical-align:top}#ideas td>.why,#shadow td>.why{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}#ideas td>.why.auf,#shadow td>.why.auf{-webkit-line-clamp:unset;display:block}
+.pcon{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-variant-numeric:tabular-nums}.pcon-b{width:44px;height:5px;border-radius:3px;background:color-mix(in srgb,var(--brick) 55%,transparent);overflow:hidden;margin-right:4px}.pcon-b i{display:block;height:100%;background:var(--moss)}
+.sg-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,440px);gap:20px;align-items:start}.sg-side{position:sticky;top:calc(var(--hdr,128px) + 14px);padding:16px 18px;max-height:calc(100vh - var(--hdr,128px) - 28px);overflow:auto}
+.sg-split tr.sg-r.on>td{background:color-mix(in srgb,var(--acc) 9%,transparent)}.sg-split tr.sg-r.on>td:first-child{box-shadow:inset 3px 0 0 var(--acc)}
+.sg-sz{display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px;margin:8px 0}.sg-sz i,.sg-sn>i{display:block;font-style:normal;font-size:11.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.sg-svg{width:100%;height:150px;display:block;margin-top:6px}.sg-lg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mut)}.sg-lg i{display:inline-block;width:10px;height:2px;margin-right:4px;vertical-align:middle}
+.tc-xs{display:grid!important;grid-template-columns:1fr!important;gap:10px;margin-top:10px;padding:0!important;background:none!important;border:0!important}.sg-sn{margin-top:10px;font-size:13px;display:grid;gap:5px}
+@media(min-width:1500px){.shell main.wrap{max-width:1640px}}
+@media(min-width:1000px){.t3g{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}}.t3.sec:first-child{margin-top:6px}
+@media(min-width:1900px){.shell main.wrap{max-width:1780px}}
+@media(min-width:1400px){.ub .t3b,.sg-x .t3b{display:grid;grid-template-columns:1fr 1fr;gap:24px}.ub .t3b>div>b,.sg-x .t3b>div>b{margin-top:0!important;display:block}.ub .qb{max-width:560px}}
 .t3st{padding:4px 16px;margin:0 0 14px;border-left:4px solid var(--ochre)}.t3st-s{border-left-color:var(--brick)}
 .t3st-r{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;padding:10px 0;font-size:14px}.t3st-r+.t3st-r{border-top:1px solid var(--line)}
 .t3st-i{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:color-mix(in srgb,var(--c) 13%,transparent);color:var(--c)}.t3st-r.t3st-s{--c:var(--brick)}.t3st-r.t3st-w{--c:var(--ochre)}
@@ -2870,7 +2880,7 @@ details.md-ak>summary::before{content:'';width:8px;height:8px;border-right:2px s
 const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const Q=()=>((window.D||{}).quant)||{};
 const pc=(x,d=0)=>x==null?'–':(x*100).toFixed(d).replace('.',',')+' %';
-const SG={r:'LS',s:'alle',m:'alle',q:'',n:'alle'};
+const SG={r:'LS',s:'alle',m:'alle',q:'',n:'alle',o:'std'};
 const MK={alle:'Alle Märkte',US:'USA',XETRA:'Deutschland',EU:'Eurozone',EUROPA:'Europa ohne Euro'};
 const badge=x=>'<span class="sg-b sg-'+x.richtung[0]+'">'+(x.richtung==='LONG'?''+ICI('trending-up')+'LONG':x.richtung==='SHORT'?''+ICI('trending-down')+'SHORT':ICI('minus')+'NEUTRAL')+'</span>';
 const stz=x=>x.staerke==='—'?'':'<span class="sg-st '+E(x.staerke)+'">'+E({stark:'stark – umsetzbar, Statistik dafür',mittel:'umsetzbar – Statistik dagegen',gesperrt:'gesperrt','Desk-Idee':'offene Desk-Idee'}[x.staerke]||x.staerke)+'</span>';
@@ -2893,6 +2903,35 @@ const nwCell=(x,kurz)=>{const o=nwOf(x.ticker);if(!o)return '<span class="mut" s
     (nwKonf(x,o)?'<br>'+nwKonf(x,o):'')};
 window.sgNews=nwCell;
 const stat=x=>x.basisrate==null?'–':'<span title="Anteil historisch gleicher Setups, die das Ziel vor dem Stop erreichten, gegen den nötigen Anteil (Break-even nach Kosten)">'+pc(x.basisrate)+' <span class="mut">/ nötig '+pc(x.breakeven)+'</span></span>';
+/* 18.12.2026 PC: Pro/Contra-Zählung, Detailspalte mit Kurschart, Tastatur */
+function pcon(fk){if(!fk)return '<span class="mut">–</span>';const p=fk.pr.length,c=fk.ct.length,n=p+c||1;
+  return '<span class="pcon" title="'+p+' Faktoren dafür, '+c+' dagegen"><span class="pcon-b"><i style="width:'+(p/n*100).toFixed(0)+'%"></i></span><b class="up">'+p+'</b><span class="mut">/</span><b class="dn">'+c+'</b></span>'}
+const SGK={};function sgChart(t,x){const K=SGK[t];if(!K){fetch('kurse/'+encodeURIComponent(t)+'.json').then(r=>r.json()).then(k=>{SGK[t]=k;const c=document.getElementById('sg-ch');if(c&&c.dataset.t===t)c.innerHTML=sgChart(t,x)}).catch(()=>{const c=document.getElementById('sg-ch');if(c)c.innerHTML='<p class="mut">Keine Kursreihe.</p>'});return '<p class="mut" style="font-size:13px">Kurse werden geladen …</p>'}
+  const k=K.slice(-126);if(k.length<2)return '';const W=400,H=150,ys=[];k.forEach(r=>{[r[1],r[2],r[3]].forEach(v=>{if(v!=null)ys.push(v)})});
+  const sp=x&&x.stop_preis,zp=x&&x.ziel_preis;if(sp)ys.push(sp);if(zp)ys.push(zp);const lo=Math.min(...ys),hi=Math.max(...ys),Y=v=>(4+(hi-v)/(hi-lo||1)*(H-8)).toFixed(1),X=i=>(i*W/(k.length-1)).toFixed(1);
+  const ln=(j,c,w,d)=>{const pts=k.map((r,i)=>r[j]==null?null:X(i)+','+Y(r[j])).filter(Boolean);return pts.length>1?'<polyline fill="none" stroke="'+c+'" stroke-width="'+w+'" '+(d?'stroke-dasharray="'+d+'" ':'')+'vector-effect="non-scaling-stroke" points="'+pts.join(' ')+'"/>':''};
+  const hl=(v,c,l)=>v?'<line x1="0" x2="'+W+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="'+c+'" stroke-width="1" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>':'';
+  const r0=k[0][1],r1=k[k.length-1][1],ch=(r1/r0-1)*100;
+  return '<svg class="sg-svg" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="Kurs 6 Monate">'+hl(zp,'var(--moss)')+hl(sp,'var(--brick)')+ln(3,'var(--mut)',1,'2 2')+ln(2,'var(--ochre)',1)+ln(1,'var(--ink)',1.6)+'</svg>'+
+    '<div class="sg-lg"><span>6 Monate <b class="'+(ch>=0?'up':'dn')+'">'+(ch>=0?'+':'−')+Math.abs(ch).toFixed(1).replace('.',',')+' %</b></span><span><i style="background:var(--ochre)"></i>50 T.</span><span><i style="background:var(--mut)"></i>200 T.</span>'+(sp?'<span><i style="background:var(--brick)"></i>Stop</span><span><i style="background:var(--moss)"></i>Ziel</span>':'')+'</div>'+
+    '<p class="dnote" style="margin:2px 0 0">Schlusskurse bis '+E(dd(k[k.length-1][0]))+', Quelle: Kursdatei des Desks (kurse/'+E(t)+'.json).</p>'}
+function sgSide(x){if(!x)return '<p class="mut">Keine Aktie gewählt.</p>';const o=nwOf(x.ticker),L=(nwIdx()[x.ticker]||[]).slice(0,4),fk=x.richtung==='NEUTRAL'?null:t3Fak(x);
+  return '<div class="sg-kh"><a class="t3a" href="#wert/'+encodeURIComponent(x.ticker)+'"><b>'+E(x.ticker)+'</b>'+ICI('chevron-right')+'</a>'+badge(x)+'</div>'+
+    '<div class="mut t3nm">'+E(x.name||'')+(x.sektor?' · '+E(x.sektor):'')+' · '+E(MK[x.markt]||x.markt||'')+'</div>'+
+    qbar(x)+'<div class="sg-sz"><span><i>Stop / Ziel</i>'+lv(x)+'</span>'+(fk?'<span><i>Pro / Contra</i>'+pcon(fk)+'</span>':'')+'</div>'+
+    '<div id="sg-ch" data-t="'+E(x.ticker)+'">'+sgChart(x.ticker,x)+'</div>'+
+    (x.sperren&&x.sperren.length?'<p class="sg-w" style="margin:8px 0 0">'+ICI('triangle-alert')+'Sperre: '+E(x.sperren.join(' · '))+'</p>':'')+
+    (fk?t3Begr(x):'<p class="mut" style="font-size:13px">'+E(x.grund||'Keine Richtung.')+'</p>')+
+    '<div class="sg-sn"><i>Neueste Firmennews</i>'+(L.length?L.map(i=>'<div>'+nwPf(i.richtung)+' <span class="mut">'+E(String(i.zeit||'').slice(5,10).replace(/^(\d\d)-(\d\d)/,'$2.$1.'))+'</span> '+(i.url?'<a href="'+E(i.url)+'" target="_blank" rel="noopener">'+E(String(i.titel||'').slice(0,110))+'</a>':E(String(i.titel||'').slice(0,110)))+'</div>').join(''):'<div class="mut">keine (14 Tage)</div>')+(o&&nwKonf(x,o)?'<div>'+nwKonf(x,o)+'</div>':'')+'</div>'+
+    '<div class="sg-xa" style="margin-top:12px">'+(x.richtung==='SHORT'?'<span class="mut">Turbo Short, Hebel ≤ 10</span>':'')+'<a class="btn-s" href="#wert/'+encodeURIComponent(x.ticker)+'">Analyse öffnen '+ICI('arrow-right')+'</a></div>'}
+function sgPick(t,focus){const A=Q().signale||[];SG.auf=t;document.querySelectorAll('#sg tr.sg-r').forEach(r=>{const on=r.dataset.t===t;r.classList.toggle('on',on);r.setAttribute('aria-selected',on);if(on&&focus){r.focus({preventScroll:true});r.scrollIntoView({block:'nearest'})}});
+  const sd=document.getElementById('sg-side');if(sd)sd.innerHTML=sgSide(A.find(x=>x.ticker===t))}
+document.addEventListener('keydown',e=>{if(!SG.W||location.hash!=='#signale'&&location.hash!==''&&location.hash!=='#')return;const a=document.activeElement;if(a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;
+  const L=SG._L||[];if(!L.length||!document.getElementById('sg-side'))return;const i=L.indexOf(SG.auf);
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sgPick(L[Math.max(0,Math.min(L.length-1,i+(e.key==='ArrowDown'?1:-1)))],true)}
+  else if(e.key==='Enter'&&SG.auf&&(!a||a===document.body||a.classList.contains('sg-r'))){e.preventDefault();location.hash='#wert/'+encodeURIComponent(SG.auf)}});
+{const hd=()=>{const h=document.querySelector('header.top');if(h)document.documentElement.style.setProperty('--hdr',h.offsetHeight+'px')};addEventListener('resize',hd);setTimeout(hd,300)}
+matchMedia('(min-width:1400px)').addEventListener('change',()=>{try{sgView()}catch(e){}});
 function sgView(){
   const el=document.getElementById('sg');if(!el)return;const A=Q().signale;
   if(!A||!A.length){el.innerHTML='<p class="mut">Noch keine Einschätzungen – sie entstehen mit dem nächsten Datenlauf.</p>';return}
@@ -2901,6 +2940,10 @@ function sgView(){
   const umsetzbar=A.filter(x=>x.richtung!=='NEUTRAL'&&['stark','mittel'].includes(x.staerke)),schwach=umsetzbar.filter(x=>!x.statistik_ok).length;
   let L=A.filter(x=>(SG.r==='LS'?x.richtung!=='NEUTRAL':SG.r==='alle'||x.richtung===SG.r)&&(SG.s==='alle'||(SG.s==='um'?['stark','mittel','Desk-Idee'].includes(x.staerke):x.staerke===SG.s))
     &&(SG.m==='alle'||x.markt===SG.m)&&(SG.n==='alle'||(SG.n==='ja'?!!nwOf(x.ticker):SG.n==='gegen'?/gegen|Risiko/.test(nwKonf(x,nwOf(x.ticker))):/stützt/.test(nwKonf(x,nwOf(x.ticker)))))&&(!SG.q||(x.ticker+' '+(x.name||'')).toLowerCase().includes(SG.q.toLowerCase())));
+  if(SG.o==='pc'){const sc=x=>{if(x.richtung==='NEUTRAL')return -99;const f=t3Fak(x);return f.pr.length-f.ct.length};L=L.map(x=>[sc(x),x]).sort((a,b)=>b[0]-a[0]).map(z=>z[1])}
+  else if(SG.o==='q')L=L.slice().sort((a,b)=>((b.basisrate||0)/(b.breakeven||1))-((a.basisrate||0)/(a.breakeven||1)));
+  SG.W=matchMedia('(min-width:1400px)').matches;SG._L=L.slice(0,SG.lim||30).map(x=>x.ticker);
+  if(SG.W&&(!SG.auf||!SG._L.includes(SG.auf)))SG.auf=SG._L[0]||null;
   const ch=(k,v,l)=>'<button type="button" class="'+(SG[k]===v?'on':'')+'" data-k="'+k+'" data-v="'+E(v)+'">'+l+'</button>';
   const sel=(k,o)=>'<select data-k="'+k+'" aria-label="Filter">'+o.map(([v,l])=>'<option value="'+E(v)+'"'+(SG[k]===v?' selected':'')+'>'+E(l)+'</option>').join('')+'</select>';
   el.innerHTML=t3Html()+'<div class="sech" style="margin-top:22px"><h2>Alle Einschätzungen</h2></div><div class="sg-kpi">'+
@@ -2912,31 +2955,33 @@ function sgView(){
     ((window.D||{}).ampel?'<a href="#makro"><b class="'+(/ROT/i.test(window.D.ampel)?'dn':/GR/i.test(window.D.ampel)?'up':'')+'">'+E(String(window.D.ampel).toUpperCase())+'</b>Desk-Ampel</a>':'')+'</div>'+
 
     '<div class="sg-f sg-f1"><div class="seg">'+ch('r','LS','Long + Short')+ch('r','LONG',ICI('trending-up')+'Long')+ch('r','SHORT',ICI('trending-down')+'Short')+ch('r','alle','Alle')+'</div>'+
-      sel('s',[['alle','jeder Status'],['um','nur umsetzbar'],['stark','nur stark'],['gesperrt','gesperrt']])+sel('m',Object.entries(MK))+sel('n',[['alle','News egal'],['ja','mit News'],['pro','News stützt'],['gegen','News dagegen']])+
+      sel('s',[['alle','jeder Status'],['um','nur umsetzbar'],['stark','nur stark'],['gesperrt','gesperrt']])+sel('m',Object.entries(MK))+sel('n',[['alle','News egal'],['ja','mit News'],['pro','News stützt'],['gegen','News dagegen']])+sel('o',[['std','Reihenfolge: Standard'],['pc','Reihenfolge: Pro − Contra'],['q','Reihenfolge: Trefferquote']])+
       '<input id="sg-q" type="search" placeholder="Aktie suchen" value="'+E(SG.q)+'" aria-label="Aktie suchen"></div>'+
-    '<p class="mut sg-cnt">'+L.length+' von '+A.length+' Aktien'+(schwach?' · <span title="Bei '+schwach+' von '+umsetzbar.length+' umsetzbaren Einschätzungen liegt die Trefferquote unter der nötigen (Break-even nach Kosten): Richtung ja, starke Empfehlung nein.">'+ICI('info')+schwach+' mit Statistik dagegen</span>':'')+' · Zeile antippen für Details</p>'+
-    '<div class="scroll"><table class="t sg-t sg-c" data-nosort><thead><tr><th>Aktie</th><th>Einschätzung</th><th class="r">Trefferquote</th><th class="sg-hx">News</th><th></th></tr></thead><tbody>'+
-    L.slice(0,SG.lim||30).map(x=>{const o=nwOf(x.ticker),k=nwKonf(x,o),nr=o?o.i.richtung:'',op=SG.auf===x.ticker;
+    '<p class="mut sg-cnt">'+L.length+' von '+A.length+' Aktien'+(schwach?' · <span title="Bei '+schwach+' von '+umsetzbar.length+' umsetzbaren Einschätzungen liegt die Trefferquote unter der nötigen (Break-even nach Kosten): Richtung ja, starke Empfehlung nein.">'+ICI('info')+schwach+' mit Statistik dagegen</span>':'')+(SG.W?' · Zeile wählen oder ↑ ↓, Enter öffnet die Analyse':' · Zeile antippen für Details')+'</p>'+
+    (SG.W?'<div class="sg-split"><div>':'')+'<div class="scroll"><table class="t sg-t sg-c" data-nosort><thead><tr><th>Aktie</th><th>Einschätzung</th><th class="r">Trefferquote</th><th class="sg-hx" title="Unabhängige Faktoren für bzw. gegen die Richtung: relative Stärke, Trend, 52-Wochen-Hoch, Wochenschwung, Umsatz, Insider, Bewertung, Zahlentermin, Trefferquote, Ampel">Pro / Contra</th><th class="sg-hx">News</th><th></th></tr></thead><tbody>'+
+    L.slice(0,SG.lim||30).map(x=>{const o=nwOf(x.ticker),k=nwKonf(x,o),nr=o?o.i.richtung:'',op=SG.auf===x.ticker,fk=x.richtung==='NEUTRAL'?null:t3Fak(x);
       return '<tr class="sg-r'+(op?' on':'')+'" data-t="'+E(x.ticker)+'" tabindex="0" aria-expanded="'+op+'"><td><b>'+E(x.ticker)+'</b><span class="sg-nm">'+E(x.name||'')+'</span></td>'+
       '<td>'+badge(x)+' <span class="sg-tag '+E(x.staerke)+'">'+E({stark:'stark',mittel:'Statistik dagegen',gesperrt:'gesperrt','Desk-Idee':'Desk-Idee'}[x.staerke]||'')+'</span></td>'+
       '<td class="r">'+(x.basisrate==null?'–':'<span class="sg-q"><b class="'+(x.basisrate>=x.breakeven?'up':'')+'">'+pc(x.basisrate)+'</b><span class="mut"> / '+pc(x.breakeven)+'</span></span>')+'</td>'+
+      '<td class="sg-hx">'+pcon(fk)+'</td>'+
       '<td class="sg-hx">'+(o?'<span class="sg-ni '+(/gegen/.test(k)?'n':/stützt/.test(k)?'p':'')+'" title="'+E(String(o.i.titel||''))+'">'+ICI(nr==='positiv'?'trending-up':nr==='negativ'?'trending-down':'newspaper')+o.n+'</span>':'<span class="mut">–</span>')+'</td>'+
-      '<td class="r sg-ch">'+ICI(op?'chevron-up':'chevron-down')+'</td></tr>'+
-      (op?'<tr class="sg-xr"><td colspan="5"><div class="sg-x">'+
+      '<td class="r sg-ch">'+ICI(SG.W?'chevron-right':op?'chevron-up':'chevron-down')+'</td></tr>'+
+      (op&&!SG.W?'<tr class="sg-xr"><td colspan="6"><div class="sg-x">'+
         '<div><i>Stop / Ziel</i>'+lv(x)+'</div><div><i>Warum</i>'+E(x.quelle==='Radar'?x.grund:x.quelle+(x.grund?' · '+x.grund:''))+(x.sperren&&x.sperren.length?'<br><span style="color:var(--ochre)">Sperre: '+E(x.sperren.join(' · '))+'</span>':'')+'</div>'+
         '<div><i>Neueste News</i>'+nwCell(x,true)+'</div>'+
         '<div class="sg-xa">'+(x.richtung==='SHORT'?'<span class="mut">Umsetzung: Turbo Short, Hebel ≤ 10</span>':'')+'<a class="btn-s" href="#wert/'+encodeURIComponent(x.ticker)+'">Analyse öffnen '+ICI('arrow-right')+'</a></div></div></td></tr>':'')}).join('')+
     '</tbody></table></div>'+(L.length>(SG.lim||30)?'<button type="button" class="btn-m" id="sg-mehr">Weitere '+Math.min(30,L.length-(SG.lim||30))+' zeigen ('+(L.length-(SG.lim||30))+' übrig)</button>':'')+
+    (SG.W?'</div><aside class="pan sg-side" id="sg-side" aria-live="polite">'+sgSide(A.find(x=>x.ticker===SG.auf))+'</aside></div>':'')+
 
     '<details class="pan" style="padding:12px 14px;margin-top:14px"><summary><b>So entsteht die Einschätzung</b></summary><p style="font-size:14px">Offene Desk-Idee geht vor. Sonst aus den Radar-Punkten (0–1): <b>LONG</b> ab 0,6 Long-Punkten (relative Stärke, Nähe zum Hoch, Trend, Insider-Käufe), <b>SHORT</b> ab 0,6 Short-Punkten (schwache relative Stärke, Nähe zum Tief, Trend unter 50/200 Tagen), sonst <b>NEUTRAL</b>. <b>Gesperrt</b> bei Zahlen in den nächsten 20 Handelstagen, unbekanntem Zahlentermin, zu wenig Kursdaten oder fehlender Scalable-Handelbarkeit. <b>Stark</b> nur, wenn die historische Trefferquote des Setups den Break-even nach Kosten erreicht. Stop, Ziel und Haltedauer kommen aus dem Radar-Vorschlag (Schwankung des Werts). Veröffentlichte Desk-Ideen durchlaufen zusätzlich Team, Red Team und Risiko-Freigabe. Alles ist ein Vorwärtstest; die Annahme-Regel (40 Ideen) ist noch nicht erfüllt.</p></details>';
   el.querySelectorAll('.sg-f button').forEach(b=>b.onclick=()=>{SG[b.dataset.k]=b.dataset.v;SG.lim=30;sgView()});
   el.querySelectorAll('.sg-f select').forEach(b=>b.onchange=()=>{SG[b.dataset.k]=b.value;SG.lim=30;sgView()});
-  el.querySelectorAll('tr.sg-r').forEach(r=>{const t=()=>{const y=scrollY;SG.auf=SG.auf===r.dataset.t?null:r.dataset.t;sgView();scrollTo(0,y)};r.onclick=e=>{if(e.target.closest('a'))return;t()};r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}}});
+  el.querySelectorAll('tr.sg-r').forEach(r=>{const t=()=>{if(SG.W){sgPick(r.dataset.t,false);return}const y=scrollY;SG.auf=SG.auf===r.dataset.t?null:r.dataset.t;sgView();scrollTo(0,y)};r.onclick=e=>{if(e.target.closest('a'))return;t()};r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}}});
   const mb=el.querySelector('#sg-mehr');if(mb)mb.onclick=()=>{const y=scrollY;SG.lim=(SG.lim||30)+30;sgView();scrollTo(0,y)};
   const q=el.querySelector('#sg-q');if(q)q.oninput=()=>{SG.q=q.value;const p=q.selectionStart;sgView();const n2=document.getElementById('sg-q');if(n2){n2.focus();try{n2.setSelectionRange(p,p)}catch(e){}}};
 }
 /* 18.12.2026: Begründung in ganzen Sätzen je Top-3-Karte (Nutzer: „um 8 Ideen plus Begründung sehen“) – nur aus App-Daten */
-function t3Begr(x){const q=Q(),r=(q.radar||[]).find(y=>y.ticker===x.ticker)||{},sh=x.richtung==='SHORT',pr=[],ct=[];
+function t3Fak(x){const q=Q(),r=(q.radar||[]).find(y=>y.ticker===x.ticker)||{},sh=x.richtung==='SHORT',pr=[],ct=[];
   const p=v=>(v>=0?'+':'−')+String(Math.abs(Math.round(v*100)))+' %',MZ={US:'S&P 500',XETRA:'DAX',EU:'Euro Stoxx 50',EUROPA:'Stoxx 600'}[x.markt]||'Markt';
   const In=(q.insider||[]).find(y=>y.ticker===x.ticker),F=(q.fundamentals||[]).find(y=>y.ticker===x.ticker),T=(q.termine||{})[x.ticker],B=(((q.finnhub||{})[x.ticker]||{}).bewertung)||{};
   if(r.rs_3m!=null)(r.rs_3m>0!==sh?pr:ct).push((r.rs_3m>0?'Stärker':'Schwächer')+' als der '+MZ+': '+p(r.rs_3m)+' in 3 Monaten.');
@@ -2951,8 +2996,10 @@ function t3Begr(x){const q=Q(),r=(q.radar||[]).find(y=>y.ticker===x.ticker)||{},
   if(T&&T.datum){const tg=tcTage(T.datum);if(tg!=null&&tg>=0)(tg<=30?ct:pr).push('Nächste Zahlen am '+dd(T.datum)+String(T.datum).slice(0,4)+(tg<=30?' – in der Haltedauer, erhöhtes Risiko.':' – nach der Haltedauer.'))}
   if(x.basisrate!=null&&x.breakeven)(x.basisrate>=x.breakeven?pr:ct).push('Trefferquote ähnlicher Setups '+pc(x.basisrate)+' – nötig sind '+pc(x.breakeven)+(x.basisrate>=x.breakeven?'.':' (kein statistischer Vorteil).'));
   const amp=String(((window.D||{}).ampel)||'').toUpperCase();if(amp.startsWith('ROT'))ct.push('Markt-Ampel ROT: Gesamtmarkt angeschlagen, Rückschläge treffen fast alle Aktien.');
+  return {pr,ct}}
+function t3Begr(x){const {pr,ct}=t3Fak(x);
   const li=(a,c)=>a.length?'<ul style="margin:2px 0 0 16px;padding:0">'+a.map(z=>'<li>'+E(z)+'</li>').join('')+'</ul>':'<div class="mut" style="margin-left:2px">–</div>';
-  return '<div class="t3b" style="font-size:13px;margin-top:8px"><b style="color:var(--moss)">Dafür</b>'+li(pr)+'<b style="color:var(--brick);display:block;margin-top:4px">Dagegen</b>'+li(ct)+'</div>'}
+  return '<div class="t3b" style="font-size:13px;margin-top:8px"><div><b style="color:var(--moss)">Dafür ('+pr.length+')</b>'+li(pr)+'</div><div><b style="color:var(--brick);display:block;margin-top:4px">Dagegen ('+ct.length+')</b>'+li(ct)+'</div></div>'}
 /* Trefferquote als Balken: Ist-Quote gegen nötige Quote (Break-even nach Kosten) */
 function qbar(x){if(x.basisrate==null)return '';const ok=x.basisrate>=x.breakeven,w=v=>Math.max(0,Math.min(100,v*100/0.6)).toFixed(1);
   return '<div class="qb" title="Trefferquote: Anteil historisch gleicher Setups, die das Ziel vor dem Stop erreichten. Strich = nötige Quote nach Kosten."><div class="qb-l"><span>Trefferquote</span><b class="'+(ok?'up':'')+'">'+pc(x.basisrate)+'</b><span class="mut">nötig '+pc(x.breakeven)+'</span></div><div class="qb-b"><i class="'+(ok?'ok':'')+'" style="width:'+w(x.basisrate)+'%"></i><u style="left:'+w(x.breakeven)+'%"></u></div></div>'}
@@ -2979,7 +3026,7 @@ function t3Html(){const T=Q().top3;if(!T||!T.liste)return '';const amp=String(((
      '<div class="mut t3nm">'+E(x.name||'')+' · '+E(x.sektor||'')+'</div>'+
      qbar(x)+
      '<div class="t3sz"><span><i>Stop</i><b class="dn">'+f(x.stop_preis,x.markt)+'</b><em>'+(sh?'+':'−')+pc(x.stop_pct,1)+'</em></span><span><i>Schluss '+E(String(x.datum||'').slice(8,10)+'.'+String(x.datum||'').slice(5,7)+'.')+'</i><b>'+f(x.schluss,x.markt)+'</b><em>'+E(x.tage||'–')+' Tage</em></span><span><i>Ziel</i><b class="up">'+f(x.ziel_preis,x.markt)+'</b><em>'+(sh?'−':'+')+pc(x.ziel_pct,1)+'</em></span></div>'+
-     '<div class="t3tags">'+(x.pruefung?'<span class="tg tg-'+ur+'">'+ICI(ur==='ok'?'shield-check':'shield-alert')+'Red Team: '+E(x.pruefung.urteil)+'</span>':'<span class="tg">'+ICI('shield')+'Red Team offen</span>')+
+     '<div class="t3tags">'+(x.richtung!=='NEUTRAL'?'<span class="tg" title="Faktoren für bzw. gegen die Richtung – Details unter „Begründung“">'+pcon(t3Fak(x))+'</span>':'')+(x.pruefung?'<span class="tg tg-'+ur+'">'+ICI(ur==='ok'?'shield-check':'shield-alert')+'Red Team: '+E(x.pruefung.urteil)+'</span>':'<span class="tg">'+ICI('shield')+'Red Team offen</span>')+
        (o?'<span class="tg tg-'+(o.i.richtung==='positiv'?'ok':o.i.richtung==='negativ'?'s':'')+'">'+ICI('newspaper')+o.n+' News</span>':'')+'</div>'+
      '<details class="t3d"><summary>Begründung &amp; Details</summary>'+t3Begr(x)+
      (x.pruefung?'<div class="t3rt t3rt-'+ur+'"><b>Red Team '+E(String(x.pruefung.datum).slice(8,10)+'.'+String(x.pruefung.datum).slice(5,7)+'.')+':</b> '+E(x.pruefung.kurz)+'</div>':'')+
@@ -2990,7 +3037,7 @@ function t3Html(){const T=Q().top3;if(!T||!T.liste)return '';const amp=String(((
    (T.bester_short&&!L.some(x=>x.richtung==='SHORT')?'<p class="mut" style="font-size:13px;margin:8px 0 0">Bester Short-Kandidat: <a href="#wert/'+encodeURIComponent(T.bester_short.ticker)+'"><b>'+E(T.bester_short.ticker)+'</b></a> '+E(T.bester_short.name||'')+' (Trefferquote '+pc(T.bester_short.quote*1,0).replace(' %','')+' % der nötigen)</p>':'')+
 
    '<p class="mut" style="font-size:12px;margin:6px 0 0">Vorwärtstest, keine Anlageberatung. Die App löst keine Order aus – du prüfst und bestätigst jede Order selbst bei Scalable.</p></div>'}
-window.t3Html=t3Html;window.t3Begr=t3Begr;window.qbar=qbar;
+window.t3Html=t3Html;window.t3Begr=t3Begr;window.t3Fak=t3Fak;window.qbar=qbar;
 function sgTeaser(){const el=document.getElementById('sg-teaser');if(!el)return;const A=Q().signale||[];if(!A.length){el.innerHTML='';return}
   const P=(Q().news||{}).positionen||{};const mein=new Set([].concat(P.depot||[],P.idee||[],P.papier||[]));
   const rang=x=>(x.staerke==='Desk-Idee'?0:mein.has(x.ticker)?1:x.staerke==='stark'?2:(x.staerke==='mittel'&&nwOf(x.ticker))?3:x.staerke==='mittel'?4:9);
@@ -3041,6 +3088,15 @@ function tcScatter(W){const FU=Object.fromEntries((Q().fundamentals||[]).map(f=>
     '<div style="font-size:13px;margin:6px 0">'+leg+'</div><div class="scroll"><svg viewBox="0 0 '+w+' '+h+'" style="width:100%;min-width:560px;height:auto" role="img" aria-label="Streudiagramm Bewertung gegen Wachstum">'+g+'</svg></div>'+
     '<p style="font-size:14px;margin:6px 0">Befund: Wachstum erklärt die Bewertung kaum (R² '+String(Math.max(0,r2).toFixed(2)).replace('.',',')+'). Stärker zählt die Gruppe: '+(()=>{const M=Object.keys(TCF).map(k=>[k,med(k)]).filter(x=>x[1]!=null).sort((x,y)=>y[1]-x[1]);return E(TCG[M[0][0]])+' (Median '+String(M[0][1].toFixed(1)).replace('.',',')+'×) kostet rund '+Math.round(M[0][1]/M[M.length-1][1])+'-mal so viel wie '+E(TCG[M[M.length-1][0]])+' ('+String(M[M.length-1][1].toFixed(1)).replace('.',',')+'×)'})()+'. Ein Vergleich ist darum nur <b>innerhalb einer Farbe</b> sinnvoll.</p>'+
     '<p class="mut" style="font-size:12px;margin:0">Nur ein Quartal Wachstum; Bewertung Finnhub (Sekundärquelle). Niedrig bewertet heißt nicht „steigt“ – Hinweis für die Akte, kein Signal.</p></details>'}
+function tcSide(t){const o=(window._tcL||[]).find(z=>z.u.ticker===t);if(!o)return '<p class="mut">Keine Aktie gewählt.</p>';const x=o.x,fk=x.richtung==='NEUTRAL'?null:t3Fak(x);
+  return '<div class="sg-kh"><a class="t3a" href="#wert/'+encodeURIComponent(t)+'"><b>'+E(t)+'</b>'+ICI('chevron-right')+'</a>'+badge(x)+'</div><div class="mut t3nm">'+E(o.u.name||'')+'</div>'+
+    (fk?'<div class="sg-sz"><span><i>Pro / Contra</i>'+pcon(fk)+'</span></div>':'')+'<div id="sg-ch" data-t="'+E(t)+'">'+sgChart(t,x)+'</div><div class="sg-x tc-x tc-xs">'+window._tcDet(o)+'</div>'}
+function tcPick(t,focus){TC.auf=t;document.querySelectorAll('#tc tr.sg-r, .tc-c tr.sg-r').forEach(r=>{const on=r.dataset.t===t;r.classList.toggle('on',on);if(on&&focus){r.focus({preventScroll:true});r.scrollIntoView({block:'nearest'})}});const sd=document.getElementById('tc-side');if(sd)sd.innerHTML=tcSide(t)}
+document.addEventListener('keydown',e=>{if(!TC.W||location.hash!=='#tech')return;const a=document.activeElement;if(a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;
+  const L=TC._L||[];if(!L.length||!document.getElementById('tc-side'))return;const i=L.indexOf(TC.auf);
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();tcPick(L[Math.max(0,Math.min(L.length-1,i+(e.key==='ArrowDown'?1:-1)))],true)}
+  else if(e.key==='Enter'&&TC.auf&&(!a||a===document.body||a.classList.contains('sg-r'))){e.preventDefault();location.hash='#wert/'+encodeURIComponent(TC.auf)}});
+matchMedia('(min-width:1400px)').addEventListener('change',()=>{try{tcView()}catch(e){}});
 function tcView(){const el=document.getElementById('tc');if(!el||!window.D)return;const q=Q();
   const INS=Object.fromEntries((q.insider||[]).map(x=>[x.ticker,x])),SGm=Object.fromEntries((q.signale||[]).map(x=>[x.ticker,x])),RA=Object.fromEntries((q.radar||[]).map(x=>[x.ticker,x])),FH=q.finnhub||{},TM=q.termine||{};
   const W=tcWerte().map(u=>({u,g:tcGruppe(u),x:SGm[u.ticker],r:RA[u.ticker]||{},f:FH[u.ticker]||{},tm:TM[u.ticker]})).filter(o=>o.x);
@@ -3061,6 +3117,11 @@ function tcView(){const el=document.getElementById('tc');if(!el||!window.D)retur
   const bw=f=>{const b=f.bewertung||{},o=[];if(b.kgv_erwartet!=null)o.push('KGV erw. '+String(Math.round(b.kgv_erwartet)));if(b.op_marge_pct!=null)o.push('op. Marge '+String(Math.round(b.op_marge_pct))+' %');
     if(b.eps_wachstum_pct!=null)o.push('EPS-Wachstum '+(b.eps_wachstum_pct>=0?'+':'')+String(Math.round(b.eps_wachstum_pct))+' %');
     const Qa=(f.quartale||[]).slice(-4);if(Qa.length)o.push('Zahlen vs. Erwartung: '+Qa.map(z=>z.surprisePercent==null?'·':z.surprisePercent>=0?'<span class="up">▲</span>':'<span class="dn">▼</span>').join(''));return o.join('<br>')};
+  const tcDet=o=>{const x=o.x,r=o.r,e=o.f.empfehlung;return ''+'<div><i>Einschätzung</i>'+lv(x)+(x.richtung!=='NEUTRAL'?'<br>Treffer '+stat(x):'')+(x.sperren&&x.sperren.length?'<br><span style="color:var(--ochre)">'+E(x.sperren.join(' · '))+'</span>':'')+'</div>'+
+        '<div><i>Kurs &amp; Trend</i>'+(r.schluss!=null?'<b>'+String(r.schluss.toFixed(2)).replace('.',',')+' $</b> <span class="mut">'+dd(r.datum)+'</span><br>':'')+nw2('1 W',r.r_1w)+' · '+nw2('3 M',r.r_3m)+' · '+nw2('12 M',r.r_12m)+'<br>'+nw2('vom Hoch',r.abst_hoch)+(r.ueber_sma50==null?'':' · Trend '+(r.ueber_sma50?'über':'unter')+' 50T / '+(r.ueber_sma200?'über':'unter')+' 200T')+'<br>'+nw2('RS 3M',r.rs_3m)+(r.rsi14!=null?' · RSI '+Math.round(r.rsi14):'')+'</div>'+
+        '<div><i>Analysten &amp; Bewertung</i>'+an(e)+bw(o.f)+tcIns(INS[o.u.ticker])+'</div>'+
+        '<div><i>Zahlen &amp; News</i>'+(o.tm?'<b>'+dd(o.tm.datum)+String(o.tm.datum).slice(0,4)+'</b> '+E(o.tm.zeit||'')+(o.tm.eps_konsens!=null?' · EPS-Konsens '+String(o.tm.eps_konsens).replace('.',','):'')+'<br>':'')+nwCell(x,true)+'<div class="sg-xa" style="align-items:flex-start;margin-top:8px"><a class="btn-s" href="#wert/'+encodeURIComponent(o.u.ticker)+'">Analyse öffnen '+ICI('arrow-right')+'</a></div></div>'};
+  TC.W=matchMedia('(min-width:1400px)').matches;TC._L=L.map(o=>o.u.ticker);if(TC.W&&(!TC.auf||!TC._L.includes(TC.auf)))TC.auf=TC._L[0]||null;window._tcDet=tcDet;window._tcL=L;
   el.innerHTML='<div class="sg-kpi">'+
     '<span><b>'+W.length+'</b>Werte</span>'+
     '<span><b class="up">'+lu+'</b>Long umsetzbar</span>'+
@@ -3071,7 +3132,7 @@ function tcView(){const el=document.getElementById('tc');if(!el||!window.D)retur
     tcScatter(W)+
     '<div class="sg-f">'+Object.keys(TCG).map(k=>ch('g',k,TCG[k]+(k==='alle'?'':' ('+W.filter(o=>o.g===k).length+')'))).join('')+'</div>'+
     '<div class="sg-f"><span class="mut" style="font-size:13px;margin-right:4px">Sortieren:</span>'+ch('o','e','Einschätzung')+ch('o','m','1 Monat')+ch('o','rs','relative Stärke')+ch('o','a','Analysten')+ch('o','z','nächste Zahlen')+'</div>'+
-    '<div class="scroll"><table class="t sg-c tc-c" data-nosort><thead><tr><th>Aktie</th><th>Einschätzung</th><th class="r">1 Monat</th><th class="sg-hx">Analysten</th><th class="sg-hx">Nächste Zahlen</th><th class="sg-hx">News</th><th></th></tr></thead><tbody>'+
+    (TC.W?'<div class="sg-split"><div>':'')+'<div class="scroll"><table class="t sg-c tc-c" data-nosort><thead><tr><th>Aktie</th><th>Einschätzung</th><th class="r">1 Monat</th><th class="sg-hx">Analysten</th><th class="sg-hx">Nächste Zahlen</th><th class="sg-hx">News</th><th></th></tr></thead><tbody>'+
     L.map(o=>{const x=o.x,r=o.r,tg=o.tm?tcTage(o.tm.datum):null,e=o.f.empfehlung,on=nwOf(x.ticker),k=nwKonf(x,on),op=TC.auf===o.u.ticker;
       return '<tr class="sg-r'+(op?' on':'')+'" data-t="'+E(o.u.ticker)+'" tabindex="0" aria-expanded="'+op+'"><td><b>'+E(o.u.ticker)+'</b><span class="sg-nm">'+E(o.u.name)+'</span></td>'+
       '<td>'+badge(x)+' <span class="sg-tag '+E(x.staerke)+'">'+E({stark:'stark',mittel:'Statistik dagegen',gesperrt:'gesperrt','Desk-Idee':'Desk-Idee'}[x.staerke]||'')+'</span></td>'+
@@ -3079,17 +3140,12 @@ function tcView(){const el=document.getElementById('tc');if(!el||!window.D)retur
       '<td class="sg-hx">'+(e&&e.n?'<span class="tc-ak"><b>'+Math.round(e.kaufen/e.n*100)+' %</b><span class="tc-an"><i style="width:'+e.kaufen/e.n*100+'%;background:var(--moss)"></i><i style="width:'+e.halten/e.n*100+'%;background:var(--line2,#bbb)"></i><i style="width:'+e.verkaufen/e.n*100+'%;background:var(--brick)"></i></span></span>':'<span class="mut">–</span>')+'</td>'+
       '<td class="sg-hx num">'+(o.tm?dd(o.tm.datum)+(tg!=null?' <span class="'+(tg<=28?'dn':'mut')+'">('+tg+' T)</span>':''):'<span class="mut">–</span>')+'</td>'+
       '<td class="sg-hx">'+(on?'<span class="sg-ni '+(/gegen/.test(k)?'n':/stützt/.test(k)?'p':'')+'" title="'+E(String(on.i.titel||''))+'">'+ICI(on.i.richtung==='positiv'?'trending-up':on.i.richtung==='negativ'?'trending-down':'newspaper')+on.n+'</span>':'<span class="mut">–</span>')+'</td>'+
-      '<td class="r sg-ch">'+ICI(op?'chevron-up':'chevron-down')+'</td></tr>'+
-      (op?'<tr class="sg-xr"><td colspan="7"><div class="sg-x tc-x">'+
-        '<div><i>Einschätzung</i>'+lv(x)+(x.richtung!=='NEUTRAL'?'<br>Treffer '+stat(x):'')+(x.sperren&&x.sperren.length?'<br><span style="color:var(--ochre)">'+E(x.sperren.join(' · '))+'</span>':'')+'</div>'+
-        '<div><i>Kurs &amp; Trend</i>'+(r.schluss!=null?'<b>'+String(r.schluss.toFixed(2)).replace('.',',')+' $</b> <span class="mut">'+dd(r.datum)+'</span><br>':'')+nw2('1 W',r.r_1w)+' · '+nw2('3 M',r.r_3m)+' · '+nw2('12 M',r.r_12m)+'<br>'+nw2('vom Hoch',r.abst_hoch)+(r.ueber_sma50==null?'':' · Trend '+(r.ueber_sma50?'über':'unter')+' 50T / '+(r.ueber_sma200?'über':'unter')+' 200T')+'<br>'+nw2('RS 3M',r.rs_3m)+(r.rsi14!=null?' · RSI '+Math.round(r.rsi14):'')+'</div>'+
-        '<div><i>Analysten &amp; Bewertung</i>'+an(e)+bw(o.f)+tcIns(INS[o.u.ticker])+'</div>'+
-        '<div><i>Zahlen &amp; News</i>'+(o.tm?'<b>'+dd(o.tm.datum)+String(o.tm.datum).slice(0,4)+'</b> '+E(o.tm.zeit||'')+(o.tm.eps_konsens!=null?' · EPS-Konsens '+String(o.tm.eps_konsens).replace('.',','):'')+'<br>':'')+nwCell(x,true)+'<div class="sg-xa" style="align-items:flex-start;margin-top:8px"><a class="btn-s" href="#wert/'+encodeURIComponent(o.u.ticker)+'">Analyse öffnen '+ICI('arrow-right')+'</a></div></div>'+
-        '</div></td></tr>':'')}).join('')+'</tbody></table></div>'+
+      '<td class="r sg-ch">'+ICI(TC.W?'chevron-right':op?'chevron-up':'chevron-down')+'</td></tr>'+
+      (op&&!TC.W?'<tr class="sg-xr"><td colspan="7"><div class="sg-x tc-x">'+tcDet(o)+        '</div></td></tr>':'')}).join('')+'</tbody></table></div>'+(TC.W?'</div><aside class="pan sg-side" id="tc-side">'+tcSide(TC.auf)+'</aside></div>':'')+
 
     '<p class="mut" style="font-size:13px">Quellen: Kurse Yahoo (Tagesschluss), Analysten/Bewertung/Zahlen-Historie/Termine Finnhub, News Finnhub. Einschätzung nach fester Desk-Regel wie auf „Signale“ – keine Desk-Idee, keine Anlageberatung. Die App löst keine Order aus.</p>';
   el.querySelectorAll('button[data-k]').forEach(b=>b.onclick=()=>{TC[b.dataset.k]=b.dataset.v;tcView()});
-  el.querySelectorAll('tr.sg-r').forEach(r=>{const t=()=>{const y=scrollY;TC.auf=TC.auf===r.dataset.t?null:r.dataset.t;tcView();scrollTo(0,y)};r.onclick=e=>{if(e.target.closest('a'))return;t()};r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}}});
+  el.querySelectorAll('tr.sg-r').forEach(r=>{const t=()=>{if(TC.W){tcPick(r.dataset.t,false);return}const y=scrollY;TC.auf=TC.auf===r.dataset.t?null:r.dataset.t;tcView();scrollTo(0,y)};r.onclick=e=>{if(e.target.closest('a'))return;t()};r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}}});
 }
 window.tcView=tcView;
 window.addEventListener('desk-data',()=>{if(location.hash==='#tech')try{tcView()}catch(e){console.error('tcView',e)}});

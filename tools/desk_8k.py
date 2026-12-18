@@ -197,7 +197,7 @@ def parse_release(text: str) -> dict:
 def ex99_url(filing_url: str) -> str | None:
     base = filing_url.rsplit("/", 1)[0]
     items = _get(base + "/index.json").json()["directory"]["item"]
-    names = [i["name"] for i in items if re.search(r"(?i)ex-?99|exhibit99|ex991|dex99|x99[._-]?\d", i["name"])   # „wday-10312026x991.htm“ (18.12.2026) and
+    names = [i["name"] for i in items if re.search(r"(?i)ex-?99|exhibit99|ex991|dex99|x99[._-]?\d", i["name"]) and   # „wday-10312026x991.htm“ (18.12.2026)
              i["name"].lower().endswith((".htm", ".html", ".txt"))]
     names.sort(key=lambda n: (not re.search(r"(?i)99[._-]?0?1|99d1|991", n), n))
     if not names:   # z. B. NVIDIA: „q3fy27pr.htm“

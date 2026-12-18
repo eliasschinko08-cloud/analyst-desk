@@ -65,6 +65,8 @@ def entwurf(tk: str, heute: str | None = None) -> str:
     fcf = (g("op_cashflow_q") - g("capex_q")) if g("op_cashflow_q") is not None and g("capex_q") is not None else None
     q4 = fh.get("quartale") or []
     ist = q4[-1]["actual"] if q4 else None
+    hw = bool(fh.get("eps_heimwaehrung"))   # 18.12.2026: Finnhub-Beträge in Heimatwährung (TSM, NVO)
+    eps_suf = " (Heimatwährung je Aktie)" if hw else " $"
     em, bw = fh.get("empfehlung"), fh.get("bewertung") or {}
     L = [f"# {tk} – {d['name']}  ({d['sektor']} · {d['branche']}) · zuletzt aktualisiert: {heute}", "",
          "> **Entwurf (automatisch, `tools/desk_akte.py`)** – nur belegte Daten; These, Risiken und Bewertungsurteil schreibt ein Analyst.", "",
@@ -73,7 +75,7 @@ def entwurf(tk: str, heute: str | None = None) -> str:
          "| Umsatz | Wachstum J/J | Bruttomarge | op. Marge | EPS (bereinigt) | FCF | Nettoverschuldung |", "|---|---|---|---|---|---|---|",
          f"| {_f(g('umsatz_q') / 1e9 if g('umsatz_q') else None, 2, ' Mrd. $')} ({f.get('quartal_ende') if isinstance(f.get('quartal_ende'), str) else 'keine SEC-XBRL-Daten'}) | {_pct(g('umsatz_yoy'))} | offen | "
          f"{_pct(g('op_marge')).replace('+', '') if g('op_marge') is not None else '–'} | "
-         f"{_f(ist, 2, ' $') + ' (Finnhub-Ist)' if ist is not None else '–'}; GAAP {_f(g('eps_verwaessert_q'), 2, ' $')} | "
+         f"{_f(ist, 2, eps_suf) + ' (Finnhub-Ist)' if ist is not None else '–'}; GAAP {_f(g('eps_verwaessert_q'), 2, ' $')} | "
          f"{_f(fcf / 1e9 if fcf is not None else None, 2, ' Mrd. $')}{' (op. CF − Capex, eigene Rechnung)' if fcf is not None else ''} | offen |",
          ("**Achtung:** XBRL-Quartal (" + str(f.get("quartal_ende")) + ") ist älter als die letzte Pressemitteilung (" + str(pm.get("accepted_utc"))[:10]
           + ") – Tabelle zeigt das Vorquartal, Kernsätze unten das neue.\n" if f.get("quartal_ende") and isinstance(f.get("quartal_ende"), str) and pm.get("accepted_utc")
@@ -87,10 +89,10 @@ def entwurf(tk: str, heute: str | None = None) -> str:
           + (f" Wortlaut: „{str(pm['prognose_zahlen'])[:500]}“" if isinstance(pm.get("prognose_zahlen"), str) and pm["prognose_zahlen"] else ""), "",
           "## Bewertung (KGV erw., EV/Umsatz, gegenüber Historie/Peers)",
           (f"Finnhub ({str(bw.get('abruf_utc', ''))[:10]}): KGV 12 M {_f(bw.get('kgv_ttm'))}, KGV erwartet {_f(bw.get('kgv_erwartet'))}, EV/EBITDA "
-           f"{_f(bw.get('ev_ebitda'))}, EV/Umsatz {_f(bw.get('ev_umsatz'))}, Börsenwert {_f(bw['boersenwert_mio'] / 1000 if bw.get('boersenwert_mio') else None)} Mrd. $, "
+           f"{_f(bw.get('ev_ebitda'))}, EV/Umsatz {_f(bw.get('ev_umsatz'))}, Börsenwert {'– (Finnhub in Heimatwährung)' if bw.get('heimwaehrung') else _f(bw['boersenwert_mio'] / 1000 if bw.get('boersenwert_mio') else None) + ' Mrd. $'}, "
            f"Beta {_f(bw.get('beta'), 2)}. Vergleichswerte: {bw.get('vergleich') or '–'}. Urteil: offen.") if bw else "offen.", "",
           "## Katalysatoren & Termine (nächste Zahlen, Investorentag, Produkt, Regulierung)",
-          (f"- Nächste Zahlen: {t['datum']} ({t['quelle']})" + (f", EPS-Konsens {_f(t.get('eps_konsens'), 2, ' $')}" if t.get("eps_konsens") is not None else "")) if t else "- offen", "",
+          (f"- Nächste Zahlen: {t['datum']} ({t['quelle']})" + (f", EPS-Konsens {_f(t.get('eps_konsens'), 2, eps_suf)}" if t.get("eps_konsens") is not None else "")) if t else "- offen", "",
           "## Flows (Insider, Kongress, Rückkauf, Leerverkaufsquote)",
           f"Aktienzahl {_pct(g('aktien_yoy'))} zum Vorjahr (XBRL)."
           + (f" Analysten (Finnhub, {em['monat']}): {em['kaufen']} Kaufen / {em['halten']} Halten / {em['verkaufen']} Verkaufen." if em else "")

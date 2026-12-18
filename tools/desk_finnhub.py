@@ -175,6 +175,28 @@ def faellig(tage: int = 7, datei: str = "ueberraschungen.csv") -> bool:
     return not p.exists() or (pd.Timestamp.now() - pd.Timestamp(p.stat().st_mtime, unit="s")).days >= tage
 
 
+def _hoch_kurse(tk: str) -> float | None:
+    """Höchster Schlusskurs der letzten 252 Tage aus den App-Kursdateien (Yahoo, Handelswährung des Listings)."""
+    p = ROOT / "app" / "desk" / "kurse" / f"{tk}.json"
+    try:
+        rows = json.loads(p.read_text())[-252:]
+        xs = [float(r[1]) for r in rows if r and r[1] is not None]
+        return max(xs) if xs else None
+    except Exception:
+        return None
+
+
+def heimwaehrung(tk: str, hoch_52w) -> bool:
+    """True, wenn Finnhub-Beträge offenbar in der Währung der Heimatbörse stehen (z. B. TSM → 2330.TW in NT$, NVO → DKK):
+    52-Wochen-Hoch laut Finnhub weicht um mehr als Faktor 1,6 vom Hoch der eigenen Kursreihe ab (18.12.2026)."""
+    try:
+        h = float(hoch_52w)
+    except (TypeError, ValueError):
+        return False
+    k = _hoch_kurse(tk)
+    return bool(k and h > 0 and not (1 / 1.6 <= h / k <= 1.6))
+
+
 def je_wert() -> dict:
     """Für App/Karte: {ticker: {"quartale": [...letzte 4...], "empfehlung": {...neueste...}, "serie_positiv": n}}."""
     out: dict = {}
@@ -195,7 +217,12 @@ def je_wert() -> dict:
     pk, pn = OUT / "kennzahlen.csv", OUT / "nachrichten.csv"
     if pk.exists():
         for r in pd.read_csv(pk).to_dict("records"):
-            out.setdefault(r["ticker"], {})["bewertung"] = {k: (None if pd.isna(v) else v) for k, v in r.items() if k != "ticker"}
+            b = {k: (None if pd.isna(v) else v) for k, v in r.items() if k != "ticker"}
+            if heimwaehrung(r["ticker"], b.get("hoch_52w")):
+                # Beträge in Heimatwährung: Börsenwert/Hoch/Tief nicht als $ zeigen; Verhältniszahlen (KGV, EV/Umsatz) bleiben gültig.
+                b.update({"heimwaehrung": True, "boersenwert_mio": None, "hoch_52w": None, "tief_52w": None})
+                out.setdefault(r["ticker"], {})["eps_heimwaehrung"] = True
+            out.setdefault(r["ticker"], {})["bewertung"] = b
     if pn.exists():
         n = pd.read_csv(pn).sort_values("zeit_utc", ascending=False)
         for tk, g in n.groupby("ticker"):

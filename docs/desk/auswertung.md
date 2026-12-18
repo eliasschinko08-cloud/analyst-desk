@@ -1,6 +1,6 @@
 # Analyst-Desk – Auswertung
 
-Stand: 17.12.2026 23:10
+Stand: 18.12.2026 11:09
 
 - ideen: 2
 - abgeschlossen: 1
@@ -100,18 +100,18 @@ Ideen minus Schatten (Ø netto): -0.0647
 ## Radar-Protokoll (Quant-Vorauswahl ohne Analysten – zählt nicht für die Annahme-Regel)
 
 - ideen: 27
-- abgeschlossen: 13
-- offen: 14
+- abgeschlossen: 14
+- offen: 13
 - ohne_kurse: 0
 - treffer: 0.0000
 - pf: 0.0000
-- avg_net: -0.0555
-- avg_excess: -0.0287
-- t_excess: -6.9779
-- placebo_avg: 0.0060
+- avg_net: -0.0539
+- avg_excess: -0.0285
+- t_excess: -7.4558
+- placebo_avg: 0.0041
 - placebo_rang: 0.0000
-- long_n: 13
-- long_avg_excess: -0.0287
+- long_n: 14
+- long_avg_excess: -0.0285
 - long_treffer: 0.0000
 
 | id           | ticker    | markt   | category   | direction   |   conviction | status   | entry      | exit       | reason   |         net |          spy |      excess |   cost |
@@ -128,7 +128,7 @@ Ideen minus Schatten (Ø netto): -0.0647
 | R-20261210-3 | SBUX      | US      | other      | long        |            1 | closed   | 2026-12-10 | 2026-12-16 | stop     |  -0.053     |  -0.0303777  |  -0.0226223 |  0.004 |
 | R-20261210-4 | VRTX      | US      | other      | long        |            1 | open     | 2026-12-10 |            |          | nan         | nan          | nan         |  0.004 |
 | R-20261210-5 | HD        | US      | other      | long        |            1 | closed   | 2026-12-10 | 2026-12-15 | stop     |  -0.051     |  -0.0409354  |  -0.0100646 |  0.004 |
-| R-20261211-1 | OR.PA     | EU      | other      | long        |            1 | open     | 2026-12-14 |            |          | nan         | nan          | nan         |  0.004 |
+| R-20261211-1 | OR.PA     | EU      | other      | long        |            1 | closed   | 2026-12-14 | 2026-12-17 | stop     |  -0.034     |  -0.00874919 |  -0.0252508 |  0.004 |
 | R-20261211-2 | SAN.PA    | EU      | other      | long        |            1 | open     | 2026-12-14 |            |          | nan         | nan          | nan         |  0.004 |
 | R-20261211-3 | COST      | US      | other      | long        |            1 | closed   | 2026-12-11 | 2026-12-15 | stop     |  -0.04      |  -0.0203033  |  -0.0196967 |  0.004 |
 | R-20261211-4 | V         | US      | other      | long        |            1 | open     | 2026-12-11 |            |          | nan         | nan          | nan         |  0.004 |
@@ -144,7 +144,7 @@ Ideen minus Schatten (Ø netto): -0.0647
 | R-20261217-4 | ALC.SW    | EUROPA  | other      | long        |            1 | open     |            |            |          | nan         | nan          | nan         |  0.004 |
 | R-20261217-5 | MRK.DE    | XETRA   | other      | long        |            1 | open     |            |            |          | nan         | nan          | nan         |  0.004 |
 
-Ideen minus Radar (Ø netto): -0.0085
+Ideen minus Radar (Ø netto): -0.0101
 
 ## FOMC-/CPI-Folgetag-Messung (nur Messung, Urteil nach 40 Fällen)
 

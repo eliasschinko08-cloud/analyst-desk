@@ -1,6 +1,6 @@
 # Vertiefte Auswertung (Verlauf, Zerlegung, statistische Sicherheit, Marktlage)
 
-Stand: 17.12.2026 23:11 · Ergänzt `docs/desk/auswertung.md`; die Annahme-Regel bleibt allein maßgeblich.
+Stand: 18.12.2026 11:09 · Ergänzt `docs/desk/auswertung.md`; die Annahme-Regel bleibt allein maßgeblich.
 
 ## Desk-Ideen
 
@@ -71,9 +71,9 @@ Nach Quant-Ampel am Einstiegstag:
 
 ## Radar-Protokoll
 
-- Einträge 27, abgeschlossen 13
-- Ø Überrendite -2.87%, 90-%-Bandbreite -3.54% … -2.25%, P(Ø > 0) 0%
-- Für den Nachweis von +0,5 % Ø-Überrendite (95 % Sicherheit, 80 % Trennschärfe) nötig: **≈ 55 Ideen** (Streuung 1.5%).
+- Einträge 27, abgeschlossen 14
+- Ø Überrendite -2.85%, 90-%-Bandbreite -3.47% … -2.27%, P(Ø > 0) 0%
+- Für den Nachweis von +0,5 % Ø-Überrendite (95 % Sicherheit, 80 % Trennschärfe) nötig: **≈ 51 Ideen** (Streuung 1.4%).
 
 Verlauf (MAE/MFE):
 
@@ -88,12 +88,13 @@ Verlauf (MAE/MFE):
 | R-20261210-2 | WMT      | stop_gap | -0.050 | -0.047 | 0.014 |             1.015 |                  0.178 |      5 |
 | R-20261210-3 | SBUX     | stop     | -0.053 | -0.059 | 0.004 |             1.194 |                  0.046 |      5 |
 | R-20261210-5 | HD       | stop     | -0.051 | -0.055 | 0.006 |             1.170 |                  0.082 |      4 |
+| R-20261211-1 | OR.PA    | stop     | -0.034 | -0.034 | 0.012 |             1.127 |                  0.235 |      4 |
 | R-20261211-3 | COST     | stop     | -0.040 | -0.054 | 0.003 |             1.501 |                  0.055 |      3 |
 | R-20261211-5 | MA       | stop     | -0.043 | -0.042 | 0.013 |             1.069 |                  0.197 |      4 |
 | R-20261214-3 | MCD      | stop_gap | -0.045 | -0.042 | 0.007 |             1.165 |                  0.119 |      4 |
 | R-20261214-4 | GE       | stop     | -0.060 | -0.059 | 0.019 |             1.046 |                  0.198 |      3 |
 
-Ø verbrauchter Stop-Abstand 120%; Ø erreichter Ziel-Anteil 14%.
+Ø verbrauchter Stop-Abstand 119%; Ø erreichter Ziel-Anteil 15%.
 
 Zerlegung Markt/Alpha:
 
@@ -119,9 +120,9 @@ Nach Quant-Ampel am Einstiegstag:
 
 | ampel   |   count |    mean |
 |:--------|--------:|--------:|
-| gelb    |      13 | -0.0555 |
+| gelb    |      14 | -0.0539 |
 
 ## Merkmals-Labor (Schnappschüsse → Überrendite 20 Handelstage)
 
-9 Schnappschuss-Tage gespeichert, noch keiner reif (braucht 20 Handelstage Zukunft und Kurse für ≥ 8 Ticker). Erste Auswertung frühestens Anfang Januar 2027.
+10 Schnappschuss-Tage gespeichert, noch keiner reif (braucht 20 Handelstage Zukunft und Kurse für ≥ 8 Ticker). Erste Auswertung frühestens Anfang Januar 2027.
 

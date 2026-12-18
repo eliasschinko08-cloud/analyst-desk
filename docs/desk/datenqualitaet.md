@@ -1,8 +1,8 @@
 # Datenqualität
 
-Stand: 17.12.2026 23:10 · Prüfregeln: `tools/desk_dq.py`
+Stand: 18.12.2026 11:09 · Prüfregeln: `tools/desk_dq.py`
 
-**4 Fehler · 4 Warnungen · 55 Hinweise**
+**4 Fehler · 3 Warnungen · 56 Hinweise**
 
 | stufe   | bereich        | datei                              | text                                                                                                                     |
 |:--------|:---------------|:-----------------------------------|:-------------------------------------------------------------------------------------------------------------------------|
@@ -12,9 +12,8 @@ Stand: 17.12.2026 23:10 · Prüfregeln: `tools/desk_dq.py`
 | Fehler  | Kurse          | data/desk/prices/TSCO.L.csv        | 1 Kerzen mit OHLC-Widerspruch, z. B. 2026-03-02                                                                          |
 | Warnung | Kurse          | data/desk/prices/A3GMKD.csv        | 12 Handelstage der Börse fehlen, z. B. 2024-12-24                                                                        |
 | Warnung | Kurse          | data/desk/prices/A3GSS0.csv        | 12 Handelstage der Börse fehlen, z. B. 2024-12-24                                                                        |
-| Warnung | Makro          | data/desk/macro/UMCSENT.csv        | letzter Wert 2026-10-01 (77 Tage, Grenze 75)                                                                             |
-| Warnung | Quartalszahlen | data/desk/fundamentals.csv         | TSM: keine Umsatzreihe in XBRL (andere Tags?)                                                                            |
-| Hinweis | Insider        | data/desk/insider/form4.csv        | 322 gleichlautende Zeilen (oft echte Mehrfach-Teilgeschäfte, prüfen)                                                     |
+| Warnung | Makro          | data/desk/macro/UMCSENT.csv        | letzter Wert 2026-10-01 (78 Tage, Grenze 75)                                                                             |
+| Hinweis | Insider        | data/desk/insider/form4.csv        | 330 gleichlautende Zeilen (oft echte Mehrfach-Teilgeschäfte, prüfen)                                                     |
 | Hinweis | Kurse          | data/desk/prices/A3GPMN.csv        | 3 Handelstage der Börse fehlen, z. B. 2026-03-06 (andere Börse/Feiertag möglich)                                         |
 | Hinweis | Kurse          | data/desk/prices/APP.csv           | Tagesbewegung 31% am 2026-11-05 (Zahlentag/Split? prüfen)                                                                |
 | Hinweis | Kurse          | data/desk/prices/BARC.L.csv        | 1 Handelstage der Börse fehlen, z. B. 2025-10-27 (andere Börse/Feiertag möglich)                                         |
@@ -66,6 +65,7 @@ Stand: 17.12.2026 23:10 · Prüfregeln: `tools/desk_dq.py`
 | Hinweis | Quartalszahlen | data/desk/fundamentals.csv         | PANW: Aktienzahl +18% in ≈ 1 Jahr (Übernahme/Ausgabe/Rückkauf? prüfen)                                                   |
 | Hinweis | Quartalszahlen | data/desk/fundamentals.csv         | SPOT: ausländischer Emittent (20-F/6-K, IFRS) – keine Quartalsreihe in SEC-XBRL; Quartalszahlen aus der Firmenmitteilung |
 | Hinweis | Quartalszahlen | data/desk/fundamentals.csv         | TSLA: Aktienzahl +19% in ≈ 1 Jahr (Übernahme/Ausgabe/Rückkauf? prüfen)                                                   |
+| Hinweis | Quartalszahlen | data/desk/fundamentals.csv         | TSM: ausländischer Emittent (20-F/6-K, IFRS) – keine Quartalsreihe in SEC-XBRL; Quartalszahlen aus der Firmenmitteilung  |
 | Hinweis | Scout          | data/desk/scout/insider_kaeufe.csv | LOOP: Kauf 3,226 Mio. $ – Tippfehler in der Meldung? (0001733547-26-000004)                                              |
 | Hinweis | Scout          | data/desk/scout/wachstum.csv       | 24 Firmen mit Umsatzänderung über 300 % (Zukauf, Abspaltung, Konzeptwechsel? z. B. XNCR, USO, FF, PGEN, PTGX)            |
 | Hinweis | Scout          | data/desk/scout/wachstum.csv       | Gegenprobe mit Universums-Quartalszahlen: 69 gleiche Quartale, 0 Abweichungen > 2 Pp.                                    |

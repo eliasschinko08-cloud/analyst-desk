@@ -1308,6 +1308,7 @@ function wert(t,K0,sub){
       c('KGV (12 M)',n(B.kgv_ttm))+c('KGV erwartet',n(B.kgv_erwartet))+c('EV/EBITDA',n(B.ev_ebitda))+c('EV/Umsatz',n(B.ev_umsatz))+c('Börsenwert',B.boersenwert_mio==null?'–':fmt(B.boersenwert_mio/1000,1)+' Mrd.')+
       c('Beta',n(B.beta,2),'Schwankung gegenüber dem Markt')+c('Dividendenrendite',n(B.dividende_pct,2,' %'))+c('Op. Marge (12 M)',n(B.op_marge_pct,1,' %'))+c('EPS-Wachstum (12 M)',n(B.eps_wachstum_pct,1,' %'))+'</div>'+
       (window.deskUI&&deskUI.peerViz?deskUI.peerViz(t,B):'')+(B.vergleich?'<p class="dnote">Vergleichswerte: '+String(B.vergleich).split(' ').map(x=>'<a href="#wert/'+encodeURIComponent(x)+'">'+esc(x)+'</a>').join(' · ')+'</p>':'')+'</div>'+(window.deskUI&&deskUI.peerNet?deskUI.peerNet(t,B):'')}}
+  h+='<div id="kv-box"></div>';   // 18.12.2026: Kursvergleich mit Vergleichswerten (kvFill nach dem Rendern)
   h+=(window.deskUI&&deskUI.divViz?deskUI.divViz(t):'');
   const peers=(q.fundamentals||[]).filter(f=>{const v=(D.universe||[]).find(x=>x.ticker===f.ticker);return v&&v.sector===u.sector});
   const med=k=>{const v=peers.map(p=>p[k]).filter(x=>x!=null&&!isNaN(x)).sort((a,b)=>a-b);return v.length?(v.length%2?v[(v.length-1)/2]:(v[v.length/2-1]+v[v.length/2])/2):null};
@@ -1368,7 +1369,7 @@ function wert(t,K0,sub){
   if(sub!=='DES'){const parts=h.split(/<!--S:(\w+)-->/),keep=WSEC[sub]||[];let o=parts[0];
     for(let i=1;i<parts.length;i+=2){const n=parts[i],body=parts[i+1]||'';if(n==='kopf')o+=body;else if(n==='chart'&&sub==='GP')o+=gpView(t,u,K);else if(keep.includes(n))o+=body}
     h=o+'<p class="mut" style="font-size:14px;margin-top:18px">Unterseite '+sub+' · '+esc(WSUB[sub])+'. Alle Zahlen aus den genannten Quellen; Vorwärtstest, kein Handelsrat.</p>'}
-  $('#wert').innerHTML=h;document.title=t+(sub!=='DES'?' '+sub:'')+' · Analyst-Desk';
+  $('#wert').innerHTML=h;try{kvFill(t,u)}catch(e){};document.title=t+(sub!=='DES'?' '+sub:'')+' · Analyst-Desk';
   if(!K.length&&W.kurse_tage&&!KC[t]){$('#wert').querySelector('.pan p.mut')&&($('#wert').querySelector('.pan p.mut').textContent='Kurse werden geladen …');
     fetch('kurse/'+encodeURIComponent(t)+'.json').then(r=>r.json()).then(k=>{KC[t]=k;{const hh=decodeURIComponent(location.hash.slice(1)).toUpperCase();if(hh==='WERT/'+t||hh.startsWith('WERT/'+t+'/'))wert(t,undefined,hh.split('/')[2])}}).catch(()=>{});return}
   // Hover-Anzeige
@@ -1738,6 +1739,29 @@ function tidee(){
   linkify($('#tidee'));
 }
 /* Risiko je Depot: Beta gegen SPY (120 Handelstage), Sektor-Klumpen, Szenario „SPY −5 %“ – Schätzung, keine Prognose */
+/* 18.12.2026 (Idee aus Koyfin „normalized performance“): Aktie gegen Vergleichswerte und Maßstab, 6 Monate, Start = 100 */
+const KVF=['var(--ink)','#2f6f9f','#8a6d1d','#6b4c9a','#3d7a4a','#b5452f'];
+async function kvFill(t,u){const box=document.getElementById('kv-box');if(!box)return;const q=Q(),UN=new Set((D.universe||[]).map(x=>x.ticker));
+  const B=(((q.finnhub||{})[t]||{}).bewertung)||{},mz={US:'SPY',XETRA:'EXS1.DE',EU:'EXW1.DE'}[u.markt];
+  let P=String(B.vergleich||'').split(' ').filter(x=>x&&x!==t&&UN.has(x));
+  if(P.length<2){const sek=(D.universe||[]).filter(x=>x.sector===u.sector&&x.ticker!==t&&x.status!=='inaktiv'&&!/ETF|ETP/.test(x.markt)).sort((x,y)=>(y.markt===u.markt)-(x.markt===u.markt)).map(x=>x.ticker);const RA=Object.fromEntries((q.radar||[]).map(r=>[r.ticker,r]));
+    P=P.concat(sek.filter(x=>!P.includes(x)).sort((a,b)=>((RA[b]||{}).umsatz_usd_20d||0)-((RA[a]||{}).umsatz_usd_20d||0)))}
+  const W=[t].concat(P.slice(0,4)).concat(mz&&mz!==t?[mz]:[]);
+  const S=(await Promise.all(W.map(x=>kurseLaden(x)))).map((k,i)=>({t:W[i],k:(k||[]).slice(-127)})).filter(o=>o.k.length>20);
+  if(document.getElementById('kv-box')!==box||S.length<2||S[0].t!==t)return;
+  const d0=S[0].k[0][0];S.forEach(o=>{const st=o.k.find(r=>r[0]>=d0)||o.k[0];o.p=o.k.filter(r=>r[0]>=st[0]).map(r=>[r[0],r[1]/st[1]*100])});
+  const ds=S[0].p.map(r=>r[0]),w=720,h=260,L=40,R=86,T=10,Bm=24,all=S.flatMap(o=>o.p.map(r=>r[1])),lo=Math.min(...all)*0.97,hi=Math.max(...all)*1.03;
+  const sx=d=>L+Math.max(0,ds.indexOf(d))/(ds.length-1)*(w-L-R),sy=v=>T+(1-(v-lo)/(hi-lo))*(h-T-Bm);
+  let g='';[50,75,100,125,150,200,250,300].forEach(v=>{if(v>lo&&v<hi)g+='<line x1="'+L+'" x2="'+(w-R)+'" y1="'+sy(v)+'" y2="'+sy(v)+'" stroke="var(--line)"'+(v===100?' stroke-dasharray="3 3"':'')+'/><text x="'+(L-5)+'" y="'+(sy(v)+4)+'" text-anchor="end" font-size="11" fill="var(--mut,#777)">'+v+'</text>'});
+  [0,Math.floor(ds.length/2),ds.length-1].forEach(i=>g+='<text x="'+sx(ds[i])+'" y="'+(h-6)+'" text-anchor="middle" font-size="11" fill="var(--mut,#777)">'+String(ds[i]).slice(8,10)+'.'+String(ds[i]).slice(5,7)+'.'+String(ds[i]).slice(2,4)+'</text>');
+  const lb=[];S.forEach((o,i)=>{const c=o.t===mz?'#999':KVF[i%KVF.length],pts=o.p.filter(r=>ds.includes(r[0]));if(!pts.length)return;
+    g+='<polyline fill="none" stroke="'+c+'" stroke-width="'+(i===0?2.6:1.4)+'"'+(o.t===mz?' stroke-dasharray="5 3"':'')+' points="'+pts.map(r=>sx(r[0]).toFixed(1)+','+sy(r[1]).toFixed(1)).join(' ')+'"/>';
+    const l=pts[pts.length-1];lb.push({y:sy(l[1])+4,c,i,t:o.t,v:l[1]})});
+  lb.sort((x,y)=>x.y-y.y);for(let k=1;k<lb.length;k++)if(lb[k].y-lb[k-1].y<12)lb[k].y=lb[k-1].y+12;
+  const ov=lb.length?lb[lb.length-1].y-(h-Bm):0;if(ov>0)lb.forEach(z=>z.y-=ov);
+  lb.forEach(z=>g+='<a href="#wert/'+encodeURIComponent(z.t)+'"><text x="'+(w-R+4)+'" y="'+z.y+'" font-size="11" fill="'+z.c+'"'+(z.i===0?' font-weight="700"':'')+'>'+esc(z.t)+' '+(z.v>=100?'+':'')+String(Math.round(z.v-100))+' %</text></a>');
+  box.innerHTML='<div class="pan" style="padding:14px 18px;margin-bottom:18px"><div class="sech"><h2>Kursvergleich 6 Monate</h2><span class="mut" style="font-size:13px">Start = 100 · '+esc(t)+' fett, Maßstab gestrichelt'+(B.vergleich?' · Vergleichswerte laut Finnhub, soweit im Universum':' · Vergleich: größte Werte der Branche')+'</span></div>'+
+    '<div class="scroll"><svg viewBox="0 0 '+w+' '+h+'" style="width:100%;min-width:480px;height:auto" role="img" aria-label="Kursvergleich">'+g+'</svg></div><p class="dnote">Schlusskurse aus der App (Yahoo), ohne Dividenden'+(S.some(o=>{const v=(D.universe||[]).find(x=>x.ticker===o.t);return v&&(v.markt==='US'||v.markt==='US-ETF')!==(u.markt==='US')})?'; Werte in Heimatwährung – Wechselkurs nicht bereinigt':'')+'; Name antippen = Aktie öffnen.</p></div>'}
 async function kurseLaden(t){if(KC[t])return KC[t];try{const r=await fetch('kurse/'+encodeURIComponent(t)+'.json');if(!r.ok)return null;KC[t]=await r.json();return KC[t]}catch(e){return null}}
 /* ===== Kursmonitor (12.12.2026): Liste links, Chart folgt der gewählten Zeile; Tagesschluss, keine Echtzeit ===== */
 let KMG='alle',KMT=null,KMS={k:'score',d:-1},KMR=126,KMC=null;

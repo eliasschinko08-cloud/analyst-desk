@@ -364,6 +364,14 @@
 > **Nächster Schritt (genau einer):** Aufbau-Sitzung: Coverage-Akten der nächsten Welle (JNJ, MS, BA, UNH, V, META, MSFT, …; Termine
 > beim Unternehmen bestätigen und in `desk/kalender.md` übernehmen) – Unter-Agenten ohne Alpha Vantage.
 
+## 18.12.2026 ≈08:10 – Interface-Überarbeitung (Nutzer: „einheitlich, professionelle Icons, Weltkarte, interaktiv, easy to use“)
+- **Weltkarte neu** (`weltKarte()` in app/desk/index.html): Regionen-Zoom (Welt/Europa/Amerika/Asien & Pazifik) mit Animation, Zoom-Knöpfe, Doppelklick-Zoom, Ziehen zum Verschieben, Werte direkt auf der Karte (Beschriftung am größten Landesteil), Rangfolge daneben mit Balken und Hover-Kopplung zur Karte, Klick auf Land/Rangzeile wählt und zoomt, Esc hebt Auswahl auf, durchgehende Verlaufs-Legende mit Werten. Alte Rangliste #wm-rk entfernt (doppelt).
+- **Icons**: Lucide-Sprite um ~35 Symbole ergänzt (lucide-static 0.460.0, ISC); `ICI(name)` für Inline-Icons. ⚠/☀/☾/▤/◐/▣/✓ und ▲/▼ in Bedienelementen durch Icons ersetzt; US-Tech hat jetzt Icon (cpu).
+- **Top 3**: drei gestapelte Hinweise → eine Statusbox mit Icons (keine Position / Ampel ROT / Kursstand), abgelehnte Werte als Chips.
+- **Zahlen**: `.num` ohne Monospace (nur tabellarische Ziffern), Monospace bleibt im Terminal-Skin.
+- **Alle Tabellen `.t` sortierbar** per Klick auf die Spaltenüberschrift (deutsches Zahlenformat), außer Tabellen mit eigener Sortierung.
+- Geprüft: 27 Ansichten PC + Handy ohne Seitenfehler und ohne seitliches Scrollen, Dunkel-Modus; 217 Tests, desk_check ok.
+
 ## 13.12.2026 abends – Signale, Short frei, Menü (Nachtrag 13.12. (5))
 - `tools/desk_signale.py` → data.json `quant.signale`; App-Seite `#signale` (erste im Menü), Kasten „Signale“ auf Start und in jeder Wertansicht.
 - Stand jetzt: 211 Werte; LONG 99 (28 umsetzbar, 70 gesperrt, 1 Desk-Idee S), SHORT 72 (30 umsetzbar, 42 gesperrt), NEUTRAL 40.

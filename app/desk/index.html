@@ -208,7 +208,7 @@ a.tk{text-decoration:none;border-bottom:1px dotted var(--mut)}
 a.tk:hover{border-bottom-color:var(--ink)}
 </style>
 <header class="top"><div class="wrap">
-  <div class="bar"><a class="brand" href="#heute" style="text-decoration:none"><i id="dot"></i>Analyst-Desk</a><span class="ver" title="Version der App-Oberfläche">App 19.12. i</span><button type="button" class="thm" id="thm" title="Hell/Dunkel umschalten (Taste T)"><svg class="ic i1" aria-hidden="true"><use href="#i-moon"/></svg>Dunkel</button>
+  <div class="bar"><a class="brand" href="#heute" style="text-decoration:none"><i id="dot"></i>Analyst-Desk</a><span class="ver" title="Version der App-Oberfläche">App 19.12. j</span><button type="button" class="thm" id="thm" title="Hell/Dunkel umschalten (Taste T)"><svg class="ic i1" aria-hidden="true"><use href="#i-moon"/></svg>Dunkel</button>
     <div class="srch"><input id="q" type="search" placeholder="Wert oder Befehl … ( / , ? = Hilfe)" aria-label="Wertpapier suchen (Ticker oder Name)" autocomplete="off"><div id="qres" class="qres pan" role="listbox" hidden></div></div>
     <a class="stand" id="stand" href="#daten" title="Datenstand je Quelle – Details unter Daten">Lade Daten …</a><button class="btn ghost" id="inst" hidden>Als App installieren</button></div>
 </div><div class="tape" id="tape" aria-label="Marktzeile"></div><div class="tape nleiste" id="nleiste" aria-label="Nachrichten-Leiste"></div></header>
@@ -344,7 +344,7 @@ html[data-dense] .why{font-size:14px}
 </section>
 <section class="view" id="v-heute">
   <div class="sech pghead"><h2>Heute</h2><span class="mut" style="font-size:13px" id="ml-n"></span></div>
-  <div id="sg-teaser"></div><div class="h3w" id="home3"></div><div id="nw-teaser"></div>
+  <div id="sg-teaser"></div><div class="h3w" id="home3"></div><div class="sec wlk-sec" id="wlk-sec" hidden><div class="sech"><h2>Watchlist im Blick</h2><span class="mut" style="font-size:13px" id="wlk-n"></span><a href="#watchlist" class="mut" style="margin-inline-start:auto">Bedingungen →</a></div><div class="wlk" id="wlk"></div></div><div id="nw-teaser"></div>
   <div class="sec top1"><div class="sech"><h2 class="h3">Auf einen Blick</h2><span class="mut" style="font-size:13px" id="lage-n">jede Kachel führt zu den Details</span></div><div class="lage" id="lage"></div></div>
   <div class="sec"><div class="sech"><h2>Ideen</h2><span class="mut" style="font-size:13px" id="ti-n"></span></div>
     <div id="ladders"></div><div id="ti-more"></div></div>
@@ -355,7 +355,7 @@ html[data-dense] .why{font-size:14px}
   </div>
 
   <div class="sec"><div class="sech"><h2>Marktbreite &amp; Bewegungen</h2><span class="mut" style="font-size:13px" id="mb-n"></span></div><div id="mb"></div></div>
-  <div class="sec"><div class="sech"><h2>Markt-Heatmap</h2><span class="hmctl" id="hm-ctl"></span></div><div class="pan hmwrap"><div id="hm"></div><div class="hmleg" id="hm-leg"></div></div></div>
+  <div class="sec"><div class="sech"><h2>Markt-Heatmap</h2><span class="hmctl" id="hm-ctl"></span></div><div class="pan hmwrap"><div class="hmbc" id="hm-bc"></div><div id="hm"></div><div class="hmleg" id="hm-leg"></div></div></div>
   <div class="sec"><div class="sech"><h2>Sektor-Rotation</h2><span class="mut" style="font-size:13px">Ø Rendite je Sektor (Universum, gleichgewichtet) · Klick hebt den Sektor in der Heatmap hervor</span></div><div class="pan" style="padding:14px 18px"><div class="mchart" id="rot"></div></div></div>
 
   <div class="grid2 sec">
@@ -2327,8 +2327,9 @@ function squarify(items,x,y,w,h){const out=[];let rest=items.slice();const total
     const s=row.reduce((a,b)=>a+b.a,0);if(w>=h){const cw=s/h;let cy=y;row.forEach(r=>{const ch=r.a/cw;out.push({...r,x,y:cy,w:cw,h:ch});cy+=ch});x+=cw;w-=cw}
     else{const ch=s/w;let cx=x;row.forEach(r=>{const cw=r.a/ch;out.push({...r,x:cx,y,w:cw,h:ch});cx+=cw});y+=ch;h-=ch}rest=rest.slice(row.length)}
   return out}
-let HMK='r_1m';
-function heatmap(){const el=document.getElementById('hm');if(!el)return;const q=Qd(),R=(q.radar||[]).filter(r=>r[HMK]!=null),F=q.finnhub||{};
+let HMK='r_1m',HMZ=null;/* HMZ = gezoomter Sektor (19.12.2026) */
+function heatmap(){const el=document.getElementById('hm');if(!el)return;const q=Qd(),F=q.finnhub||{};let R=(q.radar||[]).filter(r=>r[HMK]!=null);
+  if(HMZ&&!R.some(r=>(r.sektor||'Sonstige')===HMZ))HMZ=null;const RA=R;if(HMZ)R=R.filter(r=>(r.sektor||'Sonstige')===HMZ);
   const ctl=document.getElementById('hm-ctl');ctl.innerHTML=[['r_1w','1 W'],['r_1m','1 M'],['r_3m','3 M'],['rs_3m','RS 3 M']].map(([k,l])=>'<button type="button" class="'+(k===HMK?'on':'')+'" data-k="'+k+'">'+l+'</button>').join('');
   ctl.querySelectorAll('button').forEach(b=>b.onclick=()=>{HMK=b.dataset.k;heatmap()});
   if(!R.length){el.innerHTML='<p class="mut leer">Keine Radar-Daten.</p>';return}
@@ -2337,12 +2338,15 @@ function heatmap(){const el=document.getElementById('hm');if(!el)return;const q=
   const bySek={};R.forEach(r=>{(bySek[r.sektor||'Sonstige']=bySek[r.sektor||'Sonstige']||[]).push({...r,v:size(r)})});
   const secs=Object.entries(bySek).map(([k,a])=>({name:k,items:a.sort((x,y)=>y.v-x.v),v:a.reduce((s,i)=>s+i.v,0)})).sort((a,b)=>b.v-a.v);
   const blocks=squarify(secs,0,0,W,H);let html='';
-  blocks.forEach(b=>{const pad=14;const cells=squarify(b.items,b.x+1,b.y+pad,b.w-2,b.h-pad-1);
-    html+='<div class="hs" style="left:'+(b.x+4)+'px;top:'+(b.y+1)+'px;width:'+(b.w-8)+'px;overflow:hidden;white-space:nowrap">'+E(b.name)+'</div>';
-    cells.forEach(c=>{const v=c[HMK],big=c.w>54&&c.h>30;html+='<div class="hc" title="'+E(c.ticker+' · '+c.name+' · '+pc(v)+' · Radar '+Math.round((c.score||0)*100))+'" data-t="'+E(c.ticker)+'" style="left:'+c.x+'px;top:'+c.y+'px;width:'+Math.max(0,c.w)+'px;height:'+Math.max(0,c.h)+'px;background:'+rcol(v,lim)+'">'+(big?'<b>'+E(c.ticker)+'</b><span>'+pc(v)+'</span>':(c.w>26&&c.h>14?'<b style="font-size:10px">'+E(c.ticker)+'</b>':''))+'</div>'})});
-  el.innerHTML=html;el.querySelectorAll('.hc').forEach(d=>d.onclick=()=>{location.hash='wert/'+encodeURIComponent(d.dataset.t)});if(typeof dimHeat==='function')dimHeat();
+  blocks.forEach(b=>{const pad=HMZ?0:14;const cells=squarify(b.items,b.x+1,b.y+pad,b.w-2,b.h-pad-1);
+    if(!HMZ){const av=b.items.reduce((s,i)=>s+(i[HMK]||0),0)/b.items.length;html+='<button type="button" class="hs hsz" data-s="'+E(b.name)+'" title="'+E(b.name+' vergrößern · '+b.items.length+' Werte · Ø '+pc(av))+'" style="left:'+(b.x+2)+'px;top:'+(b.y)+'px;width:'+(b.w-4)+'px">'+E(b.name)+(b.w>150?' <em>'+pc(av)+'</em>':'')+'</button>'}
+    cells.forEach(c=>{const v=c[HMK],big=c.w>54&&c.h>30;if(HMZ&&big&&c.w>110&&c.h>60){html+='<div class="hc hcz" title="'+E(c.ticker+' · '+c.name+' · '+pc(v)+' · Radar '+Math.round((c.score||0)*100))+'" data-t="'+E(c.ticker)+'" style="left:'+c.x+'px;top:'+c.y+'px;width:'+c.w+'px;height:'+c.h+'px;background:'+rcol(v,lim)+'"><b>'+E(c.ticker)+'</b><span>'+pc(v)+'</span><small>'+E(c.name)+((F[c.ticker]||{}).bewertung&&F[c.ticker].bewertung.boersenwert_mio?' · '+Math.round(F[c.ticker].bewertung.boersenwert_mio/1000).toLocaleString('de-DE')+' Mrd. Börsenwert':'')+'</small></div>';return}html+='<div class="hc" title="'+E(c.ticker+' · '+c.name+' · '+pc(v)+' · Radar '+Math.round((c.score||0)*100))+'" data-t="'+E(c.ticker)+'" style="left:'+c.x+'px;top:'+c.y+'px;width:'+Math.max(0,c.w)+'px;height:'+Math.max(0,c.h)+'px;background:'+rcol(v,lim)+'">'+(big?'<b>'+E(c.ticker)+'</b><span>'+pc(v)+'</span>':(c.w>26&&c.h>14?'<b style="font-size:10px">'+E(c.ticker)+'</b>':''))+'</div>'})});
+  el.innerHTML=html;el.querySelectorAll('.hc').forEach(d=>d.onclick=()=>{location.hash='wert/'+encodeURIComponent(d.dataset.t)});
+  el.querySelectorAll('.hsz').forEach(d=>d.onclick=()=>{HMZ=d.dataset.s;heatmap()});
+  {const bc=document.getElementById('hm-bc');if(bc){const n=new Set(RA.map(r=>r.sektor||'Sonstige')).size;bc.innerHTML=HMZ?'<button type="button" data-z="0">Alle Sektoren</button><span>›</span><b>'+E(HMZ)+'</b><span class="mut">'+R.length+' Werte</span>':'<span class="mut">'+n+' Sektoren · '+RA.length+' Werte · Sektornamen anklicken zum Vergrößern</span>';const z=bc.querySelector('[data-z]');if(z)z.onclick=()=>{HMZ=null;heatmap()}}}if(typeof dimHeat==='function')dimHeat();
   document.getElementById('hm-leg').innerHTML='<span>'+pc(-lim,0)+'</span><i></i><span>'+pc(lim,0)+'</span><span>· Fläche ≈ Börsenwert (Finnhub, sonst gleich) · Gruppen = Sektoren · Klick öffnet die Wertpapier-Seite · Quelle Yahoo-Schlusskurse '+E((R[0]||{}).datum||'')+'</span>'}
 window.addEventListener('resize',()=>{clearTimeout(window._hmT);window._hmT=setTimeout(heatmap,150)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&HMZ&&document.getElementById('hm')&&document.getElementById('hm').offsetParent){HMZ=null;heatmap()}});
 
 /* ---- Ideen-Rechner ---- */
 const RS={tk:null,stop:0.06,ziel:0.10,p:0.40,kost:0.004,depot:10000,risk:0.0075};
@@ -3572,7 +3576,51 @@ window.addEventListener('desk-data',()=>{try{window.home3()}catch(e){console.err
 .h3t{width:100%;border-collapse:collapse;font-size:14px}.h3t th,.h3t td{padding:5px 4px;border-bottom:1px solid var(--line);text-align:left}.h3t .r{text-align:right}
 .h3k{margin:0 0 6px;font-size:14px}
 </style>
+<script>/* Watchlist-Kacheln (19.12.2026, Nutzer-Wunsch „Extras“): je Watchlist-Wert 30 Handelstage Schlusskurs aus kurse/<T>.json,
+   Tages- und 30-Tage-Änderung, Signal und nahe Zahlentermine. Nur vorhandene Daten, Tagesschluss, keine Echtzeit. */
+(function(){const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const pc=v=>v==null||!isFinite(v)?'–':(v>=0?'+':'−')+Math.abs(v*100).toFixed(1).replace('.',',')+' %';
+ const nf=v=>v==null?'–':v.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2});
+ const C={};const lade=t=>C[t]||(C[t]=fetch('kurse/'+encodeURIComponent(t)+'.json').then(r=>r.ok?r.json():null).catch(()=>null));
+ function tickers(D){const U=new Set((D.universe||[]).map(u=>u.ticker)),out=[];
+  String(D.watchlist||'').split('\n').filter(l=>/^\| \*\*/.test(l)).forEach(l=>{const m=l.match(/\*\*([A-Z0-9.\-]+)\*\*/);if(m&&U.has(m[1])&&!out.includes(m[1]))out.push(m[1])});return out.slice(0,12)}
+ function spark(k,up){const W=160,H=44,v=k.map(r=>r[1]),lo=Math.min(...v),hi=Math.max(...v),X=i=>i*(W-2)/(v.length-1)+1,Y=x=>H-3-(x-lo)/(hi-lo||1)*(H-8);
+  const p=v.map((x,i)=>X(i).toFixed(1)+','+Y(x).toFixed(1)).join(' '),c=up?'var(--moss)':'var(--brick)';
+  return '<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" aria-hidden="true"><polygon points="1,'+H+' '+p+' '+(W-1)+','+H+'" fill="'+c+'" opacity=".10"/><polyline points="'+p+'" fill="none" stroke="'+c+'" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>'}
+ window.wlKacheln=function(){const D=window.D,el=document.getElementById('wlk'),sec=document.getElementById('wlk-sec');if(!D||!el)return;const T=tickers(D);if(!T.length){sec.hidden=true;return}sec.hidden=false;
+  const q=D.quant||{},UM=Object.fromEntries((D.universe||[]).map(u=>[u.ticker,u])),SG=Object.fromEntries((q.signale||[]).map(x=>[x.ticker,x])),TM=q.termine||{};
+  const heute=new Date();heute.setHours(12,0,0,0);
+  Promise.all(T.map(lade)).then(KS=>{const tiles=T.map((t,i)=>{const k=(KS[i]||[]).filter(r=>r[1]!=null).slice(-31);if(k.length<5)return '';
+    const last=k[k.length-1][1],prev=k[k.length-2][1],first=k[0][1],d1=last/prev-1,d30=last/first-1,sg=SG[t],tm=TM[t];
+    const n=tm&&tm.datum?Math.round((new Date(tm.datum+'T12:00:00')-heute)/864e5):null;
+    const badge=sg&&sg.richtung&&sg.richtung!=='NEUTRAL'?'<span class="wlk-b '+(sg.richtung==='LONG'?'up':'dn')+'">'+(sg.richtung==='LONG'?'Long':'Short')+'</span>':'';
+    return '<a class="pan wlk-t" href="#wert/'+encodeURIComponent(t)+'" title="'+E(t+' · '+((UM[t]||{}).name||'')+' · Schluss '+k[k.length-1][0]+' · 30 Handelstage')+'"><div class="wlk-h"><b>'+E(t)+'</b>'+badge+'<span class="wlk-p num">'+nf(last)+'</span></div>'+
+      '<div class="wlk-n">'+E(((UM[t]||{}).name||'').slice(0,26))+'<span class="num '+(d1>=0?'up':'dn')+'">'+pc(d1)+'</span></div>'+spark(k,d30>=0)+
+      '<div class="wlk-f"><span>30 T <b class="num '+(d30>=0?'up':'dn')+'">'+pc(d30)+'</b></span>'+(n!=null&&n>=0&&n<=14?'<span class="wlk-z">Zahlen '+(n===0?'heute':n===1?'morgen':'in '+n+' T')+'</span>':'')+'</div></a>'}).join('');
+   el.innerHTML=tiles;document.getElementById('wlk-n').textContent=T.length+' Werte · 30 Handelstage · Tagesschluss'})};
+ window.addEventListener('desk-data',()=>{try{wlKacheln()}catch(e){console.error('wlk',e)}});if(window.D)try{wlKacheln()}catch(e){}
+})();
+</script>
+<style>
+.wlk{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.wlk-t{display:block;padding:10px 12px 8px;text-decoration:none;color:inherit;transition:border-color .15s,box-shadow .15s}
+.wlk-t:hover{border-color:var(--acc);box-shadow:0 2px 10px rgba(20,30,50,.07)}
+.wlk-h{display:flex;align-items:baseline;gap:6px}.wlk-h b{font-size:15px}.wlk-p{margin-inline-start:auto;font-weight:600;font-size:14px}
+.wlk-b{font-size:10.5px;font-weight:600;padding:1px 6px;border-radius:3px;background:var(--pan2)}
+.wlk-n{display:flex;justify-content:space-between;gap:6px;font-size:12px;color:var(--mut);margin:1px 0 4px;white-space:nowrap;overflow:hidden}
+.wlk-t svg{display:block;width:100%;height:44px}
+.wlk-f{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:4px}.wlk-z{color:var(--ochre);font-weight:600}
+@media(max-width:560px){.wlk{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.wlk-t{padding:8px 10px 6px}.wlk-p{font-size:13px}}
+</style>
 <style id="ds">
+/* Heatmap-Zoom (19.12.2026) */
+.hmbc{display:flex;align-items:center;gap:8px;min-height:26px;margin:-4px 0 8px;font-size:13px}
+.hmbc button{font:inherit;font-size:13px;border:0;background:none;color:var(--acc);padding:2px 0;cursor:pointer}
+.hmbc button:hover{text-decoration:underline}.hmbc>span:not(.mut){color:var(--mut)}
+#hm button.hs{display:block;gap:0;border:0;background:none;padding:0 2px;text-align:left;cursor:zoom-in;font:inherit;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);pointer-events:auto;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;height:14px;line-height:14px}
+#hm button.hs:hover{color:var(--ink)}#hm button.hs em{font-style:normal;letter-spacing:0;opacity:.8}
+#hm .hcz b{font-size:20px}#hm .hcz span{font-size:14px}#hm .hcz small{display:block;font-size:11px;opacity:.85;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
 /* Leere Zustände (19.12.2026): ruhig, mit Symbol statt nacktem grauem Satz */
 p.leer{display:flex;gap:9px;align-items:flex-start;margin:6px 0;padding:11px 13px;background:var(--pan2);border-radius:var(--r2);font-size:13.5px;line-height:1.45}
 p.leer::before{content:"";flex:0 0 15px;height:15px;margin-top:2px;background:currentColor;opacity:.55;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24Zm0 192a88 88 0 1 1 88-88 88.1 88.1 0 0 1-88 88Zm16-40a8 8 0 0 1-8 8 16 16 0 0 1-16-16v-40a8 8 0 0 1 0-16 16 16 0 0 1 16 16v40a8 8 0 0 1 8 8Zm-32-92a12 12 0 1 1 12 12 12 12 0 0 1-12-12Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24Zm0 192a88 88 0 1 1 88-88 88.1 88.1 0 0 1-88 88Zm16-40a8 8 0 0 1-8 8 16 16 0 0 1-16-16v-40a8 8 0 0 1 0-16 16 16 0 0 1 16 16v40a8 8 0 0 1 8 8Zm-32-92a12 12 0 1 1 12 12 12 12 0 0 1-12-12Z'/%3E%3C/svg%3E") center/contain no-repeat}

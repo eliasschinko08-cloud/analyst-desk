@@ -54,7 +54,42 @@ def daten(tk: str) -> dict:
         q = d.get("quant", d)
         out["radar"] = next((x for x in q.get("radar", []) if x["ticker"] == tk), {})
     out["termin"] = Q.next_earnings().get(tk)
+    out["luecke"] = sec_luecke(tk, (out.get("fund") or {}).get("quartal_ende"))
     return out
+
+
+def sec_luecke(tk: str, quartal_ende=None, pfad: Path = DATA / "sec_luecken.csv") -> dict | None:
+    """Neuestes Quartal aus `data/desk/sec_luecken.csv` (10-Q/6-K direkt gelesen, tools/desk_sec_luecken.py), wenn es jünger ist als das
+    XBRL-Quartal in fundamentals.csv (19.12.2026). Rückgabe: {form, eingereicht, periode_ende, quelle_url, <kennzahl>: wert}."""
+    if not pfad.exists():
+        return None
+    x = pd.read_csv(pfad)
+    x = x[x["ticker"] == tk]
+    if not len(x):
+        return None
+    pe = x["periode_ende"].max()
+    if isinstance(quartal_ende, str) and quartal_ende and str(pe) <= quartal_ende:
+        return None
+    x = x[x["periode_ende"] == pe]
+    out = {k: str(x.iloc[0][k]) for k in ("form", "eingereicht", "periode_ende", "quelle_url")}
+    out.update({r["kennzahl"]: float(r["wert"]) for _, r in x.iterrows()})
+    return out
+
+
+def luecke_zeile(l: dict | None) -> str:
+    """Eine Zeile für die Akte: neueres Quartal mit Quelle; Margen als eigene Rechnung."""
+    if not l:
+        return ""
+    u, op = l.get("umsatz_q"), l.get("op_ergebnis_q")
+    teile = [f"Umsatz {_f(u / 1e9 if u else None, 2, ' Mrd. $')}"]
+    if op is not None:
+        teile.append(f"op. Ergebnis {_f(op / 1e6, 1, ' Mio. $')}" + (f" (op. Marge {_pct(op / u).replace('+', '')}, eigene Rechnung)" if u else ""))
+    if l.get("nettogewinn_q") is not None:
+        teile.append(f"Nettogewinn {_f(l['nettogewinn_q'] / 1e6, 1, ' Mio. $')}")
+    if l.get("op_cashflow_q") is not None:
+        teile.append(f"op. Cashflow {_f(l['op_cashflow_q'] / 1e6, 1, ' Mio. $')}")
+    return (f"\n**Neueres Quartal bis {l['periode_ende']}** direkt aus dem [{l['form']} vom {l['eingereicht']}]({l['quelle_url']}) "
+            f"(tools/desk_sec_luecken): " + " · ".join(teile) + ". Die Tabelle oben zeigt noch das ältere XBRL-Quartal.\n")
 
 
 def entwurf(tk: str, heute: str | None = None) -> str:
@@ -80,6 +115,7 @@ def entwurf(tk: str, heute: str | None = None) -> str:
          ("**Achtung:** XBRL-Quartal (" + str(f.get("quartal_ende")) + ") ist älter als die letzte Pressemitteilung (" + str(pm.get("accepted_utc"))[:10]
           + ") – Tabelle zeigt das Vorquartal, Kernsätze unten das neue.\n" if f.get("quartal_ende") and isinstance(f.get("quartal_ende"), str) and pm.get("accepted_utc")
           and (pd.Timestamp(str(pm["accepted_utc"])[:10]) - pd.Timestamp(f["quartal_ende"])).days > 75 else "")
+         + luecke_zeile(d.get("luecke"))
          + "Quellen: SEC XBRL companyfacts" + (f" (Abruf {f.get('abruf')})" if f.get("abruf") else "")
          + (f"; [Pressemitteilung {str(pm.get('accepted_utc'))[:10]}]({pm.get('ex99_url')})" if pm.get("ex99_url") else "") + "; Finnhub.", ""]
     if isinstance(pm.get("kernsaetze"), str):
@@ -103,6 +139,27 @@ def entwurf(tk: str, heute: str | None = None) -> str:
           "## Risiken / Invalidierung", "offen (Entwurf).", "",
           "## Desk-Historie (Ideen-IDs mit Ergebnis)", "Keine."]
     return "\n".join(L) + "\n"
+
+
+def luecken_auffrischen(heute: str | None = None) -> list[str]:
+    """Automatische Entwürfe (noch ohne Analysten-Text) für Werte mit neuerem SEC-Quartal neu schreiben. Akten mit Analysten-Arbeit
+    werden nie überschrieben – dort nur Hinweis in der Rückgabe."""
+    p = DATA / "sec_luecken.csv"
+    if not p.exists():
+        return []
+    neu = []
+    for tk in sorted(set(pd.read_csv(p)["ticker"])):
+        a = COV / f"{tk}.md"
+        if not a.exists():
+            continue
+        txt = a.read_text(encoding="utf-8")
+        if "> **Entwurf (automatisch" not in txt or "Neueres Quartal bis" in txt:
+            continue
+        e = entwurf(tk, heute)
+        if "Neueres Quartal bis" in e:
+            a.write_text(e, encoding="utf-8")
+            neu.append(tk)
+    return neu
 
 
 def anlegen(tickers: list[str], heute: str | None = None) -> list[str]:
@@ -133,5 +190,9 @@ if __name__ == "__main__":
     ap.add_argument("tickers", nargs="*")
     ap.add_argument("--fehlend", action="store_true")
     ap.add_argument("--n", type=int, default=20)
+    ap.add_argument("--luecken", action="store_true", help="Entwürfe mit neuerem 10-Q/6-K-Quartal auffrischen")
     a = ap.parse_args()
+    if a.luecken:
+        print(luecken_auffrischen())
+        raise SystemExit
     print(anlegen(fehlend(a.n) if a.fehlend else [t.upper() for t in a.tickers]))

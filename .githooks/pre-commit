@@ -1,0 +1,8 @@
+#!/bin/sh
+# Commit-Schutz (Nutzer 19.12.2026, Punkt 1): signals/forecasts/shadow nur anhängen, Regeln aus KONZEPT.
+# Aktivieren je Klon: git config core.hooksPath .githooks
+cd "$(git rev-parse --show-toplevel)" || exit 1
+if git diff --cached --name-only | grep -qE '^desk/(signals|forecasts|shadow)\.csv$|^desk/universe\.csv$|^tools/desk_check\.py$'; then
+  python -m tools.desk_check || { echo "Commit abgebrochen: desk_check nicht ok (siehe oben)."; exit 1; }
+fi
+exit 0

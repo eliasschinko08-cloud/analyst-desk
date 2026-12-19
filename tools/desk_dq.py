@@ -6,9 +6,11 @@ Stufen: **Fehler** (Zahl ist so nicht verwendbar), **Warnung** (veraltet/auffäl
 **Hinweis** (ungewöhnlich, aber möglich – z. B. ein Kurssprung an einem Zahlentag).
 Geprüft werden:
 - Kurse `data/desk/prices/*.csv`: doppelte Tage, OHLC-Widersprüche (Tief über Schluss usw.), Werte ≤ 0, Lücken gegenüber dem
-  Handelskalender der eigenen Börse, Tagesbewegungen > 25 %, Stand (älter als 5 Handelstage gegenüber SPY).
+  Handelskalender der eigenen Börse (seit 19.12.2026 offizieller Kalender aus `exchange_calendars`, sonst Mehrheit),
+  Kerzen an Börsenfeiertagen, Tagesbewegungen > 25 %, Stand (älter als 5 Handelstage gegenüber SPY).
 - Makro `data/desk/macro/*.csv`: Stand je nach Takt (täglich > 7, wöchentlich > 14, monatlich > 75 Kalendertage; UMCSENT > 100, weil FRED sie einen Monat verzögert zeigt).
 - Quartalszahlen `data/desk/fundamentals.csv`: Quartal älter als 150 Tage, unplausible Margen, Aktienzahl ± 15 %/Jahr.
+- Feste Regeln (seit 19.12.2026, `tools/desk_schemas.py`, pandera): Typen, Bereiche, Pflichtfelder, Eindeutigkeit je Tabelle.
 - Insider `data/desk/insider/form4.csv`: doppelte Zeilen, Käufe ohne Preis, Handelstag nach Meldetag oder in der Zukunft.
 Jede Feststellung nennt Datei und Zeile/Datum, damit sie nachgeprüft werden kann.
 """
@@ -47,6 +49,17 @@ def check_prices(base: Path = DATA / "prices") -> list[dict]:
         cals[g] = sorted(pd.to_datetime(cnt[cnt >= max(1, len(ds) / 2)].index).date)
     for p in files:
         cal = cals.get(grp(p.stem), [])
+        # 19.12.2026 (Nutzer, Punkt 2): offizieller Börsenkalender (exchange_calendars) statt Mehrheit, wo verfügbar
+        amtl = None
+        try:
+            from tools.desk_boersentage import kalender as _kal
+            # bis zum neuesten Tag dieser Börse in unseren Daten → „Stand hinter der Börse“ misst wie bisher gegen die
+            # anderen Werte derselben Börse, nicht gegen heute (Yahoo liefert den Tag erst nach Schluss)
+            amtl = _kal(grp(p.stem), "2000-01-01", cal[-1]) if cal else None
+        except Exception:   # Paket fehlt → Mehrheits-Kalender wie bisher
+            amtl = None
+        if amtl:
+            cal = amtl
         rel = f"data/desk/prices/{p.name}"
         d = pd.read_csv(p)
         if not {"date", "open", "high", "low", "close"} <= set(d.columns):
@@ -76,6 +89,12 @@ def check_prices(base: Path = DATA / "prices") -> list[dict]:
                 stufe = "Warnung" if len(miss) > 3 else "Hinweis"
                 out.append(_f(stufe, "Kurse", rel, f"{len(miss)} Handelstage der Börse fehlen, z. B. {miss[0]}"
                               + (" (andere Börse/Feiertag möglich)" if len(miss) <= 3 else "")))
+            if amtl:
+                frei = sorted(have - set(amtl))
+                frei = [t for t in frei if pd.Timestamp(t).weekday() < 5]
+                if frei:
+                    out.append(_f("Warnung" if len(frei) > 3 else "Hinweis", "Kurse", rel,
+                                  f"{len(frei)} Kerzen an Tagen ohne Handel laut Börsenkalender, z. B. {frei[-1]} (Quelle prüfen)"))
             stale = [t for t in cal if t > d["date"].iloc[-1]]
             if len(stale) > 5:
                 out.append(_f("Warnung", "Kurse", rel, f"Stand {d['date'].iloc[-1]}, {len(stale)} Handelstage hinter der Börse"))
@@ -189,8 +208,17 @@ def check_scout(base: Path = DATA / "scout", fund: Path = DATA / "fundamentals.c
     return out
 
 
+def check_schemas() -> list[dict]:
+    """19.12.2026 (Nutzer, Punkt 4): feste pandera-Regeln je Tabelle (tools/desk_schemas.py); Verstoß = Fehler."""
+    try:
+        from tools import desk_schemas as S
+    except Exception as e:   # Paket fehlt → als Hinweis melden statt abzubrechen
+        return [_f("Hinweis", "Regeln", "tools/desk_schemas.py", f"pandera nicht verfügbar ({type(e).__name__})")]
+    return [_f("Fehler", "Regeln", d, t) for d, t in S.alle()]
+
+
 def run() -> pd.DataFrame:
-    rows = check_prices() + check_macro() + check_fundamentals() + check_insider() + check_scout()
+    rows = check_prices() + check_macro() + check_fundamentals() + check_insider() + check_scout() + check_schemas()
     order = {"Fehler": 0, "Warnung": 1, "Hinweis": 2}
     d = pd.DataFrame(rows, columns=["stufe", "bereich", "datei", "text"])
     return d.sort_values(["stufe", "bereich"], key=lambda s: s.map(order) if s.name == "stufe" else s).reset_index(drop=True)

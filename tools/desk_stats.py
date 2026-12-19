@@ -217,6 +217,12 @@ def report() -> str:
                   f"Ø Alpha {_f(z['alpha'].mean())} · Ø Marktanteil {_f(z['markt_anteil'].mean())}", ""]
         if len(b["nach_ampel"]):
             L += ["Nach Quant-Ampel am Einstiegstag:", "", b["nach_ampel"].to_markdown(index=False, floatfmt=".4f"), ""]
+    # 19.12.2026 (Nutzer, Punkt 5): Kennzahlen der Papierdepot-Kurve mit quantstats
+    try:
+        from tools import desk_kennzahlen as K, desk_paper as P
+        L += K.markdown(K.kennzahlen(P.simulate_book()["verlauf"]))
+    except Exception as e:   # Paket fehlt oder keine Kurve → Auswertung läuft ohne diesen Teil
+        L += ["## Papierdepot gegen SPY (quantstats)", "", f"Nicht berechnet: {type(e).__name__}.", ""]
     ic = feature_ic()
     nsnap = len(list((ROOT / "data" / "desk" / "snapshots").glob("*.csv")))
     L += ["## Merkmals-Labor (Schnappschüsse → Überrendite 20 Handelstage)", ""]

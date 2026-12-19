@@ -5,3 +5,6 @@ tabulate
 pytest
 xlrd
 edgartools
+exchange_calendars
+pandera
+quantstats

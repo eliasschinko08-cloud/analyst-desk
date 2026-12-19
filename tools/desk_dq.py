@@ -100,7 +100,7 @@ def check_macro(base: Path = DATA / "macro", today: pd.Timestamp | None = None) 
 
 
 # Ausländische Emittenten (Form 20-F/6-K): Quartalsberichte als 6-K ohne XBRL, Jahresabschluss in ifrs-full (14.12.2026)
-AUSL_EMITTENTEN = {"NVO", "SPOT", "TSM"}
+AUSL_EMITTENTEN = {"NVO", "SPOT", "TSM", "NBIS"}
 
 
 def check_fundamentals(path: Path = DATA / "fundamentals.csv", today: pd.Timestamp | None = None) -> list[dict]:

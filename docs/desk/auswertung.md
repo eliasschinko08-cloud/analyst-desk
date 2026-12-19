@@ -1,6 +1,6 @@
 # Analyst-Desk – Auswertung
 
-Stand: 18.12.2026 23:11
+Stand: 19.12.2026 11:09
 
 - ideen: 2
 - abgeschlossen: 1
@@ -46,7 +46,7 @@ Nach conviction:
 
 | id           | ticker   | status   | direction   | entry      |   entry_px | last_date   |   last_close |   unreal_net |   stop_px |   ziel_px |   zum_stop |   zum_ziel |   tage |   rest |    atr |   stop_atr |   ziel_atr | hinweis   |
 |:-------------|:---------|:---------|:------------|:-----------|-----------:|:------------|-------------:|-------------:|----------:|----------:|-----------:|-----------:|-------:|-------:|-------:|-----------:|-----------:|:----------|
-| D-20261205-2 | S        | offen    | long        | 2026-12-07 |    32.0000 | 2026-12-17  |      32.0600 |      -0.0021 |   29.1200 |   36.8000 |     0.1010 |     0.1478 |      9 |     11 | 1.7173 |     1.7100 |     2.7600 |           |
+| D-20261205-2 | S        | offen    | long        | 2026-12-07 |    32.0000 | 2026-12-18  |      34.0100 |       0.0588 |   29.1200 |   36.8000 |     0.1679 |     0.0820 |     10 |     10 | 1.7843 |     2.7400 |     1.5600 |           |
 
 ## Depot-Simulation 10.000 € (0,75 % Risiko je Idee, max. 15 % je Position)
 
@@ -88,12 +88,12 @@ Nach conviction:
 | X-20261210-2 | COST     | US      | earnings   | long        |            1 | closed   | 2026-12-11 | 2026-12-14 | stop     |  -0.038     |  -0.00769734 |  -0.0303027 |  0.004 |
 | X-20261214-1 | BAYN.DE  | XETRA   | other      | long        |            1 | closed   | 2026-12-14 | 2026-12-14 | ziel     |   0.088     |  -0.00214951 |   0.0901495 |  0.004 |
 | X-20261214-2 | SPOT     | US      | other      | long        |            1 | closed   | 2026-12-14 | 2026-12-15 | stop     |  -0.063     |  -0.026825   |  -0.036175  |  0.004 |
-| X-20261217-1 | CHYM     | US      | other      | long        |            1 | open     |            |            |          | nan         | nan          | nan         |  0.004 |
-| X-20261217-2 | G1A.DE   | XETRA   | other      | long        |            1 | open     |            |            |          | nan         | nan          | nan         |  0.004 |
-| X-20261217-3 | LLY      | US      | other      | long        |            1 | open     |            |            |          | nan         | nan          | nan         |  0.004 |
-| X-20261217-4 | PLTR     | US      | other      | long        |            1 | open     |            |            |          | nan         | nan          | nan         |  0.004 |
-| X-20261217-5 | ABI.BR   | EU      | other      | long        |            1 | open     |            |            |          | nan         | nan          | nan         |  0.004 |
-| X-20261217-6 | MRK.DE   | XETRA   | other      | long        |            1 | open     |            |            |          | nan         | nan          | nan         |  0.004 |
+| X-20261217-1 | CHYM     | US      | other      | long        |            1 | open     | 2026-12-18 |            |          | nan         | nan          | nan         |  0.004 |
+| X-20261217-2 | G1A.DE   | XETRA   | other      | long        |            1 | open     | 2026-12-18 |            |          | nan         | nan          | nan         |  0.004 |
+| X-20261217-3 | LLY      | US      | other      | long        |            1 | open     | 2026-12-18 |            |          | nan         | nan          | nan         |  0.004 |
+| X-20261217-4 | PLTR     | US      | other      | long        |            1 | open     | 2026-12-18 |            |          | nan         | nan          | nan         |  0.004 |
+| X-20261217-5 | ABI.BR   | EU      | other      | long        |            1 | open     | 2026-12-18 |            |          | nan         | nan          | nan         |  0.004 |
+| X-20261217-6 | MRK.DE   | XETRA   | other      | long        |            1 | open     | 2026-12-18 |            |          | nan         | nan          | nan         |  0.004 |
 
 Ideen minus Schatten (Ø netto): -0.0647
 
@@ -138,11 +138,11 @@ Ideen minus Schatten (Ø netto): -0.0647
 | R-20261214-3 | MCD       | US      | other      | long        |            1 | closed   | 2026-12-14 | 2026-12-17 | stop_gap |  -0.0450696 |   0.0163805  |  -0.0614501 |  0.004 |
 | R-20261214-4 | GE        | US      | other      | long        |            1 | closed   | 2026-12-14 | 2026-12-16 | stop     |  -0.06      |  -0.0161119  |  -0.0438881 |  0.004 |
 | R-20261214-5 | PANW      | US      | other      | long        |            1 | open     | 2026-12-14 |            |          | nan         | nan          | nan         |  0.004 |
-| R-20261217-1 | LONN.SW   | EUROPA  | other      | long        |            1 | open     |            |            |          | nan         | nan          | nan         |  0.004 |
-| R-20261217-2 | STMN.SW   | EUROPA  | other      | long        |            1 | open     |            |            |          | nan         | nan          | nan         |  0.004 |
-| R-20261217-3 | CARL-B.CO | EUROPA  | other      | long        |            1 | open     |            |            |          | nan         | nan          | nan         |  0.004 |
-| R-20261217-4 | ALC.SW    | EUROPA  | other      | long        |            1 | open     |            |            |          | nan         | nan          | nan         |  0.004 |
-| R-20261217-5 | MRK.DE    | XETRA   | other      | long        |            1 | open     |            |            |          | nan         | nan          | nan         |  0.004 |
+| R-20261217-1 | LONN.SW   | EUROPA  | other      | long        |            1 | open     | 2026-12-18 |            |          | nan         | nan          | nan         |  0.004 |
+| R-20261217-2 | STMN.SW   | EUROPA  | other      | long        |            1 | open     | 2026-12-18 |            |          | nan         | nan          | nan         |  0.004 |
+| R-20261217-3 | CARL-B.CO | EUROPA  | other      | long        |            1 | open     | 2026-12-18 |            |          | nan         | nan          | nan         |  0.004 |
+| R-20261217-4 | ALC.SW    | EUROPA  | other      | long        |            1 | open     | 2026-12-18 |            |          | nan         | nan          | nan         |  0.004 |
+| R-20261217-5 | MRK.DE    | XETRA   | other      | long        |            1 | open     | 2026-12-18 |            |          | nan         | nan          | nan         |  0.004 |
 | R-20261218-1 | SOON.SW   | EUROPA  | other      | long        |            1 | open     |            |            |          | nan         | nan          | nan         |  0.004 |
 | R-20261218-2 | IMB.L     | EUROPA  | other      | long        |            1 | open     |            |            |          | nan         | nan          | nan         |  0.004 |
 | R-20261218-3 | SHL.DE    | XETRA   | other      | long        |            1 | open     |            |            |          | nan         | nan          | nan         |  0.004 |

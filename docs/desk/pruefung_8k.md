@@ -1,15 +1,15 @@
 # Prüfung des Pressemitteilungs-Lesers (tools/desk_8k.py)
 
-Stand 18.12.2026. Vergleich der jüngsten gelesenen Ergebnis-Pressemitteilung je Wert mit den
+Stand 19.12.2026. Vergleich der jüngsten gelesenen Ergebnis-Pressemitteilung je Wert mit den
 strukturierten SEC-XBRL-Zahlen desselben Quartals (tools/desk_sources, `data/desk/fundamentals.csv`).
 Toleranz: Umsatz J/J ± 1,5 Prozentpunkte, verwässertes EPS ± 0,02 $ bzw. ± 2 %.
 
 | | Ergebnis |
 |---|---|
-| Vergleichbare Werte | 109 |
-| Umsatz J/J übereinstimmend | 42 von 64 (66 %) |
-| Umsatz nicht gelesen (XBRL hat ihn) | 45 |
-| EPS übereinstimmend | 33 von 42 (79 %) |
+| Vergleichbare Werte | 110 |
+| Umsatz J/J übereinstimmend | 45 von 66 (68 %) |
+| Umsatz nicht gelesen (XBRL hat ihn) | 44 |
+| EPS übereinstimmend | 32 von 41 (78 %) |
 | EPS nicht gelesen (XBRL hat ihn) | 57 |
 
 **Folgerung:** Der Textmuster-Leser trifft beim EPS meist, wenn er einen Wert findet, liest ihn aber oft nicht. Beim Umsatz
@@ -18,14 +18,14 @@ greift er manchmal eine Sparte (Cloud, vergleichbare Flächen) statt des Gesamtu
 aus der Pressemitteilung kommen das **Prognose-Signal** und die Kernsätze (mit Link zur Quelle). Vor jeder Verwendung im
 Urteil die Quelle öffnen.
 
-## Abweichungen (29)
+## Abweichungen (28)
 
 | ticker   | quartal_ende   |   pm_umsatz |   xbrl_umsatz |   pm_eps |   xbrl_eps |
 |:---------|:---------------|------------:|--------------:|---------:|-----------:|
 | APH      | 2026-09-30     |        65   |         65.14 |     0.81 |       0.79 |
 | CDNS     | 2026-09-30     |        18   |         21.99 |     1.63 |       1.05 |
 | COHR     | 2026-09-30     |        50   |         49.89 |     2.37 |       1.9  |
-| CRCL     | 2026-09-30     |        17   |        626.78 |   nan    |       0.84 |
+| COST     | 2026-11-22     |        12.7 |         12.57 |     0.13 |       5.66 |
 | CRM      | 2026-10-31     |         8   |         13.36 |   nan    |       2.47 |
 | CVX      | 2026-09-30     |        -9   |         35.43 |   nan    |       5.06 |
 | DIS      | 2026-10-03     |         8   |         15.5  |     1.51 |     nan    |
@@ -42,8 +42,7 @@ Urteil die Quelle öffnen.
 | SBUX     | 2026-09-27     |         7.2 |         -4.47 |   nan    |     nan    |
 | SNDK     | 2026-10-02     |        23   |        377.95 |    52.6  |      52.6  |
 | SNOW     | 2026-10-31     |       126   |         43.08 |   nan    |      -0.65 |
-| SNPS     | 2026-07-31     |       nan   |         42.37 |     3.91 |       2.84 |
-| SOFI     | 2026-09-30     |        44   |          4.21 |     0.18 |       0.18 |
+| SNPS     | 2026-10-31     |        18   |         15.85 |     4.11 |     nan    |
 | STX      | 2026-10-02     |       nan   |         61.01 |     9.2  |       7.59 |
 | TGT      | 2026-10-31     |         5.6 |          7.11 |    10.65 |       2.65 |
 | TJX      | 2026-10-31     |         4   |          5.52 |     1.39 |       1.39 |

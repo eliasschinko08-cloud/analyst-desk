@@ -1,20 +1,16 @@
 # Datenqualität
 
-Stand: 18.12.2026 23:11 · Prüfregeln: `tools/desk_dq.py`
+Stand: 19.12.2026 11:09 · Prüfregeln: `tools/desk_dq.py`
 
-**0 Fehler · 9 Warnungen · 87 Hinweise**
+**0 Fehler · 5 Warnungen · 88 Hinweise**
 
 | stufe   | bereich        | datei                              | text                                                                                                                     |
 |:--------|:---------------|:-----------------------------------|:-------------------------------------------------------------------------------------------------------------------------|
 | Warnung | Quartalszahlen | data/desk/fundamentals.csv         | ANT: keine Umsatzreihe in XBRL (andere Tags?)                                                                            |
-| Warnung | Quartalszahlen | data/desk/fundamentals.csv         | CEG: letztes Quartal 2026-06-30 (171 Tage alt)                                                                           |
-| Warnung | Quartalszahlen | data/desk/fundamentals.csv         | CRCL: op_marge 101% unplausibel                                                                                          |
-| Warnung | Quartalszahlen | data/desk/fundamentals.csv         | CRCL: netto_marge 109% unplausibel                                                                                       |
+| Warnung | Quartalszahlen | data/desk/fundamentals.csv         | CEG: letztes Quartal 2026-06-30 (172 Tage alt)                                                                           |
 | Warnung | Quartalszahlen | data/desk/fundamentals.csv         | IONQ: netto_marge 324% unplausibel                                                                                       |
 | Warnung | Quartalszahlen | data/desk/fundamentals.csv         | MSTR: op_marge 16671% unplausibel                                                                                        |
 | Warnung | Quartalszahlen | data/desk/fundamentals.csv         | MSTR: netto_marge 15573% unplausibel                                                                                     |
-| Warnung | Quartalszahlen | data/desk/fundamentals.csv         | NBIS: keine Umsatzreihe in XBRL (andere Tags?)                                                                           |
-| Warnung | Quartalszahlen | data/desk/fundamentals.csv         | SOFI: netto_marge 147% unplausibel                                                                                       |
 | Hinweis | Insider        | data/desk/insider/form4.csv        | 445 gleichlautende Zeilen (oft echte Mehrfach-Teilgeschäfte, prüfen)                                                     |
 | Hinweis | Kurse          | data/desk/prices/A3GMKD.csv        | 2 Handelstage der Börse fehlen, z. B. 2025-10-24 (andere Börse/Feiertag möglich)                                         |
 | Hinweis | Kurse          | data/desk/prices/A3GPMN.csv        | 1 Handelstage der Börse fehlen, z. B. 2026-03-06 (andere Börse/Feiertag möglich)                                         |
@@ -94,6 +90,7 @@ Stand: 18.12.2026 23:11 · Prüfregeln: `tools/desk_dq.py`
 | Hinweis | Quartalszahlen | data/desk/fundamentals.csv         | CRM: Aktienzahl -15% in ≈ 1 Jahr (Übernahme/Ausgabe/Rückkauf? prüfen)                                                    |
 | Hinweis | Quartalszahlen | data/desk/fundamentals.csv         | IONQ: Aktienzahl +22% in ≈ 1 Jahr (Übernahme/Ausgabe/Rückkauf? prüfen)                                                   |
 | Hinweis | Quartalszahlen | data/desk/fundamentals.csv         | LITE: Aktienzahl +28% in ≈ 1 Jahr (Übernahme/Ausgabe/Rückkauf? prüfen)                                                   |
+| Hinweis | Quartalszahlen | data/desk/fundamentals.csv         | NBIS: ausländischer Emittent (20-F/6-K, IFRS) – keine Quartalsreihe in SEC-XBRL; Quartalszahlen aus der Firmenmitteilung |
 | Hinweis | Quartalszahlen | data/desk/fundamentals.csv         | NVO: ausländischer Emittent (20-F/6-K, IFRS) – keine Quartalsreihe in SEC-XBRL; Quartalszahlen aus der Firmenmitteilung  |
 | Hinweis | Quartalszahlen | data/desk/fundamentals.csv         | PANW: Aktienzahl +18% in ≈ 1 Jahr (Übernahme/Ausgabe/Rückkauf? prüfen)                                                   |
 | Hinweis | Quartalszahlen | data/desk/fundamentals.csv         | SPOT: ausländischer Emittent (20-F/6-K, IFRS) – keine Quartalsreihe in SEC-XBRL; Quartalszahlen aus der Firmenmitteilung |
@@ -101,5 +98,5 @@ Stand: 18.12.2026 23:11 · Prüfregeln: `tools/desk_dq.py`
 | Hinweis | Quartalszahlen | data/desk/fundamentals.csv         | TSM: ausländischer Emittent (20-F/6-K, IFRS) – keine Quartalsreihe in SEC-XBRL; Quartalszahlen aus der Firmenmitteilung  |
 | Hinweis | Scout          | data/desk/scout/insider_kaeufe.csv | LOOP: Kauf 3,226 Mio. $ – Tippfehler in der Meldung? (0001733547-26-000004)                                              |
 | Hinweis | Scout          | data/desk/scout/wachstum.csv       | 24 Firmen mit Umsatzänderung über 300 % (Zukauf, Abspaltung, Konzeptwechsel? z. B. XNCR, USO, FF, PGEN, PTGX)            |
-| Hinweis | Scout          | data/desk/scout/wachstum.csv       | Gegenprobe mit Universums-Quartalszahlen: 91 gleiche Quartale, 0 Abweichungen > 2 Pp.                                    |
+| Hinweis | Scout          | data/desk/scout/wachstum.csv       | Gegenprobe mit Universums-Quartalszahlen: 87 gleiche Quartale, 0 Abweichungen > 2 Pp.                                    |
 

@@ -1,17 +1,17 @@
 {
- "erstellt": "18.12.2026 23:05",
+ "erstellt": "19.12.2026 11:02",
  "steckbriefe": [
   {
    "ticker": "RELY",
    "firma": "Remitly Global, Inc.",
    "signale": "Insider-Cluster 2 Käufer, 1.189 T$ (inkl. CEO/CFO) · Umsatz +22% CY2026Q3 · operative Marge +11 Pp. zum Vorjahresquartal",
    "punkte": 5.5,
-   "schluss": 25.59,
-   "datum": "2026-12-17",
+   "schluss": 26.68,
+   "datum": "2026-12-18",
    "trend": "über 200T, nahe Hoch",
-   "r_3m": 0.1671226630186957,
-   "abst_hoch": -0.0858928571428572,
-   "umsatz_usd_20d": 85709047.164,
+   "r_3m": 0.2359888837424733,
+   "abst_hoch": -0.0469642857142857,
+   "umsatz_usd_20d": 94093841.389,
    "insider": [
     {
      "datum": "2026-11-30",
@@ -33,7 +33,7 @@
     }
    ],
    "kaufkurs_mittel": 21.862224183583407,
-   "seit_kauf": 0.1705121942357457,
+   "seit_kauf": 0.22036988441616634,
    "umsatz": {
     "quartal": "CY2026Q3",
     "umsatz": 509839000.0,
@@ -99,12 +99,12 @@
    "firma": "Solaris Energy Infrastructure, Inc.",
    "signale": "Insider-Cluster 2 Käufer, 55 T$ · Umsatz +104% (Vq. +30%) CY2026Q3",
    "punkte": 4.5,
-   "schluss": 68.66,
-   "datum": "2026-12-17",
+   "schluss": 70.74,
+   "datum": "2026-12-18",
    "trend": "über 200T",
-   "r_3m": -0.0143554407120298,
-   "abst_hoch": -0.2033878640213482,
-   "umsatz_usd_20d": 152067951.991,
+   "r_3m": 0.0238818931828048,
+   "abst_hoch": -0.1792551340062652,
+   "umsatz_usd_20d": 157325383.541,
    "insider": [
     {
      "datum": "2026-11-24",
@@ -135,7 +135,7 @@
     }
    ],
    "kaufkurs_mittel": 55.85612244897959,
-   "seit_kauf": 0.2292296169093333,
+   "seit_kauf": 0.2664681488518241,
    "umsatz": {
     "quartal": "CY2026Q3",
     "umsatz": 341089000.0,
@@ -201,12 +201,12 @@
    "firma": "Chime Financial, Inc.",
    "signale": "Umsatz +32% (Vq. +27%) CY2026Q3 · Gewinnwende (Vorjahresquartal Verlust) · operative Marge +17 Pp. zum Vorjahresquartal",
    "punkte": 4.5,
-   "schluss": 34.21,
-   "datum": "2026-12-17",
+   "schluss": 33.98,
+   "datum": "2026-12-18",
    "trend": "über 200T, nahe Hoch",
-   "r_3m": 0.1279261457303,
-   "abst_hoch": -0.0739036275040605,
-   "umsatz_usd_20d": 243755345.178,
+   "r_3m": 0.1356951871657752,
+   "abst_hoch": -0.0801299404439632,
+   "umsatz_usd_20d": 256950197.728,
    "umsatz": {
     "quartal": "CY2026Q3",
     "umsatz": 718001000.0,
@@ -272,12 +272,12 @@
    "firma": "Chiron Real Estate Inc.",
    "signale": "Insider-Cluster 4 Käufer, 1.535 T$ (inkl. CEO/CFO)",
    "punkte": 4.5,
-   "schluss": 39.22,
-   "datum": "2026-12-17",
+   "schluss": 38.54,
+   "datum": "2026-12-18",
    "trend": "über 200T, nahe Hoch",
-   "r_3m": 0.0921748816485659,
-   "abst_hoch": -0.0040629761300153,
-   "umsatz_usd_20d": 9818008.7975,
+   "r_3m": 0.064053009387079,
+   "abst_hoch": -0.0252908447142135,
+   "umsatz_usd_20d": 10202703.5975,
    "insider": [
     {
      "datum": "2026-12-02",
@@ -344,7 +344,7 @@
     }
    ],
    "kaufkurs_mittel": 32.532105753947235,
-   "seit_kauf": 0.20557827693773856,
+   "seit_kauf": 0.18467584888272426,
    "umsatz": {
     "quartal": "CY2026Q3",
     "umsatz": 6239000.0,
@@ -410,12 +410,12 @@
    "firma": "GLAUKOS Corp",
    "signale": "Umsatz +58% (Vq. +50%) CY2026Q3 · Gewinnwende (Vorjahresquartal Verlust) · operative Marge +13 Pp. zum Vorjahresquartal",
    "punkte": 4.5,
-   "schluss": 262.2,
-   "datum": "2026-12-17",
+   "schluss": 267.19,
+   "datum": "2026-12-18",
    "trend": "über 200T, nahe Hoch",
-   "r_3m": 0.6006348818753433,
-   "abst_hoch": -0.0511345130821843,
-   "umsatz_usd_20d": 349074894.75,
+   "r_3m": 0.6541199777131184,
+   "abst_hoch": -0.0330763941663951,
+   "umsatz_usd_20d": 355211060.15,
    "umsatz": {
     "quartal": "CY2026Q3",
     "umsatz": 211030000.0,

@@ -372,6 +372,10 @@
 > **Nächster Schritt (genau einer):** Aufbau-Sitzung: Coverage-Akten der nächsten Welle (JNJ, MS, BA, UNH, V, META, MSFT, …; Termine
 > beim Unternehmen bestätigen und in `desk/kalender.md` übernehmen) – Unter-Agenten ohne Alpha Vantage.
 
+## 19.12.2026 (später) – ANT-Analyse (Nutzer: „Weiter“)
+- **ANT-Akte mit Kennzahlen, These, Risiken, Bewertung** aus dem 424B4: Umsatz je Quartal Q1 25 – Q3 26 (Q3 26: 16.956 Mio. $, +1.127 % J/J, +47 % Q/Q), op. Ergebnis Q2 26 +974 / Q3 26 −567 Mio. $, op. Cashflow 9 M +6,6 Mrd. $, Liquidität pro forma 232 Mrd. $; GAAP-Verlust fast ganz aus Neubewertung der Wandelanleihen (−94,3 Mrd. $). EV ≈ 22× Q3-Jahresrate / ≈ 43× Umsatz 12 M (eigene Rechnung, Börsenwert Finnhub). These falsifiziert bei Umsatz Q4 < Q3 oder Rechenkosten > 70 % vom Umsatz. Keine Idee (Radar erst ab 30 Tagen, Termin offen, Watchlist 2/4).
+- **CEG-Warnung geklärt:** 10-Q Q3 am 09.11. eingereicht, aber SEC-companyfacts enthält die Zahlen noch nicht (Quelle, kein Leserfehler) – Warnung bleibt.
+
 ## 19.12.2026 – Datenqualität neue Werte (Nutzer: „Ok dann weiter arbeiten“)
 - **ANT-Sperrfrist korrigiert (Primärquelle 424B4, „Shares Eligible for Future Sale“):** keine 90-Tage-Frist, sondern gestaffelte Freigaben ab Prospektdatum 18.11.2026 – 15.12.2026 (303 Mio.), **05.01.2027** (303 Mio.), **19.01.** (353 Mio.), **02.02.** (353 Mio.), 2. Handelstag nach den Jahreszahlen GJ26 (1,7 Mrd.), danach alle 14 Tage je 480 Mio.; Rest nach Q1-Zahlen bzw. spätestens 17.05./18.11.2027. Tabelle in `desk/coverage/ANT.md`. **Watchlist: B4 nicht erfüllt → ANT 2/4** (datierte Korrektur in der Zeile; die Abendanalyse 18.12. hatte B4 auf Basis der falschen 90 Tage als erfüllt gewertet).
 - **Umsatz-Fehler im XBRL-Leser behoben** (`desk_sources._quarterly`): Bei gleichem letzten Quartal gewann der Teilumsatz „RevenueFromContractWithCustomer…“. Jetzt zählen „Revenues“ bzw. „RevenuesNetOfInterestExpense“, wenn > 5 % größer. Betroffen: CRCL (207 Mio. → 864,9 Mio. $; op. Marge 100 % → 24 %), SOFI (163 Mio. → 1,385 Mrd. $; Nettomarge 147 % → 17 %), AFRM, MELI, CEG, VST, COP. Banken unverändert. 4 Tests (`tests/test_desk_sources_umsatz.py`).

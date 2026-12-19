@@ -208,7 +208,7 @@ a.tk{text-decoration:none;border-bottom:1px dotted var(--mut)}
 a.tk:hover{border-bottom-color:var(--ink)}
 </style>
 <header class="top"><div class="wrap">
-  <div class="bar"><a class="brand" href="#heute" style="text-decoration:none"><i id="dot"></i>Analyst-Desk</a><span class="ver" title="Version der App-Oberfläche">App 19.12. e</span><button type="button" class="thm" id="thm" title="Hell/Dunkel umschalten (Taste T)"><svg class="ic i1" aria-hidden="true"><use href="#i-moon"/></svg>Dunkel</button>
+  <div class="bar"><a class="brand" href="#heute" style="text-decoration:none"><i id="dot"></i>Analyst-Desk</a><span class="ver" title="Version der App-Oberfläche">App 19.12. f</span><button type="button" class="thm" id="thm" title="Hell/Dunkel umschalten (Taste T)"><svg class="ic i1" aria-hidden="true"><use href="#i-moon"/></svg>Dunkel</button>
     <div class="srch"><input id="q" type="search" placeholder="Wert oder Befehl … ( / , ? = Hilfe)" aria-label="Wertpapier suchen (Ticker oder Name)" autocomplete="off"><div id="qres" class="qres pan" role="listbox" hidden></div></div>
     <a class="stand" id="stand" href="#daten" title="Datenstand je Quelle – Details unter Daten">Lade Daten …</a><button class="btn ghost" id="inst" hidden>Als App installieren</button></div>
 </div><div class="tape" id="tape" aria-label="Marktzeile"></div><div class="tape nleiste" id="nleiste" aria-label="Nachrichten-Leiste"></div></header>
@@ -3574,6 +3574,23 @@ html:not([data-skin=term]) .tape span{border-right-color:rgb(255 255 255/.08)}
 .tape i.up{color:#5ee09a}.tape i.dn{color:#ff8a84}
 #sg-teaser>.sec.t3>.sech h2{font-size:20px}
 html[data-skin=term] #v-heute .top1 .sech h2 *{color:inherit}
+/* Stufe 2 (19.12.2026): Kopf, Tabellen, Eingaben, Handy */
+html:not([data-skin=term]) .brand .lg{background:var(--ink);color:var(--bg)}
+html:not([data-skin=term]) table.t th,html:not([data-skin=term]) table.t td{padding:8px 10px}
+html:not([data-skin=term]) table.t td{vertical-align:middle}
+html:not([data-skin=term]) table.t th{border-bottom:1px solid var(--line);white-space:nowrap}
+html:not([data-skin=term]) table.t tbody tr:hover td{background:color-mix(in srgb,var(--ink) 3%,transparent)}
+html:not([data-skin=term]) .km-t td{padding:7px 8px!important}
+html:not([data-skin=term]) .wm-t td{padding-top:7px!important;padding-bottom:7px!important}
+html:not([data-skin=term]) :is(.dform input,.dform select,.kin,.fbar select,.fbar input,.ask input,.km-tools input,.ctl select,.ctl input[type=number],.sg-f input,.sg-f select,.vg-in input,.flt input.kin,.flt select){background:var(--pan);border:1px solid color-mix(in srgb,var(--ink) 16%,var(--line));border-radius:var(--r2);font-family:var(--ff)}
+html:not([data-skin=term]) :is(input,select,textarea):focus{border-color:var(--acc);outline:0;box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 18%,transparent)}
+html:not([data-skin=term]) .srch input{font-family:var(--ff)}
+html:not([data-skin=term]) .srch input::placeholder{font-family:var(--ff)}
+html:not([data-skin=term]) .nleiste{font-family:var(--ff)}
+html:not([data-skin=term]) .nleiste em{font:600 10.5px var(--ff);letter-spacing:.02em;color:#f0b14a}
+html:not([data-skin=term]) .figs{border-radius:var(--r)}
+html:not([data-skin=term]) .figs>.fig1 .n{font-family:var(--fd)!important;font-weight:700}
+@media(max-width:700px){.nleiste{display:none}.top .stand,.top #stand{font-size:11px}}
 </style>
 </body>
 </html>

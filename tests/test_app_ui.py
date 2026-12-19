@@ -58,7 +58,8 @@ def test_route_aktienvergleich():
     assert "'vergleich'" in SRC.split("const views=")[1].split("];")[0], "vergleich fehlt in views"
     assert "h.startsWith('vergleich/')?'vergleich'" in SRC, "Route #vergleich/<T,…> fehlt"
     assert "async function vgView(" in SRC and "function vgChart(" in SRC and "function vgTabelle(" in SRC
-    assert "#vergleich/'+encodeURIComponent(t)" in SRC, "Link „Vergleichen →“ auf der Wert-Seite fehlt"
+    # seit 19.12.2026 in der Werkzeug-Leiste des Wertkopfs (nav.wtools)
+    assert ("#vergleich/'+encodeURIComponent(t)" in SRC or "['#vergleich/','arrow-up-down','Vergleichen'" in SRC), "Link „Vergleichen“ auf der Wert-Seite fehlt"
     assert "window.DK={kurseLaden," in SRC, "Vergleich soll den Kurs-Cache der Wert-Seite mitnutzen"
     vg = SRC.split("Aktienvergleich (19.12.2026)")[1]
     assert "cdn.jsdelivr" not in vg and "cdnjs" not in vg, "Vergleich darf kein CDN brauchen"

@@ -24,7 +24,7 @@ Politiker-Käufe und Marktstruktur und veröffentlicht daraus **0–3 Swing-Idee
 4. **Kapitalflüsse** – Insider-Käufe (INSIDER_TRANSACTIONS), Kongress-Trades (CONGRESS_TRADES), auffällige Optionsdaten,
    13F, ETF-Zuflüsse – soweit kostenlos verfügbar.
 5. **Technik/Marktstruktur** – Trend (50/200 Tage), Abstand zu Hoch/Tief, Gap-Verhalten nach der Meldung, Liquidität
-   (nur Aktien mit Marktkapitalisierung ≥ 2 Mrd. USD und Tagesumsatz ≥ 20 Mio. USD), ATR für Stop.
+   (nur Aktien mit Marktkapitalisierung ≥ 500 Mio. USD – bis 20.12.2026: 2 Mrd., Nachtrag 19.12.2026 (1) – und Tagesumsatz ≥ 20 Mio. USD), ATR für Stop.
 6. **Risiko-Manager** – Freigabe nur, wenn: ≥ 2 unabhängige Säulen (z. B. Zahlen + Ausblick + Kursreaktion), klarer
    Katalysator, Invalidierung benannt, keine Quartalszahlen innerhalb der Haltedauer, ≤ 10 offene Ideen, ≤ 3 je Sektor,
    keine zwei Ideen auf denselben Haupttreiber.
@@ -283,3 +283,17 @@ Beantwortet die Frage aus dem Wochenbericht KW 50 (Vorschlag 2). Frühere Ideen 
 - Kaufen ≥ 5 verschiedene Insider am selben Tag zum selben Preis, gilt das als Programm (z. B. TSMC-Mitarbeiterkäufe zu 70,14 $ = Taiwan-Aktie,
   1 ADR = 5 Aktien) und zählt nicht als Insider-Kauf/Cluster (`desk_quant.SAMMEL_MIN`). Anlass: TSM stand mit „98 Käufe – Cluster“ im Radar.
 - Annahme-Regel, Säulen und Limits unverändert.
+
+## Nachtrag 19.12.2026 (1) – Börsenwert-Grenze und neue Börsengänge (Nutzer 19.12.2026 abends; gilt vorwärts ab Handelstag 21.12.2026)
+Nutzer: „Regeln bisschen lockern in Bezug vor allem auf Marktkapitalisierung … auch neue Aktien, wie zum Beispiel jetzt Anthropic, die jetzt
+erst den Börsengang vor kurzem hatten, auch sofort mit einbeziehen“. Auswahl im Dialog: „Ideen ab 500 Mio. $“ und „Ab 20 Tagen, volles Risiko“.
+- **Börsenwert:** Säule 5 (Liquidität) verlangt für Ideen nur noch **≥ 500 Mio. USD Marktkapitalisierung** (vorher 2 Mrd.); der
+  **Tagesumsatz ≥ 20 Mio. USD** bleibt. Für das Universum gibt es keine Börsenwert-Grenze mehr (der frühere US-Tech-Richtwert 10 Mrd. $
+  entfällt; HUBS bleibt).
+- **Neue Börsengänge:** sofort ins Universum (Kurse, Akte, Chart, News, Termine). Einschätzung, Radar und Papierdepot-Auswahl ab
+  **20 Handelstagen** (vorher 60 bzw. 30; `MIN_TAGE`/`MIN_HIST`/`MIN_DAYS` in desk_signale, desk_quant, desk_paper). Bis 60 Handelstage
+  steht „Börsengang – ohne Statistik“ an der Einschätzung; sie wird nie „stark“ (keine belastbare Basisrate). **Volles Risiko** 0,75 % je Idee.
+- **Unverändert:** Annahme-Regel (40 abgeschlossene Ideen), Basisrate gegen Break-even (wird angezeigt), Sperre bei Quartalszahlen in der
+  Haltedauer, Sperre bei Lock-up-Freigaben in der Haltedauer (`desk/sperrfristen.csv`), Red Team, Risiko-Freigabe, Scalable-Pflicht, kein Hebel
+  bei Börsengängen ohne Statistik. Das Radar-Protokoll (`desk/radar_log.csv`) misst weiter erst ab 60 Kurstagen, damit der laufende
+  Vorwärtstest des Radars vergleichbar bleibt.

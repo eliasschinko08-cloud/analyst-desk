@@ -50,7 +50,7 @@ Kennzahl mit Quelle. Kein Handel, keine Konten, keine Zugangsdaten – der Desk 
    4. Kapitalflüsse: INSIDER_TRANSACTIONS / CONGRESS_TRADES nur für Kandidaten; auffällige Käufe nennen.
    5. Technik je Kandidat: Trend 50/200, Reaktion auf die Meldung, ATR(14) → Stop 1,5–2,5 ATR, Ziel ≥ 1,5 × Stop.
    6. Risiko-Freigabe nach KONZEPT (≥ 2 Säulen, Katalysator, Invalidierung, keine Zahlen in der Haltedauer,
-      ≤ 10 offen, ≤ 3 je Sektor, Marktkapitalisierung ≥ 2 Mrd. USD, Tagesumsatz ≥ 20 Mio. USD).
+      ≤ 10 offen, ≤ 3 je Sektor, Marktkapitalisierung ≥ 500 Mio. USD (seit 21.12.2026, vorher 2 Mrd.), Tagesumsatz ≥ 20 Mio. USD).
    7. **Red Team** je Kandidat: stärkster Gegenfall (3–5 Sätze), die Freigabe antwortet darauf.
       **Ab Do 10.12.2026 durch den eigenen Agenten:** Agent-Werkzeug, `subagent_type` „red-team“ (ist der Name unbekannt:
       „general-purpose“ mit dem Inhalt von `.claude/agents/red-team.md` als Anweisung). Übergib NUR Ticker, Richtung, Einstieg,

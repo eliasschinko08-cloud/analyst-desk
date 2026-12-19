@@ -18,7 +18,8 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHWELLE = 0.6
-MIN_TAGE = 60
+MIN_TAGE = 20          # KONZEPT-Nachtrag 19.12.2026 (1): Börsengänge ab 20 Handelstagen (vorher 60)
+STAT_TAGE = 60         # darunter: Kennzeichnung „Börsengang – ohne Statistik“
 
 
 def _f(x):
@@ -65,6 +66,10 @@ def einschaetzen(radar: list[dict], offene_ideen: dict | None = None, scalable: 
         elif r.get("markt") == "EUROPA" and st != "bestätigt":
             sperren.append("Scalable-Handelbarkeit noch nicht bestätigt")
         stat_ok = p is not None and be is not None and p >= be
+        jung = (r.get("tage") or 0) < STAT_TAGE
+        if jung:
+            stat_ok = False
+            grund = f"Börsengang – ohne Statistik ({int(r.get('tage') or 0)} Handelstage) · " + grund
         if richtung == "NEUTRAL":
             staerke = "—"
         elif idee:
@@ -77,7 +82,8 @@ def einschaetzen(radar: list[dict], offene_ideen: dict | None = None, scalable: 
                     "richtung": richtung, "staerke": staerke, "quelle": quelle,
                     "punkte_long": sl, "punkte_short": ss, "stop_pct": stop, "ziel_pct": ziel, "tage": tage,
                     "basisrate": p, "breakeven": be, "statistik_ok": stat_ok, "grund": grund, "sperren": sperren,
-                    "p_emp": p_emp, "schluss": _f(r.get("schluss")), "datum": r.get("datum"), "r_1m": _f(r.get("r_1m"))})
+                    "p_emp": p_emp, "schluss": _f(r.get("schluss")), "datum": r.get("datum"), "r_1m": _f(r.get("r_1m")),
+                    "boersengang": jung})
     rang = {"Desk-Idee": 0, "stark": 1, "mittel": 2, "gesperrt": 3, "—": 4}
     out.sort(key=lambda x: (rang[x["staerke"]], -max(x["punkte_long"] or 0, x["punkte_short"] or 0)))
     return out

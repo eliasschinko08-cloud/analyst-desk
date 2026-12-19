@@ -28,7 +28,7 @@ COLS = ["id", "published_utc", "ticker", "name", "direction", "stop_pct", "targe
         "p_basis", "breakeven", "begruendung", "risiken"]
 START_EUR = 10_000.0
 MAX_OPEN, MAX_SECTOR = 10, 3
-MIN_SCORE, MIN_DAYS = 0.6, 60
+MIN_SCORE, MIN_DAYS = 0.6, 20   # MIN_DAYS: KONZEPT-Nachtrag 19.12.2026 (1), Börsengänge ab 20 Handelstagen (vorher 60)
 SCALABLE_PFLICHT_AB = "2026-12-14"   # Nutzer 13.12.2026, gilt vorwärts
 
 

@@ -23,6 +23,7 @@ from tools import desk_sources as SRC
 
 ROOT = Path(__file__).resolve().parents[1]
 PRICES = ROOT / "data" / "desk" / "prices"
+MIN_HIST = 20          # Mindest-Kurstage für Radar und Einschätzung (KONZEPT-Nachtrag 19.12.2026 (1), vorher 30/60)
 MIN_EMP = 250         # ab so vielen (überlappenden) historischen Fällen zählt nur die Empirie; darunter Mischung mit Simulation
 N_SIM = 4000
 EMP_MAX = 0.5         # Obergrenze für das Gewicht der Empirie (seit 06.12.2026 spät)
@@ -314,7 +315,7 @@ def radar(prices: Path = PRICES, universe: Path = ROOT / "desk" / "universe.csv"
         if t not in uni.index or uni.loc[t, "status"] != "aktiv":
             continue
         px = E.load_prices(p)
-        if px is None or len(px) < 30:
+        if px is None or len(px) < MIN_HIST:   # Nachtrag 19.12.2026 (1): Börsengänge ab 20 Handelstagen
             continue
         mk = uni.loc[t, "markt"]
         f = features(px, bench.get(mk) if bench.get(mk) is not None else spy)   # RS gegen den Maßstab der eigenen Börse

@@ -1,5 +1,14 @@
 # QUESTIONS – Nutzer-Entscheidungen und offene Fragen (neueste gehen vor)
 
+## 19.12.2026 abends – Arbeitsliste während Abwesenheit (2–3 h, Auswahl-Dialog)
+- **Reihenfolge:** „Abwechselnd“ – Oberfläche und Daten im Wechsel (Module/Werkzeuge, ESEF, Verknüpfungen, SEC-Lücken in Akten, Volumen im
+  Kerzenchart, Zahlentermine aus zwei Quellen, Startseite/leere Zustände, große Abnahme).
+- **Extras falls Zeit:** Watchlist-Kacheln (30-Tage-Verlauf) und Sektor-Heatmap neu (Treemap nach Börsenwert).
+- **HUBS:** „Drin lassen“ – bleibt im US-Tech-Universum trotz 7,9 Mrd. $ Börsenwert (10-Mrd.-Grenze = Richtwert).
+- **Handy-Meldung:** „Nein“ – keine Push-Nachricht zum Ende der Liste; Zusammenfassung im Chat.
+- **Regeln lockern (Börsenwert, Börsengänge):** „Ideen ab 500 Mio. $“ (Tagesumsatz ≥ 20 Mio. $ bleibt, Universum ohne Grenze) und
+  „Ab 20 Tagen, volles Risiko“ für neue Börsengänge (Kennzeichnung „ohne Statistik“) → KONZEPT-Nachtrag 19.12.2026 (1), gilt ab 21.12.
+
 ## 19.12.2026 – Modell, Konsens-Daten, Zahlensaison, Charts (Auswahl-Dialog)
 - **Modell/Effort:** „Opus auf high“ – normale Arbeit mit Claude Opus 5.5 auf Effort high (statt medium); Fable 5.2 nur testweise für einzelne
   Earnings-Analysen im Januar, danach Qualitätsvergleich. (Umstellung macht der Nutzer in der App; Unter-Agenten für Analysen auf high.)

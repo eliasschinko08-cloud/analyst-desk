@@ -1,5 +1,23 @@
 # QUESTIONS – Nutzer-Entscheidungen und offene Fragen (neueste gehen vor)
 
+## 19.12.2026 ≈ 21:15 – Elemente der Oberfläche (Auswahl-Dialog) und Umsetzungsliste
+- **Kopfleiste:** große Suche (Aktie/Seite/Befehl, Taste /) + Ampel-Abzeichen + **Börsenstatus & Uhrzeit** (US/Xetra offen/zu, Kursstand).
+  Keine Glocke; Hell/Dunkel-Umschalter bleibt in den Einstellungen.
+- **Seitenleiste:** einklappbar auf Symbole; Gruppen Übersicht · Märkte · Analyse · Mehr.
+- **Startseite:** Depot oben, dann **Beste Ideen (5–8), Nächste Zahlen, Heute wichtig, Watchlist-Kacheln, Sektor-Heatmap,
+  Neue Akten & Analysen, Vorwärtstest kurz** (Markt-Kacheln NICHT auf Start – die stehen unter „Märkte“).
+- **Aktie:** eine lange Seite mit Sprungleiste (Chart → Urteil → Geschäftszahlen → Bewertung → News/Termine → Akte);
+  dazu Kennzahlen-Kopf, Werkzeug-Leiste, „Kursalarm setzen“, Vergleich mit Branche. Charts: **Kerzen + Volumen** Standard, Umschalter Linie.
+- **Ideen & Radar:** Desk-Ideen mit Stand, Radar-Liste filterbar, „Warum gesperrt?“, Scalable-Prüfliste.
+- **Märkte:** Weltkarte, Markt-Kacheln & Makro, große Sektor-Heatmap, Zahlenkalender (Karte je Firma).
+- **Depot:** Positionen-Tabelle, Depot-Verlauf vs. Index, News je Position, Aufteilung (Sektor/Region/Währung).
+- **Farben:** Grün/Rot + Pfeile ▲▼. **Ablauf:** direkt in der App umbauen (keine weiteren Entwürfe).
+
+**Umsetzungsliste Arbeitsblock (Reihenfolge):** U1 Gestaltungssystem A4 (Tokens, Schrift, Hellmodus-Ableitung) · U2 Seitenleiste +
+Kopfleiste · U3 Startseite · U4 Aktien-Seite · U5 Ideen & Radar + Vorwärtstest-Bilanz-Seite · U6 Märkte + Zahlenkalender (Zahlensaison) ·
+U7 Depot-Seite + Kursalarme (Handy nur Depotwerte) · U8 „Mehr“-Bereich · D1 Universum: Nasdaq-100 + US-Wachstum/KI/IPOs ≥ 500 Mio. $ ·
+D2 Akten-Entwürfe ausarbeiten · Abnahme (alle Ansichten, Tests, desk_check) · App aktualisieren.
+
 ## 19.12.2026 ≈ 21:00 – Stilwahl Oberfläche: **A4 „Warm-Graphit mit Symbolen“**
 Leinwand mit Vorschlägen: https://claude.ai/artifact/NS9SdPQo3xgqrZfmktZsc7 (A–D, Varianten A2–A5). Gewählt **A4**: warmes Graphit (#121110 Grund,
 #1C1B19 Flächen, #2C2A26 Linien), Gold-Akzent #E8B54A, Inter + JetBrains Mono (Zahlen), linke Seitenleiste mit Symbolen und Gruppen

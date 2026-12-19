@@ -553,6 +553,17 @@ def next_earnings(today=None) -> dict:
             out[t] = {"datum": d, "quelle": "Desk-Kalender (bestätigt)", "zeit": "",   # Uhrzeit steht im Kalender (Anbieter lag bei JPM falsch)
                       **({"eps_konsens": k.get("eps_konsens"), "konsens_quelle": k.get("quelle")} if k.get("eps_konsens") is not None else {}),
                       **({} if same or not k else {"abweichung": f"{str(k.get('quelle') or 'Kalender').split(',')[0]}: {k.get('datum')}"})}
+    # Abgleich zweier Quellen (19.12.2026): Anbieter-/Desk-Termin gegen die eigene Schätzung aus SEC-8-K-Abständen.
+    # ≤ 3 Tage Abstand = übereinstimmend; mehr = abweichend (Termin vor einer Idee beim Unternehmen prüfen).
+    est = next_earnings_estimate(today=today)
+    for t, v in out.items():
+        e = est.get(t)
+        if not e or str(v.get("quelle", "")).startswith("geschätzt"):
+            continue
+        dd = (pd.Timestamp(v["datum"]) - pd.Timestamp(e)).days
+        if abs(dd) > 45:      # anderes Quartal – kein sinnvoller Vergleich
+            continue
+        v.update({"schaetzung_sec": e, "abstand_tage": int(dd), "abgleich": "übereinstimmend" if abs(dd) <= 3 else "abweichend"})
     return out
 
 

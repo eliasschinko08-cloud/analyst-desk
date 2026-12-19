@@ -18,11 +18,12 @@ Priorität laut Nutzer (19.12.): **Analyse-Tiefe**. Große Pakete laufen als Wor
 - [ ] Entscheidungen 19.12. umsetzen: EUROPA-Prüfliste zum Abhaken (App), Handy auch bei Ampel-Wechsel und Depot-News (`desk_push`),
       Startseite „Heute wichtig“ / „Mein Depot kompakt“ / „Neue Akten“.
 - [ ] Zweite Kursquelle (Twelve Data bzw. Nasdaq) zum täglichen Abgleich mit Yahoo; Zahlentermine aus zwei Quellen (Widerspruch → zweifelhaft).
+- [ ] Twelve Data auf Konsens-Schätzungen testen (Nutzer 19.12.: erst das, FMP nur falls nötig).
 - [ ] Kerzencharts in der App (TradingView Lightweight Charts, Apache-2.0, eingebettet).
 - [x] Scalable-Anzeige: US/DE/EU/ETF „angenommen“ (19.12.); `EUROPA` weiter einzeln bestätigen.
 
 ## Phase 2 – Januar (Zahlensaison Q4)
-- [ ] **Earnings-Analyst je Zahlentag** systematisch: Ist gegen Konsens, Ausblick, Kursreaktion, Akte aktualisiert (Agent `earnings`).
+- [ ] **Earnings-Analyst je Zahlentag** systematisch (Vorrang: Depot, dann US-Tech; testweise einige mit Fable 5.2 zum Vergleich): Ist gegen Konsens, Ausblick, Kursreaktion, Akte aktualisiert (Agent `earnings`).
 - [ ] **Screener** in der App (Wachstum, Bewertung, Trend, Insider, speicherbar).
 - [ ] Mehr gemessene Signal-Typen (z. B. Gewinn-Drift nach Zahlen, Insider-Cluster) – jedes erst vorregistriert getestet (PREREG), dann vorwärts.
 

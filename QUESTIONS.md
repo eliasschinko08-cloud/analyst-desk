@@ -1,5 +1,12 @@
 # QUESTIONS – Nutzer-Entscheidungen und offene Fragen (neueste gehen vor)
 
+## 19.12.2026 – Modell, Konsens-Daten, Zahlensaison, Charts (Auswahl-Dialog)
+- **Modell/Effort:** „Opus auf high“ – normale Arbeit mit Claude Opus 5.5 auf Effort high (statt medium); Fable 5.2 nur testweise für einzelne
+  Earnings-Analysen im Januar, danach Qualitätsvergleich. (Umstellung macht der Nutzer in der App; Unter-Agenten für Analysen auf high.)
+- **Konsens-Schätzungen:** „Erst Twelve Data testen“ – vorhandenen Twelve-Data-Connector auf Schätzwerte prüfen; FMP-Schlüssel nur, wenn das nicht reicht.
+- **Zahlensaison Januar:** „Depot + US-Tech“ zuerst (Depotwerte, dann die 76 US-Tech-Werte), Rest nach Zeit.
+- **Charts:** „Ja, Kerzencharts“ – TradingView Lightweight Charts (Apache-2.0) eingebettet, Kerzen + Volumen + SMA50/200, Zoom.
+
 ## 19.12.2026 – Entscheidungen zum Anklicken (Nutzer: „schreibe alle Entscheidungen in eine Liste und frage sie mich zum Anklicken ab“)
 1. **Depot:** „Ja, trage ich ein“ – der Nutzer pflegt sein Depot selbst in der App (Seite Depot); Läufe lesen nur Kürzel/Namen.
 2. **Scalable-Prüfung EUROPA (UK/CH/Nordics, 72 Werte):** „Prüfliste in der App“ – Liste nach Wichtigkeit zum Abhaken; bestätigte Werte

@@ -1,5 +1,15 @@
 # QUESTIONS – Nutzer-Entscheidungen und offene Fragen (neueste gehen vor)
 
+## 19.12.2026 ≈ 21:30 – Regeln für den Nacht-Arbeitsblock (Auswahl-Dialog)
+- **Teil 1:** Oberfläche komplett im Stil A4 umbauen (U1–U8). **Teil 2:** Kern/Datenqualität selbständig verbessern – bessere und mehr
+  Daten, was sinnvoll ist (D1 Universum, D2 Akten, weitere Datenverbesserungen nach eigenem Urteil).
+- **App aktualisieren:** nach jedem fertigen Abschnitt, nur wenn die Abnahme grün ist (Tests, desk_check, alle Ansichten fehlerfrei).
+- **Vorrang bei knappem Kontingent:** Oberfläche erst fertig, dann Daten. **Keine Handy-Meldung**, Zusammenfassung im Chat.
+- **Neue Quellen (freigegeben 19.12. abends, Umgebung „analyst-desk“):** api.gleif.org (LEI), api.openfigi.com (ISIN↔Ticker),
+  efts.sec.gov (SEC-Volltextsuche) – alle erreichbar (HTTP 200). **query.wikidata.org: freigegeben, aber Wikimedia antwortet aus der
+  Cloud mit 403** → nicht umgehen; Index-Listen stattdessen aus SEC-Bestandsmeldungen (N-PORT) der Index-ETFs.
+- Modell für den Block: Fable 5.2, Effort high (Nutzer stellt selbst um).
+
 ## 19.12.2026 ≈ 21:15 – Elemente der Oberfläche (Auswahl-Dialog) und Umsetzungsliste
 - **Kopfleiste:** große Suche (Aktie/Seite/Befehl, Taste /) + Ampel-Abzeichen + **Börsenstatus & Uhrzeit** (US/Xetra offen/zu, Kursstand).
   Keine Glocke; Hell/Dunkel-Umschalter bleibt in den Einstellungen.

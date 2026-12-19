@@ -8,8 +8,8 @@ offen (Entwurf).
 ## Kennzahlen (letztes Quartal, Quelle)
 | Umsatz | Wachstum J/J | Bruttomarge | op. Marge | EPS (bereinigt) | FCF | Nettoverschuldung |
 |---|---|---|---|---|---|---|
-| – (keine SEC-XBRL-Daten) | – | offen | – | 0,30 $ (Finnhub-Ist); GAAP – | – | offen |
-Quellen: SEC XBRL companyfacts (Abruf 2026-12-18); Finnhub.
+| 980,8 Mio. $ (Q3 2026) | +571 % (Q3 2025: 146,1 Mio. $) | 77,6 % (eigene Rechnung: 1 − Umsatzkosten 219,7 / Umsatz 980,8) | bereinigtes EBITDA 465,8 Mio. $ (non-GAAP) | 0,30 $ (Finnhub-Ist); GAAP Verlust fortgeführter Geschäfte −37,5 Mio. $ | – | offen |
+Quellen: [Nebius Q3-2026-Ergebnis, SEC 6-K Ex. 99.1 vom 12.11.2026](https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-1.htm) (Umsatz, Umsatzkosten, EBITDA, Ergebnis); Finnhub. SEC-XBRL enthält für Nebius nur Altdaten (Yandex, Rubel, bis 2023) – deshalb fehlt die Reihe im Datenbestand (19.12.2026).
 
 ## Ausblick / Guidance (Quelle, Datum)
 Richtung laut Desk-Leser: –.

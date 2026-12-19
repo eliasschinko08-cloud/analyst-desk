@@ -394,7 +394,7 @@ CONCEPTS = {
 
 def _quarterly(facts: dict, names: list[str], unit_pref=("USD", "USD/shares")) -> pd.Series:
     """Quartalswerte (Dauer ≈ 3 Monate) aus 10-Q/10-K; Q4 wird aus Jahr − Q1..Q3 ergänzt, wenn nötig."""
-    best = pd.Series(dtype=float)
+    best, best_nm = pd.Series(dtype=float), None
     for nm in names:
         f = facts.get("us-gaap", {}).get(nm)
         if not f:
@@ -427,7 +427,13 @@ def _quarterly(facts: dict, names: list[str], unit_pref=("USD", "USD/shares")) -
                     s.loc[r["end"]] = r["val"] - inner.sum()
         s = s.sort_index()
         if len(s) and (best.empty or s.index.max() > best.index.max()):
-            best = s
+            best, best_nm = s, nm
+        elif (len(s) and nm in ("Revenues", "RevenuesNetOfInterestExpense") and best_nm == "RevenueFromContractWithCustomerExcludingAssessedTax"
+              and s.index.max() == best.index.max() and s.iloc[-1] > best.iloc[-1] * 1.05):
+            # 19.12.2026: Gesamterlöse vor Kundenvertrags-Erlösen, wenn beide das letzte Quartal melden und „Revenues“
+            # deutlich größer ist (CRCL: 207 Mio. $ Vertragserlöse statt 864,9 Mio. $ inkl. Reserve-Zinserträgen; SOFI: 163 Mio. $
+            # Gebühren statt 1,385 Mrd. $ Nettoerlöse nach Zinsaufwand).
+            best, best_nm = s, nm
     return best
 
 

@@ -477,12 +477,15 @@ KURSE_DIR = ROOT / "app" / "desk" / "kurse"
 
 
 def _reihe(d, c, s50, s200, k, r) -> list:
-    """[Datum, Schluss, SMA50, SMA200, Eröffnung, Hoch, Tief] je Tag – die ersten vier Felder unverändert (bestehende Leser),
+    """[Datum, Schluss, SMA50, SMA200, Eröffnung, Hoch, Tief, Volumen] je Tag – die ersten vier Felder unverändert (bestehende Leser),
     Eröffnung/Hoch/Tief seit 12.12.2026 für den Kerzenchart (Lightweight Charts)."""
     o = d["open"] if "open" in d else c
     h = d["high"] if "high" in d else c
     lo = d["low"] if "low" in d else c
-    return [[str(d.at[i, "date"]), r(c[i]), r(s50[i]), r(s200[i]), r(o[i]), r(h[i]), r(lo[i])] for i in k]
+    # Volumen (19.12.2026) als achtes Feld für die Volumenbalken im Kerzenchart; fehlt es, steht None
+    vo = d["volume"] if "volume" in d else None
+    vv = lambda i: None if vo is None or pd.isna(vo[i]) else int(vo[i])
+    return [[str(d.at[i, "date"]), r(c[i]), r(s50[i]), r(s200[i]), r(o[i]), r(h[i]), r(lo[i]), vv(i)] for i in k]
 
 
 def _werte(pdir: Path) -> dict:

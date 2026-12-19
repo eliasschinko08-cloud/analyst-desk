@@ -1438,6 +1438,11 @@ function lwcLoad(){return LWC||(LWC=new Promise((ok,no)=>{
   const next=i=>{if(window.LightweightCharts)return ok(window.LightweightCharts);if(i>=src.length){LWC=null;return no(new Error('Chart-Bibliothek nicht geladen'))}
     const sc=document.createElement('script');sc.src=src[i];sc.onload=()=>window.LightweightCharts?ok(window.LightweightCharts):next(i+1);sc.onerror=()=>{sc.remove();next(i+1)};document.head.appendChild(sc)};
   next(0)}))}
+function lwcVol(L,ch,c,A,v){const VA=A.filter(k=>k[7]!=null&&k[4]!=null);if(!VA.length||!L.HistogramSeries)return;
+  const vs=ch.addSeries(L.HistogramSeries,{priceFormat:{type:'volume'},priceScaleId:'vol',lastValueVisible:false,priceLineVisible:false,title:''});
+  vs.priceScale().applyOptions({scaleMargins:{top:.8,bottom:0},visible:false});c.priceScale().applyOptions({scaleMargins:{top:.06,bottom:.24}});
+  const cu=v('--moss')||'#2e7d4f',cd=v('--brick')||'#c0392b',al=x=>/^#[0-9a-f]{6}$/i.test(x)?x+'59':x;
+  vs.setData(VA.map(k=>({time:k[0],value:k[7],color:al(k[1]>=k[4]?cu:cd)})))}
 function lwcMount(t,A){
   const el=document.getElementById('lwc');if(!el)return;
   if(!A.length||A[0].length<7){el.innerHTML='<p class="mut">Keine Eröffnungs-/Hoch-/Tiefkurse für '+esc(t)+'.</p>';return}
@@ -1447,6 +1452,8 @@ function lwcMount(t,A){
     const ch=L.createChart(el,{autoSize:true,layout:{background:{color:'transparent'},textColor:v('--mut'),fontFamily:'inherit'},grid:{vertLines:{color:v('--line')},horzLines:{color:v('--line')}},rightPriceScale:{borderColor:v('--line')},timeScale:{borderColor:v('--line')},localization:{locale:'de-DE'}});
     const c=ch.addSeries(L.CandlestickSeries,{upColor:v('--moss')||'#2e7d4f',downColor:v('--brick')||'#c0392b',borderVisible:false,wickUpColor:v('--moss')||'#2e7d4f',wickDownColor:v('--brick')||'#c0392b'});
     c.setData(A.filter(k=>k[4]!=null).map(k=>({time:k[0],open:k[4],high:k[5],low:k[6],close:k[1]})));
+    /* Volumen (19.12.2026): Balken im unteren Fünftel, Farbe nach Tagesrichtung; nur wenn die Kursreihe Volumen enthält */
+    lwcVol(L,ch,c,A,v);
     [[2,'--ochre','50 T'],[3,'--mut','200 T']].forEach(([i,col,ti])=>{const ln=ch.addSeries(L.LineSeries,{color:v(col)||'#999',lineWidth:1,priceLineVisible:false,lastValueVisible:false,title:ti});ln.setData(A.filter(k=>k[i]!=null).map(k=>({time:k[0],value:k[i]})))});
     D.signals.filter(x=>x.ticker===t&&(x.eval||{}).status!=='closed'&&x.mtm&&x.mtm.stop_px).forEach(x=>{
       c.createPriceLine({price:x.mtm.stop_px,color:v('--brick')||'red',lineWidth:1,lineStyle:2,axisLabelVisible:true,title:'Stop '+x.id});
@@ -1872,7 +1879,7 @@ function kmDetail(){
       const cs=getComputedStyle(document.documentElement),v=n=>cs.getPropertyValue(n).trim()||undefined;
       const ch=L.createChart(el,{autoSize:true,layout:{background:{color:'transparent'},textColor:v('--mut'),fontFamily:'inherit'},grid:{vertLines:{visible:false},horzLines:{color:v('--line')}},rightPriceScale:{borderVisible:false},timeScale:{borderVisible:false},crosshair:{mode:0},localization:{locale:'de-DE'}});
       const ok=A[0].length>=7;const s=ok?ch.addSeries(L.CandlestickSeries,{upColor:v('--moss'),downColor:v('--brick'),borderVisible:false,wickUpColor:v('--moss'),wickDownColor:v('--brick')}):ch.addSeries(L.LineSeries,{color:v('--ink'),lineWidth:2});
-      s.setData(ok?A.filter(k=>k[4]!=null).map(k=>({time:k[0],open:k[4],high:k[5],low:k[6],close:k[1]})):A.map(k=>({time:k[0],value:k[1]})));
+      s.setData(ok?A.filter(k=>k[4]!=null).map(k=>({time:k[0],open:k[4],high:k[5],low:k[6],close:k[1]})):A.map(k=>({time:k[0],value:k[1]})));if(ok)lwcVol(L,ch,s,A,v);
       [[2,'--ochre','50 T'],[3,'--mut','200 T']].forEach(([i,col,ti])=>{const ln=ch.addSeries(L.LineSeries,{color:v(col),lineWidth:1,priceLineVisible:false,lastValueVisible:false,title:ti});ln.setData(A.filter(k=>k[i]!=null).map(k=>({time:k[0],value:k[i]})))});
       D.signals.filter(x=>x.ticker===t&&(x.eval||{}).status!=='closed'&&x.mtm&&x.mtm.stop_px).forEach(x=>{s.createPriceLine({price:x.mtm.stop_px,color:v('--brick'),lineWidth:1,lineStyle:2,title:'Stop'});s.createPriceLine({price:x.mtm.ziel_px,color:v('--moss'),lineWidth:1,lineStyle:2,title:'Ziel'})});
       KMC=ch;KMC._n=A.length;kmRange()}).catch(()=>{el.innerHTML=svgKurs(A,KMR,300)})})}

@@ -1,5 +1,15 @@
 # QUESTIONS – Nutzer-Entscheidungen und offene Fragen (neueste gehen vor)
 
+## 19.12.2026 – Fahrplan nach Upgrade (Nutzer: „lass uns jetzt richtig starten“, „alles zukünftige besprechen und planen“)
+- **Priorität: Analyse-Tiefe** – Akten für alle Werte (These, Kennzahlen aus Primärquellen, Risiken, Bewertung), Earnings-Analyst je Zahlentag,
+  Screener und Vergleich in der App. Fahrplan: `docs/desk/FAHRPLAN.md`.
+- **Workflows (parallele Agenten): „Ja, bei großen Paketen“** – selbständig nutzen, wenn ein Paket groß ist (viele Akten, Zahlensaison);
+  sonst normale Läufe. Unter-Agenten: kein Alpha Vantage, nur zugewiesene Dateien, nicht committen (Hauptsitzung führt zusammen).
+- **Scalable-Handelbarkeit: „Annahme US/DE ok“** – große US-, deutsche und Euro-Werte sowie ETFs gelten als handelbar („angenommen“),
+  einzeln bestätigt werden nur UK/Schweiz/Skandinavien (Markt `EUROPA`). Das entspricht der bestehenden Pflicht aus KONZEPT-Nachtrag
+  13.12.2026 (4) – keine Regeländerung; nur die Anzeige sagt jetzt „angenommen“ statt „unbestätigt“ (`desk_instruments`). Krypto-ETPs bleiben
+  „unbestätigt“. Die Orderübergabe verlangt weiterhin die Prüfung in der Scalable-App vor jeder Order.
+
 ## 17.12.2026 – Schwerpunkt App und US-Tech
 - Nutzer: „besonders jetzt am Vorantreiben der App arbeiten und diese optimieren“ und **„Hauptaugenmerk ab jetzt nur auf App-Analyse von Aktien – nicht hier im Chat
   bzw. Code, sondern alles in der App intern; viel Augenmerk auf US-Tech-Firmen wie Palantir“** → Analysen/Ergebnisse gehören in die App (Seiten, Akten), der Chat

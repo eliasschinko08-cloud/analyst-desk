@@ -135,8 +135,8 @@ def test_instruments_classes_and_coverage(tmp_path):
     df = I.build(u, pdir, h).set_index("ticker")
     assert df.loc["SAP.DE", "klasse"] == "Aktie" and df.loc["SAP.DE", "region"] == "Deutschland"
     assert df.loc["SAP.DE", "liquiditaet"] == "mittel" and df.loc["SAP.DE", "scalable"] == "bestätigt"
-    assert df.loc["SPY", "klasse"] == "ETF" and df.loc["SPY", "scalable"] == "unbestätigt"
-    assert df.loc["A3G", "klasse"].startswith("ETP")
+    assert df.loc["SPY", "klasse"] == "ETF" and df.loc["SPY", "scalable"] == "angenommen"   # 19.12.2026: US/DE/EU/ETF angenommen
+    assert df.loc["A3G", "klasse"].startswith("ETP") and df.loc["A3G", "scalable"] == "unbestätigt"
     cv = I.coverage(df.reset_index())
     assert cv["luecken"]["ohne_kurse"] == ["SPY", "A3G"]
     assert "nicht den gesamten" in cv["hinweis"]

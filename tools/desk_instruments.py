@@ -23,6 +23,7 @@ UNI = ROOT / "desk" / "universe.csv"
 PRICES = ROOT / "data" / "desk" / "prices"
 IDX_DIR = ROOT / "data" / "desk" / "indizes"
 HANDEL = ROOT / "desk" / "scalable_handelbarkeit.csv"
+SCALABLE_ANGENOMMEN = {"US", "XETRA", "EU", "ETF", "US-ETF"}   # 19.12.2026, siehe build()
 
 # Indikatoren (nicht handelbar). Symbol = Yahoo-Symbol.
 INDIZES = [
@@ -121,7 +122,10 @@ def build(uni_path: Path = UNI, prices: Path = PRICES, handel: Path = HANDEL) ->
             "waehrung": w,
             "isin": isin, "umsatz60": None if to is None else round(to), "liquiditaet": liq,
             "horizont": horizon(liq, ac), "kurstage": days, "letzter_kurs": last,
-            "scalable": (hr["status"] if hr is not None and hr["status"] else "unbestätigt"),
+            # 19.12.2026 (Nutzer: „Annahme US/DE ok“, entspricht Nachtrag 13.12. (4)): ohne Eintrag gelten US/XETRA/EU/ETF als
+            # „angenommen“ – Pflicht zur Bestätigung nur im Markt EUROPA (UK/CH/Skandinavien); Krypto-ETP bleibt „unbestätigt“.
+            "scalable": (hr["status"] if hr is not None and hr["status"]
+                         else "angenommen" if r["markt"] in SCALABLE_ANGENOMMEN else "unbestätigt"),
             "scalable_geprueft": (hr["geprueft_am"] if hr is not None else ""),
             "status": r["status"],
         })
@@ -134,7 +138,8 @@ def coverage(df: pd.DataFrame) -> dict:
     gaps = {
         "ohne_kurse": df[df["kurstage"] == 0]["ticker"].tolist(),
         "ohne_isin": int((df["isin"] == "").sum()),
-        "scalable_unbestaetigt": int((df["scalable"] != "bestätigt").sum()),
+        "scalable_unbestaetigt": int((df["scalable"] == "unbestätigt").sum()),
+        "scalable_angenommen": int((df["scalable"] == "angenommen").sum()),
         "liquiditaet_niedrig": df[df["liquiditaet"] == "niedrig"]["ticker"].tolist(),
     }
     return {

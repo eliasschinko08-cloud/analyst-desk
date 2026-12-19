@@ -1,5 +1,20 @@
 # QUESTIONS – Nutzer-Entscheidungen und offene Fragen (neueste gehen vor)
 
+## 19.12.2026 ≈ 20:45 – Arbeitsblock „Inhalt der App“ (Auswahl-Dialog, 14 Fragen)
+- **Universum erweitern:** Nasdaq-100 komplett + US-Wachstum/KI inkl. Börsengänge ab 500 Mio. $ (S&P 500 komplett und MDAX: nein).
+- **Block-Aufgaben:** Zahlensaison Januar vorbereiten, Vorwärtstest-Bilanz, Akten-Entwürfe ausarbeiten, Oberfläche ausbauen.
+- **Interface:** vor dem Umbau gemeinsam besprechen, Nutzer schickt Referenzbilder (Stil). Modellwechsel auf Fable für den Block erwogen.
+1. Nutzung: **PC zuerst**, Handy zum Nachsehen.  2. Startseite: **Mein Depot oben**, dann beste Ideen, Ampel/Termine kompakt.
+3. Hinter „Mehr“: **Terminal-Befehlszeile, Prognose-Labor & Statistik, Datenbestand & Abrufe, Krypto-Bereich**.
+4. Navigation: **Seitenleiste wie Profi-Tool** (linke Leiste mit Bereichen und Unterpunkten).
+5. Wert-Seite: **Chart → Urteil → Geschäftszahlen → Bewertung vs. Branche → News & Termine → Akte**.
+6. Geschäftszahlen: **Grafik + Tabelle**.  7. Depot zusätzlich: **News je Position, Depot-Verlauf als Grafik** (Pflege bleibt beim Nutzer).
+8. Kursalarme: **ja, Handy-Meldung nur bei Depotwerten**.
+9. Zahlensaison je Firma: **Konsens, frühere Kursreaktionen, wichtigste Kennzahl & Thema, Kalender mit Karte je Firma**.
+10. Vorwärtstest-Bilanz: **eigene Seite, oben 3 Kennzahlen** (Trefferquote, Ø Ergebnis, Vergleich Basisrate), darunter jede Idee.
+11. Ideen: **beste 5–8, Rest aufklappbar**.  12. Fokus: **US-Tech vorne**, Europa als Filter.
+13. Farbmodus: **nach Referenzbildern** (Umschalter bleibt).  14. Dichte: **mittel** (kompakt, klar gegliedert).
+
 ## 19.12.2026 abends – Arbeitsliste während Abwesenheit (2–3 h, Auswahl-Dialog)
 - **Reihenfolge:** „Abwechselnd“ – Oberfläche und Daten im Wechsel (Module/Werkzeuge, ESEF, Verknüpfungen, SEC-Lücken in Akten, Volumen im
   Kerzenchart, Zahlentermine aus zwei Quellen, Startseite/leere Zustände, große Abnahme).

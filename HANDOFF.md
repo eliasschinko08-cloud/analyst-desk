@@ -15,7 +15,12 @@
 > der Datenbank keine Berichte (SAP, Siemens … → keine Zahlen); Schweiz berichtet nicht nach ESEF; einige Firmen nur bis 2022–2024 (Intesa 2022, Prosus 03/2024,
 > LVMH/Enel/UniCredit 2024). App: Wert-Seite Feld **„Geschäftszahlen“** (`D.quant.esef`, letzte 3 GJ + neueste Teilperiode + Bilanzstichtag, Bericht verlinkt,
 > gelbe Marke wenn neuester Bericht vor GJ 2025). Auffrischen von Hand: `python -m tools.desk_esef` (Netz wackelig, Lauf ohne Cache ≈ 2 h; mit Cache schnell).
-> Offen: freie Quelle für DE-Jahreszahlen (Unternehmensregister/Bundesanzeiger prüfen), Air Liquide ohne LEI-Treffer. pytest 284 grün.
+> Air Liquide ohne LEI-Treffer. pytest 284 grün.
+> **Nachtrag ≈ 20:15 – DE-Jahreszahlen (Nutzer: „such eine Quelle für deutsche Jahreszahlen“):** `tools/desk_de_zahlen.py` – SEC 20-F (companyfacts,
+> primär) für SAP, Deutsche Bank, FMC; **Yahoo-Fundamentals-Zeitreihen als gekennzeichnete Sekundärquelle** für die übrigen 35 DAX-Werte →
+> alle 40 Xetra-Werte haben jetzt Geschäftszahlen. Abgleich Yahoo gegen ESEF/SEC gemessen (`data/desk/de_zahlen/abgleich.csv`): Eigenkapital,
+> Jahresergebnis, op. Cashflow ≈ 97 % auf 1 % genau, Umsatz 81 %, **op. Ergebnis nur 21 % → bei Yahoo-Werten ausgeblendet**. Recherche und
+> verworfene Kandidaten: `docs/desk/recherche_2026-12-19_de_zahlen.md`. Auffrischen von Hand (`python -m tools.desk_de_zahlen`). pytest 287 grün.
 > **19.12.2026 ≈ 16:00 Berlin – Haupt-Sitzung (Nutzer-Entscheidungen 19.12., „Punkte 1 bis 6 starten“):** **Universum 277 → 295**: 18 US-Tech-/KI-Werte
 > (ADI, NXPI, ON, MPWR, MCHP, TER, ASML-ADR, ADSK, TEAM, HUBS, CHKP, OKTA, GLW, EQIX, DLR, TWLO, NTNX, KEYS; Ticker/Börse gegen SEC company_tickers_exchange geprüft,
 > je 501 Kurstage) mit Akten-**Entwürfen**; HUBS liegt mit 7,9 Mrd. $ (Finnhub) unter 10 Mrd. – bewusst drin, auf Wunsch streichen. **26 Akten ausgearbeitet**

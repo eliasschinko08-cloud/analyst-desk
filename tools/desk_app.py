@@ -140,6 +140,36 @@ def _records(df: pd.DataFrame) -> list[dict]:
     return json.loads(df.to_json(orient="records", force_ascii=False, date_format="iso")) if len(df) else []
 
 
+def _mit_filing(f: pd.DataFrame, path: Path | None = None) -> pd.DataFrame:
+    """19.12.2026: Neueres Quartal aus data/desk/sec_luecken.csv (10-Q vor companyfacts, 6-K-Tabellen) als Spalte `filing`
+    anhängen – nur wenn die Periode jünger ist als `quartal_ende`. Die companyfacts-Werte bleiben unverändert (J/J-Werte gibt
+    es für die Ergänzung nicht, das Vorjahresquartal fehlt in der Datei)."""
+    path = path or ROOT / "data" / "desk" / "sec_luecken.csv"
+    if f is None or not len(f) or not path.exists():
+        return f
+    l = pd.read_csv(path)
+    if not len(l):
+        return f
+    neu = {}
+    for (t, pe), g in l.groupby(["ticker", "periode_ende"]):
+        w = dict(zip(g["kennzahl"], g["wert"]))
+        if "umsatz_q" not in w:
+            continue
+        u = w["umsatz_q"]
+        x = {"periode_ende": pe, "form": g["form"].iloc[0], "eingereicht": g["eingereicht"].iloc[0],
+             "quelle_url": g.loc[g["kennzahl"] == "umsatz_q", "quelle_url"].iloc[0], "umsatz_q": u}
+        for k in ("op_ergebnis_q", "nettogewinn_q", "op_cashflow_q"):
+            x[k] = w.get(k)
+        x["op_marge"] = w["op_ergebnis_q"] / u if w.get("op_ergebnis_q") is not None and u else None
+        x["netto_marge"] = w["nettogewinn_q"] / u if w.get("nettogewinn_q") is not None and u else None
+        if t not in neu or pe > neu[t]["periode_ende"]:
+            neu[t] = x
+    f = f.copy()
+    f["filing"] = [neu[t] if t in neu and (pd.isna(q) or str(neu[t]["periode_ende"]) > str(q)) else None
+                   for t, q in zip(f["ticker"], f["quartal_ende"])]
+    return f
+
+
 def quant(pdir: Path) -> dict:
     """Quant-Werkbank für die App (tools/desk_quant.py): Makro-Regime, Makroreihen, Radar, Insider, Prognose-Labor,
     Fundamentaldaten, Datenbestand. Jeder Teil darf einzeln fehlen – die App zeigt dann „noch keine Daten“."""
@@ -151,7 +181,7 @@ def quant(pdir: Path) -> dict:
         "insider": lambda: _records(Q.insider_summary()),
         "insider_kaeufe": lambda: _records(_buys()),
         "lab": lambda: _records(Q.forecast_lab(prices=pdir)),
-        "fundamentals": lambda: _records(Q.fundamentals()),
+        "fundamentals": lambda: _records(_mit_filing(Q.fundamentals())),
         "bestand": lambda: _records(DD.inventory(pdir)),
         "abrufe": lambda: _records(pd.read_csv(DD.LOG).tail(60)) if DD.LOG.exists() else [],
         "plan": lambda: [{"ticker": t, "grund": g} for t, g in DD.plan(8)],

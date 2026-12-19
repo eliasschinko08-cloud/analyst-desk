@@ -18,7 +18,9 @@ Priorität laut Nutzer (19.12.): **Analyse-Tiefe**. Große Pakete laufen als Wor
 - [ ] Entscheidungen 19.12. umsetzen: EUROPA-Prüfliste zum Abhaken (App), Handy auch bei Ampel-Wechsel und Depot-News (`desk_push`),
       Startseite „Heute wichtig“ / „Mein Depot kompakt“ / „Neue Akten“.
 - [ ] Zweite Kursquelle (Twelve Data bzw. Nasdaq) zum täglichen Abgleich mit Yahoo; Zahlentermine aus zwei Quellen (Widerspruch → zweifelhaft).
-- [ ] Twelve Data auf Konsens-Schätzungen testen (Nutzer 19.12.: erst das, FMP nur falls nötig).
+- [x] Twelve Data auf Konsens-Schätzungen getestet (19.12.): Schätzungen und Earnings nur in bezahlten Tarifen → nicht nutzbar. Finnhub (vorhanden)
+      liefert EPS-Konsens für 289 von 325 Terminen und teilweise Umsatz-Konsens; Überraschungs-Historie in data/desk/finnhub/ueberraschungen.csv.
+      FMP vorerst nicht nötig; Umsatz-Konsens-Lücken erst in der Zahlensaison bewerten.
 - [ ] Kerzencharts in der App (TradingView Lightweight Charts, Apache-2.0, eingebettet).
 - [x] Scalable-Anzeige: US/DE/EU/ETF „angenommen“ (19.12.); `EUROPA` weiter einzeln bestätigen.
 

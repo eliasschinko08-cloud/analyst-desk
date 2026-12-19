@@ -208,7 +208,7 @@ a.tk{text-decoration:none;border-bottom:1px dotted var(--mut)}
 a.tk:hover{border-bottom-color:var(--ink)}
 </style>
 <header class="top"><div class="wrap">
-  <div class="bar"><a class="brand" href="#heute" style="text-decoration:none"><i id="dot"></i>Analyst-Desk</a><span class="ver" title="Version der App-Oberfläche">App 19.12. g</span><button type="button" class="thm" id="thm" title="Hell/Dunkel umschalten (Taste T)"><svg class="ic i1" aria-hidden="true"><use href="#i-moon"/></svg>Dunkel</button>
+  <div class="bar"><a class="brand" href="#heute" style="text-decoration:none"><i id="dot"></i>Analyst-Desk</a><span class="ver" title="Version der App-Oberfläche">App 19.12. h</span><button type="button" class="thm" id="thm" title="Hell/Dunkel umschalten (Taste T)"><svg class="ic i1" aria-hidden="true"><use href="#i-moon"/></svg>Dunkel</button>
     <div class="srch"><input id="q" type="search" placeholder="Wert oder Befehl … ( / , ? = Hilfe)" aria-label="Wertpapier suchen (Ticker oder Name)" autocomplete="off"><div id="qres" class="qres pan" role="listbox" hidden></div></div>
     <a class="stand" id="stand" href="#daten" title="Datenstand je Quelle – Details unter Daten">Lade Daten …</a><button class="btn ghost" id="inst" hidden>Als App installieren</button></div>
 </div><div class="tape" id="tape" aria-label="Marktzeile"></div><div class="tape nleiste" id="nleiste" aria-label="Nachrichten-Leiste"></div></header>
@@ -2635,7 +2635,7 @@ const WK={m:'ytd',geo:null,sel:null,laden:false};
 const WK_ISO={'USA':'840','Kanada':'124','Brasilien':'076','Mexiko':'484','Deutschland':'276','Großbritannien':'826','Frankreich':'250','Italien':'380','Spanien':'724','Niederlande':'528','Schweiz':'756','Schweden':'752','Japan':'392','Hongkong':'344','China':'156','Südkorea':'410','Taiwan':'158','Indien':'356','Australien':'036'};
 const WK_ISO3={USA:'840',DEU:'276',FRA:'250',ITA:'380',GBR:'826',JPN:'392',CHN:'156',IND:'356',BRA:'076',CAN:'124',KOR:'410'};
 const WK_EURO=['276','250','380','724','528','056','040','620','246','300','372','703','705','440','428','233','470','196','442','191'];
-const WK_M={d1:['Börse 1 Tag',.02,'r'],m1:['Börse 1 Monat',.08,'r'],ytd:['Börse seit 1.1.',.25,'r'],j1:['Börse 1 Jahr',.3,'r'],bip:['BIP-Wachstum',3,'w',2,'NY.GDP.MKTP.KD.ZG'],inf:['Inflation',3,'w',-2,'FP.CPI.TOTL.ZG'],alq:['Arbeitslosenquote',4,'w',-5,'SL.UEM.TOTL.ZS']};
+const WK_M={d1:['Börse 1 Tag',.02,'r'],w1:['Börse 1 Woche',.04,'r'],m1:['Börse 1 Monat',.08,'r'],ytd:['Börse seit 1.1.',.25,'r'],j1:['Börse 1 Jahr',.3,'r'],bip:['BIP-Wachstum',3,'w',2,'NY.GDP.MKTP.KD.ZG'],inf:['Inflation',3,'w',-2,'FP.CPI.TOTL.ZG'],alq:['Arbeitslosenquote',4,'w',-5,'SL.UEM.TOTL.ZS']};
 function wkDaten(){const by={};const G=Qd().welt||[];
   G.filter(g=>['Amerika','Europa','Asien & Pazifik'].includes(g.gruppe)).forEach(g=>g.zeilen.forEach(z=>{if(z.fehlt)return;const id=WK_ISO[z.land];if(!id)return;const o=by[id]=by[id]||{land:z.land,idx:[],mak:null};o.idx.push(z)}));
   const ez=G.flatMap(g=>g.zeilen).find(z=>z.name==='Euro Stoxx 50'&&!z.fehlt);
@@ -2654,6 +2654,36 @@ function wkInfo(id,X){const o=X.by[id],nm=(o&&o.land)||(WK.geo.laender.find(l=>l
   if(mk){const f=k=>{const v=mk[k];return v&&v.wert!=null?fmtN(v.wert,1)+' % <span class="mut">('+v.jahr+')</span>':'–'};h+='<div class="wk-mk">'+(o&&o.mak?'':'<span class="mut">Euroraum gesamt:</span> ')+'BIP-Wachstum '+f('NY.GDP.MKTP.KD.ZG')+' · Inflation '+f('FP.CPI.TOTL.ZG')+' · Arbeitslosigkeit '+f('SL.UEM.TOTL.ZS')+'</div>'}
   if(!(o&&o.idx.length)&&!mk)h+='<div class="mut">Keine Daten in der Desk-Übersicht.</div>';
   return h}
+/* Länder-Detail (19.12.2026, Nutzer: „Weltkarte interaktiv optimieren“): Leitindex mit 60-Tage-Verlauf (Zeiger zeigt den Wert),
+   52-Wochen-Spanne, Landeswährung gegen US-Dollar, Makro (Weltbank) und die Werte des Landes im Desk-Universum. Nur vorhandene Daten. */
+const WK_FX={'Großbritannien':['GBPUSD=X',1,'Pfund'],'Japan':['USDJPY=X',-1,'Yen'],'Schweiz':['USDCHF=X',-1,'Franken'],'China':['USDCNY=X',-1,'Renminbi'],'Australien':['AUDUSD=X',1,'Austral-Dollar']};
+function wkSpark(z){const v=(z.verlauf||[]).filter(x=>x!=null);if(v.length<5)return '';const W=320,H=78,lo=Math.min(...v),hi=Math.max(...v),sp=hi-lo||1;
+  const P=v.map((y,i)=>[(i/(v.length-1)*W),(H-6-(y-lo)/sp*(H-14))]),d='M'+P.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join('L'),up=v[v.length-1]>=v[0];
+  return '<div class="wk-sp" data-v="'+v.join(',')+'"><svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none"><path class="wk-spa '+(up?'up':'dn')+'" d="'+d+'L'+W+','+H+'L0,'+H+'Z"/><path class="wk-spl '+(up?'up':'dn')+'" d="'+d+'"/><line class="wk-spx" x1="0" x2="0" y1="0" y2="'+H+'" style="display:none"/></svg>'+
+    '<div class="wk-spr mut"><span>vor '+(v.length-1)+' Handelstagen '+fmtN(v[0],v[0]<100?2:0)+'</span><span class="wk-spv"></span><span>Hoch '+fmtN(hi,hi<100?2:0)+' · Tief '+fmtN(lo,lo<100?2:0)+'</span></div></div>'}
+function wkDetail(id,X,ic){const o=X.by[id],G=WK.geo,nm=(o&&o.land)||(G.laender.find(l=>l.id===id)||{}).n||(G.punkte[id]||{}).n||'',euro=WK_EURO.includes(id);
+  const alle=(Qd().welt||[]).flatMap(g=>g.zeilen||[]),sym=k=>alle.find(z=>z.symbol===k&&!z.fehlt);
+  let h='<div class="wk-dkh">'+ic('map-pin')+'<div><b>'+E(nm)+'</b><span class="mut">'+(euro?'Euroraum':'')+'</span></div><button type="button" class="ibtn wk-x" title="Zurück zur Rangfolge (Esc)" aria-label="Zurück zur Rangfolge">'+ic('x')+'</button></div>';
+  const z=o&&o.idx[0]?o.idx[0]:(euro?X.ez:null);
+  if(z){const lo=z.abst_tief!=null?z.letzter/(1+z.abst_tief):null,hi=z.abst_hoch!=null?z.letzter/(1+z.abst_hoch):null,pos=lo!=null&&hi>lo?(z.letzter-lo)/(hi-lo)*100:null;
+    h+='<div class="wk-ix"><div class="wk-ixn mut">'+(o&&o.idx[0]?'Leitindex':'kein eigener Index – Euroraum')+' · '+E(z.name)+'</div><div class="wk-ixv"><b class="num">'+fmtN(z.letzter,z.letzter<100?2:0)+'</b><span class="num '+((z.d1||0)>=0?'up':'dn')+'">'+pc(z.d1)+'</span><span class="mut">Schluss '+E(mgK(z.datum))+'</span></div>'+wkSpark(z)+
+      (pos!=null?'<div class="wk-rg52"><div class="wk-rgl mut"><span>52-Wochen-Tief '+fmtN(lo,lo<100?2:0)+'</span><span>Hoch '+fmtN(hi,hi<100?2:0)+'</span></div><div class="wk-rgb"><i style="left:'+Math.max(0,Math.min(100,pos)).toFixed(1)+'%"></i></div><div class="mut wk-rgt">'+pc(z.abst_hoch)+' vom Hoch · '+pc(z.abst_tief)+' über dem Tief'+(z.ueber_200!=null?' · '+(z.ueber_200?'über':'unter')+' der 200-Tage-Linie':'')+'</div></div>':'')+
+      '<div class="wk-kz">'+[['1 W','w1'],['1 M','m1'],['seit 1.1.','ytd'],['1 J','j1']].map(([l,k])=>'<div><span class="mut">'+l+'</span><b class="num '+((z[k]||0)>=0?'up':'dn')+'">'+(z[k]==null?'–':pc(z[k]))+'</b></div>').join('')+'</div></div>';
+    if(o&&o.idx.length>1)h+='<table class="t wk-it"><thead><tr><th>Weitere Indizes</th><th class="r">1 T</th><th class="r">1 M</th><th class="r">seit 1.1.</th></tr></thead><tbody>'+o.idx.slice(1).map(y=>'<tr><td>'+E(y.name)+'</td><td class="r num '+((y.d1||0)>=0?'up':'dn')+'">'+pc(y.d1)+'</td><td class="r num">'+pc(y.m1)+'</td><td class="r num '+((y.ytd||0)>=0?'up':'dn')+'">'+pc(y.ytd)+'</td></tr>').join('')+'</tbody></table>'}
+  /* Währung gegen US-Dollar (Kehrwert bei USD/xxx-Paaren) */
+  const fx=euro?['EURUSD=X',1,'Euro']:WK_FX[nm];const fz=fx&&sym(fx[0]);
+  if(fz){const lw=r=>r==null?null:(fx[1]>0?r:1/(1+r)-1);h+='<div class="wk-fx">'+ic('arrow-up-down')+'<span><b>'+fx[2]+'</b> gegen US-Dollar</span>'+[['1 M','m1'],['seit 1.1.','ytd']].map(([l,k])=>{const r=lw(fz[k]);return '<span class="mut">'+l+'</span><b class="num '+((r||0)>=0?'up':'dn')+'">'+(r==null?'–':pc(r))+'</b>'}).join('')+'</div>'}
+  else if(nm==='USA'){const dx=sym('DX-Y.NYB');if(dx)h+='<div class="wk-fx">'+ic('arrow-up-down')+'<span><b>Dollar-Index</b></span><span class="mut">1 M</span><b class="num '+((dx.m1||0)>=0?'up':'dn')+'">'+pc(dx.m1)+'</b><span class="mut">seit 1.1.</span><b class="num '+((dx.ytd||0)>=0?'up':'dn')+'">'+pc(dx.ytd)+'</b></div>'}
+  const mk=o&&o.mak?o.mak:(euro?X.emu:null);
+  if(mk){const f=(k,l)=>{const v=mk[k];return '<div><span class="mut">'+l+'</span><b class="num">'+(v&&v.wert!=null?fmtN(v.wert,1)+' %':'–')+'</b><small class="mut">'+(v&&v.jahr?v.jahr:'')+'</small></div>'};
+    h+='<div class="wk-mk2"><div class="mut wk-mkt">'+(o&&o.mak?'Makro':'Makro Euroraum')+' · Weltbank</div><div class="wk-kz">'+f('NY.GDP.MKTP.KD.ZG','BIP-Wachstum')+f('FP.CPI.TOTL.ZG','Inflation')+f('SL.UEM.TOTL.ZS','Arbeitslosigkeit')+'</div></div>'}
+  /* Werte des Landes im Universum (Region laut Instrumentenliste), mit Signal und 1-Monats-Rendite aus den Signalen */
+  const ins=(Qd().instrumente||[]).filter(i=>i.region===nm&&i.status!=='inaktiv'),S={};(Qd().signale||[]).forEach(x=>S[x.ticker]=x);
+  if(ins.length){const L=ins.map(i=>({t:i.ticker,n:i.name,s:S[i.ticker]})).sort((a,b)=>((b.s&&b.s.r_1m)||-9)-((a.s&&a.s.r_1m)||-9));
+    h+='<div class="wk-uv"><div class="wk-uvh"><b>Im Universum</b><span class="mut">'+ins.length+' Werte · sortiert nach 1 Monat</span></div><div class="wk-uvl">'+L.slice(0,WK.alleW?999:8).map(x=>{const r=x.s&&x.s.r_1m,ri=x.s&&x.s.richtung;return '<a href="#wert/'+encodeURIComponent(x.t)+'"><b>'+E(x.t)+'</b><span class="wk-uvn">'+E(x.n||'')+'</span>'+(ri&&ri!=='NEUTRAL'?'<span class="wk-sg '+(ri==='LONG'?'l':'s')+'">'+(ri==='LONG'?'Long':'Short')+'</span>':'<span></span>')+'<span class="num '+((r||0)>=0?'up':'dn')+'">'+(r==null?'–':pc(r))+'</span></a>'}).join('')+'</div>'+
+      (L.length>8?'<button type="button" class="lnk wk-uvm">'+(WK.alleW?'weniger zeigen':'alle '+L.length+' zeigen')+'</button>':'')+'</div>'}
+  else h+='<div class="wk-uv mut">Keine Werte aus '+E(nm)+' im Desk-Universum.</div>';
+  return h}
 const WK_REG={welt:['Welt',null],eur:['Europa',['276','250','380','724','826','756','752','616','620','372','300','040','056','528']],am:['Amerika',['840','124','484','076','032','152']],as:['Asien & Pazifik',['156','392','410','158','356','036','360','764','608','702']]};
 function wkVbAnim(el,G,ziel){const svg=el.querySelector('.wk-svg');if(!svg)return;const von=(WK.vb||[0,0,G.w,G.h]).slice();WK.vb=ziel;
   const red=matchMedia('(prefers-reduced-motion: reduce)').matches,t0=performance.now(),D=red?0:380;
@@ -2662,7 +2692,7 @@ function wkVbSet(el,G,v){const svg=el.querySelector('.wk-svg');if(!svg)return;sv
   const cw=svg.clientWidth||G.w,s=v[2]/cw;/* SVG-Einheiten je Bildschirmpixel */
   svg.querySelectorAll('circle.wk-l').forEach(c=>c.setAttribute('r',(5.5*s).toFixed(2)));
   svg.querySelectorAll('.wk-lab').forEach(t=>{const w=+t.dataset.w;const sichtbar=w/s>34;t.style.display=(sichtbar||t.dataset.id===WK.sel)?'':'none';t.setAttribute('font-size',(11.5*s).toFixed(2));t.setAttribute('stroke-width',(3*s).toFixed(2))});
-  el.querySelector('.wk-zr').disabled=v[2]>=G.w-1}
+  el.querySelector('.wk-zr').disabled=v[2]>=G.w-1;svg.style.touchAction=v[2]>=G.w-1?'pan-y':'none'}
 function wkBox(svg,ids){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;ids.forEach(id=>{const a=WK.anc&&WK.anc[id];let b=a?a.b:null;if(!b){const p=svg.querySelector('[data-id="'+id+'"]');if(!p)return;b=p.getBBox()}x0=Math.min(x0,b.x);y0=Math.min(y0,b.y);x1=Math.max(x1,b.x+b.width);y1=Math.max(y1,b.y+b.height)});return x1>x0?[x0,y0,x1-x0,y1-y0]:null}
 function wkFit(G,b,pad){/* Rechteck b mit Rand auf das Seitenverhältnis der Karte bringen */
   let [x,y,w,h]=b;const r=G.w/G.h;w+=2*pad;h+=2*pad;x-=pad;y-=pad;if(w/h>r){const nh=w/r;y-=(nh-h)/2;h=nh}else{const nw=h*r;x-=(nw-w)/2;w=nw}
@@ -2686,10 +2716,10 @@ function weltKarte(){const el=document.getElementById("wkarte");if(!el)return;
   el.innerHTML='<div class="wk-top"><div class="seg wk-sw" role="tablist" aria-label="Kennzahl">'+Object.entries(WK_M).map(([k,v])=>'<button type="button" role="tab" aria-selected="'+(k===m)+'" data-m="'+k+'" class="'+(k===m?'on':'')+'">'+v[0]+'</button>').join('')+'</div>'+
     '<div class="wk-nav"><div class="seg wk-rg" aria-label="Region">'+Object.entries(WK_REG).map(([k,v])=>'<button type="button" data-r="'+k+'" class="'+(k===reg?'on':'')+'">'+v[0]+'</button>').join('')+'</div>'+
     '<button type="button" class="ibtn wk-zi" title="Hineinzoomen" aria-label="Hineinzoomen">'+ic('zoom-in')+'</button><button type="button" class="ibtn wk-zo" title="Herauszoomen" aria-label="Herauszoomen">'+ic('zoom-out')+'</button><button type="button" class="ibtn wk-zr" title="Ganze Welt" aria-label="Ganze Welt zeigen">'+ic('maximize')+'</button></div></div>'+
-    '<div class="wk-main"><div class="wk-mapcol"><div class="wk-box"><svg viewBox="0 0 '+G.w+' '+G.h+'" class="wk-svg'+(WK.sel?' has-s':'')+'" role="img" aria-label="Weltkarte: '+E(M[0])+'"><g class="wk-g">'+paths+dots+'</g><g class="wk-labs"></g></svg><div class="wk-tip" hidden></div><div class="wk-hint">'+ic('move')+' Ziehen zum Verschieben · Doppelklick zum Zoomen</div></div>'+
+    '<div class="wk-main"><div class="wk-mapcol"><div class="wk-box"><svg viewBox="0 0 '+G.w+' '+G.h+'" class="wk-svg'+(WK.sel?' has-s':'')+'" role="img" aria-label="Weltkarte: '+E(M[0])+'"><g class="wk-g">'+paths+dots+'</g><g class="wk-labs"></g></svg><div class="wk-tip" hidden></div><div class="wk-hint">'+ic('move')+' Mausrad oder Doppelklick zoomt · Ziehen verschiebt</div></div>'+
     '<div class="wk-leg"><span class="wk-lt">'+E(M[0])+'</span><div class="wk-grad" style="background:linear-gradient(90deg,'+lgs.map(v=>wkFarbe(v,m)).join(',')+')"></div><div class="wk-ticks">'+lgs.map(v=>'<span>'+wkFmt(v,m)+'</span>').join('')+'</div><span class="wk-ln"><i></i> keine Daten</span></div></div>'+
-    '<div class="wk-rk"><div class="wk-rkh">'+ic('list-ordered')+'<b>Rangfolge</b><span class="mut">'+E(M[0])+'</span></div><div class="wk-rkl">'+rk.map(([id,v],i)=>{const r=wkRel(v,m),w=(Math.abs(r)/mx*50).toFixed(1);return '<button type="button" class="wk-rr'+(WK.sel===id?' on':'')+'" data-id="'+id+'"><span class="wk-rn">'+(i+1)+'</span><span class="wk-rl">'+E(X.by[id].land)+'</span><span class="wk-rb"><i style="'+(r>=0?'left:50%':'right:50%')+';width:'+w+'%;background:'+wkFarbe(v,m)+'"></i></span><span class="num '+(r>=0?'up':'dn')+'">'+wkFmt(v,m)+'</span></button>'}).join('')+'</div></div></div>'+
-    '<div class="wk-det pan" id="wk-det" aria-live="polite">'+(WK.sel?'<div class="wk-dh">'+ic('map-pin')+wkInfo(WK.sel,X).replace(/^<b>([^<]*)<\/b>/,'<b>$1</b>')+'</div><button type="button" class="ibtn wk-x" title="Auswahl aufheben" aria-label="Auswahl aufheben">'+ic('x')+'</button>':'<div class="mut">'+ic('mouse-pointer-click')+' Land auf der Karte oder in der Rangfolge wählen – Details zu Leitindex und Makro erscheinen hier.</div>')+'</div>'+
+    (WK.sel?'<div class="wk-rk wk-dk">'+wkDetail(WK.sel,X,ic)+'</div>':'<div class="wk-rk"><div class="wk-rkh">'+ic('list-ordered')+'<b>Rangfolge</b><span class="mut">'+E(M[0])+'</span></div><div class="wk-rkl">'+rk.map(([id,v],i)=>{const r=wkRel(v,m),w=(Math.abs(r)/mx*50).toFixed(1);return '<button type="button" class="wk-rr'+(WK.sel===id?' on':'')+'" data-id="'+id+'"><span class="wk-rn">'+(i+1)+'</span><span class="wk-rl">'+E(X.by[id].land)+'</span><span class="wk-rb"><i style="'+(r>=0?'left:50%':'right:50%')+';width:'+w+'%;background:'+wkFarbe(v,m)+'"></i></span><span class="num '+(r>=0?'up':'dn')+'">'+wkFmt(v,m)+'</span></button>'}).join('')+'</div></div>')+'</div>'+
+    (WK.sel?'':'<div class="wk-det pan" id="wk-det"><div class="mut">'+ic('mouse-pointer-click')+' Land auf der Karte oder in der Rangfolge wählen – Leitindex mit Verlauf, 52-Wochen-Spanne, Währung, Makro und die Werte des Landes im Universum erscheinen rechts. Mausrad oder Doppelklick zoomt, Tasten + − 0 und Pfeile.</div></div>')+
     '<p class="dnote">Quellen: Börsen – Yahoo-Finance-Tagesschluss (ein Leitindex je Land, in Landeswährung); Makro – Weltbank-API (letzter gemeldeter Jahreswert, Jahr in Klammern). Euroländer ohne eigenen Index bzw. eigene Weltbank-Zeile: Euroraum-Werte nur im Detail, nicht in der Farbe. Kartengrundlage Natural Earth 1:110m (gemeinfrei). Nur Lagebild – geht in keine Regel ein.</p>';
   const svg=el.querySelector('.wk-svg'),tip=el.querySelector('.wk-tip'),box=el.querySelector('.wk-box');
   /* Beschriftung der Länder mit Daten */
@@ -2697,13 +2727,21 @@ function weltKarte(){const el=document.getElementById("wkarte");if(!el)return;
   el.querySelector('.wk-labs').innerHTML=ids.map(id=>{const a=WK.anc&&WK.anc[id];if(!a||!a.w)return '';return '<text class="wk-lab" data-id="'+id+'" data-w="'+a.w.toFixed(1)+'" x="'+a.x.toFixed(1)+'" y="'+a.y.toFixed(1)+'" text-anchor="middle" dominant-baseline="middle">'+wkFmt(vals[id],m)+'</text>'}).join('');
   const regVb=k=>{const r=WK_REG[k][1];if(!r)return [0,0,G.w,G.h];const b=wkBox(svg,r);return b?wkFit(G,b,12):[0,0,G.w,G.h]};
   WK.vb=WK.vb||[0,0,G.w,G.h];wkVbSet(el,G,WK.vb);
-  const zoom=(f,cx,cy)=>{const v=WK.vb;const nw=Math.max(G.w/12,Math.min(G.w,v[2]*f)),nh=nw*G.h/G.w;cx=cx==null?v[0]+v[2]/2:cx;cy=cy==null?v[1]+v[3]/2:cy;WK.reg=null;el.querySelectorAll('.wk-rg button').forEach(b=>b.classList.remove('on'));wkVbAnim(el,G,[Math.max(0,Math.min(cx-nw/2,G.w-nw)),Math.max(0,Math.min(cy-nh/2,G.h-nh)),nw,nh])};
+  const zoom=(f,cx,cy,sofort)=>{const v=WK.vb;const nw=Math.max(G.w/12,Math.min(G.w,v[2]*f)),nh=nw*G.h/G.w;cx=cx==null?v[0]+v[2]/2:cx;cy=cy==null?v[1]+v[3]/2:cy;WK.reg=null;el.querySelectorAll('.wk-rg button').forEach(b=>b.classList.remove('on'));const z=[Math.max(0,Math.min(cx-nw/2,G.w-nw)),Math.max(0,Math.min(cy-nh/2,G.h-nh)),nw,nh];if(sofort){WK.vb=z;wkVbSet(el,G,z)}else wkVbAnim(el,G,z)};
   el.querySelectorAll('.wk-sw button').forEach(b=>b.onclick=()=>{WK.m=b.dataset.m;weltKarte()});
   el.querySelectorAll('.wk-rg button').forEach(b=>b.onclick=()=>{WK.reg=b.dataset.r;el.querySelectorAll('.wk-rg button').forEach(x=>x.classList.toggle('on',x===b));wkVbAnim(el,G,regVb(b.dataset.r))});
   el.querySelector('.wk-zi').onclick=()=>zoom(.6);el.querySelector('.wk-zo').onclick=()=>zoom(1/.6);
   el.querySelector('.wk-zr').onclick=()=>{WK.reg='welt';el.querySelectorAll('.wk-rg button').forEach(x=>x.classList.toggle('on',x.dataset.r==='welt'));wkVbAnim(el,G,[0,0,G.w,G.h])};
   const pt=e=>{const r=svg.getBoundingClientRect(),v=WK.vb;return [v[0]+(e.clientX-r.left)/r.width*v[2],v[1]+(e.clientY-r.top)/r.height*v[3]]};
   svg.addEventListener('dblclick',e=>{e.preventDefault();const [x,y]=pt(e);zoom(.5,x,y)});
+  /* Mausrad zoomt zum Mauszeiger (Punkt unter dem Zeiger bleibt stehen) */
+  svg.addEventListener('wheel',e=>{if(e.ctrlKey&&e.deltaY===0)return;e.preventDefault();const f=Math.exp(Math.max(-1,Math.min(1,e.deltaY/240))*.45),v=WK.vb,[x,y]=pt(e);
+    const nw=Math.max(G.w/12,Math.min(G.w,v[2]*f)),k=nw/v[2],nh=nw*G.h/G.w;WK.reg=null;el.querySelectorAll('.wk-rg button').forEach(b=>b.classList.remove('on'));
+    const z=[Math.max(0,Math.min(x-(x-v[0])*k,G.w-nw)),Math.max(0,Math.min(y-(y-v[1])*k,G.h-nh)),nw,nh];WK.vb=z;wkVbSet(el,G,z);tip.hidden=true},{passive:false});
+  svg.setAttribute('tabindex','0');
+  svg.addEventListener('keydown',e=>{const v=WK.vb,st=v[2]*.12,mv=(dx,dy)=>{WK.vb=[Math.max(0,Math.min(v[0]+dx,G.w-v[2])),Math.max(0,Math.min(v[1]+dy,G.h-v[3])),v[2],v[3]];wkVbSet(el,G,WK.vb)};
+    if(e.key==='+'||e.key==='='){zoom(.7);e.preventDefault()}else if(e.key==='-'){zoom(1/.7);e.preventDefault()}else if(e.key==='0'){el.querySelector('.wk-zr').click();e.preventDefault()}
+    else if(e.key==='ArrowLeft'){mv(-st,0);e.preventDefault()}else if(e.key==='ArrowRight'){mv(st,0);e.preventDefault()}else if(e.key==='ArrowUp'){mv(0,-st);e.preventDefault()}else if(e.key==='ArrowDown'){mv(0,st);e.preventDefault()}});
   /* Ziehen zum Verschieben (nur wenn hineingezoomt) */
   let drag=null,moved=false;
   svg.addEventListener('pointerdown',e=>{if(WK.vb[2]>=G.w-1||e.button!==0)return;drag={x:e.clientX,y:e.clientY,vb:WK.vb.slice()};moved=false});
@@ -2711,14 +2749,19 @@ function weltKarte(){const el=document.getElementById("wkarte");if(!el)return;
     if(moved){const v=drag.vb;WK.vb=[Math.max(0,Math.min(v[0]-dx,G.w-v[2])),Math.max(0,Math.min(v[1]-dy,G.h-v[3])),v[2],v[3]];wkVbSet(el,G,WK.vb)}});
   const los=()=>{if(drag){drag=null;svg.classList.remove('wk-drag');if(moved){WK.reg=null;el.querySelectorAll('.wk-rg button').forEach(b=>b.classList.remove('on'))}}};svg.addEventListener('pointerup',los);svg.addEventListener('pointercancel',los);
   const hl=(id,on)=>{el.querySelectorAll('[data-id="'+id+'"]').forEach(n=>n.classList.toggle('wk-h',on))};
-  const waehle=(id,zoomen)=>{WK.sel=WK.sel===id?null:id;if(WK.sel&&zoomen){const a=WK.anc&&WK.anc[id];if(a){const b=[a.b.x,a.b.y,Math.max(a.b.width,G.w/7),Math.max(a.b.height,G.h/7)];b[0]=a.x-b[2]/2;b[1]=a.y-b[3]/2;WK.vb=wkFit(G,b,20);WK.reg=null}}weltKarte();const d=document.getElementById('wk-det');if(d&&matchMedia('(max-width:700px)').matches)d.scrollIntoView({block:'nearest',behavior:'smooth'})};
+  const waehle=(id,zoomen)=>{WK.sel=WK.sel===id?null:id;if(WK.sel&&zoomen){const a=WK.anc&&WK.anc[id];if(a){const b=[a.b.x,a.b.y,Math.max(a.b.width,G.w/7),Math.max(a.b.height,G.h/7)];b[0]=a.x-b[2]/2;b[1]=a.y-b[3]/2;WK.vb=wkFit(G,b,20);WK.reg=null}}weltKarte();const d=document.querySelector('#wkarte .wk-dk');if(d&&matchMedia('(max-width:900px)').matches)d.scrollIntoView({block:'start',behavior:'smooth'})};
   el.querySelectorAll('.wk-g .wk-l').forEach(p=>{const id=p.dataset.id;
     p.addEventListener('pointermove',e=>{if(drag&&moved)return;if(e.pointerType==='touch')return;hl(id,true);if(!X.by[id]&&!WK_EURO.includes(id)){tip.hidden=true;return}tip.innerHTML=wkInfo(id,X);tip.hidden=false;const r=box.getBoundingClientRect();let x=e.clientX-r.left+14,y=e.clientY-r.top+14;if(x+350>r.width)x=Math.max(4,e.clientX-r.left-360);if(y+tip.offsetHeight>r.height)y=Math.max(4,e.clientY-r.top-tip.offsetHeight-10);tip.style.left=x+'px';tip.style.top=y+'px'});
     p.addEventListener('pointerleave',()=>{tip.hidden=true;hl(id,false)});
     p.addEventListener('click',()=>{if(moved)return;if(!X.by[id]&&!WK_EURO.includes(id))return;waehle(id,false)})});
   el.querySelectorAll('.wk-rr').forEach(b=>{const id=b.dataset.id;b.onmouseenter=b.onfocus=()=>hl(id,true);b.onmouseleave=b.onblur=()=>hl(id,false);b.onclick=()=>waehle(id,true)});
-  const x=el.querySelector('.wk-x');if(x)x.onclick=()=>{WK.sel=null;weltKarte()};
-  el.onkeydown=e=>{if(e.key==='Escape'&&WK.sel){WK.sel=null;weltKarte()}};
+  const x=el.querySelector('.wk-x');if(x)x.onclick=()=>{WK.sel=null;WK.alleW=false;weltKarte()};
+  const um=el.querySelector('.wk-uvm');if(um)um.onclick=()=>{WK.alleW=!WK.alleW;weltKarte()};
+  el.querySelectorAll('.wk-sp').forEach(sp=>{const v=sp.dataset.v.split(',').map(Number),sv=sp.querySelector('svg'),ln=sp.querySelector('.wk-spx'),out=sp.querySelector('.wk-spv');
+    sv.addEventListener('pointermove',e=>{const r=sv.getBoundingClientRect(),i=Math.max(0,Math.min(v.length-1,Math.round((e.clientX-r.left)/r.width*(v.length-1)))),xx=i/(v.length-1)*320;ln.setAttribute('x1',xx);ln.setAttribute('x2',xx);ln.style.display='';sp.classList.add('hov');
+      const n=v.length-1-i;out.innerHTML='<b class="num">'+fmtN(v[i],v[i]<100?2:0)+'</b> '+(n?'vor '+n+' Tagen':'letzter Schluss')+' · <span class="num '+(v[v.length-1]/v[i]-1>=0?'up':'dn')+'">'+pc(v[v.length-1]/v[i]-1)+'</span> bis heute'});
+    sv.addEventListener('pointerleave',()=>{ln.style.display='none';out.textContent='';sp.classList.remove('hov')})});
+  if(!WK.escH){WK.escH=1;document.addEventListener('keydown',e=>{if(e.key==='Escape'&&WK.sel&&location.hash==='#welt'&&!e.target.closest('input,textarea')){WK.sel=null;WK.alleW=false;weltKarte()}})}
 }
 window.addEventListener('desk-data',()=>{if(location.hash==='#welt')try{weltKarte()}catch(e){console.error('weltKarte',e)}});
 window.addEventListener('hashchange',()=>{if(location.hash==='#welt')setTimeout(()=>{try{weltKarte()}catch(e){console.error('weltKarte',e)}},40)});
@@ -3513,6 +3556,49 @@ window.addEventListener('desk-data',()=>{try{window.home3()}catch(e){console.err
 .h3k{margin:0 0 6px;font-size:14px}
 </style>
 <style id="ds">
+/* Segment-Schalter: ruhig, aktiver Teil als helle Fläche statt schwarzer Pille */
+html:not([data-skin=term]) .seg{border-radius:var(--r2);background:var(--pan2);padding:2px;gap:1px}
+html:not([data-skin=term]) .seg button{border-radius:3px;font-weight:500;color:var(--mut);padding:4px 11px}
+html:not([data-skin=term]) .seg button:hover{color:var(--ink)}
+html:not([data-skin=term]) .seg button.on{background:var(--pan);color:var(--ink);font-weight:600;box-shadow:0 0 0 1px var(--line),0 1px 2px rgba(11,20,51,.06)}
+html[data-theme=dark]:not([data-skin=term]) .seg button.on{background:var(--pan2);box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 22%,transparent)}
+html:not([data-skin=term]) .seg button[data-d=short].on{background:var(--brick);color:#fff}
+/* Weltkarte: Länder-Detail in der rechten Spalte */
+.wk-svg:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.wk-dk{padding:0!important;display:flex;flex-direction:column;overflow:auto;max-height:680px!important;border-radius:var(--r)!important}
+.wk-main:has(.wk-dk){grid-template-columns:minmax(0,1fr) 340px}
+@media(max-width:900px){.wk-main:has(.wk-dk){grid-template-columns:minmax(0,1fr)}.wk-dk{max-height:none!important}}
+.wk-dkh .wk-x{position:static}
+.wk-dkh{display:flex;align-items:center;gap:10px;padding:12px 12px 10px 14px;border-bottom:1px solid var(--line)}
+.wk-dkh>div{flex:1;display:flex;flex-direction:column;line-height:1.2}.wk-dkh b{font:700 17px var(--fd)}.wk-dkh .mut{font-size:12px}
+.wk-dkh .ic{width:18px;height:18px;color:var(--acc);--du:.25}
+.wk-dk>*:not(.wk-dkh){margin:0 14px}
+.wk-ix{padding:12px 0 4px}.wk-ixn{font-size:12.5px}
+.wk-ixv{display:flex;align-items:baseline;gap:10px;margin:2px 0 6px}.wk-ixv b{font:700 24px var(--fd)}.wk-ixv .num{font-weight:600}.wk-ixv .mut{font-size:12px;margin-left:auto}
+.wk-sp svg{display:block;width:100%;height:78px;cursor:crosshair;touch-action:pan-y}
+.wk-spl{fill:none;stroke-width:1.6;vector-effect:non-scaling-stroke}.wk-spl.up{stroke:var(--moss)}.wk-spl.dn{stroke:var(--brick)}
+.wk-spa{stroke:none;opacity:.09}.wk-spa.up{fill:var(--moss)}.wk-spa.dn{fill:var(--brick)}
+.wk-spx{stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke;opacity:.5}
+.wk-spr{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;margin-top:3px;min-height:16px;flex-wrap:wrap}.wk-spv{color:var(--ink)}
+.wk-sp.hov .wk-spr>span:not(.wk-spv){display:none}
+.wk-rg52{margin:10px 0 2px}.wk-rgl{display:flex;justify-content:space-between;font-size:11.5px}
+.wk-rgb{position:relative;height:6px;border-radius:3px;margin:4px 0;background:linear-gradient(90deg,color-mix(in srgb,var(--brick) 35%,var(--pan2)),var(--pan2) 50%,color-mix(in srgb,var(--moss) 35%,var(--pan2)))}
+.wk-rgb i{position:absolute;top:-4px;width:3px;height:14px;margin-left:-1.5px;background:var(--ink);border-radius:1px}
+.wk-rgt{font-size:11.5px}
+.wk-kz{display:grid;grid-template-columns:repeat(auto-fit,minmax(56px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r2);overflow:hidden;margin:10px 0 4px}
+.wk-kz>div{background:var(--pan);padding:6px 8px;display:flex;flex-direction:column;gap:1px}.wk-kz span{font-size:11px}.wk-kz b{font-size:14px}.wk-kz small{font-size:10.5px}
+.wk-dk .wk-it{font-size:12.5px;margin:6px 14px 2px;width:auto}
+.wk-fx{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;font-size:13px;padding:10px 0;border-top:1px solid var(--line);margin-top:8px!important}
+.wk-fx .ic{width:15px;height:15px;color:var(--mut);align-self:center}.wk-fx>span:nth-child(2){flex:1 0 80%}.wk-fx>span.mut{margin-left:6px}
+.wk-mk2{border-top:1px solid var(--line);padding-top:8px}.wk-mkt{font-size:12px}
+.wk-uv{border-top:1px solid var(--line);padding:10px 0 12px;margin-top:8px!important}
+.wk-uvh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px}.wk-uvh .mut{font-size:11.5px}
+.wk-uvl a{display:grid;grid-template-columns:64px 1fr auto 62px;gap:8px;align-items:center;padding:5px 4px;border-radius:var(--r2);color:var(--ink);text-decoration:none;font-size:13px}
+.wk-uvl a:hover{background:var(--pan2)}.wk-uvl .num{text-align:right}
+.wk-uvn{color:var(--mut);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.wk-sg{font-size:11px;font-weight:600;padding:0 5px;border-radius:3px;border:1px solid}.wk-sg.l{color:var(--moss)}.wk-sg.s{color:var(--brick)}
+.wk-uvm{margin-top:4px;font-size:12.5px;background:none;border:0;color:var(--acc);cursor:pointer;padding:4px}
+
 /* Handy: feste Reiterleiste unten, volles Menü als Blatt (Nutzer 19.12.: „gute Reiter“) */
 .tabbar{display:none}
 @media(max-width:700px){

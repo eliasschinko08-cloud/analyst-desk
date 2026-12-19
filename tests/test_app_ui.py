@@ -49,3 +49,16 @@ def test_keine_order_ausloesung():
     # Nutzer-Vorgabe: Die App löst keine Order aus – keine Aufrufe an Broker-APIs
     for wort in ("api.scalable", "placeOrder", "submitOrder", "/orders"):
         assert wort not in SRC, wort
+
+
+def test_route_aktienvergleich():
+    # 19.12.2026: Werkzeug „Aktienvergleich“ – Route, Menüpunkt, Ansicht, Funktion, Link von der Wert-Seite
+    assert 'href="#vergleich"' in SRC, "Menüpunkt #vergleich fehlt"
+    assert 'id="v-vergleich"' in SRC and 'id="vg"' in SRC
+    assert "'vergleich'" in SRC.split("const views=")[1].split("];")[0], "vergleich fehlt in views"
+    assert "h.startsWith('vergleich/')?'vergleich'" in SRC, "Route #vergleich/<T,…> fehlt"
+    assert "async function vgView(" in SRC and "function vgChart(" in SRC and "function vgTabelle(" in SRC
+    assert "#vergleich/'+encodeURIComponent(t)" in SRC, "Link „Vergleichen →“ auf der Wert-Seite fehlt"
+    assert "window.DK={kurseLaden," in SRC, "Vergleich soll den Kurs-Cache der Wert-Seite mitnutzen"
+    vg = SRC.split("Aktienvergleich (19.12.2026)")[1]
+    assert "cdn.jsdelivr" not in vg and "cdnjs" not in vg, "Vergleich darf kein CDN brauchen"

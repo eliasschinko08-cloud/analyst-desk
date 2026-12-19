@@ -1,0 +1,21 @@
+ticker,form,eingereicht,periode_ende,kennzahl,wert,quelle_url,herleitung
+CEG,10-Q,2026-11-09,2026-09-30,nettogewinn_q,1835000000.0,https://www.sec.gov/Archives/edgar/data/1868275/000186827526000119/ceg-20260930.htm,us-gaap:NetIncomeLoss 3 Monate
+CEG,10-Q,2026-11-09,2026-09-30,op_cashflow_q,3426000000.0,https://www.sec.gov/Archives/edgar/data/1868275/000186827526000119/ceg-20260930.htm,us-gaap:NetCashProvidedByUsedInOperatingActivities 9 Monate − 6 Monate (Vor-Filing)
+CEG,10-Q,2026-11-09,2026-09-30,op_ergebnis_q,2492000000.0,https://www.sec.gov/Archives/edgar/data/1868275/000186827526000119/ceg-20260930.htm,us-gaap:OperatingIncomeLoss 3 Monate
+CEG,10-Q,2026-11-09,2026-09-30,umsatz_q,9550000000.0,https://www.sec.gov/Archives/edgar/data/1868275/000186827526000119/ceg-20260930.htm,us-gaap:Revenues 3 Monate
+CHKP,6-K,2026-11-02,2026-09-30,nettogewinn_q,185200000.0,https://www.sec.gov/Archives/edgar/data/1015922/000117891326004953/zk2636310.htm,"6-K-Hauptdokument, Tabelle Spalte 3 Monate"
+CHKP,6-K,2026-11-02,2026-09-30,op_cashflow_q,264300000.0,https://www.sec.gov/Archives/edgar/data/1015922/000117891326004953/zk2636310.htm,"6-K-Hauptdokument, Tabelle Spalte 3 Monate"
+CHKP,6-K,2026-11-02,2026-09-30,op_ergebnis_q,177200000.0,https://www.sec.gov/Archives/edgar/data/1015922/000117891326004953/zk2636310.htm,"6-K-Hauptdokument, Tabelle Spalte 3 Monate"
+CHKP,6-K,2026-11-02,2026-09-30,umsatz_q,669800000.0,https://www.sec.gov/Archives/edgar/data/1015922/000117891326004953/zk2636310.htm,"6-K-Hauptdokument, Tabelle Spalte 3 Monate"
+DLR,10-Q,2026-07-31,2026-06-30,nettogewinn_q,453289000.0,https://www.sec.gov/Archives/edgar/data/1297996/000110465926089296/dlr-20260630x10q.htm,us-gaap:NetIncomeLoss 3 Monate
+DLR,10-Q,2026-07-31,2026-06-30,op_cashflow_q,1062806000.0,https://www.sec.gov/Archives/edgar/data/1297996/000110465926089296/dlr-20260630x10q.htm,us-gaap:NetCashProvidedByUsedInOperatingActivities 6 Monate − 3 Monate (Vor-Filing)
+DLR,10-Q,2026-07-31,2026-06-30,op_ergebnis_q,467245000.0,https://www.sec.gov/Archives/edgar/data/1297996/000110465926089296/dlr-20260630x10q.htm,us-gaap:OperatingIncomeLoss 3 Monate
+DLR,10-Q,2026-07-31,2026-06-30,umsatz_q,1924040000.0,https://www.sec.gov/Archives/edgar/data/1297996/000110465926089296/dlr-20260630x10q.htm,us-gaap:Revenues 3 Monate
+DLR,10-Q,2026-10-30,2026-09-30,nettogewinn_q,195346000.0,https://www.sec.gov/Archives/edgar/data/1297996/000110465926120710/dlr-20260930x10q.htm,us-gaap:NetIncomeLoss 3 Monate
+DLR,10-Q,2026-10-30,2026-09-30,op_cashflow_q,382259000.0,https://www.sec.gov/Archives/edgar/data/1297996/000110465926120710/dlr-20260930x10q.htm,us-gaap:NetCashProvidedByUsedInOperatingActivities 9 Monate − 6 Monate (Vor-Filing)
+DLR,10-Q,2026-10-30,2026-09-30,op_ergebnis_q,302131000.0,https://www.sec.gov/Archives/edgar/data/1297996/000110465926120710/dlr-20260930x10q.htm,us-gaap:OperatingIncomeLoss 3 Monate
+DLR,10-Q,2026-10-30,2026-09-30,umsatz_q,1902418000.0,https://www.sec.gov/Archives/edgar/data/1297996/000110465926120710/dlr-20260930x10q.htm,us-gaap:Revenues 3 Monate
+NBIS,6-K,2026-11-12,2026-09-30,nettogewinn_q,-37500000.0,https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-1.htm,"6-K EX-99.1, Tabelle Spalte 3 Monate"
+NBIS,6-K,2026-11-12,2026-09-30,op_cashflow_q,-273000000.0,https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-1.htm,"6-K EX-99.1, Tabelle Spalte 3 Monate"
+NBIS,6-K,2026-11-12,2026-09-30,op_ergebnis_q,50400000.0,https://www.sec.gov/Archives/edgar/data/1513845/000110465926126238/nbis-ex99d1.htm,"6-K EX-99.1, Tabelle Spalte 3 Monate"
+NBIS,6-K,2026-11-12,2026-09-30,umsatz_q,980800000.0,https://www.sec.gov/Archives/edgar/data/1513845/000110465926126238/nbis-ex99d1.htm,"6-K EX-99.1, Tabelle Spalte 3 Monate"

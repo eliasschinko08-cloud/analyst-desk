@@ -119,7 +119,7 @@ def check_macro(base: Path = DATA / "macro", today: pd.Timestamp | None = None) 
 
 
 # Ausländische Emittenten (Form 20-F/6-K): Quartalsberichte als 6-K ohne XBRL, Jahresabschluss in ifrs-full (14.12.2026)
-AUSL_EMITTENTEN = {"NVO", "SPOT", "TSM", "NBIS"}
+AUSL_EMITTENTEN = {"NVO", "SPOT", "TSM", "NBIS", "ASML"}   # ASML (ADR) 19.12.2026
 
 
 def check_fundamentals(path: Path = DATA / "fundamentals.csv", today: pd.Timestamp | None = None) -> list[dict]:
@@ -129,8 +129,22 @@ def check_fundamentals(path: Path = DATA / "fundamentals.csv", today: pd.Timesta
     f = pd.read_csv(path)
     out = []
     rel = "data/desk/fundamentals.csv"
+    # 19.12.2026: Ergänzungen aus data/desk/sec_luecken.csv (tools/desk_sec_luecken.py) – jüngstes Quartal je Wert
+    lp = path.parent / "sec_luecken.csv"
+    erg = {}
+    if lp.exists():
+        try:
+            l = pd.read_csv(lp)
+            if len(l):
+                erg = l[l["kennzahl"] == "umsatz_q"].groupby("ticker")["periode_ende"].max().to_dict()
+        except Exception:
+            erg = {}
     for _, r in f.iterrows():
         t = r["ticker"]
+        if t in erg and (pd.isna(r.get("quartal_ende")) or str(erg[t]) > str(r["quartal_ende"])):
+            out.append(_f("Hinweis", "Quartalszahlen", rel, f"{t}: Quartal {erg[t]} aus dem Filing ergänzt "
+                                                             "(data/desk/sec_luecken.csv, SEC EDGAR)"))
+            continue
         if pd.isna(r.get("quartal_ende")):
             if t in AUSL_EMITTENTEN:   # 14.12.2026: 20-F-Emittenten melden keine Quartale in XBRL – erwartbar, kein Datenfehler
                 out.append(_f("Hinweis", "Quartalszahlen", rel, f"{t}: ausländischer Emittent (20-F/6-K, IFRS) – keine Quartalsreihe in "

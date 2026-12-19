@@ -208,7 +208,7 @@ a.tk{text-decoration:none;border-bottom:1px dotted var(--mut)}
 a.tk:hover{border-bottom-color:var(--ink)}
 </style>
 <header class="top"><div class="wrap">
-  <div class="bar"><a class="brand" href="#heute" style="text-decoration:none"><i id="dot"></i>Analyst-Desk</a><span class="ver" title="Version der App-Oberfläche">App 19.12. a</span><button type="button" class="thm" id="thm" title="Hell/Dunkel umschalten (Taste T)"><svg class="ic i1" aria-hidden="true"><use href="#i-moon"/></svg>Dunkel</button>
+  <div class="bar"><a class="brand" href="#heute" style="text-decoration:none"><i id="dot"></i>Analyst-Desk</a><span class="ver" title="Version der App-Oberfläche">App 19.12. c</span><button type="button" class="thm" id="thm" title="Hell/Dunkel umschalten (Taste T)"><svg class="ic i1" aria-hidden="true"><use href="#i-moon"/></svg>Dunkel</button>
     <div class="srch"><input id="q" type="search" placeholder="Wert oder Befehl … ( / , ? = Hilfe)" aria-label="Wertpapier suchen (Ticker oder Name)" autocomplete="off"><div id="qres" class="qres pan" role="listbox" hidden></div></div>
     <a class="stand" id="stand" href="#daten" title="Datenstand je Quelle – Details unter Daten">Lade Daten …</a><button class="btn ghost" id="inst" hidden>Als App installieren</button></div>
 </div><div class="tape" id="tape" aria-label="Marktzeile"></div><div class="tape nleiste" id="nleiste" aria-label="Nachrichten-Leiste"></div></header>
@@ -309,7 +309,7 @@ html[data-dense] .why{font-size:14px}
 </style>
 <div class="shell"><aside class="side" aria-label="Bereiche"><nav id="nav">
   <div class="grp"><h4>Für dich</h4><a href="#signale"><kbd>SIG</kbd>Signale</a><a href="#tech"><kbd>TECH</kbd>US-Tech</a><a href="#heute"><kbd>HOME</kbd>Start</a><a href="#morgen"><kbd>MORGEN</kbd>Nächster Börsentag</a><a href="#news"><kbd>NEWS</kbd>News &amp; Auswirkung</a><a href="#ideen"><kbd>IDEE</kbd>Desk-Ideen</a><a href="#depot"><kbd>DEPOT</kbd>Mein Depot</a></div>
-  <div class="grp"><h4>Markt</h4><a href="#kurse"><kbd>KM</kbd>Kursmonitor</a><a href="#makro"><kbd>WEI</kbd>Markt &amp; Makro</a><a href="#welt"><kbd>WM</kbd>Weltmärkte</a><a href="#meldungen"><kbd>TOP</kbd>Meldungen</a><a href="#kalender"><kbd>ECO</kbd>Termine</a></div>
+  <div class="grp"><h4>Markt</h4><a href="#kurse"><kbd>KM</kbd>Kursmonitor</a><a href="#makro"><kbd>WEI</kbd>Markt &amp; Makro</a><a href="#welt"><kbd>WM</kbd>Weltmärkte</a><a href="#meldungen"><kbd>TOP</kbd>Meldungen</a><a href="#kalender"><kbd>ECO</kbd>Termine</a><a href="#vergleich"><kbd>VGL</kbd>Aktienvergleich</a></div>
   <details class="more" id="nav-mehr"><summary>Mehr</summary><div class="grp"><h4>Ideen &amp; Prüfung</h4><a href="#papier"><kbd>PORT</kbd>Papierdepot</a><a href="#empfehlungen"><kbd>EMP</kbd>Radar</a><a href="#watchlist"><kbd>WL</kbd>Watchlist</a><a href="#modelle"><kbd>MOD</kbd>Modelle</a><a href="#scout"><kbd>SCOUT</kbd>Scout (ganzer US-Markt)</a><a href="#filter"><kbd>FILTER</kbd>Screener</a><a href="#instrumente"><kbd>INST</kbd>Instrumente</a></div>
   <div class="grp"><h4>Recherche</h4><a href="#analysen"><kbd>ANA</kbd>Analysen</a><a href="#akten"><kbd>AKT</kbd>Akten</a><a href="#research"><kbd>RES</kbd>Research</a></div>
   <div class="grp"><h4>Firma</h4><a href="#tests"><kbd>BT</kbd>Strategietests</a><a href="#daten"><kbd>DQ</kbd>Daten &amp; Läufe</a><a href="#team"><kbd>REG</kbd>Regeln &amp; Team</a></div></details>
@@ -319,6 +319,10 @@ html[data-dense] .why{font-size:14px}
 <section class="view" id="v-tech">
   <div class="sech pghead"><h2>US-Tech</h2><span class="mut" style="font-size:13px">KI, Chips, Software, Cloud, Cybersecurity, Plattformen · Einschätzung, Kurs, Analysten, Bewertung, Zahlen, News je Aktie · Vorwärtstest, keine Anlageberatung</span></div>
   <div id="tc"></div>
+</section>
+<section class="view" id="v-vergleich">
+  <div class="sech pghead"><h2>Aktienvergleich</h2><span class="mut" style="font-size:13px">2–5 Werte nebeneinander: Kurs normiert, Rendite, Trend, Fundament, Bewertung, Termine, Einschätzung · keine Handelsempfehlung</span></div>
+  <div id="vg"></div>
 </section>
 <section class="view" id="v-signale">
   <div class="sech pghead"><h2>Signale</h2><span class="mut" style="font-size:13px">klare Einschätzung je Aktie: Long, Short oder Neutral · feste Regel · Vorwärtstest, keine Anlageberatung</span></div>
@@ -616,6 +620,7 @@ details.why ul{margin:0;padding-inline-start:18px;font-size:14px}
 <section class="view" id="v-instrumente">
   <div class="sech"><h2 style="font-size:34px">Instrumente</h2><span class="mut" id="i-n"></span></div>
   <div class="figs" id="i-figs" style="margin-bottom:18px"></div>
+  <div id="sc-pruef"></div>
   <div class="pan" style="padding:14px 14px 6px">
     <div class="fbar">
       <label>Suche<input id="i-q" placeholder="Ticker oder Name"></label>
@@ -942,14 +947,14 @@ function team(){
   $('#team').innerHTML=md('# Das Team hinter dem Desk\n\n'+part(f,'## 1.','## 3.')+'\n'+part(k,'## Annahme-Regel','## Datenquellen')+'\n'+part(k,'## Nachtrag 05.12.2026 10:40')+'\n\n'+part(f,'## 5.'));
 }
 
-const views=['signale','tech','news','morgen','heute','kurse','welt','modelle','scout','filter','empfehlungen','ideen','papier','depot','watchlist','instrumente','meldungen','tests','analysen','akten','research','makro','kalender','daten','team'];
+const views=['signale','tech','news','morgen','heute','kurse','welt','modelle','scout','filter','empfehlungen','ideen','papier','depot','watchlist','instrumente','meldungen','tests','analysen','akten','research','makro','kalender','daten','team','vergleich'];
 /* 17.12.2026: teure Seiten erst beim ersten Öffnen bauen (Start war 38.500 DOM-Elemente, 541 ms bei 4× gedrosselter CPU) */
 const LAZY={filter:()=>filterv(),empfehlungen:()=>recs(),makro:()=>makro(),instrumente:()=>instr(),scout:()=>scoutv(),daten:()=>daten(),meldungen:()=>meld()},LAZY_DONE=new Set();
 function lazyView(v){if(!LAZY[v]||LAZY_DONE.has(v)||!window.D)return;LAZY_DONE.add(v);try{LAZY[v]()}catch(e){console.error('lazy '+v,e)}try{linkify($('#v-'+v))}catch(e){}}
 function route(){
   const h=decodeURIComponent(location.hash.slice(1));
   const isW=h.startsWith('wert/')&&D;
-  const v=isW?'wert':views.includes(h)?h:'heute';
+  const v=isW?'wert':h.startsWith('vergleich/')?'vergleich':views.includes(h)?h:'heute';
   views.concat('wert').forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
   lazyView(v);
   if(!isW)document.title='Analyst-Desk';
@@ -969,7 +974,7 @@ function kurz(){if(!kzMq.matches)return;const v=document.querySelector('section.
     const t=tb.closest('table')||tb,host=t.parentElement.classList.contains('tw')?t.parentElement:t;
     const b=document.createElement('button');b.type='button';b.className='kz-b';b.textContent='alle '+tr.length+(tb.tagName==='TBODY'?' Zeilen':' Punkte')+' zeigen ('+(tr.length-KZ_N)+' weitere)';
     b.onclick=()=>{tb.querySelectorAll('.kz-h').forEach(r=>r.classList.remove('kz-h'));b.remove()};host.after(b)})}
-function kurzAuf(v){v.querySelectorAll('.kz-h').forEach(r=>r.classList.remove('kz-h'));v.querySelectorAll('.kz-b').forEach(b=>b.remove());v.querySelectorAll('[data-kz]').forEach(t=>delete t.dataset.kz)}
+function kurzAuf(v){v.querySelectorAll('.kz-h').forEach(r=>r.classList.remove('kz-h'));v.querySelectorAll('.kz-b').forEach(b=>b.remove());v.querySelectorAll('tbody[data-kz],ul[data-kz],ol[data-kz]').forEach(t=>delete t.dataset.kz)/* 19.12.: nur Tabellen/Listen – data-kz der Info-Knöpfe bleibt, sonst doppelte ⓘ */}
 ['input','change'].forEach(ev=>document.addEventListener(ev,e=>{const v=e.target.closest&&e.target.closest('section.view');if(v){kurzAuf(v);setTimeout(kurz,60)}},true));
 window.addEventListener('hashchange',()=>setTimeout(kurz,80));setTimeout(kurz,1500);
 /* Tastenkürzel: 1–9 = Einträge der Seitenleiste von oben, K = Kompakt-Modus (gespeichert) */
@@ -1306,7 +1311,7 @@ function wert(t,K0,sub){
   const tags=[open.length?['Desk-Idee offen','g']:null,sig.length&&!open.length?[sig.length+' Idee(n) abgeschlossen','']:null,wl?['Watchlist','y']:null,R?['Radar '+Math.round(R.score*100)+' Punkte',R.sperre?'r':'']:null,
     R&&R.sperre?['gesperrt: '+R.sperre,'r']:null,u.scout?['Scout '+fmt(SK.punkte_gesamt,1)+' Punkte: '+String(SK.signale||'').split(' · ').slice(0,2).join(' · '),'y']:null,ins.cluster?['Insider-Cluster','g']:null,ins.ceo_cfo_kauf?['CEO/CFO-Kauf','g']:null,cov?['Akte vorhanden','']:null].filter(Boolean);
   const IN=(q.instrumente||[]).find(x=>x.ticker===t);if(IN)tags.push([IN.klasse+' · '+IN.region,''],['Liquidität '+IN.liquiditaet,IN.liquiditaet==='niedrig'?'y':''],['Scalable '+IN.scalable,IN.scalable==='bestätigt'?'g':'y']);
-  let h='<div class="whead"><h2>'+esc(t)+'</h2><span style="font-size:20px">'+esc(u.name)+'</span><span class="mut">'+esc([u.sector,u.industry,u.markt].filter((v,i,a)=>v&&a.indexOf(v)===i).join(' · '))+'</span><a class="mut" href="javascript:history.back()" style="margin-inline-start:auto">← zurück</a></div>'+
+  let h='<div class="whead"><h2>'+esc(t)+'</h2><span style="font-size:20px">'+esc(u.name)+'</span><span class="mut">'+esc([u.sector,u.industry,u.markt].filter((v,i,a)=>v&&a.indexOf(v)===i).join(' · '))+'</span><a class="mut" href="#vergleich/'+encodeURIComponent(t)+'" style="margin-inline-start:auto;font-size:14px" title="'+esc(t)+' mit anderen Werten vergleichen">Vergleichen →</a><a class="mut" href="javascript:history.back()">← zurück</a></div>'+
     '<div class="tags" style="margin-bottom:12px">'+tags.map(([x,c])=>'<span class="tag '+c+'">'+esc(x)+'</span>').join('')+'</div>'+(()=>{/* Urteil auf einen Blick (18.12.2026, Nutzer: „fundierte Analyse, Infos nur auf Wunsch“) */
       const x=((q.signale||[]).find(y=>y.ticker===t));let ur='';
       if(cov&&cov.text){const m=String(cov.text).match(/##\s*Urteil[^\n]*\n+([\s\S]*?)(\n##|$)/);if(m)ur=m[1].trim().split(/\n\s*\n/)[0]}
@@ -1416,9 +1421,15 @@ function wert(t,K0,sub){
   window.scrollTo(0,0);
 }
 /* GP: Kurs gegen SPY, Zeitraum wählbar (beide auf 0 % zum Start des Zeitraums) */
-/* Kerzenchart (12.12.2026): TradingView Lightweight Charts v5.0.8, lädt erst bei Bedarf */
+/* Kerzenchart (12.12.2026): TradingView Lightweight Charts, lädt erst bei Bedarf.
+   19.12.2026 (Nutzer: „Ja, Kerzencharts“): zuerst die mitgelieferte Datei vendor/lightweight-charts.js (v5.4.0, Apache-2.0,
+   Lizenz vendor/LICENSE-lightweight-charts.txt) – der CDN-Abruf scheiterte im Artifact; CDN nur noch als zweiter Versuch. */
 let LWC=null;
-function lwcLoad(){return LWC||(LWC=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/lightweight-charts@5.0.8/dist/lightweight-charts.standalone.production.js';sc.onload=()=>ok(window.LightweightCharts);sc.onerror=no;document.head.appendChild(sc)}))}
+function lwcLoad(){return LWC||(LWC=new Promise((ok,no)=>{
+  const src=['vendor/lightweight-charts.js','https://cdn.jsdelivr.net/npm/lightweight-charts@5.4.0/dist/lightweight-charts.standalone.production.js'];
+  const next=i=>{if(window.LightweightCharts)return ok(window.LightweightCharts);if(i>=src.length){LWC=null;return no(new Error('Chart-Bibliothek nicht geladen'))}
+    const sc=document.createElement('script');sc.src=src[i];sc.onload=()=>window.LightweightCharts?ok(window.LightweightCharts):next(i+1);sc.onerror=()=>{sc.remove();next(i+1)};document.head.appendChild(sc)};
+  next(0)}))}
 function lwcMount(t,A){
   const el=document.getElementById('lwc');if(!el)return;
   if(!A.length||A[0].length<7){el.innerHTML='<p class="mut">Keine Eröffnungs-/Hoch-/Tiefkurse für '+esc(t)+'.</p>';return}
@@ -1799,6 +1810,7 @@ async function kvFill(t,u){const box=document.getElementById('kv-box');if(!box)r
   box.innerHTML='<div class="pan" style="padding:14px 18px;margin-bottom:18px"><div class="sech"><h2>Kursvergleich 6 Monate</h2><span class="mut" style="font-size:13px">Start = 100 · '+esc(t)+' fett, Maßstab gestrichelt'+(B.vergleich?' · Vergleichswerte laut Finnhub, soweit im Universum':' · Vergleich: größte Werte der Branche')+'</span></div>'+
     '<div class="scroll"><svg viewBox="0 0 '+w+' '+h+'" style="width:100%;min-width:480px;height:auto" role="img" aria-label="Kursvergleich">'+g+'</svg></div><p class="dnote">Schlusskurse aus der App (Yahoo), ohne Dividenden'+(S.some(o=>{const v=(D.universe||[]).find(x=>x.ticker===o.t);return v&&(v.markt==='US'||v.markt==='US-ETF')!==(u.markt==='US')})?'; Werte in Heimatwährung – Wechselkurs nicht bereinigt':'')+'; Name antippen = Aktie öffnen.</p></div>'}
 async function kurseLaden(t){if(KC[t])return KC[t];try{const r=await fetch('kurse/'+encodeURIComponent(t)+'.json');if(!r.ok)return null;KC[t]=await r.json();return KC[t]}catch(e){return null}}
+window.DK={kurseLaden,fmt,sgn,pct,esc};/* 19.12.2026: Helfer für spätere Skriptblöcke (Aktienvergleich), gleicher Kurs-Cache KC */
 /* ===== Kursmonitor (12.12.2026): Liste links, Chart folgt der gewählten Zeile; Tagesschluss, keine Echtzeit ===== */
 let KMG='alle',KMT=null,KMS={k:'score',d:-1},KMR=126,KMC=null;
 function kmRows(){const q=Q(),W=q.werte||{};return (q.radar||[]).map(r=>{const tg=(W[r.ticker]||{}).tag||{};
@@ -1861,7 +1873,7 @@ function svgKurs(A,n,H){const k=A.slice(-(n||126)).filter(r=>r[1]!=null);if(k.le
   k.forEach(r=>[r[1],r[2],r[3]].forEach(v=>{if(v!=null)ys.push(v)}));const lo=Math.min(...ys),hi=Math.max(...ys),Y=v=>(6+(hi-v)/(hi-lo||1)*(H-12)).toFixed(1),X=i=>(i*W/(k.length-1)).toFixed(1);
   const ln=(j,c,w,d)=>{const p=k.map((r,i)=>r[j]==null?null:X(i)+','+Y(r[j])).filter(Boolean);return p.length>1?'<polyline fill="none" stroke="'+c+'" stroke-width="'+w+'"'+(d?' stroke-dasharray="'+d+'"':'')+' vector-effect="non-scaling-stroke" points="'+p.join(' ')+'"/>':''};
   return '<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" style="width:100%;height:'+H+'px;display:block" role="img" aria-label="Kursverlauf">'+ln(3,'var(--mut)',1,'3 3')+ln(2,'var(--ochre)',1.2)+ln(1,'var(--ink)',1.8)+'</svg>'+
-    '<p class="mut" style="font-size:12px;margin:4px 0 0">'+esc(k[0][0])+' bis '+esc(k[k.length-1][0])+' · Schluss, 50 T (ocker), 200 T (gestrichelt) · einfache Ansicht, weil die Chart-Bibliothek (cdn.jsdelivr.net) nicht lädt.</p>'}
+    '<p class="mut" style="font-size:12px;margin:4px 0 0">'+esc(k[0][0])+' bis '+esc(k[k.length-1][0])+' · Schluss, 50 T (ocker), 200 T (gestrichelt) · einfache Ansicht, weil die Chart-Bibliothek nicht geladen werden konnte.</p>'}
 function kmRange(){if(!KMC){const el=$('#km-c'),t=KMT;if(el&&el.querySelector('svg')&&typeof kurseLaden==='function')kurseLaden(t).then(A=>{if(A&&t===KMT)el.innerHTML=svgKurs(A,KMR,300)});return}const n=KMC._n;KMC.timeScale().setVisibleLogicalRange({from:Math.max(0,n-KMR),to:n+2})}
 function betaAus(a,b,n=120){const m={};b.forEach(r=>m[r[0]]=r[1]);const xs=[],ys=[];let pa=null,pb=null;
   a.slice(-(n+1)).forEach(r=>{const cb=m[r[0]];if(cb==null)return;if(pa!=null){ys.push(r[1]/pa-1);xs.push(cb/pb-1)}pa=r[1];pb=cb});
@@ -2782,7 +2794,7 @@ window.deskUI={divViz,weltView,breadth,heatmap,rechner,montecarlo,korr,depotChar
 </script>
 
 <script>{/* Icons in Navigation, Seitenköpfen und Logo (13.12.2026) */
-const IC={tech:'cpu',signale:'trending-up',news:'newspaper',morgen:'sunrise',heute:'layout-dashboard',kurse:'activity',makro:'landmark',welt:'globe',meldungen:'bell',kalender:'calendar-days',ideen:'lightbulb',papier:'notebook-pen',modelle:'sigma',empfehlungen:'radar',watchlist:'eye',depot:'wallet',analysen:'file-text',akten:'folder-open',research:'book-open',scout:'telescope',filter:'sliders-horizontal',instrumente:'briefcase',tests:'flask-conical',daten:'database',team:'users',wert:'chart-candlestick'};
+const IC={tech:'cpu',signale:'trending-up',news:'newspaper',morgen:'sunrise',heute:'layout-dashboard',kurse:'activity',makro:'landmark',welt:'globe',meldungen:'bell',kalender:'calendar-days',ideen:'lightbulb',papier:'notebook-pen',modelle:'sigma',empfehlungen:'radar',watchlist:'eye',depot:'wallet',analysen:'file-text',akten:'folder-open',research:'book-open',scout:'telescope',filter:'sliders-horizontal',instrumente:'briefcase',tests:'flask-conical',daten:'database',team:'users',wert:'chart-candlestick',vergleich:'scale'};
 const ico=n=>'<svg class="ic" aria-hidden="true"><use href="#i-'+n+'"/></svg>';window.ICO=ico;window.IC=IC;
 document.querySelectorAll('#nav a[href^="#"]').forEach(a=>{const n=IC[a.getAttribute('href').slice(1)];if(n&&!a.querySelector('.ic'))a.insertAdjacentHTML('afterbegin',ico(n))});
 document.querySelectorAll('section.view').forEach(v=>{const n=IC[v.id.slice(2)];const h=v.querySelector(':scope>.sech h2, :scope>.pghead h2');if(n&&h&&!h.querySelector('.vh'))h.insertAdjacentHTML('afterbegin','<span class="vh">'+ico(n)+'</span>')});
@@ -3075,7 +3087,7 @@ window.sgBox=function(t){const x=(Q().signale||[]).find(y=>y.ticker===t);if(!x)r
     (x.sperren&&x.sperren.length?'<span style="color:var(--ochre);font-size:13px">Sperre: '+E(x.sperren.join(' · '))+'</span>':'')+'<a class="l" href="#signale">alle Signale →</a>'+
     '<div style="flex-basis:100%;font-size:14px"><span class="l">Neueste News</span><br>'+nwCell(x,false)+'</div></div>'};
 /* US-Tech (17.12.2026, Nutzer: „Hauptaugenmerk Analyse in der App, viel US-Tech wie Palantir“) */
-const TCX={internet:['GOOGL','META','AMZN','NFLX','SPOT','UBER','TSLA','RDDT','RBLX','DASH','ABNB','MELI'],fin:['COIN','HOOD','SOFI','AFRM','CRCL','MSTR'],infra:['SMCI','DELL','VRT','ANET','CSCO','AAPL','IBM','CRWV','NBIS','COHR','LITE','CIEN','HPE','WDC','STX','APH','VST','CEG'],soft:['AXON']};   /* +27 Werte 18.12.2026 */
+const TCX={internet:['GOOGL','META','AMZN','NFLX','SPOT','UBER','TSLA','RDDT','RBLX','DASH','ABNB','MELI'],fin:['COIN','HOOD','SOFI','AFRM','CRCL','MSTR'],infra:['SMCI','DELL','VRT','ANET','CSCO','AAPL','IBM','CRWV','NBIS','COHR','LITE','CIEN','HPE','WDC','STX','APH','VST','CEG','GLW','EQIX','DLR','NTNX','KEYS'],soft:['AXON']};   /* +27 Werte 18.12.2026, +18 Werte 19.12.2026 (Halbleiter/Cyber automatisch) */
 const TCG={alle:'Alle',chips:'KI & Chips',infra:'KI-Infrastruktur & Hardware',soft:'Software & Cloud',cyber:'Cybersecurity',internet:'Plattformen & Internet',fin:'Fintech & Krypto'};
 const TC={g:'alle',o:'e'};
 function tcGruppe(u){const t=u.ticker;if(TCX.internet.includes(t))return 'internet';if(TCX.fin.includes(t))return 'fin';if(TCX.infra.includes(t))return 'infra';
@@ -3224,7 +3236,7 @@ if(window.D)run();
    lange Absätze 3 Zeilen + „mehr“. Inhalte bleiben vollständig im Dokument. */
 (function(){const ic=n=>'<svg class="ic i1" aria-hidden="true"><use href="#i-'+n+'"/></svg>';const N=12;
   const lauf=()=>{
-    document.querySelectorAll('section.view table.t').forEach(tb=>{if(tb.dataset.tz||tb.matches('.km-t,.sg-c:not(.tc-c),.wk-it,.t3t')||tb.closest('.wk-tip,details:not([open])'))return;const b=tb.tBodies[0];if(!b)return;const n=b.rows.length;if(n<=N+3)return;
+    document.querySelectorAll('section.view table.t').forEach(tb=>{if(tb.dataset.tz||tb.matches('.km-t,.sg-c:not(.tc-c),.wk-it,.t3t,.vg-t')||tb.closest('.wk-tip,details:not([open])'))return;const b=tb.tBodies[0];if(!b)return;const n=b.rows.length;if(n<=N+3)return;
       tb.dataset.tz='1';tb.classList.add('tz');const box=tb.closest('.scroll,.tw,.wm-tw,.km-tw,.flt-w')||tb;const k=document.createElement('button');k.type='button';k.className='btn-m tz-b';
       const set=()=>{const auf=tb.classList.contains('tz-auf');k.innerHTML=ic(auf?'chevron-up':'chevron-down')+(auf?'Weniger zeigen':'Alle '+tb.tBodies[0].rows.length+' Zeilen zeigen')};set();
       k.onclick=()=>{tb.classList.toggle('tz-auf');set();if(!tb.classList.contains('tz-auf'))box.scrollIntoView({block:'nearest'})};box.after(k)});
@@ -3247,5 +3259,194 @@ addEventListener('desk-data',()=>setTimeout(f,0));addEventListener('hashchange',
   const w=document.createTreeWalker(td,NodeFilter.SHOW_TEXT);let n,hit=false;const L=[];while(n=w.nextNode())L.push(n);
   L.forEach(t=>{if(t.parentElement.closest('a[href^="http"] code,script,style'))return;const v=t.nodeValue;if(!RX.test(v))return;RX.lastIndex=0;if(!hit&&td.dataset.v==null)td.dataset.v=td.textContent.trim();hit=true;t.nodeValue=v.replace(RX,'$3.$2.$1')})})};
   const go=()=>{clearTimeout(go.t);go.t=setTimeout(run,150)};new MutationObserver(go).observe(document.body,{childList:true,subtree:true});addEventListener('hashchange',go);go()})();</script>
+<style id="vg1912">
+.vg-wahl{padding:12px 14px;margin-bottom:14px;display:grid;gap:10px}
+.vg-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.vg-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:3px 4px 3px 10px;font-size:14px;background:var(--pan2)}
+.vg-chip i{display:inline-block;width:10px;height:10px;border-radius:50%}
+.vg-chip a{color:inherit;text-decoration:none;font-weight:600}
+.vg-chip button{border:0;background:transparent;color:var(--mut);min-width:28px;min-height:28px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.vg-chip button:hover{background:var(--line);color:var(--ink)}
+.vg-in{position:relative;flex:1 1 220px;max-width:360px}
+.vg-in input{width:100%;min-height:38px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--pan);color:var(--ink);font:inherit}
+.vg-sug{position:absolute;z-index:30;left:0;right:0;top:100%;margin-top:4px;padding:4px;max-height:300px;overflow:auto}
+.vg-sug button{display:flex;width:100%;gap:8px;align-items:baseline;text-align:left;border:0;background:transparent;color:var(--ink);padding:7px 8px;border-radius:6px;font:inherit;font-size:14px;cursor:pointer}
+.vg-sug button:hover,.vg-sug button.on{background:var(--pan2)}
+.vg-sug button span{color:var(--mut);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vg-vor{font-size:13px;color:var(--mut)}
+.vg-vor button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:3px 10px;font-size:13px;min-height:30px;margin:2px 4px 2px 0;cursor:pointer}
+.vg-hin{font-size:13.5px;padding:8px 12px;border-left:3px solid var(--ochre);background:var(--pan2);border-radius:4px;margin:0 0 10px}
+.vg-ch{padding:12px 14px;margin-bottom:14px}
+.vg-ch .vg-hd{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.vg-ch .vg-hd h3{margin:0;font-size:16px}
+.vg-per{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.vg-per button{border:0;background:transparent;color:var(--ink);padding:5px 12px;font:inherit;font-size:13.5px;min-height:32px;cursor:pointer}
+.vg-per button.on{background:var(--acc);color:#fff}
+.vg-box{position:relative}
+.vg-box svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.vg-tip{position:absolute;top:6px;pointer-events:none;background:var(--pan);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font-size:12.5px;box-shadow:0 2px 8px rgb(0 0 0/.12);white-space:nowrap;z-index:5}
+.vg-tip i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.vg-leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13.5px;margin-top:6px}
+.vg-leg span{white-space:nowrap}.vg-leg i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.vg-t th,.vg-t td{text-align:right;white-space:nowrap;vertical-align:top}
+.vg-t th:first-child,.vg-t td:first-child{text-align:left;position:sticky;left:0;background:var(--pan);z-index:1;white-space:normal;min-width:120px}
+.vg-t td small{display:block;white-space:normal;color:var(--mut);font-size:11.5px;line-height:1.3;font-weight:400}
+.vg-t th a{color:inherit;text-decoration:none}.vg-t th i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.vg-t tr.vg-g td{background:var(--pan2);font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);padding-top:10px}
+.vg-tab{padding:4px 8px 8px;margin-bottom:14px}
+.vg-q{font-size:12px;color:var(--mut);margin:6px 4px 0;line-height:1.5}
+@media(max-width:600px){.vg-t th:first-child,.vg-t td:first-child{min-width:96px;max-width:110px}.vg-t td,.vg-t th{padding:8px 6px}.vg-ch{padding:10px}.vg-in{max-width:none}}
+</style>
+<script>/* Aktienvergleich (19.12.2026): 2–5 Werte aus dem Universum nebeneinander – Kurs normiert (Start = 100) und Kennzahlen.
+   Liest nur vorhandene Daten (data.json, kurse/<T>.json) über die bestehenden Helfer (kurseLaden, fmt, sgn, pct, CURT, MGW). Vorwärtstest, keine Handelsempfehlung. */
+{
+const {kurseLaden,fmt,sgn,pct,esc}=window.DK;
+const VG={p:'6M',L:[],tok:0};const VGF=['#3b82c4','#e0702a','#2e9e5b','#9b59d0','#d1477a'],VGP={'1M':[31,'1 M'],'3M':[92,'3 M'],'6M':[183,'6 M'],'1J':[366,'1 J']},VGMAX=5;
+const U=()=>(window.D||{}).universe||[];const uOf=t=>U().find(u=>u.ticker===t);
+const vgHash=()=>{const h=decodeURIComponent(location.hash.slice(1));return h==='vergleich'||h.startsWith('vergleich/')?h:null};
+const vgParse=()=>{const h=vgHash();if(h==null)return null;return [...new Set(h.slice(10).split(/[,;\s]+/).map(s=>s.trim().toUpperCase()).filter(Boolean))]};
+const vgSet=L=>{VG.L=L.slice(0,VGMAX);const h='#vergleich'+(VG.L.length?'/'+VG.L.join(','):'');try{history.replaceState(null,'',h)}catch(e){location.hash=h}vgView()};
+const col=t=>VGF[Math.max(0,VG.L.indexOf(t))%VGF.length];
+const iso=d=>new Date(String(d).slice(0,10)+'T12:00:00Z').getTime();
+const dmyJ=d=>d?String(d).slice(8,10)+'.'+String(d).slice(5,7)+'.'+String(d).slice(2,4):'–';
+const STZ={stark:'stark – Statistik dafür',mittel:'umsetzbar, Statistik dagegen',gesperrt:'gesperrt','Desk-Idee':'offene Desk-Idee'};
+const VORL=[['US-Chips',['NVDA','AMD','AVGO']],['Software',['MSFT','ORCL','SAP.DE']],['Chip-Ausrüster',['ASML.AS','AMAT','LRCX']],['Plattformen',['GOOGL','META','AMZN']]];
+/* Kennzahlen je Wert – nur vorhandene Felder, sonst null */
+function vgDaten(t,K){const q=(window.D||{}).quant||{},u=uOf(t)||{},F=(q.fundamentals||[]).find(x=>x.ticker===t)||null,FH=(q.finnhub||{})[t]||{},B=FH.bewertung||{},Em=FH.empfehlung||null,
+  S=(q.signale||[]).find(x=>x.ticker===t)||null,Tm=(q.termine||{})[t]||null,k=(K||[]).filter(r=>r[1]!=null),n=k.length,last=n?k[n-1]:null;
+  const rt=m=>n>m?last[1]/k[n-1-m][1]-1:null;let hoch=null;if(n>20){hoch=Math.max(...k.slice(-252).map(r=>r[5]!=null&&r[5]>0?r[5]:r[1]))}
+  return {t,u,F,B,Em,S,Tm,n,last,r1:rt(21),r3:rt(63),r6:rt(126),abH:hoch?last[1]/hoch-1:null,hT:Math.min(n,252)}}
+function vgChart(L,KS){const box=document.getElementById('vg-box');if(!box)return;const sp=VGP[VG.p][0];
+  const ends=L.map(t=>{const k=(KS[t]||[]).filter(r=>r[1]!=null);return k.length?iso(k[k.length-1][0]):null}).filter(Boolean);
+  if(!ends.length){box.innerHTML='<p class="mut">Keine Kursreihen vorhanden.</p>';return}
+  const t1=Math.max(...ends),t0=t1-sp*864e5;
+  const SR=L.map(t=>{const k=(KS[t]||[]).filter(r=>r[1]!=null&&iso(r[0])>=t0);if(k.length<2)return null;const b=k[0][1];return {t,c:col(t),p:k.map(r=>[iso(r[0]),r[1]/b*100,r[0],r[1]])}}).filter(Boolean);
+  if(!SR.length){box.innerHTML='<p class="mut">Zu wenige Kurse im gewählten Zeitraum.</p>';return}
+  const W=Math.max(300,Math.round(box.clientWidth||700)),H=W<560?230:320,Lp=W<560?34:44,Rp=W<560?8:14,T=10,Bp=26;
+  let lo=Math.min(...SR.flatMap(s=>s.p.map(p=>p[1]))),hi=Math.max(...SR.flatMap(s=>s.p.map(p=>p[1])));lo=Math.min(lo,100);hi=Math.max(hi,100);const pad=(hi-lo)*.06||2;lo-=pad;hi+=pad;
+  const X=v=>Lp+(v-t0)/(t1-t0||1)*(W-Lp-Rp),Y=v=>T+(hi-v)/(hi-lo||1)*(H-T-Bp);
+  const st=[1,2,5,10,20,25,50,100].find(s=>(hi-lo)/s<=6)||200;let g='';
+  for(let v=Math.ceil(lo/st)*st;v<=hi;v+=st)g+='<line x1="'+Lp+'" x2="'+(W-Rp)+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'" stroke="var(--line)"'+(v===100?' stroke-width="1.6" stroke="var(--mut)" stroke-dasharray="3 3"':'')+'/><text x="'+(Lp-5)+'" y="'+(Y(v)+4).toFixed(1)+'" text-anchor="end" font-size="11" fill="var(--mut)">'+v+'</text>';
+  const nx=W<560?3:5;for(let i=0;i<nx;i++){const v=t0+(t1-t0)*i/(nx-1),d=new Date(v).toISOString().slice(0,10);g+='<text x="'+X(v).toFixed(1)+'" y="'+(H-8)+'" text-anchor="'+(i===0?'start':i===nx-1?'end':'middle')+'" font-size="11" fill="var(--mut)">'+dmyJ(d)+'</text>'}
+  const lines=SR.map(s=>'<polyline fill="none" stroke="'+s.c+'" stroke-width="2" stroke-linejoin="round" points="'+s.p.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ')+'"/>').join('');
+  const dots=SR.map(s=>{const p=s.p[s.p.length-1];return '<circle cx="'+X(p[0]).toFixed(1)+'" cy="'+Y(p[1]).toFixed(1)+'" r="3" fill="'+s.c+'"/>'}).join('');
+  box.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" role="img" aria-label="Kursvergleich normiert, Start = 100, '+VGP[VG.p][1]+'">'+g+lines+dots+'<line id="vg-x" y1="'+T+'" y2="'+(H-Bp)+'" stroke="var(--mut)" stroke-width="1" visibility="hidden"/><rect x="'+Lp+'" y="'+T+'" width="'+(W-Lp-Rp)+'" height="'+(H-T-Bp)+'" fill="transparent"/></svg><div class="vg-tip" id="vg-tip" hidden></div>';
+  document.getElementById('vg-leg').innerHTML=SR.map(s=>{const p=s.p[s.p.length-1],ch=p[1]/100-1;return '<span><i style="background:'+s.c+'"></i><b>'+esc(s.t)+'</b> <span class="'+(ch>=0?'up':'dn')+'">'+sgn(ch)+'</span></span>'}).join('')+
+    (SR.length<L.length?'<span class="mut">ohne Kurse im Zeitraum: '+esc(L.filter(t=>!SR.some(s=>s.t===t)).join(', '))+'</span>':'');
+  const sv=box.querySelector('svg'),ln=document.getElementById('vg-x'),tip=document.getElementById('vg-tip');
+  const mv=e=>{const r=sv.getBoundingClientRect(),px=(e.clientX-r.left)*W/r.width;if(px<Lp||px>W-Rp){out();return}const tv=t0+(px-Lp)/(W-Lp-Rp)*(t1-t0);
+    const rows=SR.map(s=>{let b=s.p[0];for(const p of s.p){if(p[0]<=tv)b=p;else break}return [s,b]});const tx=X(rows[0][1][0]);
+    ln.setAttribute('x1',tx);ln.setAttribute('x2',tx);ln.setAttribute('visibility','visible');
+    tip.innerHTML='<b>'+dmyJ(rows[0][1][2])+'</b>'+rows.map(([s,b])=>'<div><i style="background:'+s.c+'"></i>'+esc(s.t)+' '+fmt(b[1],1)+' <span class="mut">('+fmt(b[3])+esc(CURT(s.t))+')</span></div>').join('');
+    tip.hidden=false;const tw=tip.offsetWidth,bx=(e.clientX-r.left);tip.style.left=Math.max(0,Math.min(r.width-tw,bx>r.width/2?bx-tw-12:bx+12))+'px'};
+  const out=()=>{ln.setAttribute('visibility','hidden');tip.hidden=true};
+  sv.addEventListener('pointermove',mv);sv.addEventListener('pointerdown',mv);sv.addEventListener('pointerleave',out)}
+function vgTabelle(L,KS){const X=L.map(t=>vgDaten(t,KS[t]));const td=(v,s)=>'<td class="num">'+v+(s?'<small>'+s+'</small>':'')+'</td>';
+  const rp=v=>v==null?'–':'<span class="'+(v>=0?'up':'dn')+'">'+sgn(v)+'</span>';
+  const tr=(l,f,ti)=>'<tr><td'+(ti?' title="'+esc(ti)+'"':'')+'>'+l+'</td>'+X.map(f).join('')+'</tr>',grp=l=>'<tr class="vg-g"><td>'+l+'</td>'+X.map(()=>'<td></td>').join('')+'</tr>';
+  const trend=x=>{const r=x.last;if(!r||r[2]==null)return td('–');const a=r[1]>r[2],b=r[3]!=null?r[1]>r[3]:null;
+    return td('<span class="'+(a?'up':'dn')+'">'+(a?'über':'unter')+'</span> 50 T'+(b==null?'':'<br><span class="'+(b?'up':'dn')+'">'+(b?'über':'unter')+'</span> 200 T'),r[3]!=null?'50 T '+(r[2]>r[3]?'über':'unter')+' 200 T':'200 T: zu wenige Tage')};
+  const heute=new Date();heute.setHours(12,0,0,0);
+  const h='<div class="scroll"><table class="t vg-t" data-nosort><thead><tr><th>Kennzahl</th>'+X.map(x=>'<th><a href="#wert/'+encodeURIComponent(x.t)+'"><i style="background:'+col(x.t)+'"></i>'+esc(x.t)+'</a><small style="display:block;font-weight:400;text-transform:none;letter-spacing:0">'+esc((x.u.name||'').slice(0,22))+'</small></th>').join('')+'</tr></thead><tbody>'+
+    grp('Kurs')+
+    tr('Letzter Kurs',x=>x.last?td(fmt(x.last[1])+esc(CURW(x.u.waehrung||'')||CURT(x.t)),'Schluss '+dmyJ(x.last[0])):td('–'))+
+    tr('Rendite 1 M',x=>td(rp(x.r1)),'Kursänderung über 21 Handelstage, eigene Rechnung aus kurse/<T>.json')+
+    tr('Rendite 3 M',x=>td(rp(x.r3)),'63 Handelstage, eigene Rechnung')+
+    tr('Rendite 6 M',x=>td(rp(x.r6)),'126 Handelstage, eigene Rechnung')+
+    tr('Abstand 52-W-Hoch',x=>td(x.abH==null?'–':rp(x.abH),x.abH==null?'':(x.hT<252?'nur '+x.hT+' Tage':'252 Handelstage')),'Schluss gegen das höchste Tageshoch der letzten 252 Handelstage (wie Radar, tools/desk_quant.py), eigene Rechnung aus kurse/<T>.json')+
+    tr('Trend 50/200',trend,'Schluss gegen gleitenden Durchschnitt 50 und 200 Tage (Kursdatei)')+
+    grp('Fundament')+
+    tr('Umsatz J/J',x=>x.F&&x.F.umsatz_yoy!=null?td(rp(x.F.umsatz_yoy),'Quartal bis '+dmyJ(x.F.quartal_ende)):td('–',x.u.markt&&x.u.markt!=='US'?'nur US (SEC)':''),'SEC XBRL (companyfacts), letztes Quartal gegen Vorjahresquartal')+
+    tr('Op. Marge',x=>x.F&&x.F.op_marge!=null?td(pct(x.F.op_marge)+MGW(x.F.op_marge),x.F.cik?'<a href="https://data.sec.gov/api/xbrl/companyfacts/CIK'+String(x.F.cik).padStart(10,'0')+'.json" target="_blank" rel="noopener">SEC</a>':''):td('–'),'Operatives Ergebnis / Umsatz im letzten Quartal (SEC XBRL)')+
+    grp('Bewertung &amp; Analysten')+
+    tr('KGV erwartet',x=>td(x.B.kgv_erwartet!=null&&x.B.kgv_erwartet!==''?fmt(+x.B.kgv_erwartet,1):'–'),'Finnhub (Sekundärquelle)')+
+    tr('EV/Umsatz',x=>td(x.B.ev_umsatz!=null&&x.B.ev_umsatz!==''?fmt(+x.B.ev_umsatz,1):'–'),'Finnhub (Sekundärquelle)')+
+    tr('Analysten Kaufen',x=>x.Em&&x.Em.n?td(Math.round(x.Em.kaufen/x.Em.n*100)+' %','n = '+x.Em.n+(x.Em.monat?' · '+String(x.Em.monat).slice(5,7)+'/'+String(x.Em.monat).slice(2,4):'')):td('–'),'Anteil Kaufen-Empfehlungen (Finnhub) – Stimmungsbild, kein Signal')+
+    tr('Nächste Zahlen',x=>{if(!x.Tm||!x.Tm.datum)return td('–');const tg=Math.round((iso(x.Tm.datum)-heute.getTime())/864e5),ge=/gesch/.test(x.Tm.quelle||'');return td(dmyJ(x.Tm.datum),(tg>=0?'in '+tg+' T.':'vorbei')+(ge?' · geschätzt':''))},'Termin aus dem Desk-Kalender / Finnhub; „geschätzt“ = aus früheren SEC-8-K abgeleitet')+
+    grp('Einschätzung')+
+    tr('Signal',x=>{const s=x.S;if(!s)return td('–','kein Signal');const c=s.richtung==='LONG'?'up':s.richtung==='SHORT'?'dn':'';return td('<b class="'+c+'">'+esc(s.richtung==='LONG'?'Long':s.richtung==='SHORT'?'Short':'Neutral')+'</b>',esc(STZ[s.staerke]||''))},'Feste Regel der Signale-Seite (Vorwärtstest, keine Handelsempfehlung)')+
+    '</tbody></table></div>';
+  document.getElementById('vg-tab').innerHTML=h+'<p class="dnote vg-q">Quellen: Kurse kurse/&lt;T&gt;.json (Tagesschluss, keine Echtzeit; Renditen, 52-W-Abstand und Normierung = eigene Rechnung) · Umsatz/Marge SEC XBRL companyfacts (nur US-Werte) · KGV, EV/Umsatz, Analysten Finnhub (Sekundärquelle) · Signal: feste Regel der Desk-Signale. Keine Handelsempfehlung.</p>'}
+function vgWahl(){const el=document.getElementById('vg-w');if(!el)return;const L=VG.L,q=(window.D||{}).quant||{};
+  const chips=L.map(t=>'<span class="vg-chip"><i style="background:'+col(t)+'"></i><a href="#wert/'+encodeURIComponent(t)+'" title="'+esc((uOf(t)||{}).name||'')+'">'+esc(t)+'</a><button type="button" data-rm="'+esc(t)+'" aria-label="'+esc(t)+' entfernen">'+ICI('x')+'</button></span>').join('');
+  let vor='';if(L.length<VGMAX){const peers=L.length?String((((q.finnhub||{})[L[0]]||{}).bewertung||{}).vergleich||'').split(/\s+/).filter(t=>t&&uOf(t)&&!L.includes(t)).slice(0,5):[];
+    if(peers.length)vor='Vergleichsgruppe zu '+esc(L[0])+' (Finnhub): '+peers.map(t=>'<button type="button" data-add="'+esc(t)+'">+ '+esc(t)+'</button>').join('');
+    else if(L.length<2)vor='Beispiele: '+VORL.map(([n,ts])=>[n,ts.filter(t=>uOf(t))]).filter(x=>x[1].length>=2).map(([n,ts])=>'<button type="button" data-set="'+esc(ts.join(','))+'">'+esc(n)+'</button>').join('')}
+  el.innerHTML='<div class="vg-row">'+chips+(L.length<VGMAX?'<div class="vg-in"><input id="vg-q" type="search" autocomplete="off" placeholder="'+(L.length?'Weiteren Wert hinzufügen …':'Ticker oder Name, z. B. NVDA')+'" aria-label="Wert zum Vergleich hinzufügen"><div class="vg-sug pan" id="vg-sug" role="listbox" hidden></div></div>':'<span class="mut" style="font-size:13px">höchstens '+VGMAX+' Werte</span>')+'</div>'+(vor?'<div class="vg-vor">'+vor+'</div>':'');
+  el.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.rm)vgSet(VG.L.filter(t=>t!==b.dataset.rm));else if(b.dataset.add)vgSet(VG.L.concat(b.dataset.add));else if(b.dataset.set)vgSet(b.dataset.set.split(','))};
+  const inp=document.getElementById('vg-q'),sug=document.getElementById('vg-sug');if(!inp)return;let sel=0,M=[];
+  const zeig=()=>{const s=inp.value.trim().toLowerCase();if(!s){sug.hidden=true;M=[];return}
+    M=U().filter(u=>!VG.L.includes(u.ticker)&&u.status!=='inaktiv').map(u=>{const tk=u.ticker.toLowerCase(),nm=String(u.name||'').toLowerCase();const r=tk===s?0:tk.startsWith(s)?1:nm.startsWith(s)?2:tk.includes(s)||nm.includes(s)?3:9;return [r,u]}).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]||a[1].ticker.localeCompare(b[1].ticker)).slice(0,8).map(x=>x[1]);
+    sel=0;sug.innerHTML=M.length?M.map((u,i)=>'<button type="button" role="option" data-add="'+esc(u.ticker)+'" class="'+(i===sel?'on':'')+'"><b>'+esc(u.ticker)+'</b><span>'+esc(u.name||'')+' · '+esc(u.sector||'')+'</span></button>').join(''):'<p class="mut" style="margin:6px 8px;font-size:13px">Kein Wert im Universum gefunden.</p>';sug.hidden=false};
+  inp.oninput=zeig;inp.onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(!M.length)return;e.preventDefault();sel=(sel+(e.key==='ArrowDown'?1:-1)+M.length)%M.length;sug.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i===sel))}
+    else if(e.key==='Enter'){e.preventDefault();if(M[sel]){vgSet(VG.L.concat(M[sel].ticker));setTimeout(()=>{const n=document.getElementById('vg-q');if(n)n.focus()},0)}}else if(e.key==='Escape'){sug.hidden=true}};
+  inp.onblur=()=>setTimeout(()=>{sug.hidden=true},180)}
+async function vgView(){const el=document.getElementById('vg');if(!el||!window.D||vgHash()==null)return;
+  const P=vgParse();if(P&&!(P.length===VG.L.length&&P.every((t,i)=>t===VG.L[i])))VG.L=P.slice(0,VGMAX);
+  const fremd=VG.L.filter(t=>!uOf(t));if(fremd.length)VG.L=VG.L.filter(t=>uOf(t));const L=VG.L,tok=++VG.tok;
+  const cur=[...new Set(L.map(t=>(uOf(t)||{}).waehrung||'').filter(Boolean))];
+  el.innerHTML='<div class="pan vg-wahl" id="vg-w"></div>'+(fremd.length?'<p class="vg-hin">Nicht im Universum (desk/universe.csv), ausgelassen: '+esc(fremd.join(', '))+'</p>':'')+
+    (L.length===0?'<p class="mut">Wähle zwei bis fünf Werte, um Kurs und Kennzahlen nebeneinander zu sehen.</p>':
+    (L.length===1?'<p class="vg-hin">Mindestens einen zweiten Wert hinzufügen – bis dahin nur '+esc(L[0])+' allein.</p>':'')+
+    (cur.length>1?'<p class="vg-hin">Gemischte Währungen ('+esc(cur.map(w=>CURW(w).trim()).join(', '))+'): Kurse in Heimatwährung, die Normierung zeigt die Rendite je Börse <b>ohne</b> Währungseffekt.</p>':'')+
+    '<div class="pan vg-ch"><div class="vg-hd"><h3>Kursverlauf, Start = 100</h3><div class="vg-per" role="group" aria-label="Zeitraum">'+Object.keys(VGP).map(k=>'<button type="button" data-p="'+k+'" class="'+(k===VG.p?'on':'')+'" aria-pressed="'+(k===VG.p)+'">'+VGP[k][1]+'</button>').join('')+'</div></div><div class="vg-box" id="vg-box"><p class="mut" style="font-size:13px">Kurse werden geladen …</p></div><div class="vg-leg" id="vg-leg"></div></div>'+
+    '<div class="pan vg-tab" id="vg-tab"><p class="mut" style="font-size:13px">Kennzahlen werden geladen …</p></div>');
+  vgWahl();
+  const per=el.querySelector('.vg-per');if(per)per.onclick=e=>{const b=e.target.closest('button[data-p]');if(!b)return;VG.p=b.dataset.p;per.querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});vgChart(VG.L,VG.KS||{})};
+  if(!L.length)return;
+  const KS={};await Promise.all(L.map(async t=>{KS[t]=await kurseLaden(t)||[]}));if(tok!==VG.tok)return;VG.KS=KS;
+  try{vgChart(L,KS)}catch(e){console.error('vgChart',e)}try{vgTabelle(L,KS)}catch(e){console.error('vgTabelle',e)}}
+window.vgView=vgView;
+addEventListener('hashchange',()=>{if(vgHash()!=null)vgView()});addEventListener('desk-data',()=>{if(vgHash()!=null)vgView()});
+let vgW=innerWidth;addEventListener('resize',()=>{if(vgHash()==null||Math.abs(innerWidth-vgW)<30)return;vgW=innerWidth;clearTimeout(VG.rz);VG.rz=setTimeout(()=>{try{vgChart(VG.L,VG.KS||{})}catch(e){}},200)});
+if(window.D&&vgHash()!=null)vgView();
+}
+</script>
+<script>/* Scalable-Prüfliste EUROPA (19.12.2026, Nutzer-Entscheidung „Prüfliste in der App“).
+   Werte des Markts EUROPA (UK/CH/Skandinavien) müssen einzeln als bei Scalable handelbar bestätigt sein, bevor sie Desk-Ideen
+   werden dürfen (KONZEPT 13.12.2026 (4) – unverändert). Reihenfolge = Wichtigkeit: zuerst Werte, die im Radar oben stehen
+   (am nächsten an einer Idee), dann nach Börsenumsatz. Häkchen im privaten App-Speicher (Dokument „scalable“, nur Kürzel,
+   Ja/Nein und Datum); der Lauf „App veröffentlichen“ überträgt sie mit tools/desk_scalable_pruef.py nach
+   desk/scalable_handelbarkeit.csv. Die App selbst ändert keine Regel und keine Datei. */
+(function(){
+const ST={db:null,uid:null,e:{},alle:false,bereit:false,msg:''};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const heute=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const liste=()=>{const Q=(window.D||{}).quant||{},R={};(Q.radar||[]).forEach(r=>R[r.ticker]=r);
+  return (Q.instrumente||[]).filter(x=>x.markt==='EUROPA'&&x.status==='aktiv').map(x=>Object.assign({},x,{score:(R[x.ticker]||{}).score??null,sperre:(R[x.ticker]||{}).sperre||''}))
+    .sort((a,b)=>((b.score??-1)-(a.score??-1))||((b.umsatz60||0)-(a.umsatz60||0)))};
+const fmtU=v=>v==null?'–':v>=1e9?(v/1e9).toFixed(1).replace('.',',')+' Mrd.':v>=1e6?Math.round(v/1e6)+' Mio.':Math.round(v/1e3)+' Tsd.';
+function zeichnen(){const box=document.getElementById('sc-pruef');if(!box||!window.D)return;const L=liste();if(!L.length){box.innerHTML='';return}
+  const st=x=>{const m=ST.e[x.ticker];return m?m.s:(x.scalable==='bestätigt'?'ja':x.scalable==='nicht handelbar'?'nein':'')};
+  const offen=L.filter(x=>!st(x)),fertig=L.length-offen.length,zeig=ST.alle?L:offen.slice(0,12);
+  const btn=(x,s,txt)=>'<button type="button" class="tag'+(st(x)===s?' on':'')+'" data-t="'+esc(x.ticker)+'" data-s="'+s+'" aria-pressed="'+(st(x)===s)+'"'+(ST.db?'':' disabled')+'>'+txt+'</button>';
+  box.innerHTML='<div class="pan sc-p" style="padding:14px 18px;margin-bottom:18px"><div class="sech"><h2>Scalable-Prüfliste Europa</h2><span class="mut" style="font-size:13px">'+fertig+' von '+L.length+' geprüft</span></div>'+
+    '<div class="sc-bar" role="progressbar" aria-valuemin="0" aria-valuemax="'+L.length+'" aria-valuenow="'+fertig+'"><i style="width:'+(100*fertig/L.length).toFixed(1)+'%"></i></div>'+
+    '<p class="mut" style="font-size:13.5px;margin:8px 0 10px">So geht’s: Namen in der Scalable-App suchen. Lässt sich der Wert kaufen, „handelbar“ antippen, sonst „nicht handelbar“. Oben stehen die Werte, die am nächsten an einer Idee sind (Radar). Bis zur Bestätigung bleiben sie für Desk-Ideen gesperrt.'+(ST.db?'':' <b>Speichern geht nur, wenn die App in Claude geöffnet und du angemeldet bist.</b>')+'</p>'+
+    (zeig.length?'<div class="scroll"><table class="sc-t"><thead><tr><th>Wert</th><th>Börse</th><th class="r">Radar</th><th class="r">Umsatz/Tag</th><th>Bei Scalable</th></tr></thead><tbody>'+
+    zeig.map(x=>'<tr><td><a href="#wert/'+encodeURIComponent(x.ticker)+'"><b>'+esc(x.ticker)+'</b></a> <span class="mut">'+esc(x.name)+'</span></td><td class="mut">'+esc(x.region||'')+' · '+esc(x.waehrung||'')+'</td><td class="r num">'+(x.score!=null?Math.round(x.score*100):'–')+'</td><td class="r num">'+fmtU(x.umsatz60)+' '+esc(x.waehrung||'')+'</td><td class="sc-b">'+btn(x,'ja','handelbar')+btn(x,'nein','nicht handelbar')+(st(x)&&ST.e[x.ticker]?'<button type="button" class="tag" data-t="'+esc(x.ticker)+'" data-s="" title="Eintrag zurücksetzen"'+(ST.db?'':' disabled')+'>×</button>':'')+'</td></tr>').join('')+'</tbody></table></div>':'<p>Alle Werte geprüft. Danke!</p>')+
+    '<p style="margin:10px 0 0"><button type="button" class="btn ghost" id="sc-alle">'+(ST.alle?'Nur offene zeigen':'Alle '+L.length+' zeigen')+'</button> <span class="mut" id="sc-msg" style="font-size:13px" aria-live="polite">'+esc(ST.msg)+'</span></p>'+
+    '<p class="dnote">Die Häkchen werden beim nächsten Lauf „App veröffentlichen“ (14:53 und 23:53) in die Handelbarkeits-Liste übernommen; erst dann ändert sich die Freigabe.</p></div>';
+  box.querySelector('#sc-alle').onclick=()=>{ST.alle=!ST.alle;zeichnen()};
+  box.querySelectorAll('.sc-b button').forEach(b=>b.onclick=()=>setzen(b.dataset.t,b.dataset.s))}
+async function setzen(t,s){if(!ST.db)return;const e=Object.assign({},ST.e);if(s)e[t]={s,am:heute()};else delete e[t];ST.e=e;zeichnen();
+  try{await ST.db.collection('data/users/'+ST.uid).doc('scalable').set({e,stand:new Date().toISOString()});ST.msg='gespeichert ('+t+')'}
+  catch(err){ST.msg='Speichern fehlgeschlagen – bitte erneut versuchen.'}zeichnen()}
+async function verbinden(){if(ST.bereit)return;ST.bereit=true;
+  const use=n=>window.claude?.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
+  const [db,user]=await Promise.all([use('db'),use('user')]);const id=user?await user.id().catch(()=>null):null;
+  if(!db||!id){zeichnen();return}ST.db=db;ST.uid=id;
+  db.collection('data/users/'+id).doc('scalable').onSnapshot(d=>{const x=(d&&d.exists!==false&&d.data&&d.data())||{};ST.e=Object.assign({},x.e||{});zeichnen()},()=>zeichnen())}
+const los=()=>{try{zeichnen();if(location.hash==='#instrumente')verbinden()}catch(e){console.error('scPruef',e)}};
+window.addEventListener('desk-data',los);window.addEventListener('hashchange',()=>{if(location.hash==='#instrumente')los()});if(window.D)los();
+window.scPruefListe=liste;
+})();
+</script>
+<style>
+.sc-bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden}.sc-bar i{display:block;height:100%;background:var(--moss)}
+.sc-t{width:100%;border-collapse:collapse;font-size:14px}.sc-t th,.sc-t td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}.sc-t .r{text-align:right}
+.sc-b{white-space:nowrap}.sc-b .tag{cursor:pointer;margin-right:4px;min-height:32px}.sc-b .tag.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.sc-b .tag[disabled]{opacity:.55;cursor:default}
+@media(max-width:560px){.sc-t th:nth-child(2),.sc-t td:nth-child(2),.sc-t th:nth-child(4),.sc-t td:nth-child(4){display:none}.sc-b{white-space:normal}}
+</style>
 </body>
 </html>

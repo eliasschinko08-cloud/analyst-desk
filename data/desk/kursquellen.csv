@@ -9,7 +9,9 @@ ABBV,Alpha Vantage + Yahoo Finance,0.0,2026-12-19
 ABI.BR,Yahoo Finance,0.0,2026-12-19
 ABNB,Yahoo Finance,0.0,2026-12-19
 ADBE,Alpha Vantage + Yahoo Finance,0.0,2026-12-19
+ADI,Yahoo Finance,,2026-12-19
 ADS.DE,Yahoo Finance,0.0,2026-12-19
+ADSK,Yahoo Finance,,2026-12-19
 ADYEN.AS,Yahoo Finance,0.0,2026-12-19
 AFRM,Yahoo Finance,0.0,2026-12-19
 AI.PA,Yahoo Finance,0.0,2026-12-19
@@ -25,6 +27,7 @@ ANT,Yahoo Finance,0.0,2026-12-19
 APH,Yahoo Finance,0.0,2026-12-19
 APP,Alpha Vantage + Yahoo Finance,0.0,2026-12-19
 ARM,Alpha Vantage + Yahoo Finance,0.0,2026-12-19
+ASML,Yahoo Finance,,2026-12-19
 ASML.AS,Yahoo Finance,0.0,2026-12-19
 ASSA-B.ST,Yahoo Finance,0.0,2026-12-19
 ATCO-A.ST,Yahoo Finance,0.0,2026-12-19
@@ -50,6 +53,7 @@ CBK.DE,Yahoo Finance,0.0,2026-12-19
 CDNS,Yahoo Finance,0.0,2026-12-19
 CEG,Yahoo Finance,0.0,2026-12-19
 CFR.SW,Yahoo Finance,0.0,2026-12-19
+CHKP,Yahoo Finance,,2026-12-19
 CHYM,Alpha Vantage + Yahoo Finance,0.0,2026-12-19
 CIEN,Yahoo Finance,0.0,2026-12-19
 CMG,Alpha Vantage + Yahoo Finance,0.0,2026-12-19
@@ -77,6 +81,7 @@ DELL,Yahoo Finance,0.0,2026-12-19
 DGE.L,Yahoo Finance,0.0,2026-12-19
 DHL.DE,Yahoo Finance,0.0,2026-12-19
 DIS,Alpha Vantage + Yahoo Finance,0.0,2026-12-19
+DLR,Yahoo Finance,,2026-12-19
 DNB.OL,Yahoo Finance,0.0,2026-12-19
 DOCU,Alpha Vantage + Yahoo Finance,0.0,2026-12-19
 DSV.CO,Yahoo Finance,0.0,2026-12-19
@@ -86,6 +91,7 @@ EL.PA,Yahoo Finance,0.0,2026-12-19
 ENEL.MI,Yahoo Finance,0.0,2026-12-19
 ENR.DE,Yahoo Finance,0.0,2026-12-19
 EOAN.DE,Yahoo Finance,0.0,2026-12-19
+EQIX,Yahoo Finance,,2026-12-19
 EQNR.OL,Yahoo Finance,0.0,2026-12-19
 ERIC-B.ST,Yahoo Finance,0.0,2026-12-19
 EUNL.DE,Yahoo Finance,0.0,2026-12-19
@@ -105,6 +111,7 @@ GEBN.SW,Yahoo Finance,0.0,2026-12-19
 GEV,Alpha Vantage + Yahoo Finance,0.0,2026-12-19
 GIVN.SW,Yahoo Finance,0.0,2026-12-19
 GLEN.L,Yahoo Finance,0.0,2026-12-19
+GLW,Yahoo Finance,,2026-12-19
 GOOGL,Alpha Vantage + Yahoo Finance,0.0,2026-12-19
 GS,Alpha Vantage + Yahoo Finance,0.0,2026-12-19
 GSK.L,Yahoo Finance,0.0,2026-12-19
@@ -120,6 +127,7 @@ HOOD,Alpha Vantage + Yahoo Finance,0.0,2026-12-19
 HOT.DE,Yahoo Finance,0.0,2026-12-19
 HPE,Yahoo Finance,0.0,2026-12-19
 HSBA.L,Yahoo Finance,0.0,2026-12-19
+HUBS,Yahoo Finance,,2026-12-19
 IBE.MC,Yahoo Finance,0.0,2026-12-19
 IBM,Yahoo Finance,0.0,2026-12-19
 IFX.DE,Yahoo Finance,0.0,2026-12-19
@@ -137,6 +145,7 @@ ITX.MC,Yahoo Finance,0.0,2026-12-19
 IWM,Alpha Vantage + Yahoo Finance,0.0,2026-12-19
 JNJ,Alpha Vantage + Yahoo Finance,0.0,2026-12-19
 JPM,Alpha Vantage + Yahoo Finance,0.0,2026-12-19
+KEYS,Yahoo Finance,,2026-12-19
 KLAC,Yahoo Finance,0.0,2026-12-19
 KNEBV.HE,Yahoo Finance,0.0,2026-12-19
 KNIN.SW,Yahoo Finance,0.0,2026-12-19
@@ -155,10 +164,12 @@ MAERSK-B.CO,Yahoo Finance,0.0,2026-12-19
 MBG.DE,Yahoo Finance,0.0,2026-12-19
 MC.PA,Yahoo Finance,0.0,2026-12-19
 MCD,Alpha Vantage + Yahoo Finance,0.0,2026-12-19
+MCHP,Yahoo Finance,,2026-12-19
 MDB,Yahoo Finance,0.0,2026-12-19
 MELI,Yahoo Finance,0.0,2026-12-19
 META,Alpha Vantage + Yahoo Finance,0.0,2026-12-19
 MOWI.OL,Yahoo Finance,0.0,2026-12-19
+MPWR,Yahoo Finance,,2026-12-19
 MRK.DE,Yahoo Finance,0.0,2026-12-19
 MRVL,Alpha Vantage + Yahoo Finance,0.0,2026-12-19
 MS,Alpha Vantage + Yahoo Finance,0.0,2026-12-19
@@ -179,9 +190,13 @@ NKE,Alpha Vantage + Yahoo Finance,0.0,2026-12-19
 NOKIA.HE,Yahoo Finance,0.0,2026-12-19
 NOVN.SW,Yahoo Finance,0.0,2026-12-19
 NOW,Alpha Vantage + Yahoo Finance,0.0,2026-12-19
+NTNX,Yahoo Finance,,2026-12-19
 NVDA,Alpha Vantage + Yahoo Finance,0.0,2026-12-19
 NVO,Alpha Vantage + Yahoo Finance,0.0,2026-12-19
 NWG.L,Yahoo Finance,0.0,2026-12-19
+NXPI,Yahoo Finance,,2026-12-19
+OKTA,Yahoo Finance,,2026-12-19
+ON,Yahoo Finance,,2026-12-19
 OR.PA,Yahoo Finance,0.0,2026-12-19
 ORCL,Alpha Vantage + Yahoo Finance,0.0,2026-12-19
 ORSTED.CO,Yahoo Finance,0.0,2026-12-19
@@ -241,7 +256,9 @@ SU.PA,Yahoo Finance,0.0,2026-12-19
 SXR8.DE,Yahoo Finance,0.0,2026-12-19
 SXRV.DE,Yahoo Finance,0.0,2026-12-19
 SY1.DE,Yahoo Finance,0.0,2026-12-19
+TEAM,Yahoo Finance,,2026-12-19
 TEL.OL,Yahoo Finance,0.0,2026-12-19
+TER,Yahoo Finance,,2026-12-19
 TGT,Alpha Vantage + Yahoo Finance,0.0,2026-12-19
 TJX,Alpha Vantage + Yahoo Finance,0.0,2026-12-19
 TSCO.L,Yahoo Finance,0.0,2026-12-19
@@ -249,6 +266,7 @@ TSLA,Alpha Vantage + Yahoo Finance,0.0,2026-12-19
 TSM,Yahoo Finance,0.0,2026-12-19
 TTD,Yahoo Finance,0.0,2026-12-19
 TTE.PA,Yahoo Finance,0.0,2026-12-19
+TWLO,Yahoo Finance,,2026-12-19
 TXN,Yahoo Finance,0.0,2026-12-19
 UBER,Alpha Vantage + Yahoo Finance,0.0,2026-12-19
 UBSG.SW,Yahoo Finance,0.0,2026-12-19

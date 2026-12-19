@@ -147,6 +147,10 @@ def main(argv=None):
             fp = ROOT / "data" / "desk" / "fundamentals.csv"
             if not fp.exists() or time.time() - fp.stat().st_mtime > 7 * 86400:
                 step("SEC-Quartalszahlen", lambda: len(desk_sources.fetch_fundamentals()))
+            lp = ROOT / "data" / "desk" / "sec_luecken.csv"   # 19.12.2026: 10-Q vor companyfacts, 6-K-Tabellen (≈ 3 min)
+            if not lp.exists() or time.time() - lp.stat().st_mtime > 3 * 86400:
+                step("SEC-Lücken (10-Q direkt, 6-K-Ergebnistabellen)", lambda: (lambda r: {k: v for k, v in r.items() if not isinstance(v, (list, dict))})(
+                    __import__("tools.desk_sec_luecken", fromlist=["run"]).run()))
 
         def g_rest():
             step("FRED-Makro", lambda: sum(1 for v in desk_sources.fetch_macro().values() if v[0] != "fehler"))

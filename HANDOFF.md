@@ -1,4 +1,15 @@
 # HANDOFF
+> **19.12.2026 ≈ 16:00 Berlin – Haupt-Sitzung (Nutzer-Entscheidungen 19.12., „Punkte 1 bis 6 starten“):** **Universum 277 → 295**: 18 US-Tech-/KI-Werte
+> (ADI, NXPI, ON, MPWR, MCHP, TER, ASML-ADR, ADSK, TEAM, HUBS, CHKP, OKTA, GLW, EQIX, DLR, TWLO, NTNX, KEYS; Ticker/Börse gegen SEC company_tickers_exchange geprüft,
+> je 501 Kurstage) mit Akten-**Entwürfen**; HUBS liegt mit 7,9 Mrd. $ (Finnhub) unter 10 Mrd. – bewusst drin, auf Wunsch streichen. **26 Akten ausgearbeitet**
+> (CRWV … MSTR) mit Prüfer: 11 Befunde, 9 behoben (Rundung, GAAP/non-GAAP, werbende Sätze), offen: NBIS ohne Prognose/Termin, MSTR-Wochen-8-K nicht ausgewertet.
+> **App „19.12. c“:** Aktienvergleich `#vergleich/T1,T2,…` (2–5 Werte, Start = 100, Kennzahlen nebeneinander), **Kerzencharts** (Lightweight Charts 5.4.0, lokal unter
+> `app/desk/vendor/`, Apache-2.0, CDN nur Ersatz), **Scalable-Prüfliste Europa** im Instrumente-Bereich (72 Werte nach Radar sortiert; Häkchen im App-Speicher,
+> Lauf „App veröffentlichen“ übernimmt sie mit `tools/desk_scalable_pruef.py` nach `desk/scalable_handelbarkeit.csv` – nur „bestätigt“ hebt die EUROPA-Sperre).
+> **SEC-Lücken** (`tools/desk_sec_luecken.py`, edgartools): CEG Q3 aus 10-Q, NBIS/CHKP aus 6-K-Tabellen, DLR Q2/Q3 → `data/desk/sec_luecken.csv`; Tageslauf alle 3 Tage,
+> DQ stuft die Warnung zum Hinweis herab. Noch **nicht** in App/Akten verwendet (nächster Schritt). Fremdwährungs-6-K (NVO, SPOT, ASML, TSM) bewusst nicht umgerechnet.
+> Datenqualität: Commit-Schutz (Hook), Börsenkalender (Feiertage → Tagesläufe aussetzen), pandera-Regeln, quantstats-Kennzahlen; Handy-Meldungen auch bei Ampel-Wechsel
+> und Depot-News. pytest 262 grün, alle 31 Ansichten × 2 Breiten fehlerfrei. ESEF-Leser (EU-Jahresberichte, filings.xbrl.org) läuft noch.
 > **19.12.2026 ≈ 12:05 Berlin – Aufbau (Samstag, Schwerpunkt US-Tech):** **Ausblick + Einordnung aus 8-K für 12 neue US-Werte** (ALAB, CRDO, SNDK, LITE, CRWV, CRCL,
 > AXON, TTD, DASH, ABNB, SOFI, IONQ) – u. a. CoreWeave Investitionen 37–39 Mrd. $ bei ≈ 13 Mrd. $ Umsatz, DoorDash kauft Instacart (65 $/Aktie), IonQ-Wachstum zum großen
 > Teil zugekauft (SkyWater), Sandisk-Split 8:1 (19.11.). **AXON:** Jahresprognose tatsächlich gesenkt (+30 % statt +32–34 %, Dedrone-Bundesaufträge) – der Desk-Leser lag

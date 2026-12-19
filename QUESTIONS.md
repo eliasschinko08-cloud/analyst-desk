@@ -1,5 +1,21 @@
 # QUESTIONS – Nutzer-Entscheidungen und offene Fragen (neueste gehen vor)
 
+## 19.12.2026 – Entscheidungen zum Anklicken (Nutzer: „schreibe alle Entscheidungen in eine Liste und frage sie mich zum Anklicken ab“)
+1. **Depot:** „Ja, trage ich ein“ – der Nutzer pflegt sein Depot selbst in der App (Seite Depot); Läufe lesen nur Kürzel/Namen.
+2. **Scalable-Prüfung EUROPA (UK/CH/Nordics, 72 Werte):** „Prüfliste in der App“ – Liste nach Wichtigkeit zum Abhaken; bestätigte Werte
+   gehen nach `desk/scalable_handelbarkeit.csv`. Bis dahin bleiben diese Werte für Ideen gesperrt (KONZEPT 13.12. (4), unverändert).
+3. **Handy-Meldungen:** zusätzlich zu neuen Ideen auch **Ampel-Wechsel** und **wichtige Depot-News**; weiterhin keine Markt-Zusammenfassungen.
+4. **Kapital/Risiko:** „Stimmt so“ – 10.000 €, 0,75 % Risiko je Idee, max. 15 % je Position bleiben.
+5. **Feiertage:** „Ja, aussetzen“ – Tagesläufe (Frühlauf, Tages-/Abendanalyse, News-Puls) setzen aus, wenn NYSE oder Xetra geschlossen hat
+   (`python -m tools.desk_boersentage --lauf`); Aufbau, Wochenbericht und „App veröffentlichen“ laufen normal.
+6. **Startseite:** Blöcke „Heute wichtig“ (Zahlen des Tages, Sperrfrist-Freigaben, Notenbank-Termine), „Mein Depot kompakt“, „Neue Akten“.
+7. **Fluere:** „Streichen“ – wird nicht weiter verfolgt.
+
+## 19.12.2026 – Datenqualität und Bausteine
+- Nutzer: „Freigabe beantragen“ → Host `filings.xbrl.org` freigegeben (EU-Jahresberichte im ESEF-Format, robots erlaubt, 2 s Abstand).
+- Nutzer: „Punkte 1 bis 6 starten“ → Commit-Schutz-Hook, Börsenkalender (`exchange_calendars`), SEC-Lücken (`edgartools`), feste Regeln
+  (`pandera`), Kennzahlen (`quantstats`), ESEF-Leser. Offen, nur mit Freigabe: FMP-Schlüssel (Konsens-Schätzungen, Gratis-Tarif).
+
 ## 19.12.2026 – Fahrplan nach Upgrade (Nutzer: „lass uns jetzt richtig starten“, „alles zukünftige besprechen und planen“)
 - **Priorität: Analyse-Tiefe** – Akten für alle Werte (These, Kennzahlen aus Primärquellen, Risiken, Bewertung), Earnings-Analyst je Zahlentag,
   Screener und Vergleich in der App. Fahrplan: `docs/desk/FAHRPLAN.md`.

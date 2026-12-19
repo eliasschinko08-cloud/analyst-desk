@@ -12,6 +12,13 @@ Priorität laut Nutzer (19.12.): **Analyse-Tiefe**. Große Pakete laufen als Wor
 - [ ] Workflow 19.12. zusammenführen: Akten der 26 neuen US-Werte (mit Prüfer), weitere US-Tech-Werte, App-Aktienvergleich.
 - [ ] Akte für **jeden** US-Tech-Wert (These falsifizierbar, Kennzahlen aus 8-K/10-Q/XBRL, Risiken, Bewertung als eigene Rechnung).
 - [ ] Termin- und Freigabe-Kalender in der App: Zahlentermine, Lock-up-Freigaben (z. B. ANT ab 05.01.2027), Fed/EZB.
+- [x] Datenqualität 19.12.: Commit-Schutz-Hook, Börsenkalender + Feiertags-Aussetzen, pandera-Regeln in desk_dq, quantstats-Kennzahlen.
+- [ ] SEC-Lücken mit `edgartools` (CEG 10-Q, 6-K-Emittenten wie NBIS) → `data/desk/sec_luecken.csv`, Einbindung in Akten/App.
+- [ ] EU-Jahresberichte (ESEF, filings.xbrl.org) → Kennzahlen für EU/EUROPA-Werte, Einbindung in Akten/App.
+- [ ] Entscheidungen 19.12. umsetzen: EUROPA-Prüfliste zum Abhaken (App), Handy auch bei Ampel-Wechsel und Depot-News (`desk_push`),
+      Startseite „Heute wichtig“ / „Mein Depot kompakt“ / „Neue Akten“.
+- [ ] Zweite Kursquelle (Twelve Data bzw. Nasdaq) zum täglichen Abgleich mit Yahoo; Zahlentermine aus zwei Quellen (Widerspruch → zweifelhaft).
+- [ ] Kerzencharts in der App (TradingView Lightweight Charts, Apache-2.0, eingebettet).
 - [x] Scalable-Anzeige: US/DE/EU/ETF „angenommen“ (19.12.); `EUROPA` weiter einzeln bestätigen.
 
 ## Phase 2 – Januar (Zahlensaison Q4)

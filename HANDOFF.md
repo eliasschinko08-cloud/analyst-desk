@@ -1,4 +1,14 @@
 # HANDOFF
+> **19.12.2026 ≈ 17:20 Berlin – Haupt-Sitzung (Nutzer 2–3 h weg, Arbeitsliste A1–A9, Reihenfolge „abwechselnd“):** **Regel-Nachtrag 19.12.2026 (1)** (gilt ab
+> 21.12.): Ideen ab **500 Mio. $** Börsenwert (Tagesumsatz ≥ 20 Mio. $ bleibt), neue Börsengänge ab **20 Handelstagen** mit vollem Risiko, gekennzeichnet „ohne Statistik“
+> (`desk_signale` MIN_TAGE 20/STAT_TAGE 60, Radar MIN_HIST 20, Papierdepot MIN_DAYS 20); ANT steht jetzt im Radar (LONG, gesperrt wegen unbestätigtem Zahlentermin).
+> **App „19.12. j“:** Phosphor-Duotone-Symbole, Reiter auf der Wert-Seite (kleben beim Scrollen), Handy-Reiterleiste, interaktive **Weltkarte** (Land wählen →
+> Leitindex, Währung, Makro, Universumswerte; Zoom per Mausrad/Tasten), **Werkzeuge** (`#werkzeuge`, Module `app/desk/mod/*.js`: Screener, Korrelation & Sektoren,
+> Zahlen-Reaktionen, Positions- & Risikorechner, Was-wäre-wenn) – von der Wert-Seite mit Ticker aufrufbar (`#werkzeuge/rechner/NVDA`). **Volumen** im Kerzenchart
+> (`kurse/<T>.json` Feld 8), **Watchlist-Kacheln** (30 Tage) auf Start, **Heatmap-Zoom** je Sektor, einheitliche leere Zustände.
+> **Daten:** Akten-Entwürfe CHKP/DLR zeigen das neuere Quartal aus 10-Q/6-K (`desk_akte --luecken`, Quelle verlinkt); **Zahlentermine aus zwei Quellen** abgeglichen
+> (Anbieter/Kalender gegen eigene SEC-8-K-Schätzung: 58 übereinstimmend, 4 „prüfen“: CAT, COIN, JNJ, GS-Schätzung). pytest 269 grün (ohne ESEF), desk_check ok,
+> 31 Ansichten × 2 Breiten fehlerfrei. **Offen:** ESEF-Leser (Agent läuft, Dateien noch nicht committet), Kühlungs-Thema/Bitcoin ohne Kacheln (kein Universumswert).
 > **19.12.2026 ≈ 16:00 Berlin – Haupt-Sitzung (Nutzer-Entscheidungen 19.12., „Punkte 1 bis 6 starten“):** **Universum 277 → 295**: 18 US-Tech-/KI-Werte
 > (ADI, NXPI, ON, MPWR, MCHP, TER, ASML-ADR, ADSK, TEAM, HUBS, CHKP, OKTA, GLW, EQIX, DLR, TWLO, NTNX, KEYS; Ticker/Börse gegen SEC company_tickers_exchange geprüft,
 > je 501 Kurstage) mit Akten-**Entwürfen**; HUBS liegt mit 7,9 Mrd. $ (Finnhub) unter 10 Mrd. – bewusst drin, auf Wunsch streichen. **26 Akten ausgearbeitet**

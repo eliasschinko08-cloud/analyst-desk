@@ -1,5 +1,11 @@
 # QUESTIONS – Nutzer-Entscheidungen und offene Fragen (neueste gehen vor)
 
+## 19.12.2026 ≈ 21:00 – Stilwahl Oberfläche: **A4 „Warm-Graphit mit Symbolen“**
+Leinwand mit Vorschlägen: https://claude.ai/artifact/NS9SdPQo3xgqrZfmktZsc7 (A–D, Varianten A2–A5). Gewählt **A4**: warmes Graphit (#121110 Grund,
+#1C1B19 Flächen, #2C2A26 Linien), Gold-Akzent #E8B54A, Inter + JetBrains Mono (Zahlen), linke Seitenleiste mit Symbolen und Gruppen
+(Übersicht · Märkte · Analyse · Mehr), Kopfleiste mit großer Suche und Ampel-Abzeichen, Karten mit feinen Rändern, 30-Tage-Verläufe.
+Hellmodus bleibt als Umschalter (Ableitung wie A5). Empfehlung Modell für den Umbau: Fable 5.2, Effort high.
+
 ## 19.12.2026 ≈ 20:45 – Arbeitsblock „Inhalt der App“ (Auswahl-Dialog, 14 Fragen)
 - **Universum erweitern:** Nasdaq-100 komplett + US-Wachstum/KI inkl. Börsengänge ab 500 Mio. $ (S&P 500 komplett und MDAX: nein).
 - **Block-Aufgaben:** Zahlensaison Januar vorbereiten, Vorwärtstest-Bilanz, Akten-Entwürfe ausarbeiten, Oberfläche ausbauen.

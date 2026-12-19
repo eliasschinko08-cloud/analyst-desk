@@ -138,7 +138,7 @@ function render(el){
   UM={};(D.universe||[]).forEach(u=>UM[u.ticker]=u);RX={};(q.reaktionen||[]).forEach(r=>(RX[r.ticker]=RX[r.ticker]||[]).push(r));
   PM={};Object.entries(q.werte||{}).forEach(([t,w])=>{if(w.pm)PM[t]=w.pm});
   const TE=q.termine||{},MIT=Object.keys(UM).filter(t=>events(t).length);
-  st=load();if(!st.t){const up=Object.entries(TE).filter(([t,v])=>MIT.includes(t)&&v.datum).sort((a,b)=>a[1].datum<b[1].datum?-1:1);st.t=up.length?up[0][0]:MIT[0]||null}
+  st=load();{const a=window.deskWzArg;if(a&&a.mod==='reaktionen'&&a.tk){window.deskWzArg=null;if(MIT.includes(a.tk)){st.t=a.tk;st.modus='alle'}}}if(!st.t){const up=Object.entries(TE).filter(([t,v])=>MIT.includes(t)&&v.datum).sort((a,b)=>a[1].datum<b[1].datum?-1:1);st.t=up.length?up[0][0]:MIT[0]||null}
   if(el._zr)el._zr.abort();const ac=new AbortController();el._zr=ac;const on=(t,ev,f,o)=>t.addEventListener(ev,f,Object.assign({signal:ac.signal},o||{}));
   const today=new Date();today.setHours(0,0,0,0);const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
   const heute=iso(today),tage=d=>Math.round((new Date(d+'T00:00:00')-today)/864e5);

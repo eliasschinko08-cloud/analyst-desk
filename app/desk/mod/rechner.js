@@ -204,6 +204,7 @@
     }
 
     var S = loadState();
+    var arg = window.deskWzArg; if (arg && arg.mod === 'rechner' && arg.tk) { window.deskWzArg = null; if (arg.tk !== S.tk) { S.tk = arg.tk; S.ein = S.stop = S.ziel = null; } if (arg.dir === 'short' || arg.dir === 'long') S.dir = arg.dir; }
     var U = universe();
     var byT = {}; U.forEach(function (u) { byT[u.ticker] = u; });
     var papier = ((Q().papier || {}).positionen || []).filter(function (p) { return p.status === 'offen' && byT[p.ticker]; });

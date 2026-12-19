@@ -129,7 +129,7 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify({sel:st.sel,tage:st.
 
 function render(el){
   if(!window.D||!window.D.universe){el.innerHTML='<p class="ko-note">Daten werden geladen …</p>';window.addEventListener('desk-data',()=>render(el),{once:true});return}
-  css();base();st=load();
+  css();base();st=load();{const a=window.deskWzArg;if(a&&a.mod==='korrelation'&&a.tk&&UM[a.tk]){window.deskWzArg=null;st.sel=[a.tk].concat(st.sel.filter(t=>t!==a.tk)).slice(0,MAXSEL);st.paar=null}}
   if(el._ko)el._ko.abort();const ac=new AbortController();el._ko=ac;const on=(t,ev,f,o)=>t.addEventListener(ev,f,Object.assign({signal:ac.signal},o||{}));
   const gen={n:0};
   el.innerHTML='<div class="ko">'+

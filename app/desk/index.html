@@ -960,7 +960,7 @@ function route(){
   const h=decodeURIComponent(location.hash.slice(1));
   const isW=h.startsWith('wert/')&&D;
   const v=isW?'wert':h.startsWith('vergleich/')?'vergleich':h.startsWith('werkzeuge/')?'werkzeuge':views.includes(h)?h:'heute';
-  if(v==='werkzeuge'){try{window.werkzeuge&&werkzeuge(h.split('/')[1])}catch(e){console.error('werkzeuge',e)}}
+  if(v==='werkzeuge'){try{window.werkzeuge&&werkzeuge(h.split('/')[1],h.split('/')[2])}catch(e){console.error('werkzeuge',e)}}
   views.concat('wert').forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
   lazyView(v);
   if(!isW)document.title='Analyst-Desk';
@@ -1318,7 +1318,7 @@ function wert(t,K0,sub){
   const tags=[open.length?['Desk-Idee offen','g']:null,sig.length&&!open.length?[sig.length+' Idee(n) abgeschlossen','']:null,wl?['Watchlist','y']:null,R?['Radar '+Math.round(R.score*100)+' Punkte',R.sperre?'r':'']:null,
     R&&R.sperre?['gesperrt: '+R.sperre,'r']:null,u.scout?['Scout '+fmt(SK.punkte_gesamt,1)+' Punkte: '+String(SK.signale||'').split(' · ').slice(0,2).join(' · '),'y']:null,ins.cluster?['Insider-Cluster','g']:null,ins.ceo_cfo_kauf?['CEO/CFO-Kauf','g']:null,cov?['Akte vorhanden','']:null].filter(Boolean);
   const IN=(q.instrumente||[]).find(x=>x.ticker===t);if(IN)tags.push([IN.klasse+' · '+IN.region,''],['Liquidität '+IN.liquiditaet,IN.liquiditaet==='niedrig'?'y':''],['Scalable '+IN.scalable,IN.scalable==='bestätigt'?'g':'y']);
-  let h='<div class="whead"><h2>'+esc(t)+'</h2><span style="font-size:20px">'+esc(u.name)+'</span><span class="mut">'+esc([u.sector,u.industry,u.markt].filter((v,i,a)=>v&&a.indexOf(v)===i).join(' · '))+'</span><a class="mut" href="#vergleich/'+encodeURIComponent(t)+'" style="margin-inline-start:auto;font-size:14px" title="'+esc(t)+' mit anderen Werten vergleichen">Vergleichen →</a><a class="mut" href="javascript:history.back()">← zurück</a></div>'+
+  let h='<div class="whead"><h2>'+esc(t)+'</h2><span style="font-size:20px">'+esc(u.name)+'</span><span class="mut">'+esc([u.sector,u.industry,u.markt].filter((v,i,a)=>v&&a.indexOf(v)===i).join(' · '))+'</span><nav class="wtools" aria-label="Werkzeuge für '+esc(t)+'">'+[['#vergleich/','arrow-up-down','Vergleichen','mit anderen Werten vergleichen'],['#werkzeuge/rechner/','scale','Rechner','Positionsgröße und Risiko für '+t+' rechnen'],['#werkzeuge/korrelation/','layers','Korrelation','Gleichlauf mit Depot und anderen Werten'],['#werkzeuge/reaktionen/','calendar-days','Reaktionen','frühere Kursreaktionen auf Zahlen und 8-K']].map(([hr,ic,l,ti])=>'<a href="'+hr+encodeURIComponent(t)+'" title="'+esc(ti)+'"><svg class="ic" aria-hidden="true"><use href="#i-'+ic+'"/></svg><span>'+l+'</span></a>').join('')+'<a class="wt-back" href="javascript:history.back()" title="zurück"><span>← zurück</span></a></nav></div>'+
     '<div class="tags" style="margin-bottom:12px">'+tags.map(([x,c])=>'<span class="tag '+c+'">'+esc(x)+'</span>').join('')+'</div>'+(()=>{/* Urteil auf einen Blick (18.12.2026, Nutzer: „fundierte Analyse, Infos nur auf Wunsch“) */
       const x=((q.signale||[]).find(y=>y.ticker===t));let ur='';
       if(cov&&cov.text){const m=String(cov.text).match(/##\s*Urteil[^\n]*\n+([\s\S]*?)(\n##|$)/);if(m)ur=m[1].trim().split(/\n\s*\n/)[0]}
@@ -1825,7 +1825,7 @@ function kmRows(){const q=Q(),W=q.werte||{};return (q.radar||[]).map(r=>{const t
   return {...r,d1:tg.schluss&&tg.vortag?tg.schluss/tg.vortag-1:null,vr:tg.vol20&&tg.volumen?tg.volumen/tg.vol20:r.vol_ratio,last:tg.schluss??r.schluss,ldat:tg.datum||r.datum}})}
 function tmenu(t,x,y){let m=document.getElementById('tmenu');if(!m){m=document.createElement('div');m.id='tmenu';m.setAttribute('role','menu');document.body.appendChild(m);
     document.addEventListener('click',e=>{if(!e.target.closest('#tmenu,.km-m'))m.hidden=true});document.addEventListener('keydown',e=>{if(e.key==='Escape')m.hidden=true});window.addEventListener('scroll',()=>{m.hidden=true},{passive:true})}
-  const u=encodeURIComponent(t);m.innerHTML='<div class="tm-h">'+esc(t)+'</div>'+Object.entries(WSUB).map(([k,l])=>'<a role="menuitem" href="#wert/'+u+(k==='DES'?'':'/'+k)+'"><b class="num">'+k+'</b>'+esc(l.split(' (')[0])+'</a>').join('')+'<button type="button" role="menuitem" data-c="1"><b class="num">KM</b>Chart hier im Kursmonitor</button>';
+  const u=encodeURIComponent(t);m.innerHTML='<div class="tm-h">'+esc(t)+'</div>'+Object.entries(WSUB).map(([k,l])=>'<a role="menuitem" href="#wert/'+u+(k==='DES'?'':'/'+k)+'"><b class="num">'+k+'</b>'+esc(l.split(' (')[0])+'</a>').join('')+'<a role="menuitem" href="#werkzeuge/rechner/'+u+'"><b class="num">RR</b>Positionsrechner</a><a role="menuitem" href="#werkzeuge/korrelation/'+u+'"><b class="num">KOR</b>Korrelation</a><a role="menuitem" href="#werkzeuge/reaktionen/'+u+'"><b class="num">REA</b>Zahlen-Reaktionen</a>'+'<button type="button" role="menuitem" data-c="1"><b class="num">KM</b>Chart hier im Kursmonitor</button>';
   m.hidden=false;const w=m.offsetWidth,h=m.offsetHeight;m.style.left=Math.max(8,Math.min(x,innerWidth-w-8))+'px';m.style.top=Math.max(8,Math.min(y,innerHeight-h-8))+'px';
   m.querySelectorAll('a').forEach(a=>a.onclick=()=>{m.hidden=true});m.querySelector('[data-c]').onclick=()=>{m.hidden=true;const tr=document.querySelector('#km-t tr[data-t="'+CSS.escape(t)+'"]');if(tr)tr.click()};m.querySelector('a').focus()}
 function kmCcy(t){return CURT(t)}
@@ -3562,6 +3562,13 @@ window.addEventListener('desk-data',()=>{try{window.home3()}catch(e){console.err
 .h3k{margin:0 0 6px;font-size:14px}
 </style>
 <style id="ds">
+/* Werkzeug-Leiste im Wertkopf (19.12.2026) */
+nav.wtools{margin-inline-start:auto;display:flex;flex-wrap:wrap;gap:2px;align-self:center}
+nav.wtools a{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:var(--r2);color:var(--mut);font-size:13px;text-decoration:none;background:none}
+nav.wtools a:hover{background:var(--pan2);color:var(--ink)}
+nav.wtools a .ic{width:16px;height:16px;--du:.25}
+@media (max-width:720px){nav.wtools{margin-inline-start:-8px;width:calc(100% + 8px)}nav.wtools a{padding:6px 5px;font-size:12px;gap:4px}nav.wtools a .ic{width:14px;height:14px}nav.wtools .wt-back{display:none}}
+
 /* Alle Schalter-Gruppen einheitlich: aktiv = getönte Fläche mit Akzent-Rand (statt schwarz gefüllt) */
 html:not([data-skin=term]) :is(.nw-f button,.km-g button,.hmctl button,.sc-b .tag,.stp span,.km-rng button){border-radius:var(--r2);font-weight:500;letter-spacing:0}
 html:not([data-skin=term]) :is(.nw-f button.on,.km-g button.on,.hmctl button.on,.sc-b .tag.on,.stp span.on,.km-rng button.on){background:color-mix(in srgb,var(--acc) 10%,var(--pan));color:var(--ink);font-weight:600;border-color:color-mix(in srgb,var(--acc) 45%,transparent)}
@@ -3758,11 +3765,12 @@ html:not([data-skin=term]) .figs>.fig1 .n{font-family:var(--fd)!important;font-w
 (function(){const WZ=['screener','korrelation','reaktionen','rechner','szenario'],geladen={};const T0={screener:['Screener','sliders-horizontal'],korrelation:['Korrelation & Sektoren','layers'],reaktionen:['Zahlen-Reaktionen','calendar-days'],rechner:['Positions- & Risikorechner','scale'],szenario:['Was wäre, wenn …','target']};
  const lade=n=>geladen[n]||(geladen[n]=new Promise((ok,nein)=>{const sc=document.createElement('script');sc.src='mod/'+n+'.js';sc.onload=ok;sc.onerror=()=>nein(new Error('mod/'+n+'.js fehlt'));document.head.appendChild(sc)}));
  const tabs=akt=>{const M=window.deskMods||{};document.getElementById('wz-tabs').innerHTML=WZ.map(n=>{const m=M[n];return '<a class="wtab" href="#werkzeuge/'+n+'"'+(n===akt?' aria-current="page"':'')+(m&&m.kurz?' title="'+m.kurz.replace(/"/g,'&quot;')+'"':'')+'><svg class="ic" aria-hidden="true"><use href="#i-'+((m&&m.icon)||T0[n][1])+'"/></svg><span>'+((m&&m.titel)||T0[n][0])+'</span></a>'}).join('')};
- window.werkzeuge=function(sub){const n=WZ.includes(sub)?sub:(localStorage.getItem('desk-wz')||WZ[0]),el=document.getElementById('wz');if(!el)return;try{localStorage.setItem('desk-wz',n)}catch(e){}
+ window.werkzeuge=function(sub,tk){const n=WZ.includes(sub)?sub:(localStorage.getItem('desk-wz')||WZ[0]),el=document.getElementById('wz');if(!el)return;try{localStorage.setItem('desk-wz',n)}catch(e){}
+  if(tk){window.deskWzArg={mod:n,tk:String(tk).toUpperCase()};el.dataset.mod=''}
   tabs(n);if(el.dataset.mod===n&&el.childElementCount)return;el.dataset.mod=n;el.innerHTML='<p class="mut" style="padding:14px 2px">Werkzeug lädt …</p>';
   Promise.all(WZ.map(x=>lade(x).catch(()=>null))).then(()=>{tabs(n);const m=(window.deskMods||{})[n];if(!m){el.innerHTML='<p class="mut">Dieses Werkzeug ist noch nicht verfügbar.</p>';return}
    const box=document.createElement('div');box.className='wz-mod';el.innerHTML='';el.appendChild(box);try{m.render(box)}catch(e){console.error('werkzeug '+n,e);box.innerHTML='<p class="mut">Werkzeug konnte nicht geladen werden: '+String(e.message).replace(/</g,'&lt;')+'</p>'}})};
- const h=decodeURIComponent(location.hash.slice(1));if(h==='werkzeuge'||h.startsWith('werkzeuge/'))setTimeout(()=>werkzeuge(h.split('/')[1]),0);
+ const h=decodeURIComponent(location.hash.slice(1));if(h==='werkzeuge'||h.startsWith('werkzeuge/'))setTimeout(()=>werkzeuge(h.split('/')[1],h.split('/')[2]),0);
 })();
 </script></body>
 </html>

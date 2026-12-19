@@ -14,7 +14,9 @@ Quellen: SEC XBRL companyfacts (Abruf 2026-12-18); [Pressemitteilung 2026-11-03]
 Kernsätze (Wortlaut, gekürzt): „These non-GAAP financial measures include non-GAAP gross profit, non-GAAP gross margin, non-GAAP operating expenses, non-GAAP operating income, non-GAAP operating margin, non-GAAP tax rate, non-GAAP net income, and non-GAAP diluted net income per share. | By excluding certain items that may not be indicative of our recurring core operating results, we believe that non-GAAP gross profit, non-GAAP gross margin, non-GAAP operating expenses, non-GAAP operating income, non-GAAP operating margin, non-“
 
 ## Ausblick / Guidance (Quelle, Datum)
-Richtung laut Desk-Leser: keines.
+Q4 2026: Umsatz 730–750 Mio. $ (+24,8 % bis +28,2 % zum Q3 mit 584,9 Mio. $, eigene Rechnung), Bruttomarge ≈ 72 %, non-GAAP EPS 1,62–1,66 $. Quelle: [Pressemitteilung 03.11.2026, 8-K Ex. 99.1](https://www.sec.gov/Archives/edgar/data/1736297/000173629726000044/q326exhibit991.htm).
+
+Einordnung (Aufbau 19.12., aus der Mitteilung): Rekordumsatz Q3 584,9 Mio. $ (+49 % zum Vorquartal, +154 % J/J); Scorpio-Fabric-Switches für KI-Racks wurden die größte Produktfamilie. Verbindungs-Chips für KI-Server – hängt an den Investitionsplänen weniger Hyperscaler (qualitativ).
 
 ## Bewertung (KGV erw., EV/Umsatz, gegenüber Historie/Peers)
 Finnhub (2026-12-18): KGV 12 M 78,6, KGV erwartet 43,6, EV/EBITDA 87,3, EV/Umsatz 23,2, Börsenwert 36,3 Mrd. $, Beta 3,89. Vergleichswerte: QCOM ADI MRVL MPWR MRVL MCHP CBRS ON. Urteil: offen.

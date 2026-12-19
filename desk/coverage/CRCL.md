@@ -14,7 +14,9 @@ Quellen: SEC XBRL companyfacts (Abruf 2026-12-18); [Pressemitteilung 2026-11-04]
 Kernsätze (Wortlaut, gekürzt): „USDC onchain transaction volume in Q3’26 of $13.9 trillion grew 49% year-over-year. ● Total revenue and reserve income in Q3’26 of $865 million grew 17% year-over-year. ● Net income from continuing operations in Q3’26 of $226 million increased 5% year-over-year. ● Adjusted EBITDA in Q3’26 of $317 mi | Key Indicator Guidance period Guidance unchanged USDC in Circulation Multi-year through cycle 40% CAGR Other Revenue FY 2026 $310-$330M(3) RLDC Margin(1) FY 2026 41.7-43.7%(3) Adjusted Operating Ex“
 
 ## Ausblick / Guidance (Quelle, Datum)
-Richtung laut Desk-Leser: keines. Wortlaut: „Key Indicator Guidance period Guidance unchanged USDC in Circulation Multi-year through cycle 40% CAGR Other Revenue FY 2026 $310-$330M(3) RLDC Margin(1) FY 2026 41.7-43.7%(3) Adjusted Operating Expenses(2) FY 2026“
+Leitplanken **unverändert**: USDC-Umlauf +40 % p. a. über den Zyklus, sonstige Erlöse GJ 2026 310–330 Mio. $, RLDC-Marge 41,7–43,7 %, bereinigte Betriebskosten 570–585 Mio. $. Quelle: [Pressemitteilung 04.11.2026, 8-K Ex. 99.1](https://www.sec.gov/Archives/edgar/data/1876042/000187604226000309/finalq3epr-110326.htm).
+
+Einordnung (Aufbau 19.12., aus der Mitteilung): Erlöse inkl. Reserve-Erträgen 865 Mio. $ (+17 % J/J), Ø USDC-Umlauf 73,3 Mrd. $ (+8 %), bereinigtes EBITDA 317 Mio. $ (+85 %); Zukauf Tazapay (Abschluss 2027). Erträge hängen an den Zinsen auf die Reserven – sinkende US-Zinsen drücken (qualitativ).
 
 ## Bewertung (KGV erw., EV/Umsatz, gegenüber Historie/Peers)
 Finnhub (2026-12-18): KGV 12 M 22,6, KGV erwartet 34,9, EV/EBITDA 19,0, EV/Umsatz 2,9, Börsenwert 10,4 Mrd. $, Beta 1,51. Vergleichswerte: DOCU MANH NTNX FICO TRMB BSY PCOR GWRE. Urteil: offen.

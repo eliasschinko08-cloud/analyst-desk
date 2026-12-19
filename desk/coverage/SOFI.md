@@ -14,7 +14,9 @@ Quellen: SEC XBRL companyfacts (Abruf 2026-12-18); [Pressemitteilung 2026-10-27]
 Kernsätze (Wortlaut, gekürzt): „We are adding more members, who are using more products, and generating more revenue per product to create the most value for our shareholders over the long run. | In less than a decade, we have transformed SoFi from a single-product company into an everything financial app with eight different businesses each generating over $100 million in annualized revenue. | Highlights • Raising Guidance on Continued Business Momentum. | Given the strength and visibility across the business, SoFi raised its“
 
 ## Ausblick / Guidance (Quelle, Datum)
-Richtung laut Desk-Leser: angehoben.
+GJ 2026 **angehoben**: bereinigte Nettoerlöse ≈ 5,04 Mrd. $ (≈ +40 %), bereinigtes EBITDA ≈ 1,66 Mrd. $, EPS ≈ 0,61 $. **Neu GJ 2027:** Erlöse ≈ 6,4 Mrd. $ (≈ +27 %), EBITDA ≈ 2,24 Mrd. $, EPS 0,90 $. Quelle: [Pressemitteilung 27.10.2026, 8-K Ex. 99.1](https://www.sec.gov/Archives/edgar/data/1818874/000181887426000065/a2026q3earningsrelease.htm).
+
+Einordnung (Aufbau 19.12., aus der Mitteilung): Q3 bereinigte Nettoerlöse 1,4 Mrd. $ (+44 %), Nettogewinn 241 Mio. $, Mitglieder 17,1 Mio. (+35 %). Kreditrisiko der Konsumentenkredite ist der Hauptpunkt (qualitativ).
 
 ## Bewertung (KGV erw., EV/Umsatz, gegenüber Historie/Peers)
 Finnhub (2026-12-18): KGV 12 M 21,1, KGV erwartet 20,4, EV/EBITDA –, EV/Umsatz –, Börsenwert 15,5 Mrd. $, Beta 2,31. Vergleichswerte: AXP COF SYF ALLY FCFS OMF FIGR CACC. Urteil: offen.

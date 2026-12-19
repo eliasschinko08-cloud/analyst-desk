@@ -14,7 +14,9 @@ Quellen: SEC XBRL companyfacts (Abruf 2026-12-18); [Pressemitteilung 2026-11-05]
 Kernsätze (Wortlaut, gekürzt): „IR@axon.com Axon reports record Q3 2026 revenue of $909 million, up 28% year over year • Announces increased stake in Skydio to 37%, cementing leadership in Drone as First Responder • Software & Services revenue growth accelerates to 43% year over year, reaches $437 million • Platform Solutions reve | Axon remains on pace to deliver another record year, expecting full-year revenue growth of approximately 30% on top of four consecutive years of growth above 30%. | We expect millions of flying rob“
 
 ## Ausblick / Guidance (Quelle, Datum)
-Richtung laut Desk-Leser: gesenkt. Wortlaut: „We expect fourth-quarter revenue in a range of $990 million to $1.01 billion and Adjusted EBITDA of $245 million to $250 million. | We expect to fulfill approximately 20% to 25% of this balance over the next 12 months, with the remainder generally expected | Q4 2026 • Revenue: We expect revenue of $990 million to $1.01 billion.“
+Q4 2026: Umsatz 990 Mio. – 1,01 Mrd. $ (+8,9 % bis +11,1 % zum Q3 mit 909 Mio. $, eigene Rechnung), bereinigtes EBITDA 245–250 Mio. $. (Der Desk-Leser hatte „gesenkt“ erkannt – im Ausblick-Abschnitt steht keine Senkung; vermutlich Fehlgriff auf einen Kosten-Satz.) Quelle: [Aktionärsbrief 05.11.2026, 8-K Ex. 99.1](https://www.sec.gov/Archives/edgar/data/1069183/000162828026071086/axon-20261105xex991.htm).
+
+Einordnung (Aufbau 19.12., aus dem Brief): Umsatz Q3 +28 % J/J, Software & Services +43 % auf 437 Mio. $, KI-Jahresumsatz über 100 Mio. $; größte Investition der Firmengeschichte: 1,2 Mrd. $ in Skydio (Anteil 37 %, exklusive Behörden-Vertriebspartnerschaft für Drohnen in USA/Kanada).
 
 ## Bewertung (KGV erw., EV/Umsatz, gegenüber Historie/Peers)
 Finnhub (2026-12-18): KGV 12 M 130,6, KGV erwartet 42,6, EV/EBITDA 194,6, EV/Umsatz 10,3, Börsenwert 33,8 Mrd. $, Beta 1,47. Vergleichswerte: TDG HONA LHX HEI RKLB ATI ARXS FTAI. Urteil: offen.

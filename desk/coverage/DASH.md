@@ -14,7 +14,9 @@ Quellen: SEC XBRL companyfacts (Abruf 2026-12-18); [Pressemitteilung 2026-10-29]
 Kernsätze (Wortlaut, gekürzt): „In Q3 2026, we generated new quarterly records across Marketplace GOV, revenue, and net income. | • Revenue increased 34% Y/Y to $4.6 billion. | DoorDash expects to fund the cash portion of the consideration with cash on hand and proceeds from debt financing. | We expect this to be true on Day 1 (after close), as the combined reach will increase density across the grocery store network, helping increase delivery speed, lower fulfillment costs, and provide greater earning opportunities for Shoppe“
 
 ## Ausblick / Guidance (Quelle, Datum)
-Richtung laut Desk-Leser: eingeführt. Wortlaut: „…e best products, such as today’s announcement to team up with Instacart. 4 Financial Outlook Period Marketplace GOV Adjusted EBITDA Q4 2026 $35.4 billion - $36.4 billion $900 million - $1,100 million Based on our current outlook and assuming a stock | • 2026 year-end timing for merchant payments compared to the end of 2025 is expected to reduce reported 2026 Free Cash Flow by between $700 million and $800 million.“
+Q4 2026: Marketplace-Bestellwert (GOV) 35,4–36,4 Mrd. $, bereinigtes EBITDA 900 Mio. – 1,1 Mrd. $; aktienbasierte Vergütung 2026 ≈ 1,2 Mrd. $, freier Cashflow 2026 wegen Zahlungs-Timing um 700–800 Mio. $ niedriger. Quelle: [Pressemitteilung 29.10.2026, 8-K Ex. 99.1](https://www.sec.gov/Archives/edgar/data/1792789/000179278926000062/proddashex991-pressrelease.htm).
+
+Einordnung (Aufbau 19.12., aus der Mitteilung): Rekorde bei GOV, Umsatz und Gewinn; **Übernahme von Instacart (Maplebear) zu 65,00 $ je Aktie** (mind. 75 % bar, bis 25 % DASH-Aktien) – S-4/425 bei der SEC (Übernahme-Wächter). Großer Zukauf = Integrations- und Kartellrisiko.
 
 ## Bewertung (KGV erw., EV/Umsatz, gegenüber Historie/Peers)
 Finnhub (2026-12-18): KGV 12 M 69,7, KGV erwartet 41,9, EV/EBITDA 35,2, EV/Umsatz 4,2, Börsenwert 74,1 Mrd. $, Beta 1,92. Vergleichswerte: MCD SBUX CMG YUM QSR DRI ARMK DPZ. Urteil: offen.

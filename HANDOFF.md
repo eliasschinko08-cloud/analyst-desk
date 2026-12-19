@@ -1,4 +1,10 @@
 # HANDOFF
+> **19.12.2026 ≈ 12:05 Berlin – Aufbau (Samstag, Schwerpunkt US-Tech):** **Ausblick + Einordnung aus 8-K für 12 neue US-Werte** (ALAB, CRDO, SNDK, LITE, CRWV, CRCL,
+> AXON, TTD, DASH, ABNB, SOFI, IONQ) – u. a. CoreWeave Investitionen 37–39 Mrd. $ bei ≈ 13 Mrd. $ Umsatz, DoorDash kauft Instacart (65 $/Aktie), IonQ-Wachstum zum großen
+> Teil zugekauft (SkyWater), Sandisk-Split 8:1 (19.11.). **AXON:** Jahresprognose tatsächlich gesenkt (+30 % statt +32–34 %, Dedrone-Bundesaufträge) – der Desk-Leser lag
+> richtig, mein erster Eintrag war falsch und ist korrigiert. Tageslauf: Yahoo-Kurse 18.12. für alle 277 Werte da → Papierdepot hat **ANET (217,41 $) und HEN3.DE (85,90 €)
+> eingebucht**; Depot 9.802,25 € gegen SPY-Vergleich 10.034,90 € (18.12.). DQ 0 Fehler / 5 Warnungen (NBIS als 6-K-Emittent erkannt; ANT ohne erstes 10-Q, CEG-Quellenlücke,
+> IONQ/MSTR-Margen bekannt). App **Version 117/118** (data.json + 258 Kursdateien in zwei Aufrufen). **Nächster Schritt:** Wochenbericht So 20.12. 17:34.
 > **18.12.2026 ≈ 11:35 Berlin – Aufbau (Schwerpunkt US-Tech, Nutzer 17.12.):** **TSMC-Akte aus SEC 6-K** (Primärquelle): Q3 2026 Umsatz 1.494 Mrd. NT$
 > (+50,9 %), Bruttomarge 66,4 %, Q4-Prognose 52,3–54,3 Mrd. $; November-Umsatz +63,5 % J/J; neue 2-nm-Fab Texas ≈ 22,6 Mrd. $. **Watchlist neu: TSM** (Zahlen stark,
 > Kurs −32 % vom Hoch; Bedingung u. a. Dezember-Umsatz ≥ 546 Mrd. NT$ am ≈ 10.01.). **Datenfehler behoben:** Finnhub liefert für TSM/NVO Börsenwert, 52-W-Hoch und EPS

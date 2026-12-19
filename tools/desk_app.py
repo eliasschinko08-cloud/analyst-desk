@@ -225,6 +225,12 @@ def quant(pdir: Path) -> dict:
     except Exception as e:
         out["vorschau"] = None
         out.setdefault("fehler", {})["vorschau"] = str(e)[:200]
+    try:                                             # 19.12.2026: Sperrfristen (Lock-up) aus Prospekten, für „Heute wichtig“
+        sp = ROOT / "desk" / "sperrfristen.csv"
+        out["sperrfristen"] = pd.read_csv(sp, dtype=str).fillna("").to_dict("records") if sp.exists() else []
+    except Exception as e:
+        out["sperrfristen"] = []
+        out.setdefault("fehler", {})["sperrfristen"] = str(e)[:200]
     return out
 
 

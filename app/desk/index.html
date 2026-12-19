@@ -208,7 +208,7 @@ a.tk{text-decoration:none;border-bottom:1px dotted var(--mut)}
 a.tk:hover{border-bottom-color:var(--ink)}
 </style>
 <header class="top"><div class="wrap">
-  <div class="bar"><a class="brand" href="#heute" style="text-decoration:none"><i id="dot"></i>Analyst-Desk</a><span class="ver" title="Version der App-Oberfläche">App 19.12. c</span><button type="button" class="thm" id="thm" title="Hell/Dunkel umschalten (Taste T)"><svg class="ic i1" aria-hidden="true"><use href="#i-moon"/></svg>Dunkel</button>
+  <div class="bar"><a class="brand" href="#heute" style="text-decoration:none"><i id="dot"></i>Analyst-Desk</a><span class="ver" title="Version der App-Oberfläche">App 19.12. d</span><button type="button" class="thm" id="thm" title="Hell/Dunkel umschalten (Taste T)"><svg class="ic i1" aria-hidden="true"><use href="#i-moon"/></svg>Dunkel</button>
     <div class="srch"><input id="q" type="search" placeholder="Wert oder Befehl … ( / , ? = Hilfe)" aria-label="Wertpapier suchen (Ticker oder Name)" autocomplete="off"><div id="qres" class="qres pan" role="listbox" hidden></div></div>
     <a class="stand" id="stand" href="#daten" title="Datenstand je Quelle – Details unter Daten">Lade Daten …</a><button class="btn ghost" id="inst" hidden>Als App installieren</button></div>
 </div><div class="tape" id="tape" aria-label="Marktzeile"></div><div class="tape nleiste" id="nleiste" aria-label="Nachrichten-Leiste"></div></header>
@@ -339,7 +339,7 @@ html[data-dense] .why{font-size:14px}
 </section>
 <section class="view" id="v-heute">
   <div class="sech pghead"><h2>Heute</h2><span class="mut" style="font-size:13px" id="ml-n"></span></div>
-  <div id="sg-teaser"></div><div id="nw-teaser"></div>
+  <div id="sg-teaser"></div><div class="h3w" id="home3"></div><div id="nw-teaser"></div>
   <div class="sec top1"><div class="sech"><h2 class="h3">Auf einen Blick</h2><span class="mut" style="font-size:13px" id="lage-n">jede Kachel führt zu den Details</span></div><div class="lage" id="lage"></div></div>
   <div class="sec"><div class="sech"><h2>Ideen</h2><span class="mut" style="font-size:13px" id="ti-n"></span></div>
     <div id="ladders"></div><div id="ti-more"></div></div>
@@ -1126,7 +1126,7 @@ function renderDepot(){
     (open.length?open.map(p=>{const k=KURSE[p.ticker],v=k?p.qty*k:null,pl=v==null?null:v-p.cost;return '<tr><td><b>'+esc(p.ticker)+'</b> <span class="mut">'+esc(p.name)+'</span><div class="mut" style="font-size:12px">'+(p.depot==='etf'?'ETF-Fundament':'Trading')+'</div></td><td class="r num">'+fmt(p.qty,p.qty%1?3:0)+'</td><td class="r num">'+fmt(p.cost/p.qty)+'</td><td class="r"><input class="kin" type="number" step="any" min="0" data-k="'+esc(p.ticker)+'" value="'+(k||'')+'" aria-label="aktueller Kurs '+esc(p.ticker)+'"></td><td class="r num">'+(v==null?'–':fmt(v,0)+' €')+'</td><td class="r num '+(pl==null?'':pl>=0?'pos':'neg')+'">'+(pl==null?'–':(pl>=0?'+':'')+fmt(pl,0)+' €')+'</td></tr>'}).join(''):'<tr><td class="mut" colspan="6">Noch keine offene Position.</td></tr>')+'</tbody>';
   $('#dtr').innerHTML='<thead><tr><th>Datum</th><th>Depot</th><th>Art</th><th>Wert</th><th class="r">Stück</th><th class="r">Kurs €</th><th class="r">Gebühr</th><th>Idee / Notiz</th><th></th></tr></thead><tbody>'+
     (TR.length?TR.slice().sort((x,y)=>(y.datum+y.id).localeCompare(x.datum+x.id)).map(t=>'<tr><td class="num">'+esc(t.datum)+'</td><td>'+(t.depot==='etf'?'ETF':'Trading')+'</td><td>'+(t.typ==='kauf'?'Kauf':'Verkauf')+'</td><td><b>'+esc(t.ticker)+'</b> '+esc(t.name||'')+'</td><td class="r num">'+fmt(+t.stueck,(+t.stueck)%1?3:0)+'</td><td class="r num">'+fmt(+t.kurs)+'</td><td class="r num">'+fmt(+t.gebuehr)+'</td><td style="font-size:14px">'+esc(t.idee||'')+(t.notiz?' · '+esc(t.notiz):'')+'</td><td><button type="button" class="del" data-del="'+esc(t.id)+'">löschen</button></td></tr>').join(''):'<tr><td class="mut" colspan="9">Noch keine Trades. Trage deinen ersten Kauf links ein.</td></tr>')+'</tbody>';
-  deskVsMine();risikoMein();
+  deskVsMine();risikoMein();try{window.home3&&window.home3(KURSE)}catch(e){}
   const miss=a.miss+b.miss; $('#dstate').textContent=miss?'privat – für '+miss+' Position(en) fehlt der aktuelle Kurs (bis dahin zum Einstand gerechnet)':'privat – nur du siehst diese Daten';
 }
 function depotOff(msg){$('#tf').querySelectorAll('input,select,button').forEach(x=>x.disabled=true);$('#f-msg').textContent=msg}
@@ -3447,6 +3447,68 @@ window.scPruefListe=liste;
 .sc-t{width:100%;border-collapse:collapse;font-size:14px}.sc-t th,.sc-t td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}.sc-t .r{text-align:right}
 .sc-b{white-space:nowrap}.sc-b .tag{cursor:pointer;margin-right:4px;min-height:32px}.sc-b .tag.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.sc-b .tag[disabled]{opacity:.55;cursor:default}
 @media(max-width:560px){.sc-t th:nth-child(2),.sc-t td:nth-child(2),.sc-t th:nth-child(4),.sc-t td:nth-child(4){display:none}.sc-b{white-space:normal}}
+</style>
+<script>/* Startseite (19.12.2026, Nutzer-Entscheidung: „Heute wichtig“, „Mein Depot kompakt“, „Neue Akten“).
+   Nur vorhandene Daten: Zahlentermine (Finnhub/SEC, Herkunft angezeigt), US-Wirtschaftskalender (BLS/Fed/BEA/FRED),
+   Sperrfristen aus Prospekten (desk/sperrfristen.csv), Depot aus dem privaten App-Speicher, Akten aus desk/coverage. */
+(function(){
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const tg=d=>{const x=new Date(d+'T12:00:00');return ['So','Mo','Di','Mi','Do','Fr','Sa'][x.getDay()]+' '+d.slice(8,10)+'.'+d.slice(5,7)+'.'};
+const bis=d=>Math.round((new Date(d+'T12:00:00')-new Date(iso(new Date())+'T12:00:00'))/864e5);
+const wann=n=>n===0?'heute':n===1?'morgen':'in '+n+' T';
+const pc=v=>v==null||!isFinite(v)?'–':'<span class="'+(v>=0?'up':'dn')+'">'+(v>=0?'+':'')+(v*100).toFixed(1).replace('.',',')+' %</span>';
+function depotListe(){let P=[];try{if(typeof positions==='function')P=positions().filter(p=>p.qty>1e-9)}catch(e){}
+  if(P.length)return {quelle:'app',P};
+  const t=(((window.D||{}).quant||{}).news||{}).positionen||{};return {quelle:'liste',P:(t.depot||[]).map(x=>({ticker:x}))}}
+function heuteWichtig(Q,dep){const h=iso(new Date()),L=[];const U=Object.fromEntries(((window.D||{}).universe||[]).map(u=>[u.ticker,u]));
+  const wl=new Set(((Q.news||{}).positionen||{}).watchlist||[]),pap=new Set(((Q.news||{}).positionen||{}).papier||[]);
+  const am=(window.D||{}).ampel;if(am)L.push({d:h,n:-1,cls:am==='ROT'?'dn':am==='GRÜN'?'up':'',html:'Markt-Ampel <b>'+E(am)+'</b>'+((window.D||{}).ampel_datum?' (Stand '+E(tg(window.D.ampel_datum))+')':'')+(am==='ROT'?' – keine neuen Long-Ideen':''),href:'#makro'});
+  const vs=Q.vorschau||{};if(vs.tag&&vs.tag!==h)L.push({d:vs.tag,n:bis(vs.tag),html:'Nächster Börsentag: <b>'+E(tg(vs.tag))+'</b>',href:'#morgen'});
+  const T=Q.termine||{},zz=[];Object.entries(T).forEach(([t,x])=>{if(!x||!x.datum)return;const n=bis(x.datum);if(n<0||n>7)return;zz.push({t,x,n,w:dep.has(t)?0:pap.has(t)?1:wl.has(t)?2:3})});
+  zz.sort((a,b)=>a.w-b.w||a.n-b.n);
+  zz.filter(z=>z.w<3).forEach(z=>L.push({d:z.x.datum,n:z.n,html:'Zahlen <a href="#wert/'+encodeURIComponent(z.t)+'"><b>'+E(z.t)+'</b></a> '+E((U[z.t]||{}).name||'')+' <span class="mut">'+['im Depot','Papierdepot','Watchlist'][z.w]+(z.x.zeit&&z.x.zeit!=='unbekannt'?' · '+E(z.x.zeit):'')+(/geschätzt/.test(z.x.quelle||'')?' · geschätzt':'')+'</span>'}));
+  const rest=zz.filter(z=>z.w===3);if(rest.length)L.push({d:rest[0].x.datum,n:rest[0].n,html:'Zahlen von '+rest.length+' weiteren Universumswerten in 7 Tagen: '+rest.slice(0,6).map(z=>'<a href="#wert/'+encodeURIComponent(z.t)+'">'+E(z.t)+'</a>').join(', ')+(rest.length>6?' …':''),href:'#kalender'});
+  (Q.wirtschaftskalender||[]).forEach(e=>{if(e.vorbei||e.tage_bis==null||e.tage_bis<0||e.tage_bis>14)return;L.push({d:e.datum,n:bis(e.datum),html:'<b>'+E(e.ereignis)+'</b> <span class="mut">'+E(e.zeit_et||'')+(e.zeit_et?' New York':'')+'</span>',href:'#kalender'})});
+  (vs.us_daten||[]).forEach(e=>{const n=bis(e.datum);if(n<0||n>7||(e.gewicht||0)<2)return;if(L.some(x=>x.d===e.datum&&x.html.includes(E(e.name))))return;L.push({d:e.datum,n,html:'US-Daten: <b>'+E(e.name)+'</b> <span class="mut">'+E(e.zeit_berlin||'')+'</span>',href:'#morgen'})});
+  (Q.sperrfristen||[]).forEach(x=>{const n=bis(x.datum);if(n<0||n>30)return;L.push({d:x.datum,n,html:'<a href="#wert/'+encodeURIComponent(x.ticker)+'"><b>'+E(x.ticker)+'</b></a> '+E(x.art)+': '+E(x.menge)+' <a class="mut" href="'+E(x.quelle)+'" target="_blank" rel="noopener">Prospekt</a>'})});
+  L.sort((a,b)=>a.n-b.n);
+  return '<div class="pan h3p"><div class="sech"><h2 class="h3">Heute wichtig</h2><span class="mut" style="font-size:12px">nächste 7 Tage</span></div>'+
+    (L.length?'<ul class="h3l">'+L.slice(0,9).map(x=>'<li><span class="h3d num">'+(x.n<0?'':E(wann(x.n)))+'</span><span'+(x.cls?' class="'+x.cls+'"':'')+'>'+(x.href&&!/<a /.test(x.html)?'<a href="'+x.href+'" class="h3a">'+x.html+'</a>':x.html)+'</span></li>').join('')+'</ul>':'<p class="mut">Keine Termine in den nächsten 7 Tagen.</p>')+
+    (L.length>9?'<p class="mut" style="font-size:12px;margin:6px 0 0">+'+(L.length-9)+' weitere im <a href="#kalender">Kalender</a></p>':'')+'</div>'}
+let KH={};
+function depotKompakt(Q,dl){const T=Q.termine||{},W=Q.werte||{},K=KH;
+  const tagP=t=>{const g=(W[t]||{}).tag;return g&&g.vortag?g.schluss/g.vortag-1:null};
+  if(!dl.P.length)return '<div class="pan h3p"><div class="sech"><h2 class="h3">Mein Depot kompakt</h2><a class="mut" href="#depot">Depot →</a></div><p class="mut">Noch keine Positionen. Unter <a href="#depot">Depot</a> Käufe eintragen – privat, nur du siehst sie. Danach stehen hier Tagesbewegung, Gewinn/Verlust und Termine deiner Werte.</p></div>';
+  let inv=0,val=0,invK=0,valK=0,miss=0;const rows=dl.P.map(p=>{const k=K[p.ticker];let pl=null;if(dl.quelle==='app'){inv+=p.cost;if(k){val+=p.qty*k;invK+=p.cost;valK+=p.qty*k;pl=p.qty*k/p.cost-1}else{val+=p.cost;miss++}}
+    const z=T[p.ticker],n=z&&z.datum?bis(z.datum):null;
+    return '<tr><td><a href="#wert/'+encodeURIComponent(p.ticker)+'"><b>'+E(p.ticker)+'</b></a></td><td class="r num">'+pc(tagP(p.ticker))+'</td><td class="r num">'+(dl.quelle==='app'?pc(pl):'–')+'</td><td class="mut">'+(n!=null&&n>=0&&n<=21?'Zahlen '+E(wann(n)):'')+'</td></tr>'}).join('');
+  return '<div class="pan h3p"><div class="sech"><h2 class="h3">Mein Depot kompakt</h2><a class="mut" href="#depot">Depot →</a></div>'+
+    (dl.quelle==='app'?'<p class="h3k"><b class="num">'+fmtE(val)+'</b> Wert · <b class="num">'+pc(invK?valK/invK-1:null)+'</b> seit Kauf'+(miss?' <span class="mut">('+miss+' ohne eigenen €-Kurs: im Wert zum Einstand, nicht in der %-Zahl)</span>':'')+'</p>':'')+
+    '<div class="scroll"><table class="h3t"><thead><tr><th>Wert</th><th class="r">Tag</th><th class="r">seit Kauf</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+    '<p class="mut" style="font-size:12px;margin:6px 0 0">Tag = letzter Schluss gegen Vortag in Heimatwährung (Yahoo); seit Kauf mit deinem eingetragenen €-Kurs.</p></div>'}
+const fmtE=v=>Math.round(v).toLocaleString('de-DE')+' €';
+function neueAkten(D){const U=Object.fromEntries((D.universe||[]).map(u=>[u.ticker,u]));
+  const A=(D.coverage||[]).map(c=>{const m=/zuletzt aktualisiert:\s*(\d{4}-\d{2}-\d{2})/.exec(c.text||'');const th=/## These[^\n]*\n+([^\n]+)/.exec(c.text||'');const these=th?th[1].trim():'';
+    return {t:c.ticker,d:m?m[1]:'',these,entwurf:/Entwurf \(automatisch/.test(c.text||'')||/^offen/.test(these)}}).filter(a=>a.d);
+  A.sort((a,b)=>b.d.localeCompare(a.d)||(a.entwurf-b.entwurf));
+  const top=A.filter(a=>!a.entwurf).slice(0,5),ne=A.filter(a=>a.entwurf&&a.d===(A[0]||{}).d);
+  return '<div class="pan h3p"><div class="sech"><h2 class="h3">Neue Akten</h2><a class="mut" href="#akten">alle '+A.length+' →</a></div>'+
+    (top.length?'<ul class="h3l">'+top.map(a=>'<li><span class="h3d num">'+E(tg(a.d))+'</span><span><a href="#wert/'+encodeURIComponent(a.t)+'"><b>'+E(a.t)+'</b></a> <span class="mut">'+E((U[a.t]||{}).name||'')+'</span><br><span style="font-size:13px">'+E(a.these.replace(/\*\*/g,'').slice(0,150))+(a.these.length>150?'…':'')+'</span></span></li>').join('')+'</ul>':'')+
+    (ne.length?'<p class="mut" style="font-size:12px;margin:6px 0 0">Dazu '+ne.length+' neue Entwürfe ohne These: '+ne.slice(0,8).map(a=>'<a href="#wert/'+encodeURIComponent(a.t)+'">'+E(a.t)+'</a>').join(', ')+(ne.length>8?' …':'')+'</p>':'')+'</div>'}
+window.home3=function(k){if(k)KH=Object.assign({},k);const el=document.getElementById('home3');if(!el||!window.D)return;const D=window.D,Q=D.quant||{};const dl=depotListe();const dep=new Set(dl.P.map(p=>p.ticker));
+  el.innerHTML=heuteWichtig(Q,dep)+depotKompakt(Q,dl)+neueAkten(D)};
+window.addEventListener('desk-data',()=>{try{window.home3()}catch(e){console.error('home3',e)}});if(window.D)try{window.home3()}catch(e){}
+})();
+</script>
+<style>
+.h3w{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:14px;margin:0 0 18px}
+@media(max-width:1100px){.h3w{grid-template-columns:1fr}}
+.h3p{padding:12px 16px}.h3p .sech{padding-top:0}
+.h3l{list-style:none;margin:0;padding:0}.h3l li{display:flex;gap:10px;padding:6px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.35}.h3l li:first-child{border-top:0}
+.h3d{flex:0 0 58px;color:var(--mut);font-size:12.5px;padding-top:1px}.h3a{color:inherit;text-decoration:none}.h3a:hover{text-decoration:underline}
+.h3t{width:100%;border-collapse:collapse;font-size:14px}.h3t th,.h3t td{padding:5px 4px;border-bottom:1px solid var(--line);text-align:left}.h3t .r{text-align:right}
+.h3k{margin:0 0 6px;font-size:14px}
 </style>
 </body>
 </html>

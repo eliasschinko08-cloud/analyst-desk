@@ -1356,6 +1356,14 @@ function wert(t,K0,sub){
       c('KGV (12 M)',n(B.kgv_ttm))+c('KGV erwartet',n(B.kgv_erwartet))+c('EV/EBITDA',n(B.ev_ebitda))+c('EV/Umsatz',n(B.ev_umsatz))+c('Börsenwert',B.boersenwert_mio==null?'–':fmt(B.boersenwert_mio/1000,1)+' Mrd.',B.heimwaehrung?'Finnhub meldet Beträge in Heimatwährung – ausgeblendet':'')+
       c('Beta',n(B.beta,2),'Schwankung gegenüber dem Markt')+c('Dividendenrendite',n(B.dividende_pct,2,' %'))+c('Op. Marge (12 M)',n(B.op_marge_pct,1,' %'))+c('EPS-Wachstum (12 M)',n(B.eps_wachstum_pct,1,' %'))+'</div>'+
       (window.deskUI&&deskUI.peerViz?deskUI.peerViz(t,B):'')+(B.vergleich?'<p class="dnote">Vergleichswerte: '+String(B.vergleich).split(' ').map(x=>'<a href="#wert/'+encodeURIComponent(x)+'">'+esc(x)+'</a>').join(' · ')+'</p>':'')+'</div>'+(window.deskUI&&deskUI.peerNet?deskUI.peerNet(t,B):'')}}
+  {const X=(q.esef||{})[t];if(X&&((X.jahre||[]).length||X.unterjahr)){/* 19.12.2026: Jahreszahlen aus ESEF-Berichten (tools/desk_esef, filings.xbrl.org) */
+    const bt=(v,w)=>v==null?'–':(Math.abs(v)>=1e9?fmt(v/1e9,2)+' Mrd.':fmt(v/1e6,0)+' Mio.')+' '+esc(w||''),mg=(a,b)=>a==null||!b?'–':fmt(a/b*100,1)+' %';
+    const J=(X.jahre||[]).slice(),U=X.unterjahr,S=X.stichtag,sp=[...(U?[Object.assign({},U,{lab:U.dauer.replace('M',' Mon.')+' bis '+dmy(U.periode_ende)+String(U.periode_ende).slice(0,4)})]:[]),...J.map(x=>Object.assign({},x,{lab:'GJ bis '+dmy(x.periode_ende)+String(x.periode_ende).slice(0,4)}))];
+    const zl=[['Umsatz','umsatz'],['Op. Ergebnis','operatives_ergebnis'],['Op. Marge',null,'operatives_ergebnis'],['Jahresergebnis','jahresergebnis'],['Op. Cashflow','operativer_cashflow']];
+    h+='<div class="pan" style="padding:14px 18px;margin-bottom:18px"><div class="sech"><h2>Geschäftszahlen</h2>'+(J.length&&J[0].periode_ende<'2025-06-30'?'<span class="tag y" title="filings.xbrl.org führt für diese Firma keinen neueren Jahresbericht">Neuester Bericht in der Datenbank: GJ '+esc(String(J[0].periode_ende).slice(0,4))+'</span>':'<span class="tag">Primärquelle</span>')+'</div><div style="overflow-x:auto"><table class="t num es-t"><thead><tr><th></th>'+sp.map(x=>'<th><a href="'+esc(x.quelle_url)+'" target="_blank" rel="noopener" title="xBRL-Bericht öffnen">'+esc(x.lab)+'</a></th>').join('')+'</tr></thead><tbody>'+
+      zl.map(([l,k,m])=>'<tr><td>'+l+(m?' <span class="mut" title="eigene Rechnung aus den berichteten Werten">*</span>':'')+'</td>'+sp.map(x=>'<td>'+(m?mg(x[m],x.umsatz):bt(x[k],x.waehrung))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'+
+      (S?'<div class="kz" style="margin-top:12px"><div><span>Eigenkapital</span><b>'+bt(S.eigenkapital!=null?S.eigenkapital:S.eigenkapital_aktionaere,S.waehrung)+'</b></div><div><span>Zahlungsmittel</span><b>'+bt(S.zahlungsmittel,S.waehrung)+'</b></div>'+(S.finanzschulden_langfristig!=null?'<div><span>Langfr. Finanzschulden</span><b>'+bt(S.finanzschulden_langfristig,S.waehrung)+'</b></div>':'')+'<div><span>Bilanzstichtag</span><b>'+dmy(S.periode_ende)+String(S.periode_ende).slice(0,4)+'</b></div></div>':'')+
+      '<p class="dnote">Quelle: ESEF-Berichte (xBRL) über filings.xbrl.org, Konzern gesamt, Werte wie berichtet; Spaltenköpfe verlinken den Bericht. * Marge eigene Rechnung aus Umsatz und op. Ergebnis. „–“: im Bericht nicht als IFRS-Standardelement gemeldet (bei Banken und Versicherern üblich). Abruf '+esc(String(X.abgerufen_utc||'').slice(0,10))+'.</p></div>'}}
   h+='<div id="kv-box"></div>';   // 18.12.2026: Kursvergleich mit Vergleichswerten (kvFill nach dem Rendern)
   h+=(window.deskUI&&deskUI.divViz?deskUI.divViz(t):'');
   const peers=(q.fundamentals||[]).filter(f=>{const v=(D.universe||[]).find(x=>x.ticker===f.ticker);return v&&v.sector===u.sector});
@@ -3826,6 +3834,7 @@ html:not([data-skin=term]) .figs{border-radius:var(--r)}
 html:not([data-skin=term]) .figs>.fig1 .n{font-family:var(--fd)!important;font-weight:700}
 @media(max-width:700px){.nleiste{display:none}.top .stand,.top #stand{font-size:11px}}
 </style>
+<style id="esef">#wert .es-t td,#wert .es-t th{text-align:right;white-space:nowrap}#wert .es-t td:first-child,#wert .es-t th:first-child{text-align:left}#wert .es-t th a{color:inherit;text-decoration:underline dotted}</style>
 <script>/* Handy-Reiterleiste: aktiven Reiter markieren, Menü-Blatt öffnen/schließen */
 (function(){const tb=document.getElementById('tabbar'),mb=document.getElementById('tb-menu');if(!tb)return;
  const auf=v=>{document.documentElement.classList.toggle('navsheet',v);mb.setAttribute('aria-expanded',v?'true':'false')};

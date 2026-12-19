@@ -31,6 +31,7 @@ from tools import desk_finra as FI
 from tools import desk_13f as F13
 from tools import desk_av as AVT
 from tools import desk_health as HE
+from tools import desk_esef as ESEF
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "app" / "desk" / "data.json"
@@ -196,6 +197,7 @@ def quant(pdir: Path) -> dict:
         "merkmale": lambda: _records(ST.feature_ic()),
         "schnappschuesse": lambda: len(list((ROOT / "data" / "desk" / "snapshots").glob("*.csv"))),
         "werte": lambda: _werte(pdir),
+        "esef": lambda: ESEF.app_daten(),
         "kursquellen": lambda: _records(pd.read_csv(ROOT / "data" / "desk" / "kursquellen.csv"))
         if (ROOT / "data" / "desk" / "kursquellen.csv").exists() else [],
         "quellen_stand": lambda: _quellen_stand(pdir),

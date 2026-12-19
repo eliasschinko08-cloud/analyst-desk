@@ -9,6 +9,13 @@
 > **Daten:** Akten-Entwürfe CHKP/DLR zeigen das neuere Quartal aus 10-Q/6-K (`desk_akte --luecken`, Quelle verlinkt); **Zahlentermine aus zwei Quellen** abgeglichen
 > (Anbieter/Kalender gegen eigene SEC-8-K-Schätzung: 58 übereinstimmend, 4 „prüfen“: CAT, COIN, JNJ, GS-Schätzung). pytest 269 grün (ohne ESEF), desk_check ok,
 > 31 Ansichten × 2 Breiten fehlerfrei. **Offen:** ESEF-Leser (Agent läuft, Dateien noch nicht committet), Kühlungs-Thema/Bitcoin ohne Kacheln (kein Universumswert).
+> **Nachtrag ≈ 19:30 – ESEF (A2):** `tools/desk_esef.py` liest Kennzahlen europäischer Werte aus ESEF-Berichten (filings.xbrl.org, frei, robots: ≥ 2 s
+> Abstand, hier 2,5 s). Ticker → LEI nur bei exakt gleichem Namen (`data/desk/esef/lei.csv`, 105 Zuordnungen mit Suchnachweis), Kennzahlen ohne Dimensionen
+> (`data/desk/esef/kennzahlen.csv`, 1960 Zeilen, 82 von 141 Europa-Werten). Cache `data/desk/esef/cache/` (~57 MB, .gitignore). **Lücke:** deutsche Firmen haben in
+> der Datenbank keine Berichte (SAP, Siemens … → keine Zahlen); Schweiz berichtet nicht nach ESEF; einige Firmen nur bis 2022–2024 (Intesa 2022, Prosus 03/2024,
+> LVMH/Enel/UniCredit 2024). App: Wert-Seite Feld **„Geschäftszahlen“** (`D.quant.esef`, letzte 3 GJ + neueste Teilperiode + Bilanzstichtag, Bericht verlinkt,
+> gelbe Marke wenn neuester Bericht vor GJ 2025). Auffrischen von Hand: `python -m tools.desk_esef` (Netz wackelig, Lauf ohne Cache ≈ 2 h; mit Cache schnell).
+> Offen: freie Quelle für DE-Jahreszahlen (Unternehmensregister/Bundesanzeiger prüfen), Air Liquide ohne LEI-Treffer. pytest 284 grün.
 > **19.12.2026 ≈ 16:00 Berlin – Haupt-Sitzung (Nutzer-Entscheidungen 19.12., „Punkte 1 bis 6 starten“):** **Universum 277 → 295**: 18 US-Tech-/KI-Werte
 > (ADI, NXPI, ON, MPWR, MCHP, TER, ASML-ADR, ADSK, TEAM, HUBS, CHKP, OKTA, GLW, EQIX, DLR, TWLO, NTNX, KEYS; Ticker/Börse gegen SEC company_tickers_exchange geprüft,
 > je 501 Kurstage) mit Akten-**Entwürfen**; HUBS liegt mit 7,9 Mrd. $ (Finnhub) unter 10 Mrd. – bewusst drin, auf Wunsch streichen. **26 Akten ausgearbeitet**

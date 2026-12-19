@@ -7,7 +7,7 @@ Quellen, in dieser Reihenfolge:
 1. **Primär – SEC EDGAR companyfacts** (data.sec.gov, frei, offener User-Agent): DAX-Werte, die bei der SEC einen 20-F mit
    IFRS-XBRL einreichen (SAP, Deutsche Bank, Fresenius Medical Care). Nur Geschäftsjahres-Fakten (fp=FY, Form 20-F,
    Dauer ≈ 12 Monate) bzw. Stichtagswerte aus dem 20-F; bei mehreren Meldungen derselben Periode gilt die neueste.
-2. **Sekundär – Yahoo Finance Fundamentals-Zeitreihen** (query1.finance.yahoo.com, inoffizielle Schnittstelle wie bei den
+2. **Sekundär – Yahoo Finance Fundamentals-Zeitreihen** (seit 19.12. abends auch Schweiz und Europa-Werte ohne ESEF-Treffer) (query1.finance.yahoo.com, inoffizielle Schnittstelle wie bei den
    Kursen, offener Desk-User-Agent, ≥ 1,5 s Abstand): für alle übrigen Werte ohne ESEF- und ohne SEC-Daten. Die Werte sind
    von einem Datenanbieter vereinheitlicht (z. B. „Operating Income“ nach eigener Definition) – in der App als Sekundärquelle
    gekennzeichnet. Wie gut sie sind, misst `abgleich()`: Yahoo gegen ESEF/SEC bei allen Werten, die beides haben.
@@ -187,7 +187,9 @@ def abgleich_kurz(zeilen: list[dict]) -> dict:
 
 # ---------------------------------------------------------------- Ablauf
 def xetra_werte() -> list[str]:
-    return [w["ticker"] for w in ESEF.lies_europa() if w.get("markt") == "XETRA"]
+    """Seit 19.12.2026 abends: alle Europa-Werte (XETRA, EU, EUROPA) – Werte mit ESEF-Daten fallen in lauf() heraus, also
+    die deutschen Werte, die Schweizer Werte (.SW, kein ESEF) und Firmen ohne LEI-Treffer (z. B. Air Liquide)."""
+    return [w["ticker"] for w in ESEF.lies_europa()]
 
 
 def lauf(ticker: list[str] | None = None, mit_abgleich: bool = True, verbose: bool = False) -> dict:
